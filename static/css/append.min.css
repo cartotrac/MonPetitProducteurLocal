@@ -1902,3 +1902,5 @@ html.dark .producer-address{background:rgba(255,255,255,0.05);border-color:#4a56
 .marker-cluster-mppl:hover{background:#1b5e20}
 html.dark .marker-cluster-mppl{background:#4c7c3f;border-color:rgba(30,38,26,0.9)}
 html.dark .marker-cluster-mppl:hover{background:#5d9450}
+.marker-cluster-mppl .cluster-marches{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);padding:0.05rem 0.35rem;border-radius:999px;background:#e65100;color:#fff;font-size:0.62rem;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+html.dark .marker-cluster-mppl .cluster-marches{background:#bf360c}
