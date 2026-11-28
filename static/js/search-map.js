@@ -55,15 +55,19 @@ var fondOrtho = L.tileLayer(
 fondPlan.addTo(carte);
 
 /* ------------------------------------------- superpositions administratives */
+/* Géométries SIMPLIFIÉES (volet carte, lot 11) : mêmes propriétés
+   (code, nom), tracé allégé — régions 1,45 Mo → 225 Ko (-84 %),
+   départements 3,43 Mo → 569 Ko (-83 %) : chargement des couches
+   divisé par ~6, étiquettes et styles inchangés. */
 var FOND_ADMIN = "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/";
 
 var COUCHES_ADMIN = {
   "Régions": {
-    url: FOND_ADMIN + "regions.geojson",
+    url: FOND_ADMIN + "regions-version-simplifiee.geojson",
     style: { color: "#8e24aa", weight: 2, fill: false, opacity: 0.9 }
   },
   "Départements": {
-    url: FOND_ADMIN + "departements.geojson",
+    url: FOND_ADMIN + "departements-version-simplifiee.geojson",
     style: { color: "#1565c0", weight: 1.5, fill: false, opacity: 0.8 },
     etiquette: "dep"      // numéro + nom affichés au-delà du zoom label
   }
@@ -313,6 +317,10 @@ var exploitants = JSON.parse(bloc.textContent);
    au zoom national, chaque zone dense montre UNE pastille compteur
    au lieu de dizaines d'emojis superposés ; en zoomant, les
    marqueurs individuels réapparaissent (comportement standard).
+   Volet carte (lot 11) : la pastille affiche aussi un mini-badge
+   🎪 du nombre de MARCHÉS qu'elle contient — en mode All-in-1, on
+   voit d'un coup d'œil si une zone vaut le détour pour ses stands
+   de producteurs, sans devoir zoomer.
    Repli gracieux : si la bibliothèque ne charge pas (CDN coupé),
    les marqueurs passent directement sur la carte, sans erreur. */
 var groupe = (typeof L.markerClusterGroup === "function")
@@ -321,9 +329,19 @@ var groupe = (typeof L.markerClusterGroup === "function")
       showCoverageOnHover: false,
       spiderfyDistanceMultiplier: 1.4,
       iconCreateFunction: function (cluster) {
+        var marches = 0;
+        cluster.getAllChildMarkers().forEach(function (m) {
+          if (m._activite === "MARCHE" || m._activite === "BOUTIQUE") {
+            marches += 1;
+          }
+        });
         return L.divIcon({
           className: "marker-cluster-mppl",
-          html: "<span>" + cluster.getChildCount() + "</span>",
+          html: "<span>" + cluster.getChildCount() + "</span>"
+                + (marches
+                     ? '<span class="cluster-marches">🎪' + marches
+                       + "</span>"
+                     : ""),
           iconSize: [34, 34]
         });
       }
@@ -671,9 +689,9 @@ modeCtrl.addTo(carte);
       .then(function (gj) { ensuite(gj.features || []); })
       .catch(function () { /* réseau indisponible : cadrage par défaut */ });
   }
-  essai(FOND_ADMIN + "departements.geojson", function (feats) {
+  essai(FOND_ADMIN + "departements-version-simplifiee.geojson", function (feats) {
     if (!cadreSiTrouve(feats)) {
-      essai(FOND_ADMIN + "regions.geojson", cadreSiTrouve);
+      essai(FOND_ADMIN + "regions-version-simplifiee.geojson", cadreSiTrouve);
     }
   });
 })();
