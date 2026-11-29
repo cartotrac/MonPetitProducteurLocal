@@ -472,6 +472,7 @@ function majEmprise() {
   if (modeCarte === "tout") {
     /* Mode All-in-1 : un groupe thematique entierement vide
        (aucune ligne visible) disparait a son tour. */
+    var lignesVisibles = 0;
     Array.prototype.forEach.call(
       document.querySelectorAll(".map-legend .legend-titre"),
       function (titre) {
@@ -485,7 +486,14 @@ function majEmprise() {
           elt = elt.nextElementSibling;
         }
         titre.style.display = visible ? "" : "none";
+        if (visible) { lignesVisibles++; }
       });
+    /* Aucune ligne visible : la legende entiere disparait (boite
+       comprise) plutot qu'un cadre vide sur la carte. */
+    var boite = document.querySelector(".map-legend");
+    if (boite) {
+      boite.style.display = lignesVisibles ? "" : "none";
+    }
   }
   var cartes = document.querySelectorAll(
     ".vignette-producteur[data-lat]");
@@ -497,6 +505,10 @@ function majEmprise() {
   });
 }
 carte.on("moveend zoomend", majEmprise);
+/* Premier passage DES LE CHARGEMENT : sinon les lignes de legende a 0
+   (mode All-in-1) et les compteurs ne sont mis a jour qu'au premier
+   deplacement de la carte — au chargement, tout restait affiche. */
+majEmprise();
 
 /* Plus de cadrage AUTOMATIQUE sur les résultats au chargement :
    la carte s'ouvre sur la France (ou la zone saisie) et l'emprise
