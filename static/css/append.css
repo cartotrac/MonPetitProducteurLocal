@@ -7314,3 +7314,20 @@ html.dark .btn-recadrer-mini:hover { background: #32402a; }
   margin: 0.15rem 0 0.4rem;
 }
 /* ===== fin REVUE V3.62 ========================================== */
+
+
+/* ===== REVUE V3.63 — Vitrine : titre de bloc réellement AU-DESSUS
+       du contenu (hero en colonne), zoom initial carte rapproché,
+       mention « Nous trouver » contextualisée.
+       ============================================================ */
+/* Le hero portait .producer-head (flex en LIGNE) : le titre de bloc
+   se plaçait donc À CÔTÉ du logo au lieu d'au-dessus. Le hero
+   devient une COLONNE : titre tout en haut, puis logo + nom +
+   boutons — comme « 📍 Nous trouver » avec la carte en dessous. */
+.producer-hero-card {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+.producer-hero-card .titre-bloc-activite { margin: 0 0 0.6rem; }
+/* ===== fin REVUE V3.63 ========================================== */

@@ -1044,6 +1044,46 @@ def _distance_m(lat1, lon1, lat2, lon2):
     return 2 * 6371000 * math.asin(math.sqrt(a))
 
 
+JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi",
+            "samedi", "dimanche"]
+
+
+def _titre_nous_trouver(exploitant, creneaux):
+    """Mention du bloc carte « Nous trouver », contextualisée :
+    les métiers nomades (foodtruck, traiteur) suivent leur prochain
+    arrêt (aujourd'hui / ce soir / demain / ce jour de semaine) ;
+    les autres selon leurs points déclarés (marché, boutique) et
+    leur métier (restaurant, exploitation)."""
+    if exploitant.activite in (Exploitant.Activite.FOODTRUCK,
+                                Exploitant.Activite.TRAITEUR):
+        today = timezone.localdate()
+        prochains = sorted(
+            creneaux,
+            key=lambda c: ((c.jour - today.weekday()) % 7, c.heure_debut))
+        for c in prochains:
+            delta = (c.jour - today.weekday()) % 7
+            if delta == 0 and c.point_livraison_id is not None:
+                if (c.heure_debut
+                        and c.heure_debut >= datetime.time(17, 0)):
+                    return "ce soir"
+                return "aujourd'hui"
+            if delta == 1 and c.point_livraison_id is not None:
+                return "demain"
+            if c.point_livraison_id is not None:
+                return "ce " + JOURS_FR[c.jour]
+    types = set(exploitant.points_livraison
+                .values_list("type_point", flat=True))
+    if exploitant.activite == Exploitant.Activite.RESTAURANT:
+        return "au restaurant"
+    if "MARCHE" in types and "BOUTIQUE" in types:
+        return "en boutique et sur les marchés"
+    if "MARCHE" in types:
+        return "sur les marchés"
+    if "BOUTIQUE" in types:
+        return "en boutique"
+    return "sur l'exploitation"
+
+
 def producer_detail(request, slug):
     """Page publique d'un exploitant : récolte de la semaine + à venir,
     météo en direct sur place et bandeau des créneaux de livraison."""
@@ -1200,6 +1240,9 @@ def producer_detail(request, slug):
         "points_localises": points_localises,
         "points_geo": points_geo,
         "creneaux": exploitant.creneaux.select_related("point_livraison"),
+        "titre_nous_trouver": _titre_nous_trouver(
+            exploitant,
+            list(exploitant.creneaux.select_related("point_livraison"))),
     })
 
 
