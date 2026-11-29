@@ -20,6 +20,11 @@ python3 scripts/tests_locaux/test_parcours.py
   exécution ; les e-mails sont captés en mémoire (backend locmem),
   rien ne part réellement.
 
+La même suite tourne automatiquement à chaque PR et poussée sur
+`dev`/`main` via GitHub Actions
+(`.github/workflows/tests-parcours.yml`) : une PR volet qui casse un
+parcours est signalée avant la fusion.
+
 ## Ce que couvre `test_parcours.py`
 
 1. Vitrines publiques (carte du moment, bloc « Nous trouver »,
@@ -28,6 +33,12 @@ python3 scripts/tests_locaux/test_parcours.py
    survit à un échec SMTP).
 3. Panier passé en « prêt » + notification e-mail au client.
 4. Page de recherche : données de la carte présentes, clustering câblé.
+5. Photo quotidienne enrichie des statistiques (O2) : accueil et
+   recherche remplissent les 13 colonnes de `StatistiqueQuotidienne`.
+6. Géocodage serveur des points de livraison (O6) : un point sans
+   position est géocodé depuis l'adresse, un point déjà positionné
+   n'est jamais écrasé.
+7. Commande sans adresse e-mail : créée normalement, aucun envoi.
 
 ## Pourquoi le schéma portal est créé « à la main »
 

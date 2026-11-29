@@ -1,0 +1,30 @@
+name: Tests des parcours
+
+# Volet « docs & qualité » : la suite de tests à froid
+# (scripts/tests_locaux/test_parcours.py) tourne à chaque PR vers dev
+# et à chaque poussée sur dev/main. Elle ne dépend d'aucun service :
+# base sqlite jetable, e-mails en mémoire, pas d'accès réseau requis.
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+jobs:
+  parcours:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Dépendances
+        run: pip install -r requirements.txt
+      - name: Tests à froid des parcours clés
+        run: python3 scripts/tests_locaux/test_parcours.py
+        env:
+          # config.settings exige SECRET_KEY hors DEBUG : en DEBUG,
+          # la suite de tests fournit la sienne (settings_test.py).
+          DJANGO_DEBUG: "1"

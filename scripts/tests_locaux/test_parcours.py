@@ -228,6 +228,82 @@ views.django.core.mail.EmailMessage = mail_orig
 check("échec SMTP : commande créée quand même",
       Commande.objects.count() == 2, Commande.objects.count())
 
+# ------------------------------------- 5. photo quotidienne enrichie (O2)
+from portal.models import StatistiqueQuotidienne  # noqa: E402
+
+StatistiqueQuotidienne.objects.all().delete()
+r = c.get("/")
+check("accueil 200", r.status_code == 200, r.status_code)
+auj = timezone.localdate()
+try:
+    stats = StatistiqueQuotidienne.objects.get(date=auj)
+except StatistiqueQuotidienne.DoesNotExist:
+    stats = None
+check("photo du jour créée", stats is not None)
+if stats:
+    check("photo : nb_producteurs == 2", stats.nb_producteurs == 2,
+          stats.nb_producteurs)
+    check("photo : nb_pros_reels == 2", stats.nb_pros_reels == 2,
+          stats.nb_pros_reels)
+    check("photo : nb_restauration == 1", stats.nb_restauration == 1,
+          stats.nb_restauration)
+    check("photo : nb_marches >= 1", (stats.nb_marches or 0) >= 1,
+          stats.nb_marches)
+r = c.get("/recherche/")
+check("recherche 200 (photo partagée)", r.status_code == 200,
+      r.status_code)
+
+# ---------------------------------------- 6. géocodage serveur (O6, lot 7)
+from portal import views as vues  # noqa: E402
+
+APPELS = []
+COORD = (43.7, 1.9)
+
+
+def geo_faux(adresse, ville, code_postal, timeout=4):
+    APPELS.append((adresse, ville, code_postal))
+    return COORD
+
+
+vues.geocoder_adresse = geo_faux
+c_pro.post("/points-livraison/", {
+    "action": "point_creer", "nom": "Point géocodé",
+    "type_point": "MARCHE", "adresse": "1 rue Neuve",
+    "ville": "Castres", "code_postal": "81100"})
+pt_geo = PointLivraison.objects.filter(nom="Point géocodé").first()
+check("géocodage : point créé", pt_geo is not None)
+check("géocodage : position déduite",
+      pt_geo is not None and (pt_geo.latitude, pt_geo.longitude) == COORD,
+      (pt_geo.latitude, pt_geo.longitude) if pt_geo else None)
+# Un point déjà positionné n'est JAMAIS re-géocodé.
+APPELS.clear()
+pt_fixe = PointLivraison.objects.filter(
+    exploitant__slug="ferme").first()
+PointLivraison.objects.filter(pk=pt_fixe.pk).update(latitude=10.0,
+                                                    longitude=20.0)
+c_pro.post("/points-livraison/", {
+    "action": "point_modifier", "pk": pt_fixe.pk,
+    "nom": pt_fixe.nom, "type_point": pt_fixe.type_point,
+    "adresse": pt_fixe.adresse, "ville": pt_fixe.ville,
+    "code_postal": pt_fixe.code_postal})
+pt_fixe.refresh_from_db()
+check("géocodage : point localisé intact",
+      (pt_fixe.latitude, pt_fixe.longitude) == (10.0, 20.0),
+      (pt_fixe.latitude, pt_fixe.longitude))
+check("géocodage : pas de re-géocodage", len(APPELS) == 0, APPELS)
+
+# --------------------------- 7. commande sans e-mail : rien ne part
+mail.outbox = []
+r = c.post("/commander/ferme/", {
+    cle: "1", "nom_client": "Client Sans Mail",
+    "telephone_client": "0699887766",
+    "date_livraison": str(timezone.localdate() + datetime.timedelta(days=5)),
+    "point_livraison": str(PointLivraison.objects.filter(
+        exploitant__slug="ferme").first().pk)})
+check("commande sans e-mail créée", Commande.objects.count() == 3,
+      Commande.objects.count())
+check("aucun e-mail sans adresse", len(mail.outbox) == 0, len(mail.outbox))
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
