@@ -12,7 +12,8 @@ la migration 0001 de portal est spécifique PostgreSQL, on la marque
   4. page de recherche (données de la carte présentes, clustering câblé) ;
   5. photo quotidienne des statistiques (13 colonnes) ;
   6. géocodage serveur à l'adresse + commande de rattrapage ;
-  7. panier livré (e-mail « livraison faite »), annulation producteur.
+  7. panier livré (e-mail « livraison faite »), annulation producteur ;
+  8. validation / refus d'une commande, annulation côté client.
 
 Usage, depuis la racine du dépôt (dépendances requirements.txt incluses) :
 
@@ -337,6 +338,7 @@ panier_annul = Panier.objects.create(
     date_livraison=timezone.localdate(),
     statut=Panier.Statut.PREPARATION, commande=cmd_annul,
     total=Decimal("3.00"))
+mail.outbox = []
 r = c_pro.post(f"/espace-paniers/{panier_annul.pk}/", {
     "action": "annuler", "motif": "Plus de stock cette semaine."})
 panier_annul.refresh_from_db()
@@ -350,6 +352,12 @@ check("annulation : commande repassée annulée",
 check("annulation : imputée au producteur",
       cmd_annul.annulee_par == Commande.AnnulationPar.PRODUCTEUR,
       cmd_annul.annulee_par)
+check("annulation : e-mail PANIER_ANNULE au client",
+      len(mail.outbox) == 1 and mail.outbox[0].to == ["lea@example.fr"],
+      [m.to for m in mail.outbox])
+if mail.outbox:
+    check("annulation : motif dans l'e-mail",
+          "stock" in mail.outbox[0].body.lower(), mail.outbox[0].subject)
 # Un panier déjà livré ne peut PAS être annulé (garde-fou du statut).
 r = c_pro.post(f"/espace-paniers/{panier.pk}/", {
     "action": "annuler", "motif": "trop tard"})
@@ -398,6 +406,91 @@ check("geocoder_points : point localisé intact",
       (pt_fixe2.latitude, pt_fixe2.longitude))
 check("geocoder_points : bilan affiché",
       "geocode" in bilan_txt.replace("é", "e").lower(), bilan_txt[:80])
+
+# ------------------- 11. validation commande par le producteur (M2)
+cmd_val = Commande.objects.get(email_client="sans-smtp@example.fr",
+                               statut=Commande.Statut.NOUVELLE)
+paniers_avant = Panier.objects.count()
+mail.outbox = []
+r = c_pro.post(f"/espace-commandes/{cmd_val.pk}/decision/",
+               {"action": "validate"})
+cmd_val.refresh_from_db()
+panier_val = cmd_val.paniers.first()
+check("validation : commande validée",
+      cmd_val.statut == Commande.Statut.VALIDEE, cmd_val.statut)
+check("validation : panier créé et lié",
+      panier_val is not None and Panier.objects.count() == paniers_avant + 1,
+      Panier.objects.count() - paniers_avant)
+if panier_val:
+    check("validation : panier en préparation",
+          panier_val.statut == Panier.Statut.PREPARATION,
+          panier_val.statut)
+    check("validation : total repris",
+          panier_val.total == Decimal("3.00"), panier_val.total)
+    check("validation : point de retrait figé",
+          panier_val.point_nom == "Point principal", panier_val.point_nom)
+    check("validation : numéro unique du jour",
+          panier_val.numero > 0, panier_val.numero)
+check("validation : e-mail de confirmation parti",
+      len(mail.outbox) == 1 and mail.outbox[0].to
+      == ["sans-smtp@example.fr"], [m.to for m in mail.outbox])
+if mail.outbox:
+    check("validation : n° de panier dans l'e-mail",
+          str(panier_val.numero) in mail.outbox[0].body,
+          mail.outbox[0].subject)
+
+# -------------------------- 12. refus de commande : motif obligatoire
+cmd_refus = Commande.objects.get(nom_client="Client Sans Mail")
+paniers_avant = Panier.objects.count()
+mail.outbox = []
+r = c_pro.post(f"/espace-commandes/{cmd_refus.pk}/decision/",
+               {"action": "refuse"})  # sans motif : doit être refusé
+cmd_refus.refresh_from_db()
+check("refus sans motif : commande inchangée",
+      cmd_refus.statut == Commande.Statut.NOUVELLE, cmd_refus.statut)
+r = c_pro.post(f"/espace-commandes/{cmd_refus.pk}/decision/",
+               {"action": "refuse", "motif_refus_libre":
+                "Récolte emportée par le gel."})
+cmd_refus.refresh_from_db()
+check("refus : commande refusée",
+      cmd_refus.statut == Commande.Statut.REFUSEE, cmd_refus.statut)
+check("refus : motif visible par le client",
+      "gel" in cmd_refus.motif_refus, cmd_refus.motif_refus)
+check("refus : aucun panier créé",
+      Panier.objects.count() == paniers_avant, Panier.objects.count())
+
+# -------------------- 13. côté client : « Mes commandes » (annulation)
+u_cli = User.objects.create_user(username="client", password="pw12345!",
+                                 email="client@example.fr")
+cmd_cli = Commande.objects.create(
+    exploitant=e_ferme, client=u_cli, nom_client="Client Compte",
+    email_client="client@example.fr",
+    date_livraison=timezone.localdate(),
+    statut=Commande.Statut.NOUVELLE, total=Decimal("3.00"))
+cmd_cli2 = Commande.objects.create(
+    exploitant=e_ferme, client=u_cli, nom_client="Client Compte",
+    email_client="client@example.fr",
+    date_livraison=timezone.localdate(),
+    statut=Commande.Statut.VALIDEE, total=Decimal("3.00"))
+c_cli = Client()
+c_cli.login(username="client", password="pw12345!")
+r = c_cli.post(f"/mes-commandes/{cmd_cli.pk}/annuler/",
+               {"motif": "Finalement absent ce jour-là."})
+cmd_cli.refresh_from_db()
+check("client : commande annulée",
+      cmd_cli.statut == Commande.Statut.ANNULEE, cmd_cli.statut)
+check("client : annulation imputée au client",
+      cmd_cli.annulee_par == Commande.AnnulationPar.CLIENT,
+      cmd_cli.annulee_par)
+check("client : motif enregistré",
+      "absent" in cmd_cli.motif_annulation, cmd_cli.motif_annulation)
+# Garde-fou : une commande déjà validée par le producteur n'est plus
+# annulable côté client (elle est devenue un panier en préparation).
+r = c_cli.post(f"/mes-commandes/{cmd_cli2.pk}/annuler/",
+                {"motif": "trop tard"})
+cmd_cli2.refresh_from_db()
+check("client : commande validée non annulable",
+      cmd_cli2.statut == Commande.Statut.VALIDEE, cmd_cli2.statut)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
