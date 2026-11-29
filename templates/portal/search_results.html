@@ -107,6 +107,21 @@
 <section class="map-section">
   <div class="map-canvas-wrap{% if visu == "restauration" %} visu-restauration{% elif visu == "marches" %} visu-marches{% endif %}">
     <h2 class="map-titre">🗺️ {% if visu == "restauration" %}Restaurants, traiteurs &amp; foodtrucks trouvés{% elif visu == "marches" %}Marchés &amp; boutiques identifiés{% elif visu == "tout" %}Tous les professionnels, marchés &amp; boutiques trouvés{% else %}Producteurs trouvés{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
+      {% if autour %}
+      {# Bandeau « Autour de moi » : liens filtrés de l'accueil (?autour=1).
+         Caché par défaut ; search-map.js le révèle SAUF si le visiteur a
+         déjà répondu cette session (sessionStorage : choix mémorisé,
+         cadrage 30 km automatique sans redemander). #}
+      <div id="bandeau-autour" hidden>
+        <p class="bandeau-autour-texte">📍 Voir ces résultats autour de vous ?<span class="muted"> Rayon de 30 km, aucune donnée enregistrée.</span></p>
+        <div class="bandeau-autour-boutons">
+          <button type="button" id="autour-geoloc">📍 Me localiser</button>
+          {% if adresse_moi %}<button type="button" id="autour-adresse">🏠 Utiliser mon adresse</button>{% endif %}
+          <button type="button" id="autour-non">✖ Non merci</button>
+        </div>
+      </div>
+      {{ adresse_moi|json_script:"adresse-moi" }}
+      {% endif %}
       <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}"></div>
       {{ carte_data|json_script:"donnees-carte" }}
       {{ home_carte|json_script:"home-carte" }}
@@ -585,7 +600,7 @@ window.mpplSoumettre = function (form, garderVue) {
 </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="{% static 'js/search-map.js' %}?v=4"></script>
+  <script src="{% static 'js/search-map.js' %}?v=5"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

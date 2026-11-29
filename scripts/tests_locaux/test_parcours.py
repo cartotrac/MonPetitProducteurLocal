@@ -492,6 +492,76 @@ cmd_cli2.refresh_from_db()
 check("client : commande validée non annulable",
       cmd_cli2.statut == Commande.Statut.VALIDEE, cmd_cli2.statut)
 
+# ------------------ 14. « Autour de moi » (?autour=1, liens accueil)
+# Les liens filtrés de l'accueil portent ?autour=1 : la page de
+# recherche propose alors le cadrage 30 km (bandeau géoloc / adresse).
+r = c.get("/")
+html_acc = r.content.decode()
+check("accueil : liens filtrés autour=1",
+      html_acc.count("autour=1") >= 7, html_acc.count("autour=1"))
+r = c.get("/recherche/?visu=marches&autour=1")
+html = r.content.decode()
+check("autour : page 200", r.status_code == 200, r.status_code)
+check("autour : bandeau présent",
+      'id="bandeau-autour"' in html)
+check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
+check("autour : refus possible", 'id="autour-non"' in html)
+check("autour : script v5", "search-map.js?v=5" in html)
+r = c.get("/recherche/?visu=marches")
+check("sans autour : pas de bandeau",
+      'id="bandeau-autour"' not in r.content.decode())
+# Visiteur anonyme : pas de repli par adresse (pas de profil).
+r = c.get("/recherche/?visu=producteurs&autour=1")
+check("autour : anonyme sans bouton adresse",
+      'id="autour-adresse"' not in r.content.decode())
+# Client connecté AVEC adresse de profil : repli « mon adresse »
+# (géocodage serveur une fois par session, jamais bloquant).
+from portal.models import ProfilClient  # noqa: E402
+
+ProfilClient.objects.create(
+    user=u_cli, adresse="12 rue des Lilas", ville="Castres",
+    code_postal="81100")
+APPELS_AUTOUR = []
+
+
+def geo_autour(adresse, ville, code_postal, timeout=4):
+    APPELS_AUTOUR.append((adresse, ville, code_postal))
+    return (43.95, 2.02)
+
+
+vues.geocoder_adresse = geo_autour
+r = c_cli.get("/recherche/?visu=producteurs&autour=1")
+html = r.content.decode()
+check("autour : client avec adresse → bouton mon adresse",
+      'id="autour-adresse"' in html)
+check("autour : adresse géocodée transmise",
+      "adresse-moi" in html and "43.95" in html, None)
+check("autour : un seul appel Nominatim",
+      len(APPELS_AUTOUR) == 1, APPELS_AUTOUR)
+# Second chargement dans la même session : cache, pas de re-géocodage.
+APPELS_AUTOUR.clear()
+r = c_cli.get("/recherche/?visu=marches&autour=1")
+check("autour : adresse en cache de session",
+      len(APPELS_AUTOUR) == 0 and "43.95" in r.content.decode(),
+      APPELS_AUTOUR)
+# Échec Nominatim : la page reste fonctionnelle, sans repli adresse.
+
+
+def geo_casse(adresse, ville, code_postal, timeout=4):
+    raise RuntimeError("Nominatim down")
+
+
+vues.geocoder_adresse = geo_casse
+# Nouvelle session : forcer le re-géocodage en vidant le cache.
+c_cli2 = Client()
+c_cli2.login(username="client", password="pw12345!")
+r = c_cli2.get("/recherche/?visu=producteurs&autour=1")
+html = r.content.decode()
+check("autour : échec géocodage non bloquant",
+      r.status_code == 200 and 'id="autour-adresse"' not in html,
+      r.status_code)
+vues.geocoder_adresse = geo_faux  # restauration pour la suite
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

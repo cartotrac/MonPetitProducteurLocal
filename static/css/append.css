@@ -6986,3 +6986,48 @@ html.dark .marker-cluster-mppl .cluster-marches {
   background: #bf360c;
 }
 /* ===== fin REVUE V3.52 ========================================== */
+
+
+/* ===== REVUE V3.53 — Volet carte : bandeau « Autour de moi »
+       (liens filtrés de l'accueil, ?autour=1, cadrage 30 km).
+       ============================================================ */
+/* Bandeau proposé au-dessus de la carte quand le visiteur arrive
+   depuis un lien filtré de l'accueil : géolocalisation, adresse du
+   profil client, ou refus mémorisé pour la session. */
+#bandeau-autour {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;
+  align-items: center; justify-content: space-between;
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #90caf9; border-radius: 10px;
+  background: #e3f2fd;
+  font-size: 0.95rem;
+}
+#bandeau-autour[hidden] { display: none; }
+#bandeau-autour .bandeau-autour-texte { margin: 0; }
+#bandeau-autour .bandeau-autour-texte .muted { font-size: 0.8rem; }
+#bandeau-autour .bandeau-autour-boutons {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+#bandeau-autour button {
+  padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1px solid #1565c0; background: #fff; color: #1565c0;
+  font-weight: 600; font-size: 0.85rem; cursor: pointer;
+}
+#bandeau-autour button:hover { background: #1565c0; color: #fff; }
+#bandeau-autour #autour-non {
+  border-color: #90a4ae; color: #607d8b; font-weight: 400;
+}
+#bandeau-autour #autour-non:hover {
+  background: #eceff1; color: #455a64;
+}
+html.dark #bandeau-autour {
+  background: #10202c; border-color: #37474f;
+}
+html.dark #bandeau-autour button {
+  background: #1c2933; color: #90caf9; border-color: #546e7a;
+}
+html.dark #bandeau-autour button:hover {
+  background: #1565c0; color: #fff;
+}
+/* ===== fin REVUE V3.53 ========================================== */

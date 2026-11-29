@@ -763,6 +763,32 @@ def producer_search(request):
             home_carte = {"lat": moi.latitude, "lon": moi.longitude}
         else:
             home_carte = {"lat": None, "connecte": True}
+    # « Autour de moi » (liens filtrés de la page d'accueil, ?autour=1) :
+    # la carte propose de cadrer sur un rayon de 30 km autour du
+    # visiteur. Priorité : géolocalisation navigateur (proposée au
+    # clic, choix mémorisé en sessionStorage côté client) ; repli sur
+    # l'ADRESSE DU PROFIL CLIENT si le compte est connecté — adresse
+    # géocodée une seule fois par SESSION (cache) et jamais de façon
+    # bloquante (échec Nominatim = pas de repli, la carte reste au
+    # cadrage par défaut).
+    autour = request.GET.get("autour", "") == "1"
+    adresse_moi = None
+    if autour and request.user.is_authenticated:
+        profil = getattr(request.user, "profil_client", None)
+        if profil and (profil.adresse or profil.ville):
+            adresse_moi = request.session.get("mppl_adresse_moi")
+            if not isinstance(adresse_moi, dict):
+                adresse_moi = None
+                try:
+                    position = geocoder_adresse(
+                        profil.adresse, profil.ville,
+                        profil.code_postal)
+                except Exception:
+                    position = None
+                if position:
+                    adresse_moi = {"lat": position[0],
+                                   "lon": position[1]}
+                    request.session["mppl_adresse_moi"] = adresse_moi
     # Données carto : uniquement les résultats filtrés avec
     # coordonnées — en mode marches, les entités affichées sont les
     # marchés et boutiques identifiés (même bloc json_script, la clé
@@ -899,6 +925,8 @@ def producer_search(request):
         "visu": visu,
         "demo": demo,
         "home_carte": home_carte,
+        "autour": autour,
+        "adresse_moi": adresse_moi,
         "marches": marches,
         "resultats_vides": not carte_data,
         "nb_pros": nb_pros,
