@@ -1989,3 +1989,4 @@ html.dark .btn-recadrer-mini:hover{background:#32402a}
 .apropos-flex .apropos-textes{border-left:none;padding-left:0}
 .apropos-flex .apropos-gerant{flex-direction:row;max-width:none}
 }
+.producer-title{font-size:1.1rem;font-weight:800;color:var(--accent-dark);margin:0.3rem 0 0.2rem;line-height:1.3}

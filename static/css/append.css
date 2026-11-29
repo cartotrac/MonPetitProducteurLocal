@@ -7279,3 +7279,19 @@ html.dark .btn-recadrer-mini:hover { background: #32402a; }
   .apropos-flex .apropos-gerant { flex-direction: row; max-width: none; }
 }
 /* ===== fin REVUE V3.60 ========================================== */
+
+
+/* ===== REVUE V3.61 — Vitrine : titre de l'espace formaté comme les
+       titres de blocs (ex. « 📍 Nous trouver »).
+       ============================================================ */
+/* « 🚚🥪 Foodtruck — Sandwichs & plats » devient le titre discret de
+   SON bloc : même style que le h2 des modules vitrine (taille,
+   couleur accent), au lieu du très grand titre 2.2rem. */
+.producer-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  margin: 0.3rem 0 0.2rem;
+  line-height: 1.3;
+}
+/* ===== fin REVUE V3.61 ========================================== */
