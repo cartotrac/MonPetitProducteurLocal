@@ -43,10 +43,19 @@ parcours est signalée avant la fusion.
    et remerciement).
 9. Annulation producteur : le panier passe en « annulé » avec son
    motif, la commande liée est re-passée en « annulée » et imputée au
-   producteur ; un panier livré ne peut plus être annulé.
+   producteur (e-mail PANIER_ANNULE au client) ; un panier livré ne
+   peut plus être annulé.
 10. Commande de rattrapage `geocoder_points` (O6) : géocode les points
     sans position, ignore les points sans adresse, ne touche jamais
     les points déjà localisés.
+11. Validation d'une commande par le producteur : panier numéroté créé
+    et lié (statut, total, point de retrait figé), e-mail de
+    confirmation avec le n° de panier.
+12. Refus de commande : motif obligatoire, commande re-passée en
+    « refusée » avec motif visible par le client, aucun panier créé.
+13. Côté client (« Mes commandes ») : annulation d'une commande à
+    valider (imputée au client, motif enregistré) ; une commande déjà
+    validée par le producteur n'est plus annulable.
 
 ## Pourquoi le schéma portal est créé « à la main »
 
