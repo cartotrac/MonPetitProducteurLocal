@@ -160,40 +160,38 @@
 {% endif %}
 {% endif %}
 
-{# V3.59 : « À propos » (gérant) à GAUCHE et « Présentation » (description) à DROITE, côte à côte sur grand écran. #}
+{# V3.60 : « À propos » fusionne gérant ET présentation : vignette carrée du gérant (colonne étroite) accollée au texte de présentation. #}
 {% if modules.apropos or gerant or exploitant.description %}
-<div class="vitrine-presentation{% if not exploitant.description %} seul{% endif %}">
-{% if modules.apropos or gerant %}
-<section class="producer-section">
+<section class="producer-section section-apropos">
   <div class="vitrine-module card module-apropos">
     <h2>💬 À propos</h2>
-    <div class="apropos-gerant">
-      {% if gerant.photo_url %}
-        <img class="avatar-carre" src="{{ gerant.photo_url }}" alt="Photo de {{ gerant.nom }}">
-      {% else %}
-        <div class="avatar-carre avatar-placeholder">👤</div>
-      {% endif %}
-      <div>
-        <strong>{{ gerant.nom }}</strong>
-        <p class="muted">Gérant de l'espace</p>
+    <div class="apropos-flex">
+      {% if modules.apropos or gerant %}
+      <div class="apropos-gerant">
+        {% if gerant.photo_url %}
+          <img class="avatar-carre" src="{{ gerant.photo_url }}" alt="Photo de {{ gerant.nom }}">
+        {% else %}
+          <div class="avatar-carre avatar-placeholder">👤</div>
+        {% endif %}
+        <div>
+          <strong>{{ gerant.nom }}</strong>
+          <p class="muted">Gérant de l'espace</p>
+        </div>
       </div>
+      {% endif %}
+      {% if exploitant.description or modules.apropos %}
+      <div class="apropos-textes">
+        {% if exploitant.description %}
+        <p class="apropos-texte">{{ exploitant.description|linebreaksbr }}</p>
+        {% endif %}
+        {% if modules.apropos %}
+        <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
+        {% endif %}
+      </div>
+      {% endif %}
     </div>
-    {% if modules.apropos %}
-    <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
-    {% endif %}
-
   </div>
 </section>
-{% endif %}
-{% if exploitant.description %}
-<section class="producer-section">
-  <div class="producer-desc card module-presentation">
-    <h2>📝 Présentation</h2>
-    <p>{{ exploitant.description }}</p>
-  </div>
-</section>
-{% endif %}
-</div>
 {% endif %}
 
 {# V3.59 : liens réseau HORS du bloc gérant, sous la rangée À propos / Présentation, centrés sur la page. #}
