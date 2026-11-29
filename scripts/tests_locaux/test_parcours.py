@@ -601,6 +601,12 @@ check("vitrine : membre affiché, gérant exclu de l'équipe",
       "Ali Socié" in html and html.count("Gérant de l'espace") == 1)
 check("vitrine : avatars carrés (gérant + équipe)",
       "avatar-carre" in html and "avatar-equipe" in html)
+# V3.56 : itinéraire Google Maps + zoom molette sur la mini-carte.
+check("vitrine : lien itinéraire Google Maps",
+      "google.com/maps/dir" in html and
+      "Itinéraire Google Maps" in html)
+check("vitrine : zoom molette mini-carte actif",
+      "scrollWheelZoom: false" not in html)
 r = c.get("/")
 html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",

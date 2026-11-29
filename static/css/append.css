@@ -7111,3 +7111,24 @@ html.dark #bandeau-autour button:hover {
 .apropos-gerant p { margin: 0.1rem 0 0; }
 .apropos-texte { line-height: 1.65; }
 /* ===== fin REVUE V3.55 ========================================== */
+
+
+/* ===== REVUE V3.56 — Vitrine : itinéraire Google Maps, zoom molette,
+       réseaux sociaux centrés. =================================== */
+/* Lien « Itinéraire Google Maps » sous l'adresse de la mini-carte
+   « Nous trouver » (le popup des marqueurs garde aussi l'itinéraire
+   OpenStreetMap). */
+.module-carte-itineraire { margin: 0.35rem 0 0; }
+.module-carte-itineraire a {
+  display: inline-block; padding: 0.25rem 0.7rem;
+  border: 1px solid var(--accent, #2e7d32); border-radius: 999px;
+  text-decoration: none; font-weight: 600; font-size: 0.85rem;
+  color: var(--accent-dark, #2e7d32);
+}
+.module-carte-itineraire a:hover {
+  background: var(--accent-light, #e8f5e9);
+}
+/* Boutons Site web / Facebook / Instagram : centrés sous le bloc
+   « À propos » au lieu de collés à gauche. */
+.reseaux-bloc { justify-content: center; margin: 1.2rem auto 1.4rem; }
+/* ===== fin REVUE V3.56 ========================================== */

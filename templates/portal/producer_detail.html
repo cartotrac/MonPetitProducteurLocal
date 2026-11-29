@@ -122,6 +122,9 @@
          data-lng="{{ exploitant.longitude|default_if_none:'' }}"></div>
     {% if exploitant.latitude and exploitant.longitude %}
     <p class="muted">📍 {{ exploitant.adresse }} — {{ exploitant.code_postal }} {{ exploitant.ville }}</p>
+    <p class="module-carte-itineraire">
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ exploitant.latitude|unlocalize }},{{ exploitant.longitude|unlocalize }}" target="_blank" rel="noopener">🧭 Itinéraire Google Maps</a>
+    </p>
     {% endif %}
     {% if points_localises %}
     <p class="muted emplacements-carte-legende">{{ exploitant.vocab.points }} : {% for p in points_localises %}{{ p.emoji_type }} {{ p.nom }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
@@ -408,7 +411,7 @@
       var source = document.getElementById("vitrine-points-geo");
       if (source) { geo = JSON.parse(source.textContent || "[]"); }
       var mini = L.map("vitrine-mini-carte",
-                       { scrollWheelZoom: false });
+                       { scrollWheelZoom: true });
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
                   { maxZoom: 19,
                     attribution: "© OpenStreetMap" }).addTo(mini);
@@ -431,17 +434,22 @@
           iconSize: [22, 22], iconAnchor: [11, 11]
         });
         var marqueur = L.marker([pt.lat, pt.lon], { icon: icone });
-        /* Itinéraire vers ce point : ouverture dans OpenStreetMap,
-           pas de dépendance à un service tiers. */
+        /* Itinéraire vers ce point : calcul OpenStreetMap (sans
+           dépendance tiers) ET Google Maps (pratique mobile). */
         var itineraire =
           "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car" +
           "&route=%3B" + encodeURIComponent(pt.lat + "," + pt.lon);
+        var itineraireGM =
+          "https://www.google.com/maps/dir/?api=1&destination=" +
+          encodeURIComponent(pt.lat + "," + pt.lon);
         marqueur.bindPopup(
           "<strong>" + ech(pt.nom) + "</strong>" +
           (pt.adresse ? "<br><small>" + ech(pt.adresse) + "</small>"
                       : "") +
           '<br><a href="' + itineraire + '" target="_blank" ' +
-          'rel="noopener">🧭 Itinéraire →</a>');
+          'rel="noopener">🧭 Itinéraire →</a>' +
+          '<br><a href="' + itineraireGM + '" target="_blank" ' +
+          'rel="noopener">🗺️ Itinéraire Google Maps</a>');
         return marqueur;
       }
       var bornes = [];
