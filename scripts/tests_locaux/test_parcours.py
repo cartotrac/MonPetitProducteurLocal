@@ -607,6 +607,17 @@ check("vitrine : lien itinéraire Google Maps",
       "Itinéraire Google Maps" in html)
 check("vitrine : zoom molette mini-carte actif",
       "scrollWheelZoom: false" not in html)
+# V3.57 : badge SIRET en coin, adresse hors en-tête, téléphone
+# inline, bouton recadrage.
+check("vitrine : badge SIRET en coin du bloc en-tête",
+      "badge-verif-coin" in html)
+check("vitrine : adresse retirée de l'en-tête",
+      "producer-address" not in html)
+check("vitrine : téléphone inline avec commander",
+      "producer-tel" not in html and html.find("producer-cta")
+      < html.find("btn-tel-protege"))
+check("vitrine : bouton recadrage mini-carte",
+      'id="vitrine-carte-recadrer"' in html)
 r = c.get("/")
 html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",
