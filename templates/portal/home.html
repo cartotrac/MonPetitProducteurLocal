@@ -39,13 +39,13 @@
   <div class="home-hero-univers">
     <span class="home-hero-univers-label">Accès direct :</span>
     <div class="home-hero-pills">
-      <a href="{% url 'portal:producer_search' %}?visu=producteurs" class="hero-pill" title="Afficher les producteurs et maraîchers">
+      <a href="{% url 'portal:producer_search' %}?visu=producteurs&amp;autour=1" class="hero-pill" title="Afficher les producteurs et maraîchers">
         <span class="pill-emoji">🥬</span> Producteurs &amp; Éleveurs
       </a>
-      <a href="{% url 'portal:producer_search' %}?visu=restauration" class="hero-pill" title="Afficher les foodtrucks, traiteurs et restaurants">
+      <a href="{% url 'portal:producer_search' %}?visu=restauration&amp;autour=1" class="hero-pill" title="Afficher les foodtrucks, traiteurs et restaurants">
         <span class="pill-emoji">🚚</span> Foodtrucks &amp; Restauration
       </a>
-      <a href="{% url 'portal:producer_search' %}?visu=marches" class="hero-pill" title="Afficher les marchés et boutiques paysannes">
+      <a href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1" class="hero-pill" title="Afficher les marchés et boutiques paysannes">
         <span class="pill-emoji">🎪</span> Marchés &amp; Boutiques
       </a>
     </div>
@@ -77,7 +77,7 @@
         <li>🛒 Commande en direct, paiement sans frais</li>
         <li>📍 Retrait à la ferme ou en point relais</li>
       </ul>
-      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=producteurs">
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=producteurs&amp;autour=1">
         Explorer les producteurs <span class="fleche">→</span>
       </a>
     </div>
@@ -95,7 +95,7 @@
         <li>🧾 Menus de saison et formules traiteur</li>
         <li>⭐ Avis et coordonnées directes des chefs</li>
       </ul>
-      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=RESTAURANT&amp;activite=TRAITEUR">
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=RESTAURANT&amp;activite=TRAITEUR&amp;autour=1">
         Découvrir les bonnes tables <span class="fleche">→</span>
       </a>
     </div>
@@ -113,7 +113,7 @@
         <li>📱 Carte du jour &amp; précommande rapide</li>
         <li>⏱️ Retrait express sur place sans file d'attente</li>
       </ul>
-      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=FOODTRUCK">
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=FOODTRUCK&amp;autour=1">
         Localiser les foodtrucks <span class="fleche">→</span>
       </a>
     </div>
@@ -131,7 +131,7 @@
         <li>🧑‍🌾 Tous les producteurs d'un même marché réunis</li>
         <li>📦 Plusieurs paniers retirés en un seul arrêt</li>
       </ul>
-      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=marches">
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1">
         Voir les marchés &amp; boutiques <span class="fleche">→</span>
       </a>
     </div>

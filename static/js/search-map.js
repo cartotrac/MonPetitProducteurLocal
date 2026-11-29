@@ -636,6 +636,90 @@ geolocCtrl.addTo(carte);
 /* Colonne des modes SOUS le bouton de géolocalisation. */
 modeCtrl.addTo(carte);
 
+/* --------------------------- « Autour de moi » (accueil ?autour=1) */
+/* Cadrage commun : rayon de 30 km autour d'un centre (position
+   géolocalisée ou adresse du profil), cercle pointillé pour rendre
+   l'emprise lisible. Utilisé par le bandeau d'accueil ET, à l'avenir,
+   par tout nouveau déclencheur « autour ». */
+var RAYON_AUTOUR_M = 30000;
+function mpplCadreAutour(lat, lon, libelle) {
+  var centre = L.latLng(lat, lon);
+  carte.fitBounds(centre.toBounds(RAYON_AUTOUR_M), { padding: [20, 20] });
+  L.circle(centre, {
+    radius: RAYON_AUTOUR_M, weight: 1.5, color: "#1565c0",
+    dashArray: "6 6", fill: false, opacity: 0.7
+  }).addTo(carte).bindPopup(libelle).openPopup();
+}
+(function () {
+  var panneau = document.getElementById("bandeau-autour");
+  if (!panneau) { return; }
+  var adresseMoi = null;
+  var blocAdresse = document.getElementById("adresse-moi");
+  if (blocAdresse) {
+    try { adresseMoi = JSON.parse(blocAdresse.textContent); } catch (e) {}
+  }
+  var CLE_CHOIX = "mppl_autour", CLE_POS = "mppl_autour_pos";
+  function stocke(cle, val) {
+    try { sessionStorage.setItem(cle, val); } catch (e) {}
+  }
+  function lit(cle) {
+    try { return sessionStorage.getItem(cle); } catch (e) { return null; }
+  }
+  function cadreEtFerme(lat, lon, libelle) {
+    mpplCadreAutour(lat, lon, libelle);
+    panneau.hidden = true;
+  }
+  function viaAdresse() {
+    cadreEtFerme(adresseMoi.lat, adresseMoi.lon, "🏠 Mon adresse");
+  }
+  function viaGeoloc() {
+    if (!navigator.geolocation) {
+      alert("La géolocalisation n'est pas supportée par votre navigateur.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      stocke(CLE_CHOIX, "oui");
+      stocke(CLE_POS, pos.coords.latitude + "," + pos.coords.longitude);
+      cadreEtFerme(pos.coords.latitude, pos.coords.longitude,
+                   "📍 Vous (géolocalisé)");
+    }, function () {
+      /* Refus ou échec : repli sur l'adresse du profil si présente,
+         sinon la carte garde son cadrage par défaut. */
+      panneau.hidden = true;
+      if (adresseMoi) { viaAdresse(); }
+    }, { timeout: 10000 });
+  }
+  /* Choix DÉJÀ fait cette session : on recadre sans redemander
+     (position mémorisée pour la géoloc, adresse du profil sinon). */
+  var choix = lit(CLE_CHOIX);
+  if (choix === "oui" || choix === "adresse") {
+    var pos = (lit(CLE_POS) || "").split(",");
+    var lat = parseFloat(pos[0]), lon = parseFloat(pos[1]);
+    if (!isNaN(lat) && !isNaN(lon)) {
+      cadreEtFerme(lat, lon, "📍 Vous");
+    } else if (adresseMoi) {
+      viaAdresse();
+    }
+    return;
+  }
+  if (choix === "non") { return; }  /* refus de la session : plus rien */
+  panneau.hidden = false;
+  document.getElementById("autour-geoloc")
+    .addEventListener("click", viaGeoloc);
+  var btnAdresse = document.getElementById("autour-adresse");
+  if (btnAdresse) {
+    btnAdresse.addEventListener("click", function () {
+      stocke(CLE_CHOIX, "adresse");
+      viaAdresse();
+    });
+  }
+  document.getElementById("autour-non")
+    .addEventListener("click", function () {
+      stocke(CLE_CHOIX, "non");
+      panneau.hidden = true;
+    });
+})();
+
 /* ------------------------------------------- zone spatiale (dept/région/CP) */
 /* Saisie intelligente : nom ou numéro de département, nom de région
    ou code postal (les 2 premiers chiffres suffisent) — la carte
