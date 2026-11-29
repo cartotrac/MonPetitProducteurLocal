@@ -576,8 +576,8 @@ vues.geocoder_adresse = geo_faux  # restauration pour la suite
 # ------------- 15. vitrine V3.54/55 : grille, en-tête, gérant, équipe
 r = c.get("/exploitant/ferme/")
 html = r.content.decode()
-check("vitrine : rangée présentation présente (V3.59)",
-      'class="vitrine-presentation"' in html)
+check("vitrine : bloc À propos fusionné présent (V3.60)",
+      'class="apropos-flex"' in html)
 check("vitrine : grille modules absente si ni horaires ni FAQ",
       'class="vitrine-modules"' not in html)
 check("vitrine : en-tête et carte côte à côte",
@@ -636,14 +636,18 @@ check("vitrine : carte enveloppée pour l'étirement",
 # (elle seule a un site web et une description en seed).
 r = c.get("/exploitant/ferme/")
 html_ferme = r.content.decode()
-check("vitrine : rangée présentation (À propos + Présentation)",
-      "vitrine-presentation" in html_ferme
-      and html_ferme.find("module-apropos")
-      < html_ferme.find("module-presentation"))
-check("vitrine : bloc Présentation avec titre et description",
-      "📝 Présentation" in html_ferme
-      and "légumes de saison" in html_ferme)
-check("vitrine : réseaux hors du bloc gérant, après la rangée",
+check("vitrine : plus de bloc Présentation séparé (V3.60)",
+      "module-presentation" not in html_ferme
+      and "📝 Présentation" not in html_ferme)
+check("vitrine : description dans le bloc À propos fusionné",
+      "légumes de saison" in html_ferme
+      and html_ferme.find("apropos-flex")
+      < html_ferme.find("légumes de saison"))
+check("vitrine : vignette gérant accollée au texte (colonne étroite)",
+      html_ferme.find("apropos-gerant")
+      < html_ferme.find("apropos-textes")
+      and 'max-width: 120px' not in html_ferme)
+check("vitrine : réseaux hors du bloc gérant, après le bloc",
       "reseaux-vitrine" in html_ferme
       and html_ferme.find("module-apropos")
       < html_ferme.find("reseaux-vitrine"))
