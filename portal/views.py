@@ -1086,13 +1086,15 @@ def producer_detail(request, slug):
             photo = ""
         return {"nom": user.get_full_name() or user.username,
                 "role": role, "photo_url": photo}
-    equipe = [_membre(exploitant.user, "Gérant")]
-    # Vitrine publique : le compte SUPPORT (superuser rattaché)
-    # n'apparaît jamais ; les autres membres affichent leur rôle
-    # public (associé, collaborateur, salarié, stagiaire).
-    equipe += [_membre(m.user, m.get_role_public_display())
-               for m in exploitant.membres.select_related("user")
-               if not m.user.is_superuser]
+    # Vitrine publique : le GÉRANT a sa vignette dans le bloc « À
+    # propos » ; la rubrique équipe ne liste plus que les membres
+    # rattachés (associés, salariés, stagiaires) — et disparaît si
+    # l'espace n'en a aucun. Le compte SUPPORT (superuser rattaché)
+    # n'apparaît jamais.
+    gerant = _membre(exploitant.user, "Gérant")
+    equipe = [_membre(m.user, m.get_role_public_display())
+              for m in exploitant.membres.select_related("user")
+              if not m.user.is_superuser]
     # Dispo restante par produit (colonne de saisie directe sur la
     # vitrine : les quantités partent pré-remplies vers la commande).
     restes = {}
@@ -1158,6 +1160,7 @@ def producer_detail(request, slug):
         "modules": vitrine.modules or {},
         "medias_categories": medias_categories,
         "equipe": equipe,
+        "gerant": gerant,
         "semaine": semaine,
         "lignes": lignes,
         "groupes_categories": groupes,
