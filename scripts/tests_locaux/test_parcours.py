@@ -567,6 +567,22 @@ check("autour : échec géocodage non bloquant",
       r.status_code)
 vues.geocoder_adresse = geo_faux  # restauration pour la suite
 
+# ------------- 15. vitrine en grille + bandeau nav une ligne (V3.54)
+r = c.get("/exploitant/ferme/")
+html = r.content.decode()
+check("vitrine : grille des modules présente",
+      'class="vitrine-modules"' in html)
+check("vitrine : section carte pleine largeur",
+      "producer-section-carte" in html)
+check("vitrine : module carte dans la grille",
+      html.find("vitrine-modules") < html.find("module-carte"),
+      None)
+r = c.get("/")
+html = r.content.decode()
+check("nav : bouton burger présent (repli < 961px)",
+      'id="nav-burger"' in html)
+check("nav : zone liens présente", 'id="nav-principal"' in html)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

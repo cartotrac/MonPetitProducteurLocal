@@ -171,6 +171,10 @@
 {% endif %}
 
 {% with modules=vitrine.modules %}
+{# Modules vitrine en GRILLE (V3.54) : À propos / Horaires / FAQ
+   côte à côte sur écran large, la mini-carte « Nous trouver » en
+   pleine largeur — au lieu de quatre blocs empilés. #}
+<div class="vitrine-modules">
   {% if modules.apropos %}
 <section class="producer-section">
   <div class="vitrine-module card module-apropos">
@@ -205,7 +209,7 @@
 </section>
   {% endif %}
   {% if modules.carte and points_geo %}
-<section class="producer-section">
+<section class="producer-section producer-section-carte">
   <div class="vitrine-module card module-carte">
     <h2>📍 Nous trouver</h2>
     {{ points_geo|json_script:"vitrine-points-geo" }}
@@ -221,6 +225,7 @@
   </div>
 </section>
   {% endif %}
+</div>
 {% endwith %}
 
 {% if equipe %}
