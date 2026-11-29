@@ -619,6 +619,13 @@ check("vitrine : zoom molette mini-carte actif",
 # inline, bouton recadrage.
 check("vitrine : badge SIRET en coin du bloc en-tête",
       "badge-verif-coin" in html)
+# V3.62 : titre du bloc (activité) tout en haut à gauche, au-dessus
+# du logo et du nom de l'espace ; badge d'activité retiré de la rangée.
+check("vitrine : titre de bloc en haut du hero, avant le contenu",
+      html.find("titre-bloc-activite") < html.find("producer-hero-main")
+      and html.find("titre-bloc-activite") < html.find("producer-title"))
+check("vitrine : badge d'activité retiré de la rangée de badges",
+      "badge-activite" not in html)
 check("vitrine : adresse retirée de l'en-tête",
       "producer-address" not in html)
 check("vitrine : téléphone inline avec commander",
@@ -654,6 +661,29 @@ check("vitrine : réseaux hors du bloc gérant, après le bloc",
 check("vitrine : un seul bloc réseaux (centré sur la page)",
       html_ferme.count("reseaux-bloc") == 1,
       html_ferme.count("reseaux-bloc"))
+# V3.62 : pas de marqueur doublon — le point seedé occupe déjà la
+# position de l'espace, le marqueur établissement ne doit pas s'ajouter.
+import json as _json
+import re as _re
+mgeo = _re.search(r'<script id="vitrine-points-geo" type="application/json">'
+                  r'(.*?)</script>', html_ferme, _re.DOTALL)
+pts = _json.loads(mgeo.group(1))
+noms_pts = sorted(p["nom"] for p in pts)
+check("carte vitrine : point affiché, établissement doublon retiré",
+      "Point principal" in noms_pts
+      and "Ferme des Tests" not in noms_pts, noms_pts)
+# Cas inverse : espace sans aucun point localisé -> le marqueur
+# établissement (home) reste seul sur la carte.
+PointLivraison.objects.all().update(latitude=None, longitude=None)
+r = c.get("/exploitant/truck/")
+html_sans_pt = r.content.decode()
+mgeo2 = _re.search(r'<script id="vitrine-points-geo" type="application/json">'
+                   r'(.*?)</script>', html_sans_pt, _re.DOTALL)
+pts2 = _json.loads(mgeo2.group(1))
+check("carte vitrine : sans point localisé, home de l'espace affiché",
+      len(pts2) == 1 and pts2[0]["nom"] == "Camion des Tests", len(pts2))
+PointLivraison.objects.all().update(latitude=43.6, longitude=2.15)
+
 r = c.get("/")
 html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",
