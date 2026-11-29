@@ -114,7 +114,8 @@
 {% if modules.carte and points_geo %}
 <aside class="vitrine-top-carte">
   <div class="vitrine-module card module-carte">
-    <h2>📍 Nous trouver</h2>
+    {# V3.63 : mention contextualisée — nomades : aujourd'hui / ce soir / demain / ce jour ; autres : selon points déclarés et métier. #}
+    <h2>📍 Nous trouver {{ titre_nous_trouver }}</h2>
     {{ points_geo|json_script:"vitrine-points-geo" }}
     <div class="mini-carte-wrap">
       <div id="vitrine-mini-carte" class="mini-carte"
@@ -481,7 +482,9 @@
         }
       }
       if (bornes.length === 1) {
-        mini.setView(bornes[0], 13);
+        /* V3.63 : zoom initial plus proche (15 au lieu de 13) pour
+           un point unique — le Recadrer reste là pour dézoomer. */
+        mini.setView(bornes[0], 15);
       } else if (bornes.length > 1) {
         mini.fitBounds(L.latLngBounds(bornes).pad(0.25));
       } else {

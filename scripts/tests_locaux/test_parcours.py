@@ -686,6 +686,33 @@ PointLivraison.objects.all().update(latitude=43.6, longitude=2.15)
 
 r = c.get("/")
 html = r.content.decode()
+# V3.63 : mention « Nous trouver » contextualisée.
+import re as _re2
+r = c.get("/exploitant/truck/")
+html_truck = r.content.decode()
+check("vitrine : mention Nous trouver nomade (jour/soir/demain)",
+      _re2.search(r"📍 Nous trouver (aujourd'hui|ce soir|demain|"
+                  r"ce (lundi|mardi|mercredi|jeudi|vendredi|samedi|"
+                  r"dimanche))", html_truck) is not None)
+# Cas « ce soir » : créneau du jour démarrant en soirée.
+import datetime as _dt
+CreneauLivraison.objects.create(
+    exploitant=Exploitant.objects.get(slug="truck"),
+    point_livraison=PointLivraison.objects.get(
+        exploitant__slug="truck", nom="Point principal"),
+    jour=_dt.date.today().weekday(),
+    heure_debut=_dt.time(18, 0), heure_fin=_dt.time(21, 0),
+    frequence=CreneauLivraison.Frequence.HEBDO)
+r = c.get("/exploitant/truck/")
+check("vitrine : nomade avec arrêt du soir -> « ce soir »",
+      "📍 Nous trouver ce soir" in r.content.decode())
+CreneauLivraison.objects.filter(
+    heure_debut=_dt.time(18, 0)).delete()
+check("vitrine : ferme (point marché) -> « sur les marchés »",
+      "📍 Nous trouver sur les marchés" in html_ferme)
+
+r = c.get("/")
+html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",
       'id="nav-burger"' in html)
 check("nav : zone liens présente", 'id="nav-principal"' in html)
