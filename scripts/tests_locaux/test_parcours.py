@@ -122,6 +122,10 @@ for login, activite, nom_espace, lat, lon in SEEDS:
         exploitant=e, point_livraison=pt, jour=3,
         heure_debut=datetime.time(10, 0), heure_fin=datetime.time(12, 0),
         frequence=CreneauLivraison.Frequence.HEBDO)
+    if login == "ferme":
+        e.description = ("Ferme maraîchère de test : légumes de saison "
+                         "cultivés en agriculture raisonnée.")
+        e.save()
     v, _ = ParametresVitrine.objects.get_or_create(exploitant=e)
     v.modules = {"carte": True}
     if login == "ferme":
@@ -572,8 +576,10 @@ vues.geocoder_adresse = geo_faux  # restauration pour la suite
 # ------------- 15. vitrine V3.54/55 : grille, en-tête, gérant, équipe
 r = c.get("/exploitant/ferme/")
 html = r.content.decode()
-check("vitrine : grille des modules présente",
-      'class="vitrine-modules"' in html)
+check("vitrine : rangée présentation présente (V3.59)",
+      'class="vitrine-presentation"' in html)
+check("vitrine : grille modules absente si ni horaires ni FAQ",
+      'class="vitrine-modules"' not in html)
 check("vitrine : en-tête et carte côte à côte",
       'class="vitrine-top"' in html and 'class="vitrine-top-carte"' in html)
 check("vitrine : carte Nous trouver à droite de l'en-tête",
@@ -620,20 +626,28 @@ check("vitrine : téléphone inline avec commander",
       < html.find("btn-tel-protege"))
 check("vitrine : bouton recadrage mini-carte",
       'id="vitrine-carte-recadrer"' in html)
-# V3.58 : carte à hauteur de la colonne gauche, Recadrer superposé
-# et contextuel, réseaux dans « À propos » sous le gérant.
+# V3.58/V3.59 : carte à hauteur de la colonne gauche, Recadrer
+# superposé et contextuel, réseaux hors du bloc gérant.
 check("vitrine : bouton recadrage masqué au départ",
       'class="btn-recadrer-mini" hidden' in html)
 check("vitrine : carte enveloppée pour l'étirement",
       'class="mini-carte-wrap"' in html)
-# Réseaux : vérifiés sur la ferme (elle seule a un site web en seed).
+# Réseaux + rangée À propos / Présentation : vérifiés sur la ferme
+# (elle seule a un site web et une description en seed).
 r = c.get("/exploitant/ferme/")
 html_ferme = r.content.decode()
-check("vitrine : réseaux dans À propos, sous le gérant",
-      "reseaux-apropos" in html_ferme
-      and html_ferme.find("apropos-gerant")
-      < html_ferme.find("reseaux-apropos"))
-check("vitrine : un seul bloc réseaux (plus de section séparée)",
+check("vitrine : rangée présentation (À propos + Présentation)",
+      "vitrine-presentation" in html_ferme
+      and html_ferme.find("module-apropos")
+      < html_ferme.find("module-presentation"))
+check("vitrine : bloc Présentation avec titre et description",
+      "📝 Présentation" in html_ferme
+      and "légumes de saison" in html_ferme)
+check("vitrine : réseaux hors du bloc gérant, après la rangée",
+      "reseaux-vitrine" in html_ferme
+      and html_ferme.find("module-apropos")
+      < html_ferme.find("reseaux-vitrine"))
+check("vitrine : un seul bloc réseaux (centré sur la page)",
       html_ferme.count("reseaux-bloc") == 1,
       html_ferme.count("reseaux-bloc"))
 r = c.get("/")

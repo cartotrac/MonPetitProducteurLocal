@@ -160,16 +160,10 @@
 {% endif %}
 {% endif %}
 
-{% if exploitant.description %}
-<div class="producer-desc card">
-  <p>{{ exploitant.description }}</p>
-</div>
-{% endif %}
-
-
-{# V3.54 : modules À propos / Horaires / FAQ côte à côte sur écran large (la carte est remontée dans l'en-tête). #}
-<div class="vitrine-modules">
-  {% if modules.apropos or gerant %}
+{# V3.59 : « À propos » (gérant) à GAUCHE et « Présentation » (description) à DROITE, côte à côte sur grand écran. #}
+{% if modules.apropos or gerant or exploitant.description %}
+<div class="vitrine-presentation{% if not exploitant.description %} seul{% endif %}">
+{% if modules.apropos or gerant %}
 <section class="producer-section">
   <div class="vitrine-module card module-apropos">
     <h2>💬 À propos</h2>
@@ -188,9 +182,23 @@
     <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
     {% endif %}
 
-    {# V3.58 : liens réseau sous la vignette gérant et le message d'accueil, alignés à gauche. #}
+  </div>
+</section>
+{% endif %}
+{% if exploitant.description %}
+<section class="producer-section">
+  <div class="producer-desc card module-presentation">
+    <h2>📝 Présentation</h2>
+    <p>{{ exploitant.description }}</p>
+  </div>
+</section>
+{% endif %}
+</div>
+{% endif %}
+
+{# V3.59 : liens réseau HORS du bloc gérant, sous la rangée À propos / Présentation, centrés sur la page. #}
 {% if reseaux.site_web or reseaux.facebook or reseaux.instagram %}
-<div class="reseaux-bloc reseaux-apropos">
+<div class="reseaux-bloc reseaux-vitrine">
   {% if reseaux.site_web %}
     <a class="btn btn-outline btn-reseau btn-reseau-site" href="{{ reseaux.site_web }}" target="_blank" rel="noopener">
       <svg class="reseau-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
@@ -222,9 +230,10 @@
   {% endif %}
 </div>
 {% endif %}
-  </div>
-</section>
-  {% endif %}
+
+{# V3.54 : modules Horaires / FAQ côte à côte sur écran large (la carte est remontée dans l'en-tête). #}
+{% if modules.horaires or modules.faq %}
+<div class="vitrine-modules">
   {% if modules.horaires %}
 <section class="producer-section">
   <div class="vitrine-module card module-horaires">
@@ -251,6 +260,7 @@
 </section>
   {% endif %}
 </div>
+{% endif %}
 {% endwith %}
 
 {% if equipe %}
