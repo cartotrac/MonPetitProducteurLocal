@@ -32,15 +32,16 @@
         {% elif exploitant.mode_production == 'PAYSAN' %}<span class="badge badge-paysan">🧑‍🌾 Agriculture paysanne</span>
         {% elif exploitant.mode_production == 'RAISONNE' %}<span class="badge badge-raisonne">🌻 Raisonnée</span>
         {% endif %}
-        {% if exploitant.siret_valide %}
-          <span class="badge badge-ok">✔ Compte pro vérifié (SIRET)</span>
-        {% else %}
-          <span class="badge badge-off">Producteur particulier</span>
-        {% endif %}
       </div>
 
       <h1 class="producer-title">{{ exploitant.nom_espace }}</h1>
-      <p class="muted producer-address">📍 {{ exploitant.adresse }} — {{ exploitant.code_postal }} {{ exploitant.ville }}</p>
+
+      {# V3.57 : statut SIRET en mini-badge coin bas gauche du bloc, adresse retirée de l'en-tête (elle vit dans « Nous trouver »). #}
+      {% if exploitant.siret_valide %}
+        <span class="badge badge-ok badge-verif-coin">✔ Compte pro vérifié (SIRET)</span>
+      {% else %}
+        <span class="badge badge-off badge-verif-coin">Producteur particulier</span>
+      {% endif %}
 
       {% comment %}
         Téléphone protégé anti-pillage : visible pour TOUS les
@@ -50,17 +51,14 @@
         d'opérateurs : « A and B or C » s'évaluait en (A and B) or C.
       {% endcomment %}
       <div class="producer-coordonnees">
-      {% if exploitant.telephone %}
-      <p class="producer-tel">
+      <div class="producer-cta">
+        {% if exploitant.telephone %}
         <button type="button" class="btn-tel-protege"
                 data-a="{{ exploitant.telephone|slice:':5' }}"
                 data-b="{{ exploitant.telephone|slice:'5:' }}"
                 aria-expanded="false"
                 title="Afficher le téléphone de l'établissement">📞 Afficher le téléphone</button>
-      </p>
-      {% endif %}
-
-      <div class="producer-cta">
+        {% endif %}
         <a class="btn btn-lg btn-commander-vitrine" href="{% url 'portal:order_create' exploitant.slug %}">
           🛒 {{ exploitant.libelle_commander }}
         </a>
@@ -116,6 +114,9 @@
 <aside class="vitrine-top-carte">
   <div class="vitrine-module card module-carte">
     <h2>📍 Nous trouver</h2>
+    <div class="module-carte-actions">
+      <button type="button" id="vitrine-carte-recadrer" class="btn-recadrer-mini">🌐 Recadrer</button>
+    </div>
     {{ points_geo|json_script:"vitrine-points-geo" }}
     <div id="vitrine-mini-carte" class="mini-carte"
          data-lat="{{ exploitant.latitude|default_if_none:'' }}"
@@ -473,6 +474,21 @@
         mini.fitBounds(L.latLngBounds(bornes).pad(0.25));
       } else {
         mini.setView([46.6, 2.4], 5);
+      }
+      /* Bouton « Recadrer » (V3.57) : revient sur l'ensemble des
+         marqueurs, comme le bouton 🌍 de la carte de recherche. */
+      var btnRecadrer = document.getElementById(
+        "vitrine-carte-recadrer");
+      if (btnRecadrer) {
+        btnRecadrer.addEventListener("click", function () {
+          if (bornes.length === 1) {
+            mini.setView(bornes[0], 13);
+          } else if (bornes.length > 1) {
+            mini.fitBounds(L.latLngBounds(bornes).pad(0.25));
+          } else {
+            mini.setView([46.6, 2.4], 5);
+          }
+        });
       }
     };
     document.head.appendChild(s);
