@@ -14,6 +14,8 @@
 <div class="vitrine-top">
 <div class="vitrine-top-gauche">
 <div class="producer-head card producer-hero-card">
+  {# V3.62 : titre du bloc (activité — spécialité) tout en haut à gauche, AU-DESSUS du logo et du nom de l'espace. #}
+  <h2 class="titre-bloc-activite">{{ exploitant.emoji_vitrine }} {{ exploitant.get_activite_display }}{% if exploitant.specialite %} — {{ exploitant.get_specialite_display }}{% endif %}</h2>
   <div class="producer-hero-main">
     <div class="producer-avatar-wrap">
       {% if exploitant.logo_url %}
@@ -25,7 +27,6 @@
 
     <div class="producer-hero-info">
       <div class="producer-badges-row">
-        <span class="badge badge-activite">{{ exploitant.emoji_vitrine }} {{ exploitant.get_activite_display }}{% if exploitant.specialite %} — {{ exploitant.get_specialite_display }}{% endif %}</span>
         {% if exploitant.est_demo %}<span class="badge badge-demo">🧪 Démo</span>{% endif %}
         {% if exploitant.mode_production == 'AB' %}<span class="badge badge-ab">🌿 Certifié AB</span>
         {% elif exploitant.mode_production == 'PERMA' %}<span class="badge badge-perma">🌍 Permaculture</span>
