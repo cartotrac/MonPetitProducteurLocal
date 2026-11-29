@@ -388,16 +388,43 @@
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
                   { maxZoom: 19,
                     attribution: "© OpenStreetMap" }).addTo(mini);
+      /* Échappement HTML local : noms et adresses viennent des
+         données de l'espace, neutralisés avant le popup. */
+      function ech(t) {
+        return String(t == null ? "" : t)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+      /* Marqueur emoji : même charte que la carte de recherche
+         (pastille .marker-activite), à la place du pin Leaflet
+         par défaut qui dénotait sur la vitrine. */
+      function marqueur(pt) {
+        var icone = L.divIcon({
+          className: "marker-exploitant",
+          html: '<span class="marker-activite">' +
+                ech(pt.emoji || "📍") + "</span>",
+          iconSize: [22, 22], iconAnchor: [11, 11]
+        });
+        var marqueur = L.marker([pt.lat, pt.lon], { icon: icone });
+        /* Itinéraire vers ce point : ouverture dans OpenStreetMap,
+           pas de dépendance à un service tiers. */
+        var itineraire =
+          "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car" +
+          "&route=%3B" + encodeURIComponent(pt.lat + "," + pt.lon);
+        marqueur.bindPopup(
+          "<strong>" + ech(pt.nom) + "</strong>" +
+          (pt.adresse ? "<br><small>" + ech(pt.adresse) + "</small>"
+                      : "") +
+          '<br><a href="' + itineraire + '" target="_blank" ' +
+          'rel="noopener">🧭 Itinéraire →</a>');
+        return marqueur;
+      }
       var bornes = [];
       geo.forEach(function (pt) {
         if (typeof pt.lat !== "number" ||
             typeof pt.lon !== "number") { return; }
-        var marqueur = L.marker([pt.lat, pt.lon]).addTo(mini);
-        if (pt.nom) {
-          marqueur.bindPopup((pt.emoji ? pt.emoji + " " : "") + pt.nom +
-                             (pt.adresse ? "<br><small>" + pt.adresse +
-                              "</small>" : ""));
-        }
+        marqueur(pt).addTo(mini);
         bornes.push([pt.lat, pt.lon]);
       });
       if (!bornes.length) {
