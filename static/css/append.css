@@ -7295,3 +7295,22 @@ html.dark .btn-recadrer-mini:hover { background: #32402a; }
   line-height: 1.3;
 }
 /* ===== fin REVUE V3.61 ========================================== */
+
+
+/* ===== REVUE V3.62 — Vitrine : titre du bloc en haut à gauche du
+       hero, doublons de marqueurs supprimés sur la carte.
+       ============================================================ */
+/* Titre du bloc (ex. « 🚚🥪 Foodtruck — Sandwichs & plats ») :
+   TOUT EN HAUT À GAUCHE du bloc en-tête, au-dessus du logo et du
+   nom de l'espace — même style que « 📍 Nous trouver » (le .card h2
+   de style.css s'applique : 1.1rem, couleur accent). */
+.titre-bloc-activite { margin: 0 0 0.9rem; }
+/* Le nom de l'espace (h1) retrouve sa taille de héros : c'est le
+   titre d'activité qui tient le rôle de titre de bloc (V3.61). */
+.producer-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.15rem 0 0.4rem;
+}
+/* ===== fin REVUE V3.62 ========================================== */

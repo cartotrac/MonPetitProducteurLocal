@@ -3,6 +3,7 @@ import datetime
 import io
 import json
 import logging
+import math
 import re
 from decimal import Decimal, InvalidOperation
 from urllib.parse import parse_qsl, urlencode
@@ -1032,6 +1033,17 @@ def _libelle_periode_publication(exploitant, lundi_pub):
     return "semaine du " + lundi_pub.strftime("%d/%m/%Y")
 
 
+def _distance_m(lat1, lon1, lat2, lon2):
+    """Distance approximative en mètres entre deux positions
+    (formule de l'haversine, précision largement suffisante pour
+    repérer des doublons de marqueurs sur la carte)."""
+    rl1, rl2 = math.radians(lat1), math.radians(lat2)
+    a = (math.sin((rl2 - rl1) / 2) ** 2
+         + math.cos(rl1) * math.cos(rl2)
+         * math.sin(math.radians(lon2 - lon1) / 2) ** 2)
+    return 2 * 6371000 * math.asin(math.sqrt(a))
+
+
 def producer_detail(request, slug):
     """Page publique d'un exploitant : récolte de la semaine + à venir,
     météo en direct sur place et bandeau des créneaux de livraison."""
@@ -1139,13 +1151,25 @@ def producer_detail(request, slug):
                         if p.latitude is not None and p.longitude is not None]
     points_geo = []
     if exploitant.latitude is not None and exploitant.longitude is not None:
-        points_geo.append({
-            "nom": exploitant.nom_espace,
-            "emoji": exploitant.emoji_vitrine,
-            "lat": exploitant.latitude, "lon": exploitant.longitude,
-            "adresse": (f"{exploitant.adresse} — {exploitant.code_postal} "
-                        f"{exploitant.ville}").strip(" —"),
-        })
+        # V3.62 : pas de marqueur doublon — si un emplacement déclaré
+        # (lieu du jour / à venir, ou point fixe paramétré) se trouve
+        # déjà à la position de l'espace (rayon 150 m), le marqueur
+        # « établissement » ne s'ajoute pas : sa position vit déjà
+        # dans l'emplacement. Restauration nomade : la carte montre
+        # l'emplacement du jour ou à venir s'il est déclaré, sinon
+        # le point fixe home de l'espace.
+        doublon = any(
+            _distance_m(exploitant.latitude, exploitant.longitude,
+                        p.latitude, p.longitude) < 150
+            for p in points_localises)
+        if not doublon:
+            points_geo.append({
+                "nom": exploitant.nom_espace,
+                "emoji": exploitant.emoji_vitrine,
+                "lat": exploitant.latitude, "lon": exploitant.longitude,
+                "adresse": (f"{exploitant.adresse} — {exploitant.code_postal} "
+                            f"{exploitant.ville}").strip(" —"),
+            })
     points_geo += [{
         "nom": p.nom, "emoji": p.emoji_type,
         "lat": p.latitude, "lon": p.longitude,

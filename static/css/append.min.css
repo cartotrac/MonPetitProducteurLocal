@@ -1990,3 +1990,5 @@ html.dark .btn-recadrer-mini:hover{background:#32402a}
 .apropos-flex .apropos-gerant{flex-direction:row;max-width:none}
 }
 .producer-title{font-size:1.1rem;font-weight:800;color:var(--accent-dark);margin:0.3rem 0 0.2rem;line-height:1.3}
+.titre-bloc-activite{margin:0 0 0.9rem}
+.producer-title{font-size:2.2rem;font-weight:800;line-height:1.15;margin:0.15rem 0 0.4rem}
