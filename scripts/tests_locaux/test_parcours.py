@@ -567,16 +567,40 @@ check("autour : échec géocodage non bloquant",
       r.status_code)
 vues.geocoder_adresse = geo_faux  # restauration pour la suite
 
-# ------------- 15. vitrine en grille + bandeau nav une ligne (V3.54)
+# ------------- 15. vitrine V3.54/55 : grille, en-tête, gérant, équipe
 r = c.get("/exploitant/ferme/")
 html = r.content.decode()
 check("vitrine : grille des modules présente",
       'class="vitrine-modules"' in html)
-check("vitrine : section carte pleine largeur",
-      "producer-section-carte" in html)
-check("vitrine : module carte dans la grille",
-      html.find("vitrine-modules") < html.find("module-carte"),
-      None)
+check("vitrine : en-tête et carte côte à côte",
+      'class="vitrine-top"' in html and 'class="vitrine-top-carte"' in html)
+check("vitrine : carte Nous trouver à droite de l'en-tête",
+      html.find("vitrine-top-gauche") < html.find("vitrine-top-carte")
+      < html.find("vitrine-points-geo"), None)
+check("vitrine : vignette gérant dans À propos",
+      "apropos-gerant" in html and "Gérant de l'espace" in html)
+check("vitrine : rubrique équipe absente sans membres",
+      "<h2>👥" not in html)
+check("vitrine : aucun commentaire template rendu",
+      "{#" not in html)
+# Un espace AVEC un membre rattaché : la rubrique équipe revient,
+# sans le gérant (déplacé dans « À propos »), avatars carrés.
+from portal.models import MembreExploitation  # noqa: E402
+
+u_membre = User.objects.create_user(username="associe", password="pw12345!",
+                                    email="associe@example.fr",
+                                    first_name="Ali", last_name="Socié")
+MembreExploitation.objects.create(
+    user=u_membre, exploitant=Exploitant.objects.get(slug="truck"),
+    role_public=MembreExploitation.RolePublic.ASSOCIE)
+r = c.get("/exploitant/truck/")
+html = r.content.decode()
+check("vitrine : rubrique équipe présente avec un membre",
+      "<h2>👥" in html and "Ali Socié" in html)
+check("vitrine : membre affiché, gérant exclu de l'équipe",
+      "Ali Socié" in html and html.count("Gérant de l'espace") == 1)
+check("vitrine : avatars carrés (gérant + équipe)",
+      "avatar-carre" in html and "avatar-equipe" in html)
 r = c.get("/")
 html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",
