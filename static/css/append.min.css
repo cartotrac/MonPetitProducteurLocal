@@ -1966,3 +1966,11 @@ html.dark #bandeau-autour button:hover{background:#1565c0;color:#fff}
 .module-carte>p,.module-carte-itineraire{text-align:center}
 .producer-cta .btn-tel-protege{flex:none}
 .producer-cta{flex-wrap:wrap}
+.vitrine-top-carte .mini-carte-wrap{position:relative;display:flex;flex:1;min-height:160px;margin-top:0.6rem}
+.vitrine-top-carte .mini-carte{flex:1;height:auto;min-height:0;width:100%;border-radius:12px}
+.btn-recadrer-mini{position:absolute;top:10px;right:10px;z-index:800;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.25);padding:0.22rem 0.7rem;border-radius:999px;border:1px solid var(--accent,#2e7d32);color:var(--accent-dark,#2e7d32);font-size:0.8rem;font-weight:600;cursor:pointer}
+.btn-recadrer-mini[hidden]{display:none}
+.btn-recadrer-mini:hover{background:var(--accent-light,#e8f5e9)}
+html.dark .btn-recadrer-mini{background:#262626;color:#c8e6b0;border-color:#5a6b4a}
+html.dark .btn-recadrer-mini:hover{background:#32402a}
+.module-apropos .reseaux-bloc{justify-content:flex-start;margin:1.1rem 0 0}
