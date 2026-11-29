@@ -114,13 +114,14 @@
 <aside class="vitrine-top-carte">
   <div class="vitrine-module card module-carte">
     <h2>📍 Nous trouver</h2>
-    <div class="module-carte-actions">
-      <button type="button" id="vitrine-carte-recadrer" class="btn-recadrer-mini">🌐 Recadrer</button>
-    </div>
     {{ points_geo|json_script:"vitrine-points-geo" }}
-    <div id="vitrine-mini-carte" class="mini-carte"
-         data-lat="{{ exploitant.latitude|default_if_none:'' }}"
-         data-lng="{{ exploitant.longitude|default_if_none:'' }}"></div>
+    <div class="mini-carte-wrap">
+      <div id="vitrine-mini-carte" class="mini-carte"
+           data-lat="{{ exploitant.latitude|default_if_none:'' }}"
+           data-lng="{{ exploitant.longitude|default_if_none:'' }}"></div>
+      {# V3.58 : Recadrer superposé à la carte, n'apparaît qu'après un changement d'emprise. #}
+      <button type="button" id="vitrine-carte-recadrer" class="btn-recadrer-mini" hidden title="Revenir sur tous les emplacements">🌐 Recadrer</button>
+    </div>
     {% if exploitant.latitude and exploitant.longitude %}
     <p class="muted">📍 {{ exploitant.adresse }} — {{ exploitant.code_postal }} {{ exploitant.ville }}</p>
     <p class="module-carte-itineraire">
@@ -165,8 +166,31 @@
 </div>
 {% endif %}
 
+
+{# V3.54 : modules À propos / Horaires / FAQ côte à côte sur écran large (la carte est remontée dans l'en-tête). #}
+<div class="vitrine-modules">
+  {% if modules.apropos or gerant %}
+<section class="producer-section">
+  <div class="vitrine-module card module-apropos">
+    <h2>💬 À propos</h2>
+    <div class="apropos-gerant">
+      {% if gerant.photo_url %}
+        <img class="avatar-carre" src="{{ gerant.photo_url }}" alt="Photo de {{ gerant.nom }}">
+      {% else %}
+        <div class="avatar-carre avatar-placeholder">👤</div>
+      {% endif %}
+      <div>
+        <strong>{{ gerant.nom }}</strong>
+        <p class="muted">Gérant de l'espace</p>
+      </div>
+    </div>
+    {% if modules.apropos %}
+    <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
+    {% endif %}
+
+    {# V3.58 : liens réseau sous la vignette gérant et le message d'accueil, alignés à gauche. #}
 {% if reseaux.site_web or reseaux.facebook or reseaux.instagram %}
-<section class="reseaux-bloc">
+<div class="reseaux-bloc reseaux-apropos">
   {% if reseaux.site_web %}
     <a class="btn btn-outline btn-reseau btn-reseau-site" href="{{ reseaux.site_web }}" target="_blank" rel="noopener">
       <svg class="reseau-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
@@ -196,29 +220,8 @@
       <span>Instagram</span>
     </a>
   {% endif %}
-</section>
+</div>
 {% endif %}
-
-{# V3.54 : modules À propos / Horaires / FAQ côte à côte sur écran large (la carte est remontée dans l'en-tête). #}
-<div class="vitrine-modules">
-  {% if modules.apropos or gerant %}
-<section class="producer-section">
-  <div class="vitrine-module card module-apropos">
-    <h2>💬 À propos</h2>
-    <div class="apropos-gerant">
-      {% if gerant.photo_url %}
-        <img class="avatar-carre" src="{{ gerant.photo_url }}" alt="Photo de {{ gerant.nom }}">
-      {% else %}
-        <div class="avatar-carre avatar-placeholder">👤</div>
-      {% endif %}
-      <div>
-        <strong>{{ gerant.nom }}</strong>
-        <p class="muted">Gérant de l'espace</p>
-      </div>
-    </div>
-    {% if modules.apropos %}
-    <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
-    {% endif %}
   </div>
 </section>
   {% endif %}
@@ -475,12 +478,29 @@
       } else {
         mini.setView([46.6, 2.4], 5);
       }
-      /* Bouton « Recadrer » (V3.57) : revient sur l'ensemble des
-         marqueurs, comme le bouton 🌍 de la carte de recherche. */
+      /* Bouton « Recadrer » (V3.58) : SUPERPOSÉ à la carte, il
+         n'apparaît qu'après que l'utilisateur a modifié l'emprise
+         (déplacement ou zoom) et disparaît au recadrage. */
       var btnRecadrer = document.getElementById(
         "vitrine-carte-recadrer");
       if (btnRecadrer) {
+        var centreInit = mini.getCenter(), zoomInit = mini.getZoom();
+        var recadrageEnCours = false;
+        mini.on("moveend zoomend", function () {
+          if (recadrageEnCours) {
+            centreInit = mini.getCenter();
+            zoomInit = mini.getZoom();
+            recadrageEnCours = false;
+            btnRecadrer.hidden = true;
+            return;
+          }
+          var c = mini.getCenter();
+          btnRecadrer.hidden = (Math.abs(c.lat - centreInit.lat) < 1e-9
+                                && Math.abs(c.lng - centreInit.lng) < 1e-9
+                                && mini.getZoom() === zoomInit);
+        });
         btnRecadrer.addEventListener("click", function () {
+          recadrageEnCours = true;
           if (bornes.length === 1) {
             mini.setView(bornes[0], 13);
           } else if (bornes.length > 1) {

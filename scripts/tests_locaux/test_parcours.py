@@ -124,6 +124,8 @@ for login, activite, nom_espace, lat, lon in SEEDS:
         frequence=CreneauLivraison.Frequence.HEBDO)
     v, _ = ParametresVitrine.objects.get_or_create(exploitant=e)
     v.modules = {"carte": True}
+    if login == "ferme":
+        v.reseaux = {"site_web": "https://ferme.example.fr"}
     v.save()
 
 # ------------------------------------------------- 1. vitrines publiques
@@ -618,6 +620,22 @@ check("vitrine : téléphone inline avec commander",
       < html.find("btn-tel-protege"))
 check("vitrine : bouton recadrage mini-carte",
       'id="vitrine-carte-recadrer"' in html)
+# V3.58 : carte à hauteur de la colonne gauche, Recadrer superposé
+# et contextuel, réseaux dans « À propos » sous le gérant.
+check("vitrine : bouton recadrage masqué au départ",
+      'class="btn-recadrer-mini" hidden' in html)
+check("vitrine : carte enveloppée pour l'étirement",
+      'class="mini-carte-wrap"' in html)
+# Réseaux : vérifiés sur la ferme (elle seule a un site web en seed).
+r = c.get("/exploitant/ferme/")
+html_ferme = r.content.decode()
+check("vitrine : réseaux dans À propos, sous le gérant",
+      "reseaux-apropos" in html_ferme
+      and html_ferme.find("apropos-gerant")
+      < html_ferme.find("reseaux-apropos"))
+check("vitrine : un seul bloc réseaux (plus de section séparée)",
+      html_ferme.count("reseaux-bloc") == 1,
+      html_ferme.count("reseaux-bloc"))
 r = c.get("/")
 html = r.content.decode()
 check("nav : bouton burger présent (repli < 961px)",
