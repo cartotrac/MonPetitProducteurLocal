@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 {% endblock %}
 {% block content %}
+{% with modules=vitrine.modules %}
+{# V3.55 : en-tête + météo/jour à GAUCHE, carte « Nous trouver » à DROITE sur grand écran. #}
+<div class="vitrine-top">
+<div class="vitrine-top-gauche">
 <div class="producer-head card producer-hero-card">
   <div class="producer-hero-main">
     <div class="producer-avatar-wrap">
@@ -106,7 +110,28 @@
   </div>
 </div>
 {% endif %}
+{% endif %}
+</div>
+{% if modules.carte and points_geo %}
+<aside class="vitrine-top-carte">
+  <div class="vitrine-module card module-carte">
+    <h2>📍 Nous trouver</h2>
+    {{ points_geo|json_script:"vitrine-points-geo" }}
+    <div id="vitrine-mini-carte" class="mini-carte"
+         data-lat="{{ exploitant.latitude|default_if_none:'' }}"
+         data-lng="{{ exploitant.longitude|default_if_none:'' }}"></div>
+    {% if exploitant.latitude and exploitant.longitude %}
+    <p class="muted">📍 {{ exploitant.adresse }} — {{ exploitant.code_postal }} {{ exploitant.ville }}</p>
+    {% endif %}
+    {% if points_localises %}
+    <p class="muted emplacements-carte-legende">{{ exploitant.vocab.points }} : {% for p in points_localises %}{{ p.emoji_type }} {{ p.nom }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+    {% endif %}
+  </div>
+</aside>
+{% endif %}
+</div>
 
+{% if not request.GET.apercu %}
 {% if creneaux %}
 <div class="points-defile-bande">
   <span class="points-defile-titre">🗓️ {{ exploitant.vocab.points }} :</span>
@@ -170,16 +195,26 @@
 </section>
 {% endif %}
 
-{% with modules=vitrine.modules %}
-{# Modules vitrine en GRILLE (V3.54) : À propos / Horaires / FAQ
-   côte à côte sur écran large, la mini-carte « Nous trouver » en
-   pleine largeur — au lieu de quatre blocs empilés. #}
+{# V3.54 : modules À propos / Horaires / FAQ côte à côte sur écran large (la carte est remontée dans l'en-tête). #}
 <div class="vitrine-modules">
-  {% if modules.apropos %}
+  {% if modules.apropos or gerant %}
 <section class="producer-section">
   <div class="vitrine-module card module-apropos">
     <h2>💬 À propos</h2>
-    <p>{{ modules.apropos.texte|linebreaksbr }}</p>
+    <div class="apropos-gerant">
+      {% if gerant.photo_url %}
+        <img class="avatar-carre" src="{{ gerant.photo_url }}" alt="Photo de {{ gerant.nom }}">
+      {% else %}
+        <div class="avatar-carre avatar-placeholder">👤</div>
+      {% endif %}
+      <div>
+        <strong>{{ gerant.nom }}</strong>
+        <p class="muted">Gérant de l'espace</p>
+      </div>
+    </div>
+    {% if modules.apropos %}
+    <p class="apropos-texte">{{ modules.apropos.texte|linebreaksbr }}</p>
+    {% endif %}
   </div>
 </section>
   {% endif %}
@@ -208,36 +243,20 @@
   </div>
 </section>
   {% endif %}
-  {% if modules.carte and points_geo %}
-<section class="producer-section producer-section-carte">
-  <div class="vitrine-module card module-carte">
-    <h2>📍 Nous trouver</h2>
-    {{ points_geo|json_script:"vitrine-points-geo" }}
-    <div id="vitrine-mini-carte" class="mini-carte"
-         data-lat="{{ exploitant.latitude|default_if_none:'' }}"
-         data-lng="{{ exploitant.longitude|default_if_none:'' }}"></div>
-    {% if exploitant.latitude and exploitant.longitude %}
-    <p class="muted">📍 {{ exploitant.adresse }} — {{ exploitant.code_postal }} {{ exploitant.ville }}</p>
-    {% endif %}
-    {% if points_localises %}
-    <p class="muted emplacements-carte-legende">{{ exploitant.vocab.points }} : {% for p in points_localises %}{{ p.emoji_type }} {{ p.nom }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
-    {% endif %}
-  </div>
-</section>
-  {% endif %}
 </div>
 {% endwith %}
 
 {% if equipe %}
+{# V3.55 : la rubrique n'affiche plus le gérant (vignette intégrée à « À propos ») : uniquement associés, salariés, stagiaires — absente si aucun. #}
 <section class="producer-section">
   <h2>👥 {{ exploitant.libelle_equipe }}</h2>
   <div class="grid equipe-grid">
     {% for membre in equipe %}
       <div class="card membre-equipe">
         {% if membre.photo_url %}
-          <img class="avatar" src="{{ membre.photo_url }}" alt="Photo de {{ membre.nom }}">
+          <img class="avatar avatar-equipe" src="{{ membre.photo_url }}" alt="Photo de {{ membre.nom }}">
         {% else %}
-          <div class="avatar avatar-placeholder">👤</div>
+          <div class="avatar avatar-placeholder avatar-equipe">👤</div>
         {% endif %}
         <div>
           <strong>{{ membre.nom }}</strong>
