@@ -9,7 +9,10 @@ la migration 0001 de portal est spécifique PostgreSQL, on la marque
   1. vitrine publique (carte du moment, bloc « Nous trouver ») ;
   2. commande client + e-mail de confirmation (jamais bloquant) ;
   3. panier passé en « prêt » + notification e-mail au client ;
-  4. page de recherche (données de la carte présentes, clustering câblé).
+  4. page de recherche (données de la carte présentes, clustering câblé) ;
+  5. photo quotidienne des statistiques (13 colonnes) ;
+  6. géocodage serveur à l'adresse + commande de rattrapage ;
+  7. panier livré (e-mail « livraison faite »), annulation producteur.
 
 Usage, depuis la racine du dépôt (dépendances requirements.txt incluses) :
 
@@ -303,6 +306,98 @@ r = c.post("/commander/ferme/", {
 check("commande sans e-mail créée", Commande.objects.count() == 3,
       Commande.objects.count())
 check("aucun e-mail sans adresse", len(mail.outbox) == 0, len(mail.outbox))
+
+# ------------------------- 8. livraison faite : dernier e-mail (LIVRE)
+mail.outbox = []
+r = c_pro.post(f"/espace-paniers/{panier.pk}/", {
+    "action": "statut", "statut": "LIVRE"})
+panier.refresh_from_db()
+check("panier passé en livré", panier.statut == Panier.Statut.LIVRE,
+      panier.statut)
+check("e-mail « livraison faite » parti", len(mail.outbox) == 1,
+      len(mail.outbox))
+if mail.outbox:
+    check("livraison : destinataire client",
+          mail.outbox[0].to == ["camille@example.fr"], mail.outbox[0].to)
+    check("livraison : remerciement",
+          "merci" in mail.outbox[0].body.lower()
+          or "livre" in mail.outbox[0].body.lower(),
+          mail.outbox[0].subject)
+
+# ------------------- 9. annulation producteur : panier + commande liée
+cmd_annul = Commande.objects.create(
+    exploitant=e_ferme, nom_client="Léa Liée",
+    email_client="lea@example.fr", telephone_client="0655443322",
+    date_livraison=timezone.localdate(),
+    statut=Commande.Statut.VALIDEE, total=Decimal("3.00"))
+panier_annul = Panier.objects.create(
+    exploitant=e_ferme, nom_client="Léa Liée",
+    email_client="lea@example.fr", telephone_client="0655443322",
+    numero=Panier.prochain_numero(e_ferme, timezone.localdate()),
+    date_livraison=timezone.localdate(),
+    statut=Panier.Statut.PREPARATION, commande=cmd_annul,
+    total=Decimal("3.00"))
+r = c_pro.post(f"/espace-paniers/{panier_annul.pk}/", {
+    "action": "annuler", "motif": "Plus de stock cette semaine."})
+panier_annul.refresh_from_db()
+cmd_annul.refresh_from_db()
+check("annulation : panier annulé",
+      panier_annul.statut == Panier.Statut.ANNULE, panier_annul.statut)
+check("annulation : motif conservé",
+      "stock" in panier_annul.motif_annulation, panier_annul.motif_annulation)
+check("annulation : commande repassée annulée",
+      cmd_annul.statut == Commande.Statut.ANNULEE, cmd_annul.statut)
+check("annulation : imputée au producteur",
+      cmd_annul.annulee_par == Commande.AnnulationPar.PRODUCTEUR,
+      cmd_annul.annulee_par)
+# Un panier déjà livré ne peut PAS être annulé (garde-fou du statut).
+r = c_pro.post(f"/espace-paniers/{panier.pk}/", {
+    "action": "annuler", "motif": "trop tard"})
+panier.refresh_from_db()
+check("annulation refusée si hors préparation",
+      panier.statut == Panier.Statut.LIVRE, panier.statut)
+
+# ------------------------- 10. commande geocoder_points (O6, rattrapage)
+from portal.management.commands import geocoder_points  # noqa: E402
+from portal import geocodage  # noqa: E402
+
+APPELS_CMD = []
+
+
+def geo_cmd(adresse, ville, code_postal, timeout=4):
+    APPELS_CMD.append((adresse, ville, code_postal))
+    return (43.85, 2.05)
+
+
+geocoder_points.geocoder_adresse = geo_cmd
+pt_sans_pos = PointLivraison.objects.create(
+    exploitant=e_ferme, nom="Marché du rattrapage",
+    type_point="MARCHE", adresse="Avenue de la Gare",
+    ville="Castres", code_postal="81100")  # volontairement sans lat/lon
+pt_sans_adr = PointLivraison.objects.create(
+    exploitant=e_ferme, nom="Point muet", type_point="AUTRE")
+from io import StringIO  # noqa: E402
+
+sortie = StringIO()
+call_command("geocoder_points", stdout=sortie, verbosity=0)
+pt_sans_pos.refresh_from_db()
+pt_sans_adr.refresh_from_db()
+pt_fixe2 = PointLivraison.objects.get(nom="Point principal",
+                                      exploitant__slug="ferme")
+bilan_txt = sortie.getvalue()
+check("geocoder_points : point géocodé",
+      (pt_sans_pos.latitude, pt_sans_pos.longitude) == (43.85, 2.05),
+      (pt_sans_pos.latitude, pt_sans_pos.longitude))
+check("geocoder_points : appel à l'adresse",
+      len(APPELS_CMD) == 1 and APPELS_CMD[0][1] == "Castres", APPELS_CMD)
+check("geocoder_points : point sans adresse ignoré",
+      pt_sans_adr.latitude is None and pt_sans_adr.longitude is None,
+      (pt_sans_adr.latitude, pt_sans_adr.longitude))
+check("geocoder_points : point localisé intact",
+      (pt_fixe2.latitude, pt_fixe2.longitude) == (43.60, 2.15),
+      (pt_fixe2.latitude, pt_fixe2.longitude))
+check("geocoder_points : bilan affiché",
+      "geocode" in bilan_txt.replace("é", "e").lower(), bilan_txt[:80])
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")

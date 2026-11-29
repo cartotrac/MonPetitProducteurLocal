@@ -39,6 +39,14 @@ parcours est signalée avant la fusion.
    position est géocodé depuis l'adresse, un point déjà positionné
    n'est jamais écrasé.
 7. Commande sans adresse e-mail : créée normalement, aucun envoi.
+8. Panier livré : e-mail « livraison faite » au client (destinataire
+   et remerciement).
+9. Annulation producteur : le panier passe en « annulé » avec son
+   motif, la commande liée est re-passée en « annulée » et imputée au
+   producteur ; un panier livré ne peut plus être annulé.
+10. Commande de rattrapage `geocoder_points` (O6) : géocode les points
+    sans position, ignore les points sans adresse, ne touche jamais
+    les points déjà localisés.
 
 ## Pourquoi le schéma portal est créé « à la main »
 
