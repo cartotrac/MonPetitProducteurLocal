@@ -108,10 +108,7 @@
   <div class="map-canvas-wrap{% if visu == "restauration" %} visu-restauration{% elif visu == "marches" %} visu-marches{% endif %}">
     <h2 class="map-titre">🗺️ {% if visu == "restauration" %}Restaurants, traiteurs &amp; foodtrucks trouvés{% elif visu == "marches" %}Marchés &amp; boutiques identifiés{% elif visu == "tout" %}Tous les professionnels, marchés &amp; boutiques trouvés{% else %}Producteurs trouvés{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
       {% if autour %}
-      {# Bandeau « Autour de moi » : liens filtrés de l'accueil (?autour=1).
-         Caché par défaut ; search-map.js le révèle SAUF si le visiteur a
-         déjà répondu cette session (sessionStorage : choix mémorisé,
-         cadrage 30 km automatique sans redemander). #}
+      {# Bandeau « Autour de moi » (?autour=1) : caché par défaut, révélé par search-map.js sauf choix déjà fait en session. #}
       <div id="bandeau-autour" hidden>
         <p class="bandeau-autour-texte">📍 Voir ces résultats autour de vous ?<span class="muted"> Rayon de 30 km, aucune donnée enregistrée.</span></p>
         <div class="bandeau-autour-boutons">

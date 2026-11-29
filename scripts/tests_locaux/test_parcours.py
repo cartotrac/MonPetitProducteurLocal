@@ -507,6 +507,11 @@ check("autour : bandeau présent",
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
 check("autour : script v5", "search-map.js?v=5" in html)
+# Anti-régression : un commentaire de template {# #} ne peut PAS
+# s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
+# la page). Le texte de commentaire ne doit jamais fuiter.
+check("autour : aucun commentaire template rendu",
+      "Caché par défaut" not in html and "{#" not in html)
 r = c.get("/recherche/?visu=marches")
 check("sans autour : pas de bandeau",
       'id="bandeau-autour"' not in r.content.decode())
