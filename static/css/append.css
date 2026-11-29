@@ -7227,22 +7227,55 @@ html.dark .btn-recadrer-mini:hover { background: #32402a; }
 /* Juste un peu d'espace entre la rangée en-tête + carte et le
    bandeau défilant « Points de vente ». */
 .vitrine-top + .points-defile-bande { margin-top: 0.7rem; }
-/* Rangée « À propos » à gauche, « Présentation » (description de
-   l'espace) à droite ; pleine largeur si pas de description. */
-.vitrine-presentation {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 0 1.4rem; align-items: start; margin: 1.4rem 0 0;
-}
-.vitrine-presentation.seul { grid-template-columns: 1fr; }
-.vitrine-presentation .producer-section { margin: 0; min-width: 0; }
-.vitrine-presentation .producer-desc { margin-bottom: 0; }
-.vitrine-presentation .producer-desc h2 { margin: 0.3rem 0 0.4rem; }
-.vitrine-presentation .producer-desc p { margin: 0.4rem 0 0; }
-@media (max-width: 900px) {
-  .vitrine-presentation { grid-template-columns: 1fr; gap: 0; }
-  .vitrine-presentation .producer-section { margin: 0 0 2rem; }
-}
-/* Liens réseau : HORS du bloc gérant, sous la rangée À propos /
-   Présentation, centrés sur la page (retour au centrage V3.56). */
+/* Liens réseau : HORS du bloc gérant, sous le bloc À propos,
+   centrés sur la page (retour au centrage V3.56). */
 .reseaux-vitrine { justify-content: center; margin: 1.4rem auto 1.6rem; }
 /* ===== fin REVUE V3.59 ========================================== */
+
+
+/* ===== REVUE V3.60 — Vitrine : « À propos » fusionne gérant et
+       présentation, vignette carrée accollée au texte.
+       ============================================================ */
+/* Un SEUL bloc « À propos » : à gauche la vignette carrée du gérant
+   (colonne étroite : vignette + nom, rien d'autre), ACCOLLÉE au
+   texte de présentation (description de l'espace + message
+   d'accueil personnalisable) qui occupe le reste de la largeur.
+   Plus de bloc « Présentation » séparé ni de titre dédié. */
+.section-apropos .producer-section,
+.section-apropos { margin: 1.4rem 0 0; }
+.apropos-flex {
+  display: flex; gap: 0.9rem; align-items: flex-start;
+  margin: 0.4rem 0 0;
+}
+.apropos-flex .apropos-gerant {
+  flex: 0 0 auto; margin: 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0.25rem;
+}
+/* Vignette PAS trop large : colonne gérant plafonnée, le texte
+   garde la majorité de l'espace. */
+.apropos-flex .apropos-gerant { max-width: 120px; }
+.apropos-flex .apropos-gerant .avatar-carre {
+  width: 72px; height: 72px; flex: none;
+}
+.apropos-flex .apropos-gerant > div {
+  text-align: center; min-width: 0;
+}
+.apropos-flex .apropos-textes {
+  flex: 1 1 0; min-width: 0;
+  border-left: 1px solid var(--border);
+  padding-left: 0.9rem;
+}
+.apropos-flex .apropos-textes .apropos-texte { margin: 0; }
+.apropos-flex .apropos-textes .apropos-texte + .apropos-texte {
+  margin-top: 0.6rem;
+}
+/* Petits écrans : vignette au-dessus du texte, sans filet. */
+@media (max-width: 600px) {
+  .apropos-flex { flex-direction: column; gap: 0.7rem; }
+  .apropos-flex .apropos-textes {
+    border-left: none; padding-left: 0;
+  }
+  .apropos-flex .apropos-gerant { flex-direction: row; max-width: none; }
+}
+/* ===== fin REVUE V3.60 ========================================== */
