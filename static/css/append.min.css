@@ -1973,4 +1973,15 @@ html.dark #bandeau-autour button:hover{background:#1565c0;color:#fff}
 .btn-recadrer-mini:hover{background:var(--accent-light,#e8f5e9)}
 html.dark .btn-recadrer-mini{background:#262626;color:#c8e6b0;border-color:#5a6b4a}
 html.dark .btn-recadrer-mini:hover{background:#32402a}
-.module-apropos .reseaux-bloc{justify-content:flex-start;margin:1.1rem 0 0}
+.vitrine-top .producer-hero-card{margin-top:0}
+.vitrine-top+.points-defile-bande{margin-top:0.7rem}
+.vitrine-presentation{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4rem;align-items:start;margin:1.4rem 0 0}
+.vitrine-presentation.seul{grid-template-columns:1fr}
+.vitrine-presentation .producer-section{margin:0;min-width:0}
+.vitrine-presentation .producer-desc{margin-bottom:0}
+.vitrine-presentation .producer-desc h2{margin:0.3rem 0 0.4rem}
+.vitrine-presentation .producer-desc p{margin:0.4rem 0 0}
+@media (max-width:900px){.vitrine-presentation{grid-template-columns:1fr;gap:0}
+.vitrine-presentation .producer-section{margin:0 0 2rem}
+}
+.reseaux-vitrine{justify-content:center;margin:1.4rem auto 1.6rem}

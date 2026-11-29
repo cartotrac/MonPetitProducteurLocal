@@ -7182,9 +7182,9 @@ html.dark #bandeau-autour button:hover {
 /* ===== fin REVUE V3.57 ========================================== */
 
 
-/* ===== REVUE V3.58 — Vitrine : hauteur carte pilotée par la
-       colonne gauche, Recadrer superposé et contextuel, réseaux
-       dans « À propos ». ========================================= */
+/* ===== REVUE V3.58 (historique) — hauteur carte pilotée par la
+       colonne gauche, Recadrer superposé et contextuel.
+       ============================================================ */
 /* La carte « Nous trouver » ne fixe PLUS sa propre hauteur : elle
    remplit exactement la hauteur cumulée des blocs de gauche (plus
    de bloc carte trop haut ni de décalage vertical). */
@@ -7212,9 +7212,37 @@ html.dark .btn-recadrer-mini {
   background: #262626; color: #c8e6b0; border-color: #5a6b4a;
 }
 html.dark .btn-recadrer-mini:hover { background: #32402a; }
-/* Liens réseau : dans le bloc « À propos », SOUS la vignette
-   gérant et le message d'accueil, alignés à gauche (plus centrés). */
-.module-apropos .reseaux-bloc {
-  justify-content: flex-start; margin: 1.1rem 0 0;
-}
 /* ===== fin REVUE V3.58 ========================================== */
+
+
+/* ===== REVUE V3.59 — Vitrine : « À propos » (gérant) à GAUCHE et
+       « Présentation » (description) à DROITE, réseaux hors du
+       bloc gérant et recentrés, alignements de la carte corrigés.
+       ============================================================ */
+/* Le bloc en-tête porte aussi la classe .producer-head (margin-top
+   1.2rem dans style.css) : cette marge le décalait vers le bas,
+   la carte « Nous trouver » dépassait donc en HAUT des blocs de
+   gauche. Annulée dans la grille vitrine-top. */
+.vitrine-top .producer-hero-card { margin-top: 0; }
+/* Juste un peu d'espace entre la rangée en-tête + carte et le
+   bandeau défilant « Points de vente ». */
+.vitrine-top + .points-defile-bande { margin-top: 0.7rem; }
+/* Rangée « À propos » à gauche, « Présentation » (description de
+   l'espace) à droite ; pleine largeur si pas de description. */
+.vitrine-presentation {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0 1.4rem; align-items: start; margin: 1.4rem 0 0;
+}
+.vitrine-presentation.seul { grid-template-columns: 1fr; }
+.vitrine-presentation .producer-section { margin: 0; min-width: 0; }
+.vitrine-presentation .producer-desc { margin-bottom: 0; }
+.vitrine-presentation .producer-desc h2 { margin: 0.3rem 0 0.4rem; }
+.vitrine-presentation .producer-desc p { margin: 0.4rem 0 0; }
+@media (max-width: 900px) {
+  .vitrine-presentation { grid-template-columns: 1fr; gap: 0; }
+  .vitrine-presentation .producer-section { margin: 0 0 2rem; }
+}
+/* Liens réseau : HORS du bloc gérant, sous la rangée À propos /
+   Présentation, centrés sur la page (retour au centrage V3.56). */
+.reseaux-vitrine { justify-content: center; margin: 1.4rem auto 1.6rem; }
+/* ===== fin REVUE V3.59 ========================================== */
