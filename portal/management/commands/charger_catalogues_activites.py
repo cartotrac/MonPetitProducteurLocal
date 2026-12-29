@@ -2,7 +2,8 @@
 
 Le catalogue historique reste classé « maraîcher » (activite par
 défaut) ; cette commande crée les listes des autres activités
-(arboriculture, élevage, fromagerie, ruches, brasserie) et repositionne
+(arboriculture, élevage, fromagerie, ruches, brasserie,
+viticulture) et repositionne
 explicitement les produits existants en maraîcher. Elle complète aussi
 l'emoji de tout produit type qui n'en a pas (recherche par mot-clé,
 indépendante des accents et de la casse).
@@ -100,6 +101,23 @@ CATALOGUES = {
         ("Fût 10 L", "Fûts", "PC", "🛢️", [], Decimal("45.00")),
         ("Fût 20 L", "Fûts", "PC", "🛢️", [], Decimal("85.00")),
         ("Fût 30 L", "Fûts", "PC", "🛢️", [], Decimal("120.00")),
+    ],
+    Exploitant.Activite.VITICULTEUR: [
+        # 🍇 Vignerons récoltants : cuvées en bouteille, effervescents,
+        # raisins de table et jus — liste de référence copiable et
+        # personnalisable (l'exploitant ajuste noms, prix et unités).
+        ("Vin rouge (bouteille)", "Vins rouges", "PC", "🍷", [], Decimal("9.50")),
+        ("Vin rouge de garde (bouteille)", "Vins rouges", "PC", "🍷", [], Decimal("15.00")),
+        ("Vin rouge sans sulfite ajouté (bouteille)", "Vins rouges", "PC", "🍷", [], Decimal("11.00")),
+        ("Vin blanc sec (bouteille)", "Vins blancs", "PC", "🥂", [], Decimal("9.00")),
+        ("Vin blanc moelleux (bouteille)", "Vins blancs", "PC", "🥂", [], Decimal("11.50")),
+        ("Vin rosé (bouteille)", "Vins rosés", "PC", "🍷", [], Decimal("8.50")),
+        ("Méthode traditionnelle (bouteille)", "Effervescents", "PC", "🥂", [], Decimal("16.00")),
+        ("Pétillant naturel (bouteille)", "Effervescents", "PC", "🥂", [], Decimal("13.50")),
+        ("Raisin de table", "Raisins & jus", "KG", "🍇", ["été", "automne"], Decimal("4.20")),
+        ("Jus de raisin (bouteille)", "Raisins & jus", "PC", "🧃", [], Decimal("4.50")),
+        ("Vin de paille (demi-bouteille)", "Vins blancs", "PC", "🥂", [], Decimal("18.00")),
+        ("Marc de raisin (bouteille)", "Effervescents", "PC", "🥃", [], Decimal("22.00")),
     ],
     Exploitant.Activite.CONSERVERIE: [
         ("Confiture de fraise", "Confitures & gelées", "PC", "🍯", ["été"], Decimal("4.80")),
@@ -438,6 +456,7 @@ class Command(BaseCommand):
             Exploitant.Activite.FOODTRUCK: "🚚",
             Exploitant.Activite.TRAITEUR: "🥗",
             Exploitant.Activite.RESTAURANT: "🍽️",
+            Exploitant.Activite.VITICULTEUR: "🍇",
             Exploitant.Activite.AUTRE: "🌾",
         }
         majs = 0
