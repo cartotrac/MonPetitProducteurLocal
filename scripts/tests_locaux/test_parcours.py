@@ -811,6 +811,9 @@ r = c.get("/")
 html_acc = r.content.decode()
 check("vins : pilule d'accès sur la page d'accueil",
       "visu=vins" in html_acc and "Vignerons &amp; Brasseurs" in html_acc)
+check("accueil : pilule vignerons AVANT marchés & boutiques",
+      html_acc.find("?visu=vins&amp;autour=1")
+      < html_acc.find("?visu=marches&amp;autour=1"))
 check("vins : vignette métier sur la page d'accueil",
       "Vignerons &amp; Brasseurs</h3>" in html_acc
       and "Caveaux &amp; brasseries" in html_acc
