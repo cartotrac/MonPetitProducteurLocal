@@ -2006,3 +2006,10 @@ html.dark .nav-espace-mobile select, html.dark .nav-icone, html.dark .nav-gestio
 .badge-ab-logo{padding: 0.12rem 0.3rem 0.1rem;background: #ffffff;border: 1px solid rgba(0, 0, 0, 0.08);border-radius: 6px;display: inline-flex;align-items: center;}
 .logo-mode-production{display: block;width: 34px;height: 21px;border-radius: 3px;}
 html.dark .badge-ab-logo{background: #1a2314;border-color: #4a5640;}
+
+.form-langue{display: inline-flex;gap: 0.25rem;margin-left: 0.8rem;vertical-align: middle;}
+.btn-langue{padding: 0.15rem 0.55rem;border-radius: 999px;border: 1px solid var(--border, #cccccc);background: transparent;color: var(--text, #333333);font-size: 0.75rem;font-weight: 700;cursor: pointer;transition: background 0.12s ease, color 0.12s ease;}
+.btn-langue:hover{background: var(--accent-light, #e8f5e9);}
+.btn-langue.actif{background: var(--accent-dark, #1b5e20);border-color: var(--accent-dark, #1b5e20);color: #ffffff;}
+html.dark .btn-langue{border-color: #4a5640;color: #e6e4da;}
+html.dark .btn-langue.actif{background: #33422a;border-color: #6f8a5a;}

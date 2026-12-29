@@ -331,6 +331,13 @@
 
     <div class="footer-bottom-bar">
       <p class="muted">🌱 MonPetitProducteurLocal — Logiciel libre, décentralisé, sans commission et respectueux de la vie privée.</p>
+      {# i18n (phase 1) : sélecteur de langue FR / EN — la langue est mémorisée en session par LocaleMiddleware. #}
+      <form method="post" action="{% url 'set_language' %}" class="form-langue" title="Choisir la langue de l'interface">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit" name="language" value="fr" class="btn-langue{% if request.LANGUAGE_CODE == 'fr' %} actif{% endif %}">FR</button>
+        <button type="submit" name="language" value="en" class="btn-langue{% if request.LANGUAGE_CODE == 'en' %} actif{% endif %}">EN</button>
+      </form>
     </div>
   </div>
 </footer>
