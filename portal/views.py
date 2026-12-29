@@ -623,6 +623,10 @@ def producer_search(request):
         activite_choisie = [
             a for a in activite_choisie
             if a in ("FOODTRUCK", "TRAITEUR", "RESTAURANT")]
+    elif visu_filtres == "vins":
+        activite_choisie = [
+            a for a in activite_choisie
+            if a in ("VITICULTEUR", "MICRO_BRASSEUR")]
     elif visu_filtres not in ("tout", "marches"):
         activite_choisie = [
             a for a in activite_choisie
@@ -644,7 +648,15 @@ def producer_search(request):
     activites_restauration = (Exploitant.Activite.FOODTRUCK,
                               Exploitant.Activite.TRAITEUR,
                               Exploitant.Activite.RESTAURANT)
-    if visu == "restauration":
+    # Mode « vins » : vignerons récoltants et micro-brasseurs —
+    # vue dédiée sur le modèle de la restauration, avec ses
+    # légendes carto propres (voir search-map.js, mode « vins »).
+    activites_vins = (Exploitant.Activite.VITICULTEUR,
+                     Exploitant.Activite.MICRO_BRASSEUR)
+    if visu == "vins":
+        exploitants = exploitants.filter(
+            activite__in=activites_vins)
+    elif visu == "restauration":
         exploitants = exploitants.filter(
             activite__in=activites_restauration)
     elif not visu_marches and visu != "tout":
@@ -853,6 +865,11 @@ def producer_search(request):
         # Mode All-in-1 : le filtre d'activités propose TOUTES les
         # activités — producteurs, restauration et foodtrucks.
         activite_cases = list(Exploitant.Activite.choices)
+    elif visu == "vins":
+        # Mode vins : seuls vignerons et micro-brasseurs.
+        activite_cases = [
+            c for c in Exploitant.Activite.choices
+            if c[0] in activites_vins]
     else:
         activite_cases = [
             c for c in Exploitant.Activite.choices
