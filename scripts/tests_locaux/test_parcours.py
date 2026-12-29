@@ -916,6 +916,44 @@ check("i18n : pied de page EN — colonne professionnels traduite",
       "Join the Pro network" in html_en
       and "Log in to my space" in html_en)
 
+# ------------- 27. i18n phase 1 : catalogues complets + déploiement
+import glob as _glob  # noqa: E402
+
+po_txt = open(os.path.join(RACINE, "locale", "en", "LC_MESSAGES", "django.po"),
+              encoding="utf-8").read()
+_trans_re = re.compile(r'{%\s*trans\s+"((?:[^"\\]|\\.)*)"\s*%}')
+manquants = []
+for _tpl in _glob.glob(os.path.join(RACINE, "templates", "**", "*.html"),
+                       recursive=True):
+    _src = open(_tpl, encoding="utf-8").read()
+    for _s in _trans_re.findall(_src):
+        if 'msgid "' + _s + '"' not in po_txt:
+            manquants.append(os.path.basename(_tpl) + " :: " + _s[:60])
+check("i18n : chaque {% trans %} des templates a son msgid dans django.po",
+      not manquants, str(manquants[:3]))
+check("i18n : entrées blocktrans/pluriel présentes dans django.po",
+      all(f in po_txt for f in [
+          'msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"',
+          'msgid "Dernier jour : %(n)s professionnel"',
+          'msgid "Dernier jour : %(n)s inscrit"',
+          'msgid "Dernier jour : %(n)s visiteur"']))
+
+deploy_txt = open(os.path.join(RACINE, "scripts", "deploy_prod.sh"),
+                  encoding="utf-8").read()
+check("i18n : deploy_prod.sh recompile les catalogues (.po -> .mo)",
+      "compacter_catalogues" in deploy_txt)
+gitignore_txt = open(os.path.join(RACINE, ".gitignore"), encoding="utf-8").read()
+check("i18n : .gitignore exclut les .mo (régénérés, non versionnés)",
+      "*.mo" in gitignore_txt)
+
+html_en = c.get("/en/").content.decode()
+check("i18n : pied de page EN — lien Restauration traduit",
+      "Dining &amp; Foodtrucks" in html_en)
+r = c.get("/en/recherche/?visu=marches")
+check("i18n : titre d'onglet EN — visu « marches » traduit",
+      r.status_code == 200 and "Markets &amp; Shops" in r.content.decode(),
+      r.status_code)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
