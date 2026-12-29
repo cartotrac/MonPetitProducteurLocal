@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.static import serve as static_serve
@@ -15,8 +16,20 @@ urlpatterns = [
     # google/login/callback/…). Placé APRÈS nos routes : la connexion
     # classique /comptes/login/ reste la nôtre.
     path("comptes/", include("allauth.urls")),
-    path("", include("portal.urls")),
 ]
+
+# Multilingue (phase 1) : le portail vit sous i18n_patterns — le
+# français reste à la racine (SANS préfixe, aucun impact sur les
+# URLs existantes : /, /recherche/…), l'anglais est servi sous
+# /en/… (la langue est mémorisée en session par LocaleMiddleware,
+# et le sélecteur du pied de page POSTe vers /i18n/setlang/).
+urlpatterns += [
+    path("i18n/", include("django.conf.urls.i18n")),
+]
+urlpatterns += i18n_patterns(
+    path("", include("portal.urls")),
+    prefix_default_language=False,
+)
 
 # Fichiers statiques (CSS…) et médias (logos, photos), servis par Django
 # y compris en production (DEBUG=0). NB : le helper django.conf.urls.static
