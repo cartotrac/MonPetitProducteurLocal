@@ -15,9 +15,20 @@ from pathlib import Path
 MAGIC = 0x950412DE
 
 
+def desechapper(texte):
+    """Convention gettext : dans le binaire .mo les échappements de la
+    source .po deviennent des caractères RÉELS (\n -> saut de ligne,
+    \\" -> guillemet, \\\\ -> barre oblique inversée) — sans cela,
+    le lecteur gettext ne trouve pas le charset de l'en-tête."""
+    return (texte.replace("\\n", "\n")
+                 .replace("\\t", "\t")
+                 .replace('\\"', '"')
+                 .replace("\\\\", "\\"))
+
+
 def analyser_po(chemin):
     """Lit un fichier .po : dict msgid -> msgstr (fusions de lignes
-    gérées, échappements \\" conservés tels quels comme msgfmt)."""
+    gérées, échappements convertis comme le fait msgfmt)."""
     entrees = {}
     cid, cst = [], []
     cible = None
@@ -25,7 +36,7 @@ def analyser_po(chemin):
         l = ligne.strip()
         if l.startswith("msgid "):
             if cst and cid:
-                entrees["".join(cid)] = "".join(cst)
+                entrees[desechapper("".join(cid))] = desechapper("".join(cst))
             cid, cst = [l[6:].strip('"')], []
             cible = "id"
         elif l.startswith("msgstr "):
@@ -34,7 +45,7 @@ def analyser_po(chemin):
         elif l.startswith('"') and l.endswith('"') and cible:
             (cid if cible == "id" else cst).append(l[1:-1])
     if cst and cid:
-        entrees["".join(cid)] = "".join(cst)
+        entrees[desechapper("".join(cid))] = desechapper("".join(cst))
     return entrees
 
 
@@ -55,7 +66,12 @@ def ecrire_mo(entrees, chemin):
     for _k, v in items:
         table_str.append((len(v), off_strs + len(strs_blob)))
         strs_blob += v + b"\x00"
-    donnees = struct.pack("<7I", MAGIC, 0, n, tete, 0, 0, 0)
+    # En-tête GNU MO : magic, version, N, offset table ORIGINAUX,
+    # offset table TRADUCTIONS, taille de table de hachage (0), offset
+    # de table de hachage (0) — le 5e mot est bien l'offset des
+    # traductions, sans quoi le lecteur gettext lit au mauvais endroit.
+    donnees = struct.pack("<7I", MAGIC, 0, n, tete,
+                          tete + n * 8, 0, 0)
     for l, o in table_id:
         donnees += struct.pack("<2I", l, o)
     for l, o in table_str:
