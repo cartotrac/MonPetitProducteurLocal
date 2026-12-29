@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v9)",
-      "search-map.js?v=9" in html, "bump de version attendu")
+check("autour : script carte à jour (v10)",
+      "search-map.js?v=10" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -800,7 +800,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=9" in html_vins)
+      and "search-map.js?v=10" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -887,6 +887,17 @@ check("i18n : nav EN — burger et recherche traduits",
       'aria-label="Open the menu"' in html_en
       and 'data-libelle="Find"' in html_en
       and "Find my local producers" in html_en)
+
+# ------------- 25. i18n phase 1 : carte JavaScript (djangojs)
+r = c.get("/jsi18n/")
+check("i18n : catalogue JavaScript servi (gettext)",
+      r.status_code == 200 and "gettext" in r.content.decode(),
+      r.status_code)
+html_recherche = c.get("/recherche/").content.decode()
+check("i18n : catalogue chargé avant la carte",
+      'src="/jsi18n/"' in html_recherche
+      and html_recherche.find("/jsi18n/")
+      < html_recherche.find("search-map.js?v=10"))
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
