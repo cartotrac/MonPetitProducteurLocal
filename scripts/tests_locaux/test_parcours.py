@@ -954,6 +954,23 @@ check("i18n : titre d'onglet EN — visu « marches » traduit",
       r.status_code == 200 and "Markets &amp; Shops" in r.content.decode(),
       r.status_code)
 
+# ------------- 28. i18n : catalogue JavaScript localisé (/en/jsi18n/)
+r = c.get("/en/jsi18n/")
+js_en = r.content.decode()
+check("i18n : /en/jsi18n/ sert le catalogue JS anglais (métiers, légende)",
+      r.status_code == 200 and "Market gardener" in js_en
+      and "Winegrowers & brewers" in js_en and "Switch to: " in js_en,
+      r.status_code)
+check("i18n : /jsi18n/ (FR) ne contient pas les traductions anglaises",
+      "Market gardener" not in c.get("/jsi18n/").content.decode())
+html_re_en = c.get("/en/recherche/").content.decode()
+check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
+      'src="/en/jsi18n/"' in html_re_en
+      and html_re_en.find("/en/jsi18n/")
+      < html_re_en.find("search-map.js?v=10"))
+check("i18n : page recherche FR charge toujours /jsi18n/",
+      'src="/jsi18n/"' in c.get("/recherche/").content.decode())
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
