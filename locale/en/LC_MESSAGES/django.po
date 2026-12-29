@@ -57,3 +57,118 @@ msgstr "Markets &amp; Shops"
 
 msgid "Vignerons &amp; Brasseurs"
 msgstr "Winegrowers &amp; Brewers"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Dining & Foodtrucks"
+
+msgid "All-in-1"
+msgstr "All-in-1"
+
+msgid "Recherche"
+msgstr "Search"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Restaurants, caterers &amp; foodtrucks mode"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Markets &amp; producer shops mode — identified from the declared points and schedules"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Harvesting winegrowers &amp; micro-brewers mode — estates, tasting rooms and breweries nearby"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Producers, dining, markets &amp; shops brought together on one map"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Local farms &amp; producers mode"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Dining &amp; foodtrucks nearby"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Markets &amp; producer shops"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Find my winegrowers and brewers"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "The whole locavore world in one place"
+
+msgid "Trouver mon producteur local"
+msgstr "Find my local producer"
+
+msgid "Marchés"
+msgstr "Markets"
+
+msgid "Boutiques de producteurs"
+msgstr "Producer shops"
+
+msgid "Activités"
+msgstr "Activities"
+
+msgid "Producteurs"
+msgstr "Producers"
+
+msgid "Restauration"
+msgstr "Dining"
+
+msgid "Marché, boutique…"
+msgstr "Market, shop…"
+
+msgid "Plat, carte, nom…"
+msgstr "Dish, menu, name…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Wine, beer, cuvée, estate…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Product, farm, dish, market…"
+
+msgid "Produit, exploitation…"
+msgstr "Product, farm…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "Where? Department, region or postcode…"
+
+msgid "Bio (AB)"
+msgstr "Organic (AB)"
+
+msgid "Permaculture"
+msgstr "Permaculture"
+
+msgid "Agriculture paysanne"
+msgstr "Peasant farming"
+
+msgid "Raisonnée"
+msgstr "Sustainable"
+
+msgid "Conventionnelle"
+msgstr "Conventional"
+
+msgid "Retirer les filtres"
+msgstr "Clear filters"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Clear filters and see all markets &amp; shops"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Clear filters and see all producers"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Restaurants, caterers &amp; foodtrucks found"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Markets &amp; shops identified"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Winegrowers/Brewers found"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "All professionals, markets &amp; shops found"
+
+msgid "Producteurs trouvés"
+msgstr "Producers found"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "No producer matches your search."
+

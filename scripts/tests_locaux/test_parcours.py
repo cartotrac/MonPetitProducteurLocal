@@ -851,6 +851,21 @@ check("i18n : bascule EN pointe vers l'URL anglaise",
 check("i18n : bascule FR pointe vers l'URL française (depuis /en/)",
       'value="/"' in html_en)
 
+# ------------- 22. i18n phase 1 : page recherche traduite en EN
+r = c.get("/en/recherche/")
+html_re = r.content.decode()
+check("i18n : recherche EN — titre et carte traduits",
+      "Find my local producer" in html_re
+      and "Producers found" in html_re,
+      r.status_code)
+check("i18n : recherche EN — filtres et placeholders traduits",
+      "Organic (AB)" in html_re
+      and "Product, farm…" in html_re
+      and "Where? Department, region or postcode…" in html_re)
+check("i18n : recherche EN — mode vins traduit",
+      "Find my winegrowers and brewers" in
+      c.get("/en/recherche/?visu=vins").content.decode())
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
