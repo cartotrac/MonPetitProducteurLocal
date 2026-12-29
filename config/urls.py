@@ -26,13 +26,18 @@ urlpatterns = [
 # et le sélecteur du pied de page POSTe vers /i18n/setlang/).
 urlpatterns += [
     path("i18n/", include("django.conf.urls.i18n")),
-    # Catalogue gettext JavaScript (domaine djangojs) : fournit
-    # gettext() à search-map.js — la langue suit LocaleMiddleware.
-    path("jsi18n/", JavaScriptCatalog.as_view(),
-         name="javascript-catalog"),
 ]
 urlpatterns += i18n_patterns(
     path("", include("portal.urls")),
+    # Catalogue gettext JavaScript (domaine djangojs) : fournit
+    # gettext() à search-map.js. Il DOIT vivre sous i18n_patterns :
+    # monté à la racine, /jsi18n/ servirait toujours le catalogue
+    # français, même sur les pages /en/ (labels des métiers,
+    # légende de la carte resteraient en FR). Sous i18n_patterns,
+    # {% url 'javascript-catalog' %} renvoie /jsi18n/ en FR et
+    # /en/jsi18n/ en EN.
+    path("jsi18n/", JavaScriptCatalog.as_view(),
+         name="javascript-catalog"),
     prefix_default_language=False,
 )
 
