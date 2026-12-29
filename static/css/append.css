@@ -7419,3 +7419,10 @@ html.dark .badge-ab-logo { background: #1a2314; border-color: #4a5640; }
 html.dark .btn-langue { border-color: #4a5640; color: #e6e4da; }
 html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
 /* ===== fin i18n PHASE 1 ========================================= */
+
+
+/* ===== i18n PHASE 1.1 — Sélecteur : deux formulaires (un par
+       langue), chacun porte l'URL de sa langue dans « next ».
+       ============================================================ */
+.form-langue-item { display: inline-flex; }
+/* ===== fin i18n PHASE 1.1 ======================================= */

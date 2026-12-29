@@ -811,6 +811,10 @@ r = c.get("/")
 html_acc = r.content.decode()
 check("vins : pilule d'accès sur la page d'accueil",
       "visu=vins" in html_acc and "Vignerons &amp; Brasseurs" in html_acc)
+check("vins : vignette métier sur la page d'accueil",
+      "Vignerons &amp; Brasseurs</h3>" in html_acc
+      and "Caveaux &amp; brasseries" in html_acc
+      and "?visu=vins&amp;autour=1" in html_acc)
 check("vins : lien pied de page",
       'href="/recherche/?visu=vins"' in html_acc)
 
@@ -839,6 +843,10 @@ check("i18n : FR par défaut intact",
 check("i18n : sélecteur FR/EN présent (pied de page)",
       "i18n/setlang/" in html_en
       and ">FR<" in html_en and ">EN<" in html_en)
+check("i18n : bascule EN pointe vers l'URL anglaise",
+      'value="/en/"' in c.get("/").content.decode())
+check("i18n : bascule FR pointe vers l'URL française (depuis /en/)",
+      'value="/"' in html_en)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")

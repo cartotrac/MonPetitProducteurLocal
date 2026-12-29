@@ -2013,3 +2013,5 @@ html.dark .badge-ab-logo{background: #1a2314;border-color: #4a5640;}
 .btn-langue.actif{background: var(--accent-dark, #1b5e20);border-color: var(--accent-dark, #1b5e20);color: #ffffff;}
 html.dark .btn-langue{border-color: #4a5640;color: #e6e4da;}
 html.dark .btn-langue.actif{background: #33422a;border-color: #6f8a5a;}
+
+.form-langue-item{display: inline-flex;}

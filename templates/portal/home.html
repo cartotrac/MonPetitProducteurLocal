@@ -136,6 +136,24 @@
         Voir les marchés &amp; boutiques <span class="fleche">→</span>
       </a>
     </div>
+
+    {# Métier 5 : Vignerons & Brasseurs (vue « vins ») #}
+    <div class="metier-card metier-card-vins">
+      <div class="metier-card-top">
+        <div class="metier-icon-box">🍾</div>
+        <span class="metier-badge">Caveaux &amp; brasseries</span>
+      </div>
+      <h3>Vignerons &amp; Brasseurs</h3>
+      <p>Domaines récoltants, caveaux de dégustation et micro-brasseries du coin.</p>
+      <ul class="metier-points">
+        <li>🍷 Cuvées et brasseurs du moment mis en avant</li>
+        <li>📍 Caveaux, marchés et points de vente géolocalisés</li>
+        <li>🧺 Commande directe au domaine ou à la brasserie</li>
+      </ul>
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=vins&amp;autour=1">
+        Découvrir les vignerons &amp; brasseurs <span class="fleche">→</span>
+      </a>
+    </div>
   </div>
 </section>
 
