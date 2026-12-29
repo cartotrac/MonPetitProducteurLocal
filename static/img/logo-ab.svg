@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" role="img" aria-label="Logo Agriculture Biologique (AB)">
+  <!-- Mini-logo AB à la française : pavé vert, lettres AB blanches,
+       point feuille. Reproduction simplifiée (identité AB). -->
+  <rect x="1" y="1" width="62" height="38" rx="6"
+        fill="#1f7a33" stroke="#ffffff" stroke-width="2"/>
+  <text x="30" y="28" font-family="Arial, Helvetica, sans-serif"
+        font-size="21" font-weight="700" fill="#ffffff"
+        text-anchor="middle">AB</text>
+  <circle cx="49" cy="26" r="3" fill="#9fd44a"/>
+  <path d="M49 23 c1.5 -3 4 -3.5 6 -3 c-0.5 2.5 -3 4 -6 3 z"
+        fill="#9fd44a"/>
+</svg>
