@@ -289,6 +289,7 @@
           <a href="{% url 'portal:producer_search' %}">Tous les producteurs</a>
           <a href="{% url 'portal:producer_search' %}?visu=restauration">Restauration &amp; Foodtrucks</a>
           <a href="{% url 'portal:producer_search' %}?visu=marches">Marchés &amp; Boutiques</a>
+          <a href="{% url 'portal:producer_search' %}?visu=vins">Vignerons &amp; Brasseurs</a>
           {% if user.is_authenticated and not mode_pro %}
             <a href="{% url 'portal:my_orders' %}">Mes commandes</a>
             <a href="{% url 'portal:mes_producteurs' %}">Mes producteurs favoris</a>

@@ -512,7 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script v6", "search-map.js?v=6" in html)
+check("autour : script carte à jour (v7)",
+      "search-map.js?v=7" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -785,6 +786,30 @@ for _gros in (720, 2000, 5432):
     check(f"stats : courbe jours+1, dernier point exact (total {_gros})",
           len(_cv) == 61 and _cv[-1] == _gros
           and all(_cv[i] <= _cv[i + 1] for i in range(60)), len(_cv))
+
+# ------------- 19. vue « vins » : vignerons & brasseurs
+r = c.get("/recherche/?visu=vins")
+html_vins = r.content.decode()
+check("vins : page 200", r.status_code == 200, r.status_code)
+check("vins : titre de page demandé",
+      "Trouver mes vignerons et brasseurs" in html_vins)
+check("vins : titre de carte demandé",
+      "Vignerons/Brasseurs trouvés" in html_vins)
+check("vins : mode carte dédié",
+      'data-mode="vins"' in html_vins
+      and "search-map.js?v=7" in html_vins)
+check("vins : filtre limité aux deux métiers",
+      "Micro-brasseur·euse" in html_vins
+      and "Fromager·ère" not in html_vins)
+check("vins : seul le viticulteur apparaît",
+      "Domaine des Tests" in html_vins
+      and "Ferme des Tests" not in html_vins)
+r = c.get("/")
+html_acc = r.content.decode()
+check("vins : pilule d'accès sur la page d'accueil",
+      "visu=vins" in html_acc and "Vignerons &amp; Brasseurs" in html_acc)
+check("vins : lien pied de page",
+      'href="/recherche/?visu=vins"' in html_acc)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
