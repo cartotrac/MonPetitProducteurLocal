@@ -1,0 +1,86 @@
+# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs).
+# Interface de la carte de recherche (search-map.js, phase 1).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0100\n"
+"PO-Revision-Date: 2026-12-29 21:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Market gardener"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Orchard keeper"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Livestock farmer"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Cheesemaker"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Beekeeper"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Micro-brewer"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Preserving workshop"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtruck"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Caterer"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Restaurant"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Winegrower"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Other local production"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Producers & local farms"
+
+msgid "Restauration & foodtrucks"
+msgstr "Dining & foodtrucks"
+
+msgid "Vignerons & brasseurs"
+msgstr "Winegrowers & brewers"
+
+msgid "Marchés & boutiques"
+msgstr "Markets & shops"
+
+msgid "All-in-1 — tout afficher"
+msgstr "All-in-1 — show everything"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Producers"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Dining"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Winegrowers & Brewers"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Markets & Shops"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Markets"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Shops"
+
+msgid "Basculer : "
+msgstr "Switch to: "
