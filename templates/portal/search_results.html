@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}{% load l10n %}
-{% block title %}{% if visu == "restauration" %}Restauration & Foodtrucks{% elif visu == "marches" %}Marchés & Boutiques{% elif visu == "tout" %}All-in-1{% else %}Recherche{% endif %} — MonPetitProducteurLocal{% endblock %}
+{% block title %}{% if visu == "restauration" %}Restauration & Foodtrucks{% elif visu == "marches" %}Marchés & Boutiques{% elif visu == "vins" %}Vignerons & Brasseurs{% elif visu == "tout" %}All-in-1{% else %}Recherche{% endif %} — MonPetitProducteurLocal{% endblock %}
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -9,7 +9,7 @@
 {% block content %}
 <div class="entete-chercher">
   <div class="titre-recherche">
-    <h1 title="{% if visu == "restauration" %}🍽️ Mode restaurants, traiteurs &amp; foodtrucks{% elif visu == "marches" %}🎪 Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés{% elif visu == "tout" %}🌍 Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte{% else %}🚜🥬 Mode exploitations &amp; producteurs locaux{% endif %}">{% if visu == "restauration" %}🍽️ Restauration &amp; foodtrucks à proximité{% elif visu == "marches" %}🎪 Marchés &amp; boutiques de producteurs{% elif visu == "tout" %}🌍 Tout l'univers locavore réuni{% else %}🥬 Trouver mon producteur local{% endif %}</h1>
+    <h1 title="{% if visu == "restauration" %}🍽️ Mode restaurants, traiteurs &amp; foodtrucks{% elif visu == "marches" %}🎪 Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés{% elif visu == "vins" %}🍾 Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité{% elif visu == "tout" %}🌍 Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte{% else %}🚜🥬 Mode exploitations &amp; producteurs locaux{% endif %}">{% if visu == "restauration" %}🍽️ Restauration &amp; foodtrucks à proximité{% elif visu == "marches" %}🎪 Marchés &amp; boutiques de producteurs{% elif visu == "vins" %}🍾 Trouver mes vignerons et brasseurs{% elif visu == "tout" %}🌍 Tout l'univers locavore réuni{% else %}🥬 Trouver mon producteur local{% endif %}</h1>
     
   </div>
   
@@ -50,7 +50,7 @@
   {% endif %}
   {% if visu != "marches" %}
   <details class="filtre-multi">
-    <summary>{% if visu == "restauration" %}🍽️{% else %}🥬{% endif %} Activités{% if activite_choisie %} ({{ activite_choisie|length }}){% endif %} ▾</summary>
+    <summary>{% if visu == "restauration" %}🍽️{% elif visu == "vins" %}🍾{% else %}🥬{% endif %} Activités{% if activite_choisie %} ({{ activite_choisie|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
         <button type="button" class="filtre-tout-decocher" hidden>✕ Tout décocher</button>
@@ -79,7 +79,7 @@
     </div>
   </details>
   {% endif %}
-  <input type="text" name="q" placeholder="{% if visu == 'marches' %}Marché, boutique…{% elif visu == 'restauration' %}Plat, carte, nom…{% elif visu == 'tout' %}Produit, exploitation, plat, marché…{% else %}Produit, exploitation…{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
+  <input type="text" name="q" placeholder="{% if visu == 'marches' %}Marché, boutique…{% elif visu == 'restauration' %}Plat, carte, nom…{% elif visu == 'vins' %}Vin, bière, cuvée, domaine…{% elif visu == 'tout' %}Produit, exploitation, plat, marché…{% else %}Produit, exploitation…{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
   <input type="text" name="dept" placeholder="Où ? Département, région ou code postal…" title="Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
   {% if not visu %}
   <details class="filtre-multi filtre-mode-prod">
@@ -106,7 +106,7 @@
 
 <section class="map-section">
   <div class="map-canvas-wrap{% if visu == "restauration" %} visu-restauration{% elif visu == "marches" %} visu-marches{% endif %}">
-    <h2 class="map-titre">🗺️ {% if visu == "restauration" %}Restaurants, traiteurs &amp; foodtrucks trouvés{% elif visu == "marches" %}Marchés &amp; boutiques identifiés{% elif visu == "tout" %}Tous les professionnels, marchés &amp; boutiques trouvés{% else %}Producteurs trouvés{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
+    <h2 class="map-titre">🗺️ {% if visu == "restauration" %}Restaurants, traiteurs &amp; foodtrucks trouvés{% elif visu == "marches" %}Marchés &amp; boutiques identifiés{% elif visu == "vins" %}Vignerons/Brasseurs trouvés{% elif visu == "tout" %}Tous les professionnels, marchés &amp; boutiques trouvés{% else %}Producteurs trouvés{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
       {% if autour %}
       {# Bandeau « Autour de moi » (?autour=1) : caché par défaut, révélé par search-map.js sauf choix déjà fait en session. #}
       <div id="bandeau-autour" hidden>
@@ -119,7 +119,7 @@
       </div>
       {{ adresse_moi|json_script:"adresse-moi" }}
       {% endif %}
-      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}"></div>
+      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}"></div>
       {{ carte_data|json_script:"donnees-carte" }}
       {{ home_carte|json_script:"home-carte" }}
       {{ graph_locaux|json_script:"stats-serie-locaux" }}
@@ -597,7 +597,7 @@ window.mpplSoumettre = function (form, garderVue) {
 </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="{% static 'js/search-map.js' %}?v=6"></script>
+  <script src="{% static 'js/search-map.js' %}?v=7"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

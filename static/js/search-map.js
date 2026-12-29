@@ -194,6 +194,7 @@ var ACTIVITES = {
   "FOODTRUCK": "🚚 Foodtruck",
   "TRAITEUR": "🥗 Traiteur·e",
   "RESTAURANT": "🍽️ Restaurant",
+  "VITICULTEUR": "🍇 Viticulteur·rice",
   "AUTRE": "🌾 Autre production locale"
 };
 
@@ -206,6 +207,10 @@ var ACTIVITES_RESTAURATION = ["FOODTRUCK", "TRAITEUR", "RESTAURANT"];
    foodtruck / traiteur en mode producteurs, uniquement ces deux-là
    en mode restauration (la légende suit la bascule). */
 function activitesDuMode() {
+  /* Mode vins : vignerons récoltants et micro-brasseurs seuls. */
+  if (modeCarte === "vins") {
+    return ["VITICULTEUR", "MICRO_BRASSEUR"];
+  }
   return Object.keys(ACTIVITES).filter(function (cle) {
     /* Mode All-in-1 : toutes les activités à la légende. */
     if (modeCarte === "tout") { return true; }
@@ -248,7 +253,12 @@ var SPECIALITES = {
   "OVINE": "Agneau & mouton",
   "LAPIN": "Lapins",
   "AQUACULTURE": "Pisciculture & aquaculture",
-  "ESCARGOT": "Héliciculture — escargots"
+  "ESCARGOT": "Héliciculture — escargots",
+  "ROUGE": "Vins rouges",
+  "BLANC": "Vins blancs",
+  "ROSE": "Vins rosés",
+  "EFFERVESCENT": "Effervescents",
+  "RAISINS": "Raisins de table"
 };
 
 /* --------------------------------------------------------------- legende */
@@ -532,6 +542,8 @@ modeCtrl.onAdd = function () {
     { cle: "restauration", icone: "🍽️🚚",
       titre: "Restauration & foodtrucks" },
     { cle: "marches", icone: "🎪🏪", titre: "Marchés & boutiques" },
+    { cle: "vins", icone: "🍾🍺",
+      titre: "Vignerons & brasseurs" },
     { cle: "tout", icone: "🌍", titre: "All-in-1 — tout afficher" }
   ];
   MODES.forEach(function (m) {
