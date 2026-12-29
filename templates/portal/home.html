@@ -119,25 +119,7 @@
       </a>
     </div>
 
-    {# Métier 4 : Marchés & Boutiques #}
-    <div class="metier-card metier-card-marche">
-      <div class="metier-card-top">
-        <div class="metier-icon-box">🎪</div>
-        <span class="metier-badge">Lieux de vente</span>
-      </div>
-      <h3>Marchés &amp; Boutiques</h3>
-      <p>Marchés de village, halles couvertes et boutiques de producteurs.</p>
-      <ul class="metier-points">
-        <li>🕒 Horaires consolidés et jours de présence</li>
-        <li>🧑‍🌾 Tous les producteurs d'un même marché réunis</li>
-        <li>📦 Plusieurs paniers retirés en un seul arrêt</li>
-      </ul>
-      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1">
-        Voir les marchés &amp; boutiques <span class="fleche">→</span>
-      </a>
-    </div>
-
-    {# Métier 5 : Vignerons & Brasseurs (vue « vins ») #}
+    {# Métier 4 : Vignerons & Brasseurs (vue « vins ») #}
     <div class="metier-card metier-card-vins">
       <div class="metier-card-top">
         <div class="metier-icon-box">🍾</div>
@@ -152,6 +134,24 @@
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=vins&amp;autour=1">
         Découvrir les vignerons &amp; brasseurs <span class="fleche">→</span>
+      </a>
+    </div>
+
+    {# Métier 5 : Marchés & Boutiques #}
+    <div class="metier-card metier-card-marche">
+      <div class="metier-card-top">
+        <div class="metier-icon-box">🎪</div>
+        <span class="metier-badge">Lieux de vente</span>
+      </div>
+      <h3>Marchés &amp; Boutiques</h3>
+      <p>Marchés de village, halles couvertes et boutiques de producteurs.</p>
+      <ul class="metier-points">
+        <li>🕒 Horaires consolidés et jours de présence</li>
+        <li>🧑‍🌾 Tous les producteurs d'un même marché réunis</li>
+        <li>📦 Plusieurs paniers retirés en un seul arrêt</li>
+      </ul>
+      <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1">
+        Voir les marchés &amp; boutiques <span class="fleche">→</span>
       </a>
     </div>
   </div>

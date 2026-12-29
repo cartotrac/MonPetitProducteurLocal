@@ -7426,3 +7426,19 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
        ============================================================ */
 .form-langue-item { display: inline-flex; }
 /* ===== fin i18n PHASE 1.1 ======================================= */
+
+
+/* ===== REVUE V4.4 — Nav mobile : le bouton session (« Se
+       connecter » / « Se déconnecter ») redevient une PASTILLE
+       PILÉE comme les autres entrées du burger — la règle
+       « pleine largeur » lui laissait la hauteur figée de sa
+       version ronde (28 px) : barre écrasée sur toute la largeur.
+       ============================================================ */
+@media (max-width: 820px) {
+  .nav-links .btn-session {
+    width: 100%;
+    height: auto;          /* plus de hauteur figée de la pastille ronde */
+    min-height: 0;
+  }
+}
+/* ===== fin REVUE V4.4 ========================================== */
