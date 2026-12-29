@@ -1994,3 +1994,11 @@ html.dark .btn-recadrer-mini:hover{background:#32402a}
 .producer-title{font-size:2.2rem;font-weight:800;line-height:1.15;margin:0.15rem 0 0.4rem}
 .producer-hero-card{flex-direction:column;align-items:stretch;gap:0}
 .producer-hero-card .titre-bloc-activite{margin:0 0 0.6rem}
+
+ @media (max-width: 960px){html.dark .nav-links, html.dark #nav-principal{background: #141b10 !important;border-color: #4a5640;}
+html.dark .nav-links a, html.dark .nav-links .btn-link, html.dark .nav-gestion-titre, html.dark .nav-gestion-menu a, html.dark .nav-compte{color: #e6e4da !important;opacity: 1;}
+html.dark .nav-links a.nav-actif:not(.btn), html.dark .nav-links a:hover, html.dark .nav-gestion-menu a:hover{background: #26301f !important;color: #c5e1a5 !important;}
+html.dark .nav-burger{background: #26301f !important;color: #e6e4da !important;border-color: #55624a !important;}
+html.dark .nav-burger span{background: #e6e4da !important;}
+html.dark .nav-espace-mobile select, html.dark .nav-icone, html.dark .nav-gestion-titre{background: rgba(255, 255, 255, 0.06) !important;border-color: #4a5640 !important;color: #e6e4da !important;box-shadow: none !important;}
+} 

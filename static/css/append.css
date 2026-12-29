@@ -7331,3 +7331,45 @@ html.dark .btn-recadrer-mini:hover { background: #32402a; }
 }
 .producer-hero-card .titre-bloc-activite { margin: 0 0 0.6rem; }
 /* ===== fin REVUE V3.63 ========================================== */
+
+
+/* ===== REVUE V3.64 — Nav : menu burger lisible en dark mode
+       jusqu'à 960 px (fond blanc corrigé).
+       ============================================================ */
+/* Le seuil du burger est passé à 960 px (V3.54) mais les règles
+   sombres du panneau restaient calées sur 820 px : entre 821 et
+   960 px, le menu ouvert restait FOND BLANC en mode sombre
+   (constaté dans Chrome). Mêmes couleurs sombres, sur toute la
+   plage où le burger est affiché. */
+@media (max-width: 960px) {
+  html.dark .nav-links,
+  html.dark #nav-principal {
+    background: #141b10 !important;
+    border-color: #4a5640;
+  }
+  html.dark .nav-links a, html.dark .nav-links .btn-link,
+  html.dark .nav-gestion-titre, html.dark .nav-gestion-menu a,
+  html.dark .nav-compte {
+    color: #e6e4da !important; opacity: 1;
+  }
+  html.dark .nav-links a.nav-actif:not(.btn),
+  html.dark .nav-links a:hover,
+  html.dark .nav-gestion-menu a:hover {
+    background: #26301f !important; color: #c5e1a5 !important;
+  }
+  html.dark .nav-burger {
+    background: #26301f !important; color: #e6e4da !important;
+    border-color: #55624a !important;
+  }
+  html.dark .nav-burger span { background: #e6e4da !important; }
+  /* Pastilles et sélecteur d'espace du panneau mobile : sombres sur
+     toute la plage burger (leurs règles claires existaient déjà). */
+  html.dark .nav-espace-mobile select,
+  html.dark .nav-icone,
+  html.dark .nav-gestion-titre {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: #4a5640 !important; color: #e6e4da !important;
+    box-shadow: none !important;
+  }
+}
+/* ===== fin REVUE V3.64 ========================================== */
