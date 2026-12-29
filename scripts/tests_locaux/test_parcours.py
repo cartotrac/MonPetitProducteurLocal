@@ -717,6 +717,60 @@ check("nav : bouton burger présent (repli < 961px)",
       'id="nav-burger"' in html)
 check("nav : zone liens présente", 'id="nav-principal"' in html)
 
+# ------------- 17. viticulteur (nouveau métier 🍇)
+u_viti = User.objects.create_user(username="viti", password="pw12345!",
+                                  email="viti@example.fr")
+e_viti = Exploitant.objects.create(
+    user=u_viti, nom_espace="Domaine des Tests", slug="viti",
+    activite=Exploitant.Activite.VITICULTEUR,
+    specialite=Exploitant.Specialite.ROUGE,
+    mode_production=Exploitant.ModeProduction.AB,
+    visible=True, ville="Gaillac", code_postal="81600",
+    telephone="0563000004", latitude=43.9, longitude=1.89,
+    description="Vignoble familial récoltant : cuvées rouges et "
+                "blanches vendues au caveau.")
+v_viti, _ = ParametresVitrine.objects.get_or_create(exploitant=e_viti)
+v_viti.modules = {"carte": True}
+v_viti.save()
+cat_v = Categorie.objects.create(exploitant=e_viti, nom="Vins", position=1)
+prod_v = Produit.objects.create(exploitant=e_viti, categorie=cat_v,
+                                nom="Vin rouge du domaine",
+                                prix=Decimal("9.50"), actif=True)
+carte_v = Carte.objects.create(exploitant=e_viti, nom="Cuvée du moment",
+                              statut=Carte.Statut.ACTIVE)
+LigneCarte.objects.create(carte=carte_v, produit=prod_v,
+                          prix=Decimal("9.50"))
+pt_caveau = PointLivraison.objects.create(
+    exploitant=e_viti, nom="Boutique du caveau", type_point="BOUTIQUE",
+    adresse="Route de Técou", ville="Gaillac", code_postal="81600",
+    latitude=43.9, longitude=1.89)
+CreneauLivraison.objects.create(
+    exploitant=e_viti, point_livraison=pt_caveau, jour=5,
+    heure_debut=datetime.time(16, 0), heure_fin=datetime.time(19, 0),
+    frequence=CreneauLivraison.Frequence.HEBDO)
+r = c.get("/exploitant/viti/")
+html_v = r.content.decode()
+check("viticulteur : vitrine 200", r.status_code == 200, r.status_code)
+check("viticulteur : titre de bloc activité + spécialité",
+      "🍇🍷 Viticulteur·rice — Vins rouges" in html_v)
+check("viticulteur : bouton Commander au domaine",
+      "Commander au domaine" in html_v)
+check("viticulteur : mention Nous trouver au caveau",
+      "📍 Nous trouver au caveau" in html_v)
+check("viticulteur : carte du moment affichée",
+      "Cuvée du moment" in html_v and "Vin rouge du domaine" in html_v)
+check("viticulteur : vocabulaire cuvée (titre semaine)",
+      e_viti.vocab["recolte"] == "cuvée"
+      and e_viti.libelle_fiche == "Mon domaine"
+      and e_viti.emoji_vitrine == "🍇🍷", e_viti.vocab["recolte"])
+check("viticulteur : titre de semaine aux cuvées",
+      e_viti.titre_semaine == "Mes cuvées du mois", e_viti.titre_semaine)
+# Recherche : le filtre par activité propose bien le viticulteur.
+r = c.get("/recherche/")
+html_r = r.content.decode()
+check("viticulteur : filtre d'activité proposé dans la recherche",
+      "Viticulteur·rice" in html_r)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

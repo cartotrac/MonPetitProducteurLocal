@@ -1075,6 +1075,15 @@ def _titre_nous_trouver(exploitant, creneaux):
                 .values_list("type_point", flat=True))
     if exploitant.activite == Exploitant.Activite.RESTAURANT:
         return "au restaurant"
+    if exploitant.activite == Exploitant.Activite.VITICULTEUR:
+        # Viticulteur : le caveau prime, les marchés complètent.
+        if "BOUTIQUE" in types and "MARCHE" in types:
+            return "au caveau et sur les marchés"
+        if "BOUTIQUE" in types:
+            return "au caveau"
+        if "MARCHE" in types:
+            return "sur les marchés"
+        return "au domaine"
     if "MARCHE" in types and "BOUTIQUE" in types:
         return "en boutique et sur les marchés"
     if "MARCHE" in types:
