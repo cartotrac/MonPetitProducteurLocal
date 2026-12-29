@@ -828,6 +828,18 @@ check("vins : vignette viticulteur avec logo AB",
 check("all-in-1 : page 200 (légende à 4 groupes côté JS)",
       c.get("/recherche/?visu=tout").status_code == 200)
 
+# ------------- 21. i18n phase 1 : FR par défaut, EN sous /en/
+r = c.get("/en/")
+html_en = r.content.decode()
+check("i18n : accueil EN 200 avec hero traduit",
+      r.status_code == 200 and "Find my producers" in html_en,
+      r.status_code)
+check("i18n : FR par défaut intact",
+      "Trouver mes producteurs" in c.get("/").content.decode())
+check("i18n : sélecteur FR/EN présent (pied de page)",
+      "i18n/setlang/" in html_en
+      and ">FR<" in html_en and ">EN<" in html_en)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

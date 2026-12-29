@@ -1,55 +1,53 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal{% endblock %}
+{% load static %}{% load i18n %}
+{% block title %}{% trans "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
 
 {# ==================== HERO SECTION ==================== #}
 <section class="home-hero">
   <div class="home-hero-badge">
     <span class="home-hero-badge-dot"></span>
-    <span>Portail libre &amp; circuits courts du terroir</span>
+    <span>{% trans "Portail libre &amp; circuits courts du terroir" %}</span>
   </div>
 
   <h1 class="home-hero-title">
-    Du champ à votre table, le meilleur de vos <span class="home-hero-highlight">producteurs &amp; artisans locaux</span>
+    {% trans "Du champ à votre table, le meilleur de vos" %} <span class="home-hero-highlight">{% trans "producteurs &amp; artisans locaux" %}</span>
   </h1>
 
   <p class="home-hero-lead">
-    MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks,
-    traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les
-    emplacements du soir et retrouvez tous les marchés locaux — <strong>en direct, sans intermédiaire et sans commission</strong>.
+    {% trans "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —" %} <strong>{% trans "en direct, sans intermédiaire et sans commission" %}</strong>.
   </p>
 
   <div class="home-hero-actions">
     <a class="btn btn-hero-primary" href="{% url 'portal:producer_search' %}">
       <span class="btn-icone">🔍</span>
-      <span>Trouver mes producteurs</span>
+      <span>{% trans "Trouver mes producteurs" %}</span>
     </a>
     <a class="btn btn-hero-secondary" href="{% url 'portal:register_client' %}" title="Créer un compte client gratuit : favoris, commandes suivies, recommande en un clic">
       <span class="btn-icone">🧺</span>
-      <span>Devenir Localien</span>
+      <span>{% trans "Devenir Localien" %}</span>
     </a>
     <a class="btn btn-hero-secondary" href="{% url 'portal:register_producer' %}">
       <span class="btn-icone">🧑‍🌾</span>
-      <span>Rejoindre en tant que Pro</span>
+      <span>{% trans "Rejoindre en tant que Pro" %}</span>
     </a>
   </div>
 
   {# Raccourcis rapides par univers #}
   <div class="home-hero-univers">
-    <span class="home-hero-univers-label">Accès direct :</span>
+    <span class="home-hero-univers-label">{% trans "Accès direct :" %}</span>
     <div class="home-hero-pills">
       <a href="{% url 'portal:producer_search' %}?visu=producteurs&amp;autour=1" class="hero-pill" title="Afficher les producteurs et maraîchers">
-        <span class="pill-emoji">🥬</span> Producteurs &amp; Éleveurs
+        <span class="pill-emoji">🥬</span> {% trans "Producteurs &amp; Éleveurs" %}
       </a>
       <a href="{% url 'portal:producer_search' %}?visu=restauration&amp;autour=1" class="hero-pill" title="Afficher les foodtrucks, traiteurs et restaurants">
-        <span class="pill-emoji">🚚</span> Foodtrucks &amp; Restauration
+        <span class="pill-emoji">🚚</span> {% trans "Foodtrucks &amp; Restauration" %}
       </a>
       <a href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1" class="hero-pill" title="Afficher les marchés et boutiques paysannes">
-        <span class="pill-emoji">🎪</span> Marchés &amp; Boutiques
+        <span class="pill-emoji">🎪</span> {% trans "Marchés &amp; Boutiques" %}
       </a>
       <a href="{% url 'portal:producer_search' %}?visu=vins&amp;autour=1" class="hero-pill" title="Afficher les vignerons récoltants et micro-brasseurs">
-        <span class="pill-emoji">🍾</span> Vignerons &amp; Brasseurs
+        <span class="pill-emoji">🍾</span> {% trans "Vignerons &amp; Brasseurs" %}
       </a>
     </div>
   </div>

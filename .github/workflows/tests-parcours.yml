@@ -22,6 +22,8 @@ jobs:
           cache: pip
       - name: Dépendances
         run: pip install -r requirements.txt
+      - name: Catalogues i18n (.po -> .mo)
+        run: python3 scripts/compacter_catalogues.py
       - name: Tests à froid des parcours clés
         run: python3 scripts/tests_locaux/test_parcours.py
         env:

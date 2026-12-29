@@ -1,0 +1,59 @@
+# MonPetitProducteurLocal — interface anglaise (i18n phase 1).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 18:00+0100\n"
+"PO-Revision-Date: 2026-12-29 18:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Local producers, markets, dining &amp; foodtrucks — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "A free portal for local short supply chains"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "From the field to your table, the very best of your"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "local producers &amp; artisans"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "MonPetitProducteurLocal brings together the market gardeners, livestock farmers, cheesemakers, beekeepers, food trucks, caterers and restaurants of your area. Order your weekly harvest, spot tonight's stops and find every local market —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "direct, with no middleman and no commission"
+
+msgid "Trouver mes producteurs"
+msgstr "Find my producers"
+
+msgid "Devenir Localien"
+msgstr "Become a Localien"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Join as a Pro"
+
+msgid "Accès direct :"
+msgstr "Quick access:"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Producers &amp; Farmers"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtrucks &amp; Dining"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Markets &amp; Shops"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Winegrowers &amp; Brewers"

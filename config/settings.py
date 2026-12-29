@@ -181,8 +181,22 @@ SOCIALACCOUNT_PROVIDERS = {
     },
 }
 
-LANGUAGE_CODE = "fr-fr"
+LANGUAGE_CODE = "fr"
 TIME_ZONE = "Europe/Paris"
+
+# ---------------------------------------------------------------- i18n
+# Multilingue (phase 1) : français par défaut SANS préfixe d'URL,
+# anglais sous /en/. La liste est volontairement le point d'entrée
+# des futures langues (de, it, es, ca, oc) : il suffira d'ajouter le
+# couple ici et de fournir le catalogue locale/<langue>/LC_MESSAGES.
+# Les traductions de l'interface vivent dans locale/ (gettext), le
+# contenu saisi par les pros (produits, vitrines) reste dans sa
+# langue d'origine — champs traduits optionnels = phase 3.
+LANGUAGES = [
+    ("fr", "Français"),
+    ("en", "English"),
+]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 
 # Admin de l'instance : affiché en pied de page (logo distant + nom
 # cliquable) et sur la page des mentions légales.
