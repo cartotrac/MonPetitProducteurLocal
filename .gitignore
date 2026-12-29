@@ -13,6 +13,9 @@ staticfiles/
 .env.*
 !.env.example
 
+# Gettext : les .mo sont régénérés au déploiement, jamais versionnés
+*.mo
+
 # IDE / OS
 .vscode/
 .idea/

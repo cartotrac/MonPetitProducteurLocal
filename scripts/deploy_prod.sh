@@ -13,7 +13,10 @@
 #   2. met à jour les dépendances (requirements.txt) ;
 #   3. sauvegarde la base AVANT toute migration — pg_dump (PostgreSQL)
 #      ou copie du fichier SQLite — dans backups/ ;
-#   4. lance check, migrate (RENAME COLUMN etc.), collectstatic ;
+#   4. lance check, migrate (RENAME COLUMN etc.), compile les catalogues
+#      i18n (.po -> .mo, REGÉNÉRÉS à chaque déploiement : le .mo en ligne
+#      serait sinon périmé et l'interface retomberait en français),
+#      puis collectstatic ;
 #      recharge éventuellement les espaces de démonstration (--demo) ;
 #   5. redémarre le site WSGI (API AlwaysData si AD_API_KEY/AD_SITE_ID
 #      sont définies, sinon rappel pour le faire depuis le panneau) ;
@@ -83,9 +86,10 @@ else
   echo "   AVERTISSEMENT : base introuvable, aucune sauvegarde faite."
 fi
 
-echo "==> 4/6 Contrôle Django + migrations + statiques"
+echo "==> 4/6 Contrôle Django + migrations + catalogues i18n + statiques"
 venv/bin/python manage.py check
 venv/bin/python manage.py migrate
+venv/bin/python scripts/compacter_catalogues.py locale
 venv/bin/python scripts/optimiser_css.py
 venv/bin/python manage.py collectstatic --noinput
 
