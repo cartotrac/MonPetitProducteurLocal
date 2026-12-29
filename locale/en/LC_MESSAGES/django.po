@@ -220,3 +220,54 @@ msgstr "Free, decentralised software, with no commission and respectful of priva
 msgid "Choisir la langue de l'interface"
 msgstr "Choose the interface language"
 
+msgid "Ouvrir le menu"
+msgstr "Open the menu"
+
+msgid "Trouver"
+msgstr "Find"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Find my local producers"
+
+msgid "Changer d'espace pro"
+msgstr "Switch pro space"
+
+msgid "Espace client"
+msgstr "Customer space"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Create your free Localien account: order your baskets, keep your favourite producers and track your orders"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Become a Localien: create a free customer account"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Create your producer space: farm, shop, catering or foodtruck"
+
+msgid "Créer mon espace pro"
+msgstr "Create my pro space"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Create my pro space: farm, shop, catering or foodtruck — your account identity carries over"
+
+msgid "Espace Pro"
+msgstr "Pro space"
+
+msgid "Se connecter"
+msgstr "Log in"
+
+msgid "Se déconnecter"
+msgstr "Log out"
+
+msgid "Mes producteurs"
+msgstr "My producers"
+
+msgid "Navigation rapide dans la page"
+msgstr "Quick navigation in the page"
+
+msgid "Revenir au bandeau"
+msgstr "Back to the banner"
+
+msgid "Aller au pied de page"
+msgstr "Go to the footer"
+
