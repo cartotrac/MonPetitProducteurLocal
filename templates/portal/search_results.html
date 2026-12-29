@@ -36,15 +36,15 @@
     <summary>Activités 🎪 &amp; 🏪{% if type_marche_choisi %} ({{ type_marche_choisi|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
-        <button type="button" class="filtre-tout-decocher" hidden>✕ Tout décocher</button>
-        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ Appliquer</button>
+        <button type="button" class="filtre-tout-decocher" hidden>✕ {% trans "Tout décocher" %}</button>
+        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ {% trans "Appliquer" %}</button>
       </div>
-      <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
+      <div class="filtre-alerte-min" hidden>⚠️ {% trans "Sélectionner au moins un item pour appliquer le filtre !" %}</div>
       <div class="filtre-multi-liste">
       <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 {% trans "Marchés" %}</span></label>
       <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 {% trans "Boutiques de producteurs" %}</span></label>
       </div>
-      <p class="muted">Au moins un choix doit rester coché (les deux ensemble affichent tout).</p>
+      <p class="muted">{% trans "Au moins un choix doit rester coché (les deux ensemble affichent tout)." %}</p>
     </div>
   </details>
   {% endif %}
@@ -53,10 +53,10 @@
     <summary>{% if visu == "restauration" %}🍽️{% elif visu == "vins" %}🍾{% else %}🥬{% endif %} {% trans "Activités" %}{% if activite_choisie %} ({{ activite_choisie|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
-        <button type="button" class="filtre-tout-decocher" hidden>✕ Tout décocher</button>
-        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ Appliquer</button>
+        <button type="button" class="filtre-tout-decocher" hidden>✕ {% trans "Tout décocher" %}</button>
+        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ {% trans "Appliquer" %}</button>
       </div>
-      <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
+      <div class="filtre-alerte-min" hidden>⚠️ {% trans "Sélectionner au moins un item pour appliquer le filtre !" %}</div>
       <div class="filtre-multi-liste">
       {# Mode All-in-1 : activités regroupées par catégorie thématique. #}
       {% if visu == "tout" %}<div class="filtre-groupe-titre">🚜🥬 {% trans "Producteurs" %}</div>{% endif %}
@@ -75,21 +75,21 @@
       <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 {% trans "Marchés" %}</span></label>
       <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 {% trans "Boutiques de producteurs" %}</span></label>{% endif %}
       </div>
-      <p class="muted">Plusieurs choix possibles — au moins une activité doit rester cochée.</p>
+      <p class="muted">{% trans "Plusieurs choix possibles — au moins une activité doit rester cochée." %}</p>
     </div>
   </details>
   {% endif %}
   <input type="text" name="q" placeholder="{% if visu == 'marches' %}{% trans 'Marché, boutique…' %}{% elif visu == 'restauration' %}{% trans 'Plat, carte, nom…' %}{% elif visu == 'vins' %}{% trans 'Vin, bière, cuvée, domaine…' %}{% elif visu == 'tout' %}{% trans 'Produit, exploitation, plat, marché…' %}{% else %}{% trans 'Produit, exploitation…' %}{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
-  <input type="text" name="dept" placeholder="{% trans "Où ? Département, région ou code postal…" %}" title="Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
+  <input type="text" name="dept" placeholder="{% trans "Où ? Département, région ou code postal…" %}" title="{% trans "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise" %}"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
   {% if not visu %}
   <details class="filtre-multi filtre-mode-prod">
-    <summary>🌱 Modes de production{% if mode_choisi %} ({{ mode_choisi|length }}){% endif %} ▾</summary>
+    <summary>🌱 {% trans "Modes de production" %}{% if mode_choisi %} ({{ mode_choisi|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
-        <button type="button" class="filtre-tout-decocher" hidden>✕ Tout décocher</button>
-        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ Appliquer</button>
+        <button type="button" class="filtre-tout-decocher" hidden>✕ {% trans "Tout décocher" %}</button>
+        <button type="button" class="btn btn-sm btn-appliquer-filtres btn-appliquer-haut" hidden>✓ {% trans "Appliquer" %}</button>
       </div>
-      <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
+      <div class="filtre-alerte-min" hidden>⚠️ {% trans "Sélectionner au moins un item pour appliquer le filtre !" %}</div>
       <div class="filtre-multi-liste">
       <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="AB"{% if 'AB' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Bio (AB)" %}</span></label>
       <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="PERMA"{% if 'PERMA' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Permaculture" %}</span></label>
@@ -97,11 +97,11 @@
       <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="RAISONNE"{% if 'RAISONNE' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Raisonnée" %}</span></label>
       <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="CONV"{% if 'CONV' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Conventionnelle" %}</span></label>
       </div>
-      <p class="muted">Plusieurs choix possibles — au moins un mode doit rester coché.</p>
+      <p class="muted">{% trans "Plusieurs choix possibles — au moins un mode doit rester coché." %}</p>
     </div>
   </details>
   {% endif %}
-  {% if filtre_actif %}<a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}" title="Retirer tous les filtres actifs">✕ {% trans "Retirer les filtres" %}</a>{% endif %}
+  {% if filtre_actif %}<a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}" title="{% trans "Retirer tous les filtres actifs" %}">✕ {% trans "Retirer les filtres" %}</a>{% endif %}
 </form>
 
 <section class="map-section">

@@ -971,6 +971,21 @@ check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
+# ------------- 29. i18n : panneau filtres EN (activités + modes de production)
+html_re_en = c.get("/en/recherche/").content.decode()
+check("i18n : recherche EN — libellés d'activités traduits côté serveur",
+      "Market gardener" in html_re_en and "Livestock farmer" in html_re_en)
+check("i18n : recherche EN — mode tout : traiteur traduit",
+      "Caterer" in c.get("/en/recherche/?visu=tout").content.decode())
+check("i18n : recherche EN — filtre « modes de production » traduit",
+      "Production methods" in html_re_en
+      and "Modes de production" not in html_re_en)
+check("i18n : recherche EN — boutons du panneau filtres traduits",
+      "Apply" in html_re_en and "Uncheck all" in html_re_en)
+html_re_fr = c.get("/recherche/").content.decode()
+check("i18n : recherche FR — activités et modes de production en français",
+      "Maraîcher·ère" in html_re_fr and "Modes de production" in html_re_fr)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
