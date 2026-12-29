@@ -69,14 +69,19 @@ def courbe(total, jours, alea, pente=1.6, maxi=12):
                 increments[k] -= retrait
                 ecart += retrait
     if ecart != 0:
-        # Données plus grosses que maxi x jours : last recours, la
-        # borne par jour est relâchée au prorata.
+        # Données plus grosses que maxi x jours (ex. nb_visiteurs
+        # > 720 sur 60 jours à 12/jour) : last recours, la borne par
+        # jour est relâchée au prorata. La courbe reste NON
+        # DÉCROISSANTE, plafonnée au total, et se termine par un
+        # point « jour même » valant EXACTEMENT total — même longueur
+        # (jours + 1) que le chemin normal, sinon l'appelant plante
+        # sur courbes[cle][jours] (IndexError constatée en prod).
         increments = [max(0, round(total * p / somme)) for p in poids]
         cumul, cumuls = 0, []
         for inc in increments:
-            cumul += inc
+            cumul = min(total, cumul + inc)
             cumuls.append(cumul)
-        cumuls[-1] = total
+        cumuls.append(total)
         return cumuls
     cumuls = [0]
     for inc in increments:
