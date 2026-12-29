@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% load static %}{% load l10n %}
-{% block title %}{% if visu == "restauration" %}Restauration & Foodtrucks{% elif visu == "marches" %}Marchés & Boutiques{% elif visu == "vins" %}Vignerons & Brasseurs{% elif visu == "tout" %}All-in-1{% else %}Recherche{% endif %} — MonPetitProducteurLocal{% endblock %}
+{% load static %}{% load l10n %}{% load i18n %}
+{% block title %}{% if visu == "restauration" %}{% trans "Restauration & Foodtrucks" %}{% elif visu == "marches" %}{% trans "Marchés & Boutiques" %}{% elif visu == "vins" %}{% trans "Vignerons & Brasseurs" %}{% elif visu == "tout" %}{% trans "All-in-1" %}{% else %}{% trans "Recherche" %}{% endif %} — MonPetitProducteurLocal{% endblock %}
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
@@ -9,7 +9,7 @@
 {% block content %}
 <div class="entete-chercher">
   <div class="titre-recherche">
-    <h1 title="{% if visu == "restauration" %}🍽️ Mode restaurants, traiteurs &amp; foodtrucks{% elif visu == "marches" %}🎪 Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés{% elif visu == "vins" %}🍾 Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité{% elif visu == "tout" %}🌍 Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte{% else %}🚜🥬 Mode exploitations &amp; producteurs locaux{% endif %}">{% if visu == "restauration" %}🍽️ Restauration &amp; foodtrucks à proximité{% elif visu == "marches" %}🎪 Marchés &amp; boutiques de producteurs{% elif visu == "vins" %}🍾 Trouver mes vignerons et brasseurs{% elif visu == "tout" %}🌍 Tout l'univers locavore réuni{% else %}🥬 Trouver mon producteur local{% endif %}</h1>
+    <h1 title="{% if visu == "restauration" %}🍽️ {% trans "Mode restaurants, traiteurs &amp; foodtrucks" %}{% elif visu == "marches" %}🎪 {% trans "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés" %}{% elif visu == "vins" %}🍾 {% trans "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité" %}{% elif visu == "tout" %}🌍 {% trans "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte" %}{% else %}🚜🥬 {% trans "Mode exploitations &amp; producteurs locaux" %}{% endif %}">{% if visu == "restauration" %}🍽️ {% trans "Restauration &amp; foodtrucks à proximité" %}{% elif visu == "marches" %}🎪 {% trans "Marchés &amp; boutiques de producteurs" %}{% elif visu == "vins" %}🍾 {% trans "Trouver mes vignerons et brasseurs" %}{% elif visu == "tout" %}🌍 {% trans "Tout l'univers locavore réuni" %}{% else %}🥬 {% trans "Trouver mon producteur local" %}{% endif %}</h1>
     
   </div>
   
@@ -41,8 +41,8 @@
       </div>
       <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
       <div class="filtre-multi-liste">
-      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 Marchés</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 Boutiques de producteurs</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 {% trans "Marchés" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 {% trans "Boutiques de producteurs" %}</span></label>
       </div>
       <p class="muted">Au moins un choix doit rester coché (les deux ensemble affichent tout).</p>
     </div>
@@ -50,7 +50,7 @@
   {% endif %}
   {% if visu != "marches" %}
   <details class="filtre-multi">
-    <summary>{% if visu == "restauration" %}🍽️{% elif visu == "vins" %}🍾{% else %}🥬{% endif %} Activités{% if activite_choisie %} ({{ activite_choisie|length }}){% endif %} ▾</summary>
+    <summary>{% if visu == "restauration" %}🍽️{% elif visu == "vins" %}🍾{% else %}🥬{% endif %} {% trans "Activités" %}{% if activite_choisie %} ({{ activite_choisie|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
         <button type="button" class="filtre-tout-decocher" hidden>✕ Tout décocher</button>
@@ -59,28 +59,28 @@
       <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
       <div class="filtre-multi-liste">
       {# Mode All-in-1 : activités regroupées par catégorie thématique. #}
-      {% if visu == "tout" %}<div class="filtre-groupe-titre">🚜🥬 Producteurs</div>{% endif %}
+      {% if visu == "tout" %}<div class="filtre-groupe-titre">🚜🥬 {% trans "Producteurs" %}</div>{% endif %}
       {% for code, libelle in activites %}
         {% if code != "FOODTRUCK" and code != "TRAITEUR" and code != "RESTAURANT" %}
         <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% elif code == "VITICULTEUR" %}🍇{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
         {% endif %}
       {% endfor %}
-      {% if visu == "tout" %}<div class="filtre-groupe-titre">🍽️ Restauration</div>{% endif %}
+      {% if visu == "tout" %}<div class="filtre-groupe-titre">🍽️ {% trans "Restauration" %}</div>{% endif %}
       {% for code, libelle in activites %}
         {% if code == "FOODTRUCK" or code == "TRAITEUR" or code == "RESTAURANT" %}
         <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% elif code == "VITICULTEUR" %}🍇{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
         {% endif %}
       {% endfor %}
-      {% if visu == "tout" %}<div class="filtre-groupe-titre">🎪 Marchés &amp; Boutiques</div>
-      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 Marchés</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 Boutiques de producteurs</span></label>{% endif %}
+      {% if visu == "tout" %}<div class="filtre-groupe-titre">🎪 {% trans "Marchés &amp; Boutiques" %}</div>
+      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="MARCHE"{% if 'MARCHE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🎪 {% trans "Marchés" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="type_marche" value="BOUTIQUE"{% if 'BOUTIQUE' in type_marche_affiche %} checked{% endif %}><span class="filtre-libelle">🏪 {% trans "Boutiques de producteurs" %}</span></label>{% endif %}
       </div>
       <p class="muted">Plusieurs choix possibles — au moins une activité doit rester cochée.</p>
     </div>
   </details>
   {% endif %}
-  <input type="text" name="q" placeholder="{% if visu == 'marches' %}Marché, boutique…{% elif visu == 'restauration' %}Plat, carte, nom…{% elif visu == 'vins' %}Vin, bière, cuvée, domaine…{% elif visu == 'tout' %}Produit, exploitation, plat, marché…{% else %}Produit, exploitation…{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
-  <input type="text" name="dept" placeholder="Où ? Département, région ou code postal…" title="Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
+  <input type="text" name="q" placeholder="{% if visu == 'marches' %}{% trans 'Marché, boutique…' %}{% elif visu == 'restauration' %}{% trans 'Plat, carte, nom…' %}{% elif visu == 'vins' %}{% trans 'Vin, bière, cuvée, domaine…' %}{% elif visu == 'tout' %}{% trans 'Produit, exploitation, plat, marché…' %}{% else %}{% trans 'Produit, exploitation…' %}{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
+  <input type="text" name="dept" placeholder="{% trans "Où ? Département, région ou code postal…" %}" title="Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
   {% if not visu %}
   <details class="filtre-multi filtre-mode-prod">
     <summary>🌱 Modes de production{% if mode_choisi %} ({{ mode_choisi|length }}){% endif %} ▾</summary>
@@ -91,22 +91,22 @@
       </div>
       <div class="filtre-alerte-min" hidden>⚠️ Sélectionner au moins un item pour appliquer le filtre !</div>
       <div class="filtre-multi-liste">
-      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="AB"{% if 'AB' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">Bio (AB)</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="PERMA"{% if 'PERMA' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">Permaculture</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="PAYSAN"{% if 'PAYSAN' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">Agriculture paysanne</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="RAISONNE"{% if 'RAISONNE' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">Raisonnée</span></label>
-      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="CONV"{% if 'CONV' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">Conventionnelle</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="AB"{% if 'AB' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Bio (AB)" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="PERMA"{% if 'PERMA' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Permaculture" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="PAYSAN"{% if 'PAYSAN' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Agriculture paysanne" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="RAISONNE"{% if 'RAISONNE' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Raisonnée" %}</span></label>
+      <label class="filtre-multi-choix"><input type="checkbox" name="mode" value="CONV"{% if 'CONV' in mode_affiche %} checked{% endif %}><span class="filtre-libelle">{% trans "Conventionnelle" %}</span></label>
       </div>
       <p class="muted">Plusieurs choix possibles — au moins un mode doit rester coché.</p>
     </div>
   </details>
   {% endif %}
-  {% if filtre_actif %}<a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}" title="Retirer tous les filtres actifs">✕ Retirer les filtres</a>{% endif %}
+  {% if filtre_actif %}<a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}" title="Retirer tous les filtres actifs">✕ {% trans "Retirer les filtres" %}</a>{% endif %}
 </form>
 
 <section class="map-section">
   <div class="map-canvas-wrap{% if visu == "restauration" %} visu-restauration{% elif visu == "marches" %} visu-marches{% endif %}">
-    <h2 class="map-titre">🗺️ {% if visu == "restauration" %}Restaurants, traiteurs &amp; foodtrucks trouvés{% elif visu == "marches" %}Marchés &amp; boutiques identifiés{% elif visu == "vins" %}Vignerons/Brasseurs trouvés{% elif visu == "tout" %}Tous les professionnels, marchés &amp; boutiques trouvés{% else %}Producteurs trouvés{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
+    <h2 class="map-titre">🗺️ {% if visu == "restauration" %}{% trans "Restaurants, traiteurs &amp; foodtrucks trouvés" %}{% elif visu == "marches" %}{% trans "Marchés &amp; boutiques identifiés" %}{% elif visu == "vins" %}{% trans "Vignerons/Brasseurs trouvés" %}{% elif visu == "tout" %}{% trans "Tous les professionnels, marchés &amp; boutiques trouvés" %}{% else %}{% trans "Producteurs trouvés" %}{% endif %}{% if carte_data %} ({{ carte_data|length }}){% endif %}</h2>
       {% if autour %}
       {# Bandeau « Autour de moi » (?autour=1) : caché par défaut, révélé par search-map.js sauf choix déjà fait en session. #}
       <div id="bandeau-autour" hidden>
@@ -175,7 +175,7 @@
     <p>Aucun marché ou boutique de producteurs identifié pour l'instant :
        les producteurs n'ont pas encore déclaré de stand de marché ou de
        point de vente géolocalisé sur leur fiche.</p>
-    {% if filtre_actif %}<p><a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}">✕ Retirer les filtres et voir tous les marchés &amp; boutiques</a></p>{% endif %}
+    {% if filtre_actif %}<p><a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}">✕ {% trans "Retirer les filtres et voir tous les marchés &amp; boutiques" %}</a></p>{% endif %}
   {% endfor %}
 </div>
 {% else %}
@@ -230,8 +230,8 @@
       </p>
     </div>
   {% empty %}
-    <p>Aucun producteur ne correspond à votre recherche.</p>
-    {% if filtre_actif %}<p><a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}">✕ Retirer les filtres et voir tous les producteurs</a></p>{% endif %}
+    <p>{% trans "Aucun producteur ne correspond à votre recherche." %}</p>
+    {% if filtre_actif %}<p><a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}">✕ {% trans "Retirer les filtres et voir tous les producteurs" %}</a></p>{% endif %}
   {% endfor %}
 </div>
 {% endif %}
