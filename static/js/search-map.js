@@ -218,11 +218,10 @@ function activitesDuMode() {
     if (modeCarte === "restauration") {
       return ACTIVITES_RESTAURATION.indexOf(cle) >= 0;
     }
-    /* Mode producteurs : les micro-brasseurs vivent dans la vue
-       « vins », ils ne sont plus légendés ici. */
+    /* Mode producteurs : vignerons et brasseurs vivent dans la
+       vue « vins », ils ne sont plus légendés ici. */
     return ACTIVITES_RESTAURATION.indexOf(cle) < 0
-      && ACTIVITES_VINS.indexOf(cle) < 0
-      || cle === "VITICULTEUR";
+      && ACTIVITES_VINS.indexOf(cle) < 0;
   });
 }
 

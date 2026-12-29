@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v8)",
-      "search-map.js?v=8" in html, "bump de version attendu")
+check("autour : script carte à jour (v9)",
+      "search-map.js?v=9" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -766,11 +766,14 @@ check("viticulteur : vocabulaire cuvée (titre semaine)",
       and e_viti.emoji_vitrine == "🍇🍷", e_viti.vocab["recolte"])
 check("viticulteur : titre de semaine aux cuvées",
       e_viti.titre_semaine == "Mes cuvées du mois", e_viti.titre_semaine)
-# Recherche : le filtre par activité propose bien le viticulteur.
-r = c.get("/recherche/")
+# Recherche : le filtre viticulteur vit dans la vue vins uniquement.
+r = c.get("/recherche/?visu=vins")
 html_r = r.content.decode()
-check("viticulteur : filtre d'activité proposé dans la recherche",
+check("viticulteur : filtre d'activité proposé dans la vue vins",
       "Viticulteur·rice" in html_r)
+r = c.get("/recherche/")
+check("viticulteur : absent de la vue producteurs",
+      "Viticulteur·rice" not in r.content.decode())
 
 # ------------- 18. courbe stats : gros dénombrements (bug IndexError)
 # La branche « dernier recours » de courbe() (total > 12/jour x
@@ -797,7 +800,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=8" in html_vins)
+      and "search-map.js?v=9" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -816,8 +819,8 @@ r = c.get("/recherche/")
 html_prod = r.content.decode()
 check("producteurs : micro-brasseur absent du filtre",
       "Micro-brasseur·euse" not in html_prod)
-check("producteurs : viticulteur toujours au filtre",
-      "Viticulteur·rice" in html_prod)
+check("producteurs : viticulteur absent du filtre (vue vins)",
+      "Viticulteur·rice" not in html_prod)
 check("vins : icône filtre 🍇 (plus de repli 🌾)",
       "🍇</span> Viticulteur·rice" in html_vins)
 check("vins : vignette viticulteur avec logo AB",
