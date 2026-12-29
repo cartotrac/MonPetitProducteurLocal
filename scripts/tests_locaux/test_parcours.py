@@ -869,6 +869,15 @@ check("i18n : recherche EN — mode vins traduit",
       "Find my winegrowers and brewers" in
       c.get("/en/recherche/?visu=vins").content.decode())
 
+# ------------- 23. i18n phase 1 : pied de page traduit en EN
+html_en = c.get("/en/").content.decode()
+check("i18n : pied de page EN — colonnes et liens traduits",
+      "Consumers" in html_en and "Professionals" in html_en
+      and "All producers" in html_en
+      and "Legal notice &amp; GDPR" in html_en)
+check("i18n : pied de page EN — baseline traduite",
+      "Free, decentralised software" in html_en)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

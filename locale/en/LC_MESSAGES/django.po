@@ -172,3 +172,51 @@ msgstr "Producers found"
 msgid "Aucun producteur ne correspond à votre recherche."
 msgstr "No producer matches your search."
 
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "The free portal for short supply chains: producers, artisans, markets and local dining."
+
+msgid "Consommateurs"
+msgstr "Consumers"
+
+msgid "Professionnels"
+msgstr "Professionals"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Common Good &amp; Legal"
+
+msgid "Accueil"
+msgstr "Home"
+
+msgid "Tous les producteurs"
+msgstr "All producers"
+
+msgid "Mes commandes"
+msgstr "My orders"
+
+msgid "Mes producteurs favoris"
+msgstr "My favourite producers"
+
+msgid "Mon profil"
+msgstr "My profile"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Legal notice &amp; GDPR"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Terms of use (ToU)"
+
+msgid "Confidentialité des données"
+msgstr "Data privacy"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Brand guidelines &amp; logos"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Source code (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Free, decentralised software, with no commission and respectful of privacy."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Choose the interface language"
+
