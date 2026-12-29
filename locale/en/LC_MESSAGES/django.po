@@ -639,3 +639,5 @@ msgid_plural "Dernier jour : %(n)s visiteurs"
 msgstr[0] "Latest day: %(n)s visitor"
 msgstr[1] "Latest day: %(n)s visitors"
 
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Dining &amp; Foodtrucks"

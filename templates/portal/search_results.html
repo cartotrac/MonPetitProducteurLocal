@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}{% load l10n %}{% load i18n %}
-{% block title %}{% if visu == "restauration" %}{% trans "Restauration & Foodtrucks" %}{% elif visu == "marches" %}{% trans "Marchés & Boutiques" %}{% elif visu == "vins" %}{% trans "Vignerons & Brasseurs" %}{% elif visu == "tout" %}{% trans "All-in-1" %}{% else %}{% trans "Recherche" %}{% endif %} — MonPetitProducteurLocal{% endblock %}
+{% block title %}{% if visu == "restauration" %}{% trans "Restauration &amp; Foodtrucks" %}{% elif visu == "marches" %}{% trans "Marchés &amp; Boutiques" %}{% elif visu == "vins" %}{% trans "Vignerons &amp; Brasseurs" %}{% elif visu == "tout" %}{% trans "All-in-1" %}{% else %}{% trans "Recherche" %}{% endif %} — MonPetitProducteurLocal{% endblock %}
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
