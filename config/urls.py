@@ -2,6 +2,7 @@ from django.conf import settings
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import include, path, re_path
+from django.views.i18n import JavaScriptCatalog
 from django.views.static import serve as static_serve
 
 from portal import auth_views as portal_auth_views
@@ -25,6 +26,10 @@ urlpatterns = [
 # et le sélecteur du pied de page POSTe vers /i18n/setlang/).
 urlpatterns += [
     path("i18n/", include("django.conf.urls.i18n")),
+    # Catalogue gettext JavaScript (domaine djangojs) : fournit
+    # gettext() à search-map.js — la langue suit LocaleMiddleware.
+    path("jsi18n/", JavaScriptCatalog.as_view(),
+         name="javascript-catalog"),
 ]
 urlpatterns += i18n_patterns(
     path("", include("portal.urls")),

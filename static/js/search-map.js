@@ -184,19 +184,27 @@ carte.on("overlayremove", majLabels);
 carte.whenReady(majCouleurs);
 
 var ACTIVITES = {
-  "MARAICHER": "🥬 Maraîcher·ère",
-  "ARBORICULTEUR": "🍎 Arboriculteur·rice",
-  "ELEVEUR": "🚜 Éleveur·euse",
-  "FROMAGER": "🧀 Fromager·ère",
-  "APICULTEUR": "🍯 Apiculteur·rice",
-  "MICRO_BRASSEUR": "🍺 Micro-brasseur·euse",
-  "CONSERVERIE": "🥫 Conserverie",
-  "FOODTRUCK": "🚚 Foodtruck",
-  "TRAITEUR": "🥗 Traiteur·e",
-  "RESTAURANT": "🍽️ Restaurant",
-  "VITICULTEUR": "🍇 Viticulteur·rice",
-  "AUTRE": "🌾 Autre production locale"
+  "MARAICHER": traduire("🥬 Maraîcher·ère"),
+  "ARBORICULTEUR": traduire("🍎 Arboriculteur·rice"),
+  "ELEVEUR": traduire("🚜 Éleveur·euse"),
+  "FROMAGER": traduire("🧀 Fromager·ère"),
+  "APICULTEUR": traduire("🍯 Apiculteur·rice"),
+  "MICRO_BRASSEUR": traduire("🍺 Micro-brasseur·euse"),
+  "CONSERVERIE": traduire("🥫 Conserverie"),
+  "FOODTRUCK": traduire("🚚 Foodtruck"),
+  "TRAITEUR": traduire("🥗 Traiteur·e"),
+  "RESTAURANT": traduire("🍽️ Restaurant"),
+  "VITICULTEUR": traduire("🍇 Viticulteur·rice"),
+  "AUTRE": traduire("🌾 Autre production locale")
 };
+
+/* ------------------- i18n (catalogue djangojs, phase 1) ---------- */
+/* Traduction des libellés : le catalogue JavaScript de Django est
+   chargé AVANT ce script (voir search_results.html) ; repli sur le
+   texte français si le catalogue est absent. */
+function traduire(texte) {
+  return (typeof gettext === "function") ? gettext(texte) : texte;
+}
 
 /* ------------------- mode de visualisation (producteurs <-> restauration) */
 var blocCarte = document.getElementById("carte-recherche");
@@ -285,26 +293,26 @@ legend.onAdd = function () {
     /* Mode marchés : deux symboles seulement — les marchés et les
        boutiques de producteurs détectés, dénombrés dans l'emprise. */
     symboles.innerHTML =
-      ligneLegend("MARCHE", "🎪 Marchés") +
-      ligneLegend("BOUTIQUE", "🏪 Boutiques");
+      ligneLegend("MARCHE", traduire("🎪 Marchés")) +
+      ligneLegend("BOUTIQUE", traduire("🏪 Boutiques"));
   } else if (modeCarte === "tout") {
     /* Mode All-in-1 : légende en trois groupes thématiques —
        producteurs, restauration, puis marchés & boutiques (tous
        dénombrés dans l'emprise, comme les autres modes). */
     var groupesLegend = [
-      { titre: "🚜🥬 Producteurs",
+      { titre: traduire("🚜🥬 Producteurs"),
         cles: activitesDuMode().filter(function (cle) {
           return ACTIVITES_RESTAURATION.indexOf(cle) < 0
             && ACTIVITES_VINS.indexOf(cle) < 0; }) },
-      { titre: "🍽️ Restauration",
+      { titre: traduire("🍽️ Restauration"),
         cles: activitesDuMode().filter(function (cle) {
           return ACTIVITES_RESTAURATION.indexOf(cle) >= 0; }) },
-      { titre: "🍾 Vignerons & Brasseurs",
+      { titre: traduire("🍾 Vignerons & Brasseurs"),
         cles: activitesDuMode().filter(function (cle) {
           return ACTIVITES_VINS.indexOf(cle) >= 0; }) },
-      { titre: "🎪 Marchés & Boutiques",
-        fixes: [ligneLegend("MARCHE", "🎪 Marchés"),
-                ligneLegend("BOUTIQUE", "🏪 Boutiques")] }
+      { titre: traduire("🎪 Marchés & Boutiques"),
+        fixes: [ligneLegend("MARCHE", traduire("🎪 Marchés")),
+                ligneLegend("BOUTIQUE", traduire("🏪 Boutiques"))] }
     ];
     symboles.innerHTML = groupesLegend.map(function (grp) {
       return '<div class="legend-titre">' + grp.titre + "</div>" +
@@ -547,19 +555,19 @@ modeCtrl.onAdd = function () {
   var div = L.DomUtil.create("div", "leaflet-bar mode-carte");
   var MODES = [
     { cle: "producteurs", icone: "🚜🥬",
-      titre: "Producteurs & exploitations locales" },
+      titre: traduire("Producteurs & exploitations locales") },
     { cle: "restauration", icone: "🍽️🚚",
-      titre: "Restauration & foodtrucks" },
+      titre: traduire("Restauration & foodtrucks") },
     { cle: "vins", icone: "🍾🍺",
-      titre: "Vignerons & brasseurs" },
-    { cle: "marches", icone: "🎪🏪", titre: "Marchés & boutiques" },
-    { cle: "tout", icone: "🌍", titre: "All-in-1 — tout afficher" }
+      titre: traduire("Vignerons & brasseurs") },
+    { cle: "marches", icone: "🎪🏪", titre: traduire("Marchés & boutiques") },
+    { cle: "tout", icone: "🌍", titre: traduire("All-in-1 — tout afficher") }
   ];
   MODES.forEach(function (m) {
     var btn = document.createElement("a");
     btn.href = "#";
     btn.textContent = m.icone;
-    btn.title = "Basculer : " + m.titre;
+    btn.title = traduire("Basculer : ") + m.titre;
     btn.setAttribute("aria-label", btn.title);
     if (modeCarte === m.cle) { btn.classList.add("mode-actif"); }
     btn.addEventListener("click", function (evenement) {
