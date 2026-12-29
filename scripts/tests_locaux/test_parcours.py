@@ -815,6 +815,9 @@ check("vins : vignette métier sur la page d'accueil",
       "Vignerons &amp; Brasseurs</h3>" in html_acc
       and "Caveaux &amp; brasseries" in html_acc
       and "?visu=vins&amp;autour=1" in html_acc)
+check("accueil : vignette vignerons AVANT marchés & boutiques",
+      html_acc.find("Vignerons &amp; Brasseurs</h3>")
+      < html_acc.find("Marchés &amp; Boutiques</h3>"))
 check("vins : lien pied de page",
       'href="/recherche/?visu=vins"' in html_acc)
 
