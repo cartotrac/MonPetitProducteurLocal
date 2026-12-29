@@ -30,6 +30,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from .geocodage import geocoder_adresse
 from .forms import (AnnonceForm, BulletinForm, InscriptionClientForm,
@@ -951,7 +952,8 @@ def producer_search(request):
         "par_page_choices": (10, 25, 50, 100),
         "filtres_get": filtres_get,
         "carte_data": carte_data,
-        "activites": activite_cases,
+        "activites": [(code, gettext(libelle))
+                     for code, libelle in activite_cases],
         "visu": visu,
         "demo": demo,
         "home_carte": home_carte,
