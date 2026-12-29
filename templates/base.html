@@ -332,12 +332,21 @@
     <div class="footer-bottom-bar">
       <p class="muted">🌱 MonPetitProducteurLocal — Logiciel libre, décentralisé, sans commission et respectueux de la vie privée.</p>
       {# i18n (phase 1) : sélecteur de langue FR / EN — la langue est mémorisée en session par LocaleMiddleware. #}
-      <form method="post" action="{% url 'set_language' %}" class="form-langue" title="Choisir la langue de l'interface">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.path }}">
-        <button type="submit" name="language" value="fr" class="btn-langue{% if request.LANGUAGE_CODE == 'fr' %} actif{% endif %}">FR</button>
-        <button type="submit" name="language" value="en" class="btn-langue{% if request.LANGUAGE_CODE == 'en' %} actif{% endif %}">EN</button>
-      </form>
+      {# Deux formulaires : chaque bouton porte SON « next » — le français vit à la racine, l'anglais sous /en/ : basculer doit NAVIGUER vers l'URL de la langue choisie, le seul cookie ne suffit pas (prefix_default_language=False). #}
+      <div class="form-langue" title="Choisir la langue de l'interface">
+        <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
+          {% csrf_token %}
+          <input type="hidden" name="language" value="fr">
+          <input type="hidden" name="next" value="{% if request.path == '/en' %}/{% elif request.path|slice:':3' == '/en' %}{{ request.path|slice:'3:' }}{% else %}{{ request.path }}{% endif %}">
+          <button type="submit" class="btn-langue{% if request.LANGUAGE_CODE == 'fr' %} actif{% endif %}">FR</button>
+        </form>
+        <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
+          {% csrf_token %}
+          <input type="hidden" name="language" value="en">
+          <input type="hidden" name="next" value="{% if request.path|slice:':3' == '/en' %}{{ request.path }}{% else %}/en{{ request.path }}{% endif %}">
+          <button type="submit" class="btn-langue{% if request.LANGUAGE_CODE == 'en' %} actif{% endif %}">EN</button>
+        </form>
+      </div>
     </div>
   </div>
 </footer>
