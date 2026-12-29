@@ -771,6 +771,21 @@ html_r = r.content.decode()
 check("viticulteur : filtre d'activité proposé dans la recherche",
       "Viticulteur·rice" in html_r)
 
+# ------------- 18. courbe stats : gros dénombrements (bug IndexError)
+# La branche « dernier recours » de courbe() (total > 12/jour x
+# fenêtre) retournait une liste trop courte : plus de point « jour
+# même », IndexError sur courbes[cle][jours] en production ( constaté
+# avec nb_visiteurs > 720). La courbe doit toujours compter jours+1
+# points, finir EXACTEMENT sur le total et rester non décroissante.
+_mod_stats = importlib.import_module(
+    "portal.management.commands.simuler_stats_demo")
+import random as _random
+for _gros in (720, 2000, 5432):
+    _cv = _mod_stats.courbe(_gros, 60, _random.Random(42))
+    check(f"stats : courbe jours+1, dernier point exact (total {_gros})",
+          len(_cv) == 61 and _cv[-1] == _gros
+          and all(_cv[i] <= _cv[i + 1] for i in range(60)), len(_cv))
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
