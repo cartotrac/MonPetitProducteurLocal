@@ -628,12 +628,12 @@ def producer_search(request):
             a for a in activite_choisie
             if a in ("VITICULTEUR", "MICRO_BRASSEUR")]
     elif visu_filtres not in ("tout", "marches"):
-        # Mode producteurs : les micro-brasseurs vivent dans la vue
-        # « vins » (vignerons & brasseurs), ils n'y filtrent plus.
+        # Mode producteurs : vignerons et brasseurs vivent dans la
+        # vue « vins », ils n'y filtrent plus.
         activite_choisie = [
             a for a in activite_choisie
             if a not in ("FOODTRUCK", "TRAITEUR", "RESTAURANT",
-                         "MICRO_BRASSEUR")]
+                         "MICRO_BRASSEUR", "VITICULTEUR")]
     # « dept » n'entre PAS dans le queryset : il pilote uniquement
     # le zoom cartographique (data-zone), la carte filtre ensuite
     # les vignettes par emprise.
@@ -663,11 +663,12 @@ def producer_search(request):
         exploitants = exploitants.filter(
             activite__in=activites_restauration)
     elif not visu_marches and visu != "tout":
-        # Vue producteurs : les micro-brasseurs sont dans la vue
+        # Vue producteurs : vignerons et brasseurs sont dans la vue
         # dédiée « vins » — plus visibles ici.
         exploitants = exploitants.exclude(
             activite__in=(activites_restauration
-                          + (Exploitant.Activite.MICRO_BRASSEUR,)))
+                          + (Exploitant.Activite.MICRO_BRASSEUR,
+                             Exploitant.Activite.VITICULTEUR)))
     exploitants = list(exploitants.order_by("nom_espace"))
     # Marchés & boutiques identifiés (modes marches et All-in-1) :
     # entités virtuelles recalculées à la demande ; les filtres texte
@@ -881,10 +882,11 @@ def producer_search(request):
             c for c in Exploitant.Activite.choices
             if (c[0] in activites_restauration)
             == (visu == "restauration")
-            # Vue producteurs : pas de micro-brasseur au filtre
-            # (ils vivent dans la vue « vins »).
+            # Vue producteurs : ni vignerons ni brasseurs au
+            # filtre (ils vivent dans la vue « vins »).
             and (visu == "restauration"
-                 or c[0] != Exploitant.Activite.MICRO_BRASSEUR)]
+                 or c[0] not in (Exploitant.Activite.MICRO_BRASSEUR,
+                                 Exploitant.Activite.VITICULTEUR))]
     # État initial « TOUTES les cases cochées » : les listes
     # d'AFFICHAGE reprennent les choix de l'URL, ou la totalité
     # quand aucun paramètre n'est passé — à l'arrivée sur la page
