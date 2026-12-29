@@ -3,7 +3,8 @@
 Crée des exploitations fictives — le Tarn, ses départements
 limitrophes (Aveyron, Aude, Hérault, Haute-Garonne, Tarn-et-Garonne),
 la Bretagne, la Loire, la Corse, La Réunion et la Martinique — avec
-des catalogues MIXTES multi-catégories (issus des produits types),
+des catalogues MIXTES multi-catégories (issus des produits types,
+dont un vignoble récoltant de démonstration),
 points de livraison, créneaux, récoltes de la semaine, clients de démo
 et un historique de commandes/paniers couvrant tous les statuts : de
 quoi montrer le portail de bout en bout, y compris la recherche
@@ -383,6 +384,42 @@ FERMES = [
                      "La tomme de brebis 3 mois d'affinage est de retour ! "
                      "Fromage frais du vendredi et caillé à emporter "
                      "directement au marché."),
+    },
+    # ── Viticulture (nouvelle activité 🍇) ────────────────────────
+    {
+        "utilisateur": "demo.vigneron",
+        "ferme": "Domaine de la Rive",
+        "activite": A.VITICULTEUR, "mode": M.AB,
+        "siret_prefixe": "8160012340005",
+        "adresse": "Route de Técou, lieu-dit Les Vignes Hautes",
+        "ville": "Gaillac", "cp": "81600",
+        "lat": 43.897, "lon": 1.902,
+        "tel": "05 63 00 00 45",
+        "description": ("Vignoble familial récoltant en agriculture "
+                        "biologique sur les terrasses du Tarn : cuvées "
+                        "rouges, blancs secs et moelleux, effervescents "
+                        "méthode traditionnelle, raisins de table et jus "
+                        "de raisin, vendus au caveau et sur les marchés."),
+        "prix_base": Decimal("8.50"),
+        "specialite": S.ROUGE,
+        "mix": [
+            {"activite": A.VITICULTEUR, "limite": 12},
+            {"activite": A.ARBORICULTEUR, "categorie": "Fruits",
+             "limite": 3},
+        ],
+        "points": [
+            ("Boutique du caveau", "Route de Técou, lieu-dit Les Vignes "
+             "Hautes", "Gaillac", "81600", 43.897, 1.902),
+            ("Marché de Gaillac", "Place du marché couvert",
+             "Gaillac", "81600", 43.900, 1.895),
+        ],
+        "creneaux": [(6, "10:00", "12:30", 0), (5, "16:30", "19:00", 1)],
+        "note_semaine": "Cuvée rouge 2024 mise en bouteille — disponible au caveau !",
+        "bulletin": ("Cuvées de la semaine au Domaine de la Rive",
+                     "Le rouge 2024 arrive au caveau, le moelleux et le "
+                     "pétillant naturel aussi. Raisins de table vendanges "
+                     "à la boutique du caveau, jus de raisin en quantité "
+                     "limitée : pensez à réserver."),
     },
     # ── Conserveries (nouvelle activité 🥫) ────────────────────────
     _ferme_spec(

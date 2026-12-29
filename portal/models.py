@@ -47,6 +47,7 @@ class Exploitant(models.Model):
         FOODTRUCK = "FOODTRUCK", "Foodtruck"
         TRAITEUR = "TRAITEUR", "Traiteur·e"
         RESTAURANT = "RESTAURANT", "Restaurant"
+        VITICULTEUR = "VITICULTEUR", "Viticulteur·rice"
         AUTRE = "AUTRE", "Autre production locale"
 
     class Specialite(models.TextChoices):
@@ -89,6 +90,12 @@ class Exploitant(models.Model):
         LAPIN = "LAPIN", "Lapins"
         AQUACULTURE = "AQUACULTURE", "Pisciculture & aquaculture"
         ESCARGOT = "ESCARGOT", "Héliciculture — escargots"
+        # 🍇 Viticulteurs
+        ROUGE = "ROUGE", "Vins rouges"
+        BLANC = "BLANC", "Vins blancs"
+        ROSE = "ROSE", "Vins rosés"
+        EFFERVESCENT = "EFFERVESCENT", "Effervescents"
+        RAISINS = "RAISINS", "Raisins de table"
 
     SPECIALITE_EMOJIS = {
         "SANDWICHS": "🥪", "PIZZA": "🍕", "BURGER": "🍔",
@@ -103,6 +110,8 @@ class Exploitant(models.Model):
         "BOVINE": "🐄", "VOLAILLE": "🐔", "PORCINE": "🐖",
         "OVINE": "🐑", "LAPIN": "🐇", "AQUACULTURE": "🐟",
         "ESCARGOT": "🐌",
+        "ROUGE": "🍷", "BLANC": "🥂", "ROSE": "🍷",
+        "EFFERVESCENT": "🥂", "RAISINS": "🍇",
     }
 
     # Listes conditionnelles : quelles spécialités pour quel métier —
@@ -124,6 +133,9 @@ class Exploitant(models.Model):
             Specialite.BOVINE, Specialite.VOLAILLE, Specialite.PORCINE,
             Specialite.OVINE, Specialite.LAPIN, Specialite.AQUACULTURE,
             Specialite.ESCARGOT],
+        Activite.VITICULTEUR: [
+            Specialite.ROUGE, Specialite.BLANC, Specialite.ROSE,
+            Specialite.EFFERVESCENT, Specialite.RAISINS],
     }
     ACTIVITES_AVEC_SPECIALITE = frozenset(SPECIALITES_PAR_ACTIVITE)
 
@@ -142,6 +154,7 @@ class Exploitant(models.Model):
                        "APICULTEUR": "🍯", "MICRO_BRASSEUR": "🍺",
                        "CONSERVERIE": "🥫", "FOODTRUCK": "🚚",
                        "TRAITEUR": "🥗", "RESTAURANT": "🍽️",
+                       "VITICULTEUR": "🍇",
                        "AUTRE": "🌾"}
 
     user = models.OneToOneField(User, on_delete=models.CASCADE,
@@ -165,8 +178,9 @@ class Exploitant(models.Model):
         help_text="Affine l'activité, listes propres à chaque métier : "
                   "foodtrucks (pizza, burger, tacos…), traiteurs "
                   "(buffets, pièces cocktail…), restaurants (cuisine "
-                  "du marché, bistronomie…) et éleveurs (bovine, "
-                  "volailles…). OPTIONNELLE pour tous, vide pour "
+                  "du marché, bistronomie…), éleveurs (bovine, "
+                  "volailles…) et viticulteurs (rouges, blancs, "
+                  "effervescents…). OPTIONNELLE pour tous, vide pour "
                   "les autres activités.")
     logo = models.ImageField("Logo miniature", upload_to=logo_chemin,
                              blank=True, null=True)
@@ -274,6 +288,17 @@ class Exploitant(models.Model):
                 "panier": "commande", "paniers_titre": "Commandes",
                 "paniers_min": "commandes",
             }
+        elif self.activite == self.Activite.VITICULTEUR:
+            publication = {
+                "recolte": "cuvée", "recoltes": "cuvées",
+                "recoltes_titre": "Cuvées",
+                "recoltes_emoji": "🍷",
+                "nouvelle_recolte": "➕ Nouvelle cuvée",
+                "recolte_hebdo": "cuvée du moment",
+                "article": "produit", "articles": "produits",
+                "panier": "commande", "paniers_titre": "Commandes",
+                "paniers_min": "commandes",
+            }
         elif self.activite in (self.Activite.MARAICHER,
                                self.Activite.ARBORICULTEUR):
             publication = {
@@ -330,6 +355,8 @@ class Exploitant(models.Model):
             return "🍽️ Commander au restaurant"
         if activite == self.Activite.FOODTRUCK:
             return "🚚 Commander au truck"
+        if activite == self.Activite.VITICULTEUR:
+            return "🍷 Commander au domaine"
         return "🧺 Commander nos produits"
 
     # Libellé de la fiche pro adapté au métier : un foodtruck ou un
@@ -353,6 +380,7 @@ class Exploitant(models.Model):
         "RESTAURANT": ("🍽️", "Mon restaurant"),
         "TRAITEUR": ("🥗", "Mon traiteur"),
         "FOODTRUCK": ("🚚", "Mon foodtruck"),
+        "VITICULTEUR": ("🍇", "Mon domaine"),
     }
 
     @property
@@ -405,7 +433,8 @@ class Exploitant(models.Model):
         "FOODTRUCK": "HEBDO", "TRAITEUR": "MENSUEL",
         "APICULTEUR": "MENSUEL", "MICRO_BRASSEUR": "MENSUEL",
         "CONSERVERIE": "MENSUEL", "FROMAGER": "MENSUEL",
-        "ELEVEUR": "MENSUEL", "AUTRE": "HEBDO",
+        "ELEVEUR": "MENSUEL", "VITICULTEUR": "MENSUEL",
+        "AUTRE": "HEBDO",
     }
 
     @property
@@ -443,6 +472,9 @@ class Exploitant(models.Model):
         if self.activite == self.Activite.TRAITEUR:
             return f"Nos plats {rythme}" if nous \
                 else f"Mes plats {rythme}"
+        if self.activite == self.Activite.VITICULTEUR:
+            return f"Nos cuvées {rythme}" if nous \
+                else f"Mes cuvées {rythme}"
         if self.activite in (self.Activite.APICULTEUR,
                              self.Activite.MICRO_BRASSEUR,
                              self.Activite.CONSERVERIE):
