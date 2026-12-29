@@ -899,6 +899,23 @@ check("i18n : catalogue chargé avant la carte",
       and html_recherche.find("/jsi18n/")
       < html_recherche.find("search-map.js?v=10"))
 
+# ------------- 26. i18n phase 1 : landing complète + pied de page pro
+html_en = c.get("/en/").content.decode()
+check("i18n : landing EN — entrées métiers traduites",
+      "Career Gateways" in html_en
+      and "All the local flavours in one place" in html_en
+      and "Explore the producers" in html_en)
+check("i18n : landing EN — fonctionnement et valeurs traduits",
+      "How it works" in html_en
+      and "A digital commons serving the local area" in html_en
+      and "Ready to switch to short supply chains?" in html_en)
+check("i18n : landing EN — chiffres clés traduits",
+      "Registered pros" in html_en
+      and "Latest day:" in html_en)
+check("i18n : pied de page EN — colonne professionnels traduite",
+      "Join the Pro network" in html_en
+      and "Log in to my space" in html_en)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
