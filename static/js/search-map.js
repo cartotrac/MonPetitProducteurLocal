@@ -203,6 +203,7 @@ var blocCarte = document.getElementById("carte-recherche");
 var modeCarte = (blocCarte && blocCarte.getAttribute("data-mode"))
   || "producteurs";
 var ACTIVITES_RESTAURATION = ["FOODTRUCK", "TRAITEUR", "RESTAURANT"];
+var ACTIVITES_VINS = ["VITICULTEUR", "MICRO_BRASSEUR"];
 /* Activités affichées dans la légende selon le mode : tout sauf
    foodtruck / traiteur en mode producteurs, uniquement ces deux-là
    en mode restauration (la légende suit la bascule). */
@@ -214,9 +215,14 @@ function activitesDuMode() {
   return Object.keys(ACTIVITES).filter(function (cle) {
     /* Mode All-in-1 : toutes les activités à la légende. */
     if (modeCarte === "tout") { return true; }
-    return modeCarte === "restauration"
-      ? ACTIVITES_RESTAURATION.indexOf(cle) >= 0
-      : ACTIVITES_RESTAURATION.indexOf(cle) < 0;
+    if (modeCarte === "restauration") {
+      return ACTIVITES_RESTAURATION.indexOf(cle) >= 0;
+    }
+    /* Mode producteurs : les micro-brasseurs vivent dans la vue
+       « vins », ils ne sont plus légendés ici. */
+    return ACTIVITES_RESTAURATION.indexOf(cle) < 0
+      && ACTIVITES_VINS.indexOf(cle) < 0
+      || cle === "VITICULTEUR";
   });
 }
 
@@ -289,10 +295,14 @@ legend.onAdd = function () {
     var groupesLegend = [
       { titre: "🚜🥬 Producteurs",
         cles: activitesDuMode().filter(function (cle) {
-          return ACTIVITES_RESTAURATION.indexOf(cle) < 0; }) },
+          return ACTIVITES_RESTAURATION.indexOf(cle) < 0
+            && ACTIVITES_VINS.indexOf(cle) < 0; }) },
       { titre: "🍽️ Restauration",
         cles: activitesDuMode().filter(function (cle) {
           return ACTIVITES_RESTAURATION.indexOf(cle) >= 0; }) },
+      { titre: "🍾 Vignerons & Brasseurs",
+        cles: activitesDuMode().filter(function (cle) {
+          return ACTIVITES_VINS.indexOf(cle) >= 0; }) },
       { titre: "🎪 Marchés & Boutiques",
         fixes: [ligneLegend("MARCHE", "🎪 Marchés"),
                 ligneLegend("BOUTIQUE", "🏪 Boutiques")] }
@@ -541,9 +551,9 @@ modeCtrl.onAdd = function () {
       titre: "Producteurs & exploitations locales" },
     { cle: "restauration", icone: "🍽️🚚",
       titre: "Restauration & foodtrucks" },
-    { cle: "marches", icone: "🎪🏪", titre: "Marchés & boutiques" },
     { cle: "vins", icone: "🍾🍺",
       titre: "Vignerons & brasseurs" },
+    { cle: "marches", icone: "🎪🏪", titre: "Marchés & boutiques" },
     { cle: "tout", icone: "🌍", titre: "All-in-1 — tout afficher" }
   ];
   MODES.forEach(function (m) {

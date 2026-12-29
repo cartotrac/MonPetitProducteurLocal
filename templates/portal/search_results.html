@@ -62,13 +62,13 @@
       {% if visu == "tout" %}<div class="filtre-groupe-titre">🚜🥬 Producteurs</div>{% endif %}
       {% for code, libelle in activites %}
         {% if code != "FOODTRUCK" and code != "TRAITEUR" and code != "RESTAURANT" %}
-        <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
+        <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% elif code == "VITICULTEUR" %}🍇{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
         {% endif %}
       {% endfor %}
       {% if visu == "tout" %}<div class="filtre-groupe-titre">🍽️ Restauration</div>{% endif %}
       {% for code, libelle in activites %}
         {% if code == "FOODTRUCK" or code == "TRAITEUR" or code == "RESTAURANT" %}
-        <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
+        <label class="filtre-multi-choix"><input type="checkbox" name="activite" value="{{ code }}"{% if code in activite_affichee %} checked{% endif %}><span class="filtre-libelle"><span class="filtre-icone" aria-hidden="true">{% if code == "MARAICHER" %}🥬{% elif code == "ARBORICULTEUR" %}🍎{% elif code == "ELEVEUR" %}🚜{% elif code == "FROMAGER" %}🧀{% elif code == "APICULTEUR" %}🍯{% elif code == "MICRO_BRASSEUR" %}🍺{% elif code == "CONSERVERIE" %}🥫{% elif code == "FOODTRUCK" %}🚚{% elif code == "TRAITEUR" %}🥗{% elif code == "RESTAURANT" %}🍽️{% elif code == "VITICULTEUR" %}🍇{% else %}🌾{% endif %}</span> {{ libelle }}</span></label>
         {% endif %}
       {% endfor %}
       {% if visu == "tout" %}<div class="filtre-groupe-titre">🎪 Marchés &amp; Boutiques</div>
@@ -202,10 +202,11 @@
         </a>
         <p class="vignette-sous-titre">
           <span title="{{ exploitant.get_activite_display }}{% if exploitant.specialite %} — {{ exploitant.get_specialite_display }}{% endif %}">{{ exploitant.emoji_vitrine }}</span>
-          {% if exploitant.mode_production == 'AB' %}<span class="badge badge-ab" title="Agriculture Biologique (AB)">Bio</span>
-          {% elif exploitant.mode_production == 'PERMA' %}<span class="badge badge-perma" title="Permaculture">Perma.</span>
-          {% elif exploitant.mode_production == 'PAYSAN' %}<span class="badge badge-paysan" title="Agriculture paysanne">Paysanne</span>
-          {% elif exploitant.mode_production == 'RAISONNE' %}<span class="badge badge-raisonne" title="Agriculture raisonnée">Raisonnée</span>
+          {# V4.2 : vignettes — le mode de production porte son LOGO : AB en logo officiel simplifié, pictogrammes pour les autres. #}
+          {% if exploitant.mode_production == 'AB' %}<span class="badge badge-ab-logo" title="Agriculture Biologique (AB)"><img class="logo-mode-production" src="{% static 'img/logo-ab.svg' %}" alt="Logo AB — Agriculture Biologique" loading="lazy"></span>
+          {% elif exploitant.mode_production == 'PERMA' %}<span class="badge badge-perma" title="Permaculture">🌍 Perma.</span>
+          {% elif exploitant.mode_production == 'PAYSAN' %}<span class="badge badge-paysan" title="Agriculture paysanne">🧑‍🌾 Paysanne</span>
+          {% elif exploitant.mode_production == 'RAISONNE' %}<span class="badge badge-raisonne" title="Agriculture raisonnée">🌻 Raisonnée</span>
           {% elif exploitant.mode_production == 'CONV' %}<span class="badge badge-conventionnelle" title="Conventionnelle">Conv.</span>
           {% endif %}
         </p>
@@ -597,7 +598,7 @@ window.mpplSoumettre = function (form, garderVue) {
 </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script src="{% static 'js/search-map.js' %}?v=7"></script>
+  <script src="{% static 'js/search-map.js' %}?v=8"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la
