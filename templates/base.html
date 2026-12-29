@@ -88,7 +88,7 @@
             <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="Publications : catalogue, récoltes, newsletter, annonces" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
             <div class="nav-gestion-menu" id="menu-nav-publications">
               {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}">📚 Catalogue</a>{% endif %}
-              <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 Récoltes{% endif %}</a>
+              <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
               {% if exploitant_courant and exploitant_courant.a_carte_boutique %}
               <a href="{% url 'portal:cartes_manage' %}" class="{% if request.resolver_match.url_name == 'cartes_manage' %}nav-actif{% endif %}">🧾 {{ exploitant_courant.titre_carte_boutique }}</a>
               {% endif %}
@@ -304,15 +304,15 @@
         <h4>{% trans "Professionnels" %}</h4>
         <nav class="footer-links-list">
           {% if user.is_authenticated and mode_pro %}
-            <a href="{% url 'portal:dashboard' %}">📊 Tableau de bord</a>
-            <a href="{% url 'portal:ventes' %}">🧾 Ventes</a>
-            <a href="{% url 'portal:points_manage' %}">📍 Points &amp; créneaux</a>
-            <a href="{% url 'portal:clients_suivi' %}">👤 Mes clients</a>
-            <a href="{% url 'portal:harvest_list' %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 Récoltes{% endif %}</a>
-            <a href="{% url 'portal:param_rubrique' 'profil' %}">⚙️ Paramètres</a>
+            <a href="{% url 'portal:dashboard' %}">📊 {% trans "Tableau de bord" %}</a>
+            <a href="{% url 'portal:ventes' %}">🧾 {% trans "Ventes" %}</a>
+            <a href="{% url 'portal:points_manage' %}">📍 {% trans "Points &amp; créneaux" %}</a>
+            <a href="{% url 'portal:clients_suivi' %}">👤 {% trans "Mes clients" %}</a>
+            <a href="{% url 'portal:harvest_list' %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
+            <a href="{% url 'portal:param_rubrique' 'profil' %}">⚙️ {% trans "Paramètres" %}</a>
           {% else %}
-            <a href="{% url 'portal:register_producer' %}">🧑‍🌾 Rejoindre le réseau Pro</a>
-            <a href="{% url 'login' %}">🔐 Connexion à mon espace</a>
+            <a href="{% url 'portal:register_producer' %}">🧑‍🌾 {% trans "Rejoindre le réseau Pro" %}</a>
+            <a href="{% url 'login' %}">🔐 {% trans "Connexion à mon espace" %}</a>
           {% endif %}
         </nav>
       </div>

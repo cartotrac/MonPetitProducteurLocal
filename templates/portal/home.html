@@ -57,10 +57,10 @@
 {# ==================== SECTION LES UNIVERS MÉTIERS ==================== #}
 <section class="home-section home-metiers-section">
   <div class="home-section-header">
-    <span class="home-section-tag">Entrées Métiers</span>
-    <h2>Toutes les saveurs locales au même endroit</h2>
+    <span class="home-section-tag">{% trans "Entrées Métiers" %}</span>
+    <h2>{% trans "Toutes les saveurs locales au même endroit" %}</h2>
     <p class="home-section-desc">
-      Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :
+      {% trans "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :" %}
     </p>
   </div>
 
@@ -69,17 +69,17 @@
     <div class="metier-card metier-card-agri">
       <div class="metier-card-top">
         <div class="metier-icon-box">🥬</div>
-        <span class="metier-badge">Circuits courts</span>
+        <span class="metier-badge">{% trans "Circuits courts" %}</span>
       </div>
-      <h3>Petits producteurs locaux</h3>
-      <p>Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux.</p>
+      <h3>{% trans "Petits producteurs locaux" %}</h3>
+      <p>{% trans "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux." %}</p>
       <ul class="metier-points">
-        <li>🧺 Récoltes et disponibilités de la semaine</li>
-        <li>🛒 Commande en direct, paiement sans frais</li>
-        <li>📍 Retrait à la ferme ou en point relais</li>
+        <li>🧺 {% trans "Récoltes et disponibilités de la semaine" %}</li>
+        <li>🛒 {% trans "Commande en direct, paiement sans frais" %}</li>
+        <li>📍 {% trans "Retrait à la ferme ou en point relais" %}</li>
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=producteurs&amp;autour=1">
-        Explorer les producteurs <span class="fleche">→</span>
+        {% trans "Explorer les producteurs" %} <span class="fleche">→</span>
       </a>
     </div>
 
@@ -87,17 +87,17 @@
     <div class="metier-card metier-card-resto">
       <div class="metier-card-top">
         <div class="metier-icon-box">🍽️</div>
-        <span class="metier-badge">Fait maison</span>
+        <span class="metier-badge">{% trans "Fait maison" %}</span>
       </div>
-      <h3>Restaurants &amp; Traiteurs</h3>
-      <p>Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin.</p>
+      <h3>{% trans "Restaurants &amp; Traiteurs" %}</h3>
+      <p>{% trans "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin." %}</p>
       <ul class="metier-points">
-        <li>🥗 Ingrédients sourcés chez nos producteurs locaux</li>
-        <li>🧾 Menus de saison et formules traiteur</li>
-        <li>⭐ Avis et coordonnées directes des chefs</li>
+        <li>🥗 {% trans "Ingrédients sourcés chez nos producteurs locaux" %}</li>
+        <li>🧾 {% trans "Menus de saison et formules traiteur" %}</li>
+        <li>⭐ {% trans "Avis et coordonnées directes des chefs" %}</li>
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=RESTAURANT&amp;activite=TRAITEUR&amp;autour=1">
-        Découvrir les bonnes tables <span class="fleche">→</span>
+        {% trans "Découvrir les bonnes tables" %} <span class="fleche">→</span>
       </a>
     </div>
 
@@ -105,17 +105,17 @@
     <div class="metier-card metier-card-truck">
       <div class="metier-card-top">
         <div class="metier-icon-box">🚚</div>
-        <span class="metier-badge">Itinérance</span>
+        <span class="metier-badge">{% trans "Itinérance" %}</span>
       </div>
-      <h3>Foodtrucks</h3>
-      <p>Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde.</p>
+      <h3>{% trans "Foodtrucks" %}</h3>
+      <p>{% trans "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde." %}</p>
       <ul class="metier-points">
-        <li>📍 Emplacements du soir géolocalisés jour par jour</li>
-        <li>📱 Carte du jour &amp; précommande rapide</li>
-        <li>⏱️ Retrait express sur place sans file d'attente</li>
+        <li>📍 {% trans "Emplacements du soir géolocalisés jour par jour" %}</li>
+        <li>📱 {% trans "Carte du jour &amp; précommande rapide" %}</li>
+        <li>⏱️ {% trans "Retrait express sur place sans file d'attente" %}</li>
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=restauration&amp;activite=FOODTRUCK&amp;autour=1">
-        Localiser les foodtrucks <span class="fleche">→</span>
+        {% trans "Localiser les foodtrucks" %} <span class="fleche">→</span>
       </a>
     </div>
 
@@ -123,17 +123,17 @@
     <div class="metier-card metier-card-vins">
       <div class="metier-card-top">
         <div class="metier-icon-box">🍾</div>
-        <span class="metier-badge">Caveaux &amp; brasseries</span>
+        <span class="metier-badge">{% trans "Caveaux &amp; brasseries" %}</span>
       </div>
-      <h3>Vignerons &amp; Brasseurs</h3>
-      <p>Domaines récoltants, caveaux de dégustation et micro-brasseries du coin.</p>
+      <h3>{% trans "Vignerons &amp; Brasseurs" %}</h3>
+      <p>{% trans "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin." %}</p>
       <ul class="metier-points">
-        <li>🍷 Cuvées et brasseurs du moment mis en avant</li>
-        <li>📍 Caveaux, marchés et points de vente géolocalisés</li>
-        <li>🧺 Commande directe au domaine ou à la brasserie</li>
+        <li>🍷 {% trans "Cuvées et brasseurs du moment mis en avant" %}</li>
+        <li>📍 {% trans "Caveaux, marchés et points de vente géolocalisés" %}</li>
+        <li>🧺 {% trans "Commande directe au domaine ou à la brasserie" %}</li>
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=vins&amp;autour=1">
-        Découvrir les vignerons &amp; brasseurs <span class="fleche">→</span>
+        {% trans "Découvrir les vignerons &amp; brasseurs" %} <span class="fleche">→</span>
       </a>
     </div>
 
@@ -141,17 +141,17 @@
     <div class="metier-card metier-card-marche">
       <div class="metier-card-top">
         <div class="metier-icon-box">🎪</div>
-        <span class="metier-badge">Lieux de vente</span>
+        <span class="metier-badge">{% trans "Lieux de vente" %}</span>
       </div>
-      <h3>Marchés &amp; Boutiques</h3>
-      <p>Marchés de village, halles couvertes et boutiques de producteurs.</p>
+      <h3>{% trans "Marchés &amp; Boutiques" %}</h3>
+      <p>{% trans "Marchés de village, halles couvertes et boutiques de producteurs." %}</p>
       <ul class="metier-points">
-        <li>🕒 Horaires consolidés et jours de présence</li>
-        <li>🧑‍🌾 Tous les producteurs d'un même marché réunis</li>
-        <li>📦 Plusieurs paniers retirés en un seul arrêt</li>
+        <li>🕒 {% trans "Horaires consolidés et jours de présence" %}</li>
+        <li>🧑‍🌾 {% trans "Tous les producteurs d'un même marché réunis" %}</li>
+        <li>📦 {% trans "Plusieurs paniers retirés en un seul arrêt" %}</li>
       </ul>
       <a class="metier-link" href="{% url 'portal:producer_search' %}?visu=marches&amp;autour=1">
-        Voir les marchés &amp; boutiques <span class="fleche">→</span>
+        {% trans "Voir les marchés &amp; boutiques" %} <span class="fleche">→</span>
       </a>
     </div>
   </div>
@@ -161,9 +161,9 @@
 {# ==================== SECTION COMMENT ÇA MARCHE ==================== #}
 <section class="home-section home-how-section">
   <div class="home-section-header">
-    <span class="home-section-tag">Fonctionnement</span>
-    <h2>Un portail pensé pour tous</h2>
-    <p class="home-section-desc">Simple, transparent et respectueux de l'indépendance de chacun.</p>
+    <span class="home-section-tag">{% trans "Fonctionnement" %}</span>
+    <h2>{% trans "Un portail pensé pour tous" %}</h2>
+    <p class="home-section-desc">{% trans "Simple, transparent et respectueux de l'indépendance de chacun." %}</p>
   </div>
 
   <div class="home-how-grid">
@@ -172,30 +172,30 @@
       <div class="how-column-header">
         <span class="how-role-emoji">🛒</span>
         <div>
-          <h3>Pour les consommateurs</h3>
-          <p class="muted">Particuliers, familles et amateurs de bon sens</p>
+          <h3>{% trans "Pour les consommateurs" %}</h3>
+          <p class="muted">{% trans "Particuliers, familles et amateurs de bon sens" %}</p>
         </div>
       </div>
       <div class="how-steps">
         <div class="how-step">
           <div class="how-step-num">1</div>
           <div class="how-step-body">
-            <strong>Localisez près de vous</strong>
-            <p>Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie.</p>
+            <strong>{% trans "Localisez près de vous" %}</strong>
+            <p>{% trans "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie." %}</p>
           </div>
         </div>
         <div class="how-step">
           <div class="how-step-num">2</div>
           <div class="how-step-body">
-            <strong>Commandez en direct</strong>
-            <p>Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics.</p>
+            <strong>{% trans "Commandez en direct" %}</strong>
+            <p>{% trans "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics." %}</p>
           </div>
         </div>
         <div class="how-step">
           <div class="how-step-num">3</div>
           <div class="how-step-body">
-            <strong>Récupérez vos paniers</strong>
-            <p>Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel.</p>
+            <strong>{% trans "Récupérez vos paniers" %}</strong>
+            <p>{% trans "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel." %}</p>
           </div>
         </div>
       </div>
@@ -206,30 +206,30 @@
       <div class="how-column-header">
         <span class="how-role-emoji">🧑‍🌾</span>
         <div>
-          <h3>Pour les producteurs &amp; pros</h3>
-          <p class="muted">Maraîchers, éleveurs, foodtrucks, restaurateurs</p>
+          <h3>{% trans "Pour les producteurs &amp; pros" %}</h3>
+          <p class="muted">{% trans "Maraîchers, éleveurs, foodtrucks, restaurateurs" %}</p>
         </div>
       </div>
       <div class="how-steps">
         <div class="how-step">
           <div class="how-step-num">1</div>
           <div class="how-step-body">
-            <strong>Votre vitrine personnalisée</strong>
-            <p>Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers.</p>
+            <strong>{% trans "Votre vitrine personnalisée" %}</strong>
+            <p>{% trans "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers." %}</p>
           </div>
         </div>
         <div class="how-step">
           <div class="how-step-num">2</div>
           <div class="how-step-body">
-            <strong>Gestion simplifiée des ventes</strong>
-            <p>Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV.</p>
+            <strong>{% trans "Gestion simplifiée des ventes" %}</strong>
+            <p>{% trans "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV." %}</p>
           </div>
         </div>
         <div class="how-step">
           <div class="how-step-num">3</div>
           <div class="how-step-body">
-            <strong>Lien direct &amp; indépendance</strong>
-            <p>Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission.</p>
+            <strong>{% trans "Lien direct &amp; indépendance" %}</strong>
+            <p>{% trans "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission." %}</p>
           </div>
         </div>
       </div>
@@ -242,9 +242,9 @@
 <section class="chiffres-cles">
   <div class="chiffres-header">
     <div>
-      <span class="home-section-tag">Dynamique Locale</span>
-      <h2>📈 Le portail en chiffres</h2>
-      <p class="chiffres-accroche">🤝 <strong>{{ nb_pros }} professionnel{{ nb_pros|pluralize }}</strong> font vivre le réseau sur le terrain</p>
+      <span class="home-section-tag">{% trans "Dynamique Locale" %}</span>
+      <h2>📈 {% trans "Le portail en chiffres" %}</h2>
+      <p class="chiffres-accroche">🤝 {% blocktrans count nb_pros as n %}<strong>{{ n }} professionnel</strong> fait vivre le réseau sur le terrain{% plural %}<strong>{{ n }} professionnels</strong> font vivre le réseau sur le terrain{% endblocktrans %}</p>
     </div>
   </div>
 
@@ -252,45 +252,45 @@
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🥬</span>
       <strong class="chiffre-nb">{{ nb_producteurs_locaux }}</strong>
-      <span class="chiffre-libelle">{% if nb_producteurs_locaux > 1 %}producteurs locaux{% else %}producteur local{% endif %}</span>
+      <span class="chiffre-libelle">{% if nb_producteurs_locaux > 1 %}{% trans "producteurs locaux" %}{% else %}{% trans "producteur local" %}{% endif %}</span>
     </div>
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🚚</span>
       <strong class="chiffre-nb">{{ nb_foodtrucks }}</strong>
-      <span class="chiffre-libelle">foodtruck{{ nb_foodtrucks|pluralize }}</span>
+      <span class="chiffre-libelle">{% if nb_foodtrucks > 1 %}{% trans "foodtrucks" %}{% else %}{% trans "foodtruck" %}{% endif %}</span>
     </div>
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🍽️</span>
       <strong class="chiffre-nb">{{ nb_restaurants }}</strong>
-      <span class="chiffre-libelle">restaurant{{ nb_restaurants|pluralize }}</span>
+      <span class="chiffre-libelle">{% if nb_restaurants > 1 %}{% trans "restaurants" %}{% else %}{% trans "restaurant" %}{% endif %}</span>
     </div>
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🥗</span>
       <strong class="chiffre-nb">{{ nb_traiteurs }}</strong>
-      <span class="chiffre-libelle">traiteur{{ nb_traiteurs|pluralize }}</span>
+      <span class="chiffre-libelle">{% if nb_traiteurs > 1 %}{% trans "traiteurs" %}{% else %}{% trans "traiteur" %}{% endif %}</span>
     </div>
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🎪</span>
       <strong class="chiffre-nb">{{ nb_marches }}</strong>
-      <span class="chiffre-libelle">marché{{ nb_marches|pluralize }} identifié{{ nb_marches|pluralize }}</span>
+      <span class="chiffre-libelle">{% if nb_marches > 1 %}{% trans "marchés identifiés" %}{% else %}{% trans "marché identifié" %}{% endif %}</span>
     </div>
     <div class="chiffre-carte">
       <span class="chiffre-emoji">🏪</span>
       <strong class="chiffre-nb">{{ nb_boutiques }}</strong>
-      <span class="chiffre-libelle">boutique{{ nb_boutiques|pluralize }} paysanne{{ nb_boutiques|pluralize }}</span>
+      <span class="chiffre-libelle">{% if nb_boutiques > 1 %}{% trans "boutiques paysannes" %}{% else %}{% trans "boutique paysanne" %}{% endif %}</span>
     </div>
   </div>
 
   <div class="chiffres-graphes">
     <div class="chiffre-graphe">
       <div class="chiffre-graphe-titre">
-        <span>🧑‍🌾 Pros inscrits</span>
+        <span>🧑‍🌾 {% trans "Pros inscrits" %}</span>
         {% if graph_producteurs.tendance > 0 %}
           <span class="tendance-badge tendance-up">↗ +{{ graph_producteurs.tendance }} (7j)</span>
         {% elif graph_producteurs.tendance < 0 %}
           <span class="tendance-badge tendance-down">↘ {{ graph_producteurs.tendance }} (7j)</span>
         {% else %}
-          <span class="tendance-badge tendance-stable">→ stable</span>
+          <span class="tendance-badge tendance-stable">→ {% trans "stable" %}</span>
         {% endif %}
       </div>
       <div class="stats-chart">
@@ -298,31 +298,31 @@
           <span class="stats-bar" style="height:{{ pt.hauteur }}%" title="{{ pt.titre }}"></span>
         {% endfor %}
       </div>
-      <p class="muted">Dernier jour : {{ graph_producteurs.dernier }} professionnel{{ graph_producteurs.dernier|pluralize }}</p>
+      <p class="muted">{% blocktrans count graph_producteurs.dernier as n %}Dernier jour : {{ n }} professionnel{% plural %}Dernier jour : {{ n }} professionnels{% endblocktrans %}</p>
     </div>
 
     <div class="chiffre-graphe">
       <div class="chiffre-graphe-titre">
-        <span>👥 Clients inscrits</span>
+        <span>👥 {% trans "Clients inscrits" %}</span>
       </div>
       <div class="stats-chart">
         {% for pt in graph_clients.points %}
           <span class="stats-bar" style="height:{{ pt.hauteur }}%" title="{{ pt.titre }}"></span>
         {% endfor %}
       </div>
-      <p class="muted">Dernier jour : {{ graph_clients.dernier }} inscrit{{ graph_clients.dernier|pluralize }}</p>
+      <p class="muted">{% blocktrans count graph_clients.dernier as n %}Dernier jour : {{ n }} inscrit{% plural %}Dernier jour : {{ n }} inscrits{% endblocktrans %}</p>
     </div>
 
     <div class="chiffre-graphe">
       <div class="chiffre-graphe-titre">
-        <span>👀 Visiteurs</span>
+        <span>👀 {% trans "Visiteurs" %}</span>
       </div>
       <div class="stats-chart">
         {% for pt in graph_visiteurs.points %}
           <span class="stats-bar" style="height:{{ pt.hauteur }}%" title="{{ pt.titre }}"></span>
         {% endfor %}
       </div>
-      <p class="muted">Dernier jour : {{ graph_visiteurs.dernier }} visiteur{{ graph_visiteurs.dernier|pluralize }}</p>
+      <p class="muted">{% blocktrans count graph_visiteurs.dernier as n %}Dernier jour : {{ n }} visiteur{% plural %}Dernier jour : {{ n }} visiteurs{% endblocktrans %}</p>
     </div>
   </div>
 </section>
@@ -331,33 +331,33 @@
 {# ==================== SECTION BIEN COMMUN & VALEURS ==================== #}
 <section class="home-valeurs">
   <div class="home-valeurs-header">
-    <h2>🌱 Un bien commun numérique au service du territoire</h2>
-    <p>Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs.</p>
+    <h2>🌱 {% trans "Un bien commun numérique au service du territoire" %}</h2>
+    <p>{% trans "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs." %}</p>
   </div>
   <div class="home-valeurs-grid">
     <div class="valeur-carte">
-      <h4><span class="valeur-icon">🔓</span> Code Ouvert &amp; Libre</h4>
-      <p>Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association.</p>
+      <h4><span class="valeur-icon">🔓</span> {% trans "Code Ouvert &amp; Libre" %}</h4>
+      <p>{% trans "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association." %}</p>
     </div>
     <div class="valeur-carte">
-      <h4><span class="valeur-icon">💰</span> 0% de commission</h4>
-      <p>Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur.</p>
+      <h4><span class="valeur-icon">💰</span> {% trans "0% de commission" %}</h4>
+      <p>{% trans "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur." %}</p>
     </div>
     <div class="valeur-carte">
-      <h4><span class="valeur-icon">🛡️</span> Données souveraines &amp; RGPD</h4>
-      <p>Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage.</p>
+      <h4><span class="valeur-icon">🛡️</span> {% trans "Données souveraines &amp; RGPD" %}</h4>
+      <p>{% trans "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage." %}</p>
     </div>
     <div class="valeur-carte">
-      <h4><span class="valeur-icon">⚖️</span> Double licence &amp; pérennité</h4>
-      <p>Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun.</p>
+      <h4><span class="valeur-icon">⚖️</span> {% trans "Double licence &amp; pérennité" %}</h4>
+      <p>{% trans "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun." %}</p>
     </div>
   </div>
 
   <p class="home-valeurs-collab">
-    <strong>Un hub qui évolue ensemble.</strong> L'instance principale est animée et maintenue par
-    <strong>CartOtraC</strong> : les fonctionnalités du portail avancent de façon collaborative (retours d'usage,
-    contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —
-    <a href="https://github.com/cartotrac/MonPetitProducteurLocal/blob/main/DOUBLE-LICENCE.md" target="_blank" rel="noopener">voir le modèle de double licence</a>.
+    <strong>{% trans "Un hub qui évolue ensemble." %}</strong> {% trans "L'instance principale est animée et maintenue par" %}
+    <strong>CartOtraC</strong> : {% trans "les fonctionnalités du portail avancent de façon collaborative (retours d'usage," %}
+    {% trans "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —" %}
+    <a href="https://github.com/cartotrac/MonPetitProducteurLocal/blob/main/DOUBLE-LICENCE.md" target="_blank" rel="noopener">{% trans "voir le modèle de double licence" %}</a>.
   </p>
 </section>
 
@@ -365,43 +365,43 @@
 {# ==================== SECTION FEUILLE DE ROUTE ==================== #}
 <section class="home-section home-roadmap-section">
   <div class="home-section-header">
-    <span class="home-section-tag">Transparence</span>
-    <h2>🗺️ Une feuille de route réaliste et publique</h2>
+    <span class="home-section-tag">{% trans "Transparence" %}</span>
+    <h2>🗺️ {% trans "Une feuille de route réaliste et publique" %}</h2>
     <p class="home-section-desc">
-      Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier.
+      {% trans "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier." %}
     </p>
   </div>
 
   <div class="home-roadmap-grid">
     <div class="roadmap-etape roadmap-fait">
-      <h3>✅ V1 — En ligne</h3>
+      <h3>✅ {% trans "V1 — En ligne" %}</h3>
       <ul>
-        <li>Vitrines publiques, catalogue et récoltes hebdo</li>
-        <li>Commandes et paniers numérotés par jour de livraison</li>
-        <li>Communication e-mail via le SMTP du producteur</li>
-        <li>Export comptable des paniers livrés</li>
+        <li>{% trans "Vitrines publiques, catalogue et récoltes hebdo" %}</li>
+        <li>{% trans "Commandes et paniers numérotés par jour de livraison" %}</li>
+        <li>{% trans "Communication e-mail via le SMTP du producteur" %}</li>
+        <li>{% trans "Export comptable des paniers livrés" %}</li>
       </ul>
     </div>
     <div class="roadmap-etape roadmap-encours">
-      <h3>🚧 V2 — En chantier</h3>
+      <h3>🚧 {% trans "V2 — En chantier" %}</h3>
       <ul>
-        <li>Annonce SMS des paniers prêts (passerelle au choix du producteur)</li>
-        <li>Géocodage automatique des adresses et clustering de la carte</li>
-        <li>Vitrines personnalisables et catalogue standard par métier</li>
+        <li>{% trans "Annonce SMS des paniers prêts (passerelle au choix du producteur)" %}</li>
+        <li>{% trans "Géocodage automatique des adresses et clustering de la carte" %}</li>
+        <li>{% trans "Vitrines personnalisables et catalogue standard par métier" %}</li>
       </ul>
     </div>
     <div class="roadmap-etape roadmap-horizon">
-      <h3>🔭 V3 — Horizon</h3>
+      <h3>🔭 {% trans "V3 — Horizon" %}</h3>
       <ul>
-        <li>Panier multi-producteurs en une commande</li>
-        <li>Instances mutualisées par département / région</li>
-        <li>Offre premium SaaS managée et déploiement automatisé</li>
+        <li>{% trans "Panier multi-producteurs en une commande" %}</li>
+        <li>{% trans "Instances mutualisées par département / région" %}</li>
+        <li>{% trans "Offre premium SaaS managée et déploiement automatisé" %}</li>
       </ul>
     </div>
   </div>
 
   <p class="home-roadmap-lien">
-    <a href="https://github.com/cartotrac/MonPetitProducteurLocal/issues" target="_blank" rel="noopener">Suivre l'avancement détaillé et le backlog public sur GitHub →</a>
+    <a href="https://github.com/cartotrac/MonPetitProducteurLocal/issues" target="_blank" rel="noopener">{% trans "Suivre l'avancement détaillé et le backlog public sur GitHub" %} →</a>
   </p>
 </section>
 
@@ -409,17 +409,17 @@
 {# ==================== BANNIÈRE CALL TO ACTION FINAL ==================== #}
 <section class="home-cta-final">
   <div class="home-cta-content">
-    <h2>Prêt à passer au circuit court ?</h2>
-    <p>Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement.</p>
+    <h2>{% trans "Prêt à passer au circuit court ?" %}</h2>
+    <p>{% trans "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement." %}</p>
     <div class="home-cta-buttons">
       <a class="btn btn-hero-primary" href="{% url 'portal:producer_search' %}">
-        🔍 Trouver mes producteurs
+        🔍 {% trans "Trouver mes producteurs" %}
       </a>
       <a class="btn btn-outline-white" href="{% url 'portal:register_client' %}">
-        🧺 Devenir Localien
+        🧺 {% trans "Devenir Localien" %}
       </a>
       <a class="btn btn-outline-white" href="{% url 'portal:register_producer' %}">
-        🧑‍🌾 Inscrire mon activité pro
+        🧑‍🌾 {% trans "Inscrire mon activité pro" %}
       </a>
     </div>
   </div>

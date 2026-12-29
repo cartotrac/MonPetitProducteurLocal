@@ -271,3 +271,371 @@ msgstr "Back to the banner"
 msgid "Aller au pied de page"
 msgstr "Go to the footer"
 
+msgid "Entrées Métiers"
+msgstr "Career Gateways"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "All the local flavours in one place"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Whether you are after fresh vegetables picked at peak ripeness, a hearty restaurant dish, a foodtruck with its menu and stops, or producer shops and markets:"
+
+msgid "Circuits courts"
+msgstr "Short supply chains"
+
+msgid "Petits producteurs locaux"
+msgstr "Small local producers"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Seasonal vegetables and fruit, farm meats, matured cheeses, eggs, honeys, preserves or local drinks."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "This week's harvests and availability"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Direct ordering, no fees"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Pick-up at the farm or relay point"
+
+msgid "Explorer les producteurs"
+msgstr "Explore the producers"
+
+msgid "Fait maison"
+msgstr "Homemade"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Restaurants &amp; Caterers"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Down-to-earth tables, committed bistro cooking and caterers showcasing local produce."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Ingredients sourced from our local producers"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Seasonal menus and catering deals"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Chefs' reviews and direct contact details"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Discover the best tables"
+
+msgid "Itinérance"
+msgstr "On the move"
+
+msgid "Foodtrucks"
+msgstr "Foodtrucks"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Wood-fired pizzas, terroir burgers, artisan rotisserie and world cuisines."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Evening stops mapped day by day"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Menu of the day &amp; fast pre-ordering"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Express on-site pick-up, no queue"
+
+msgid "Localiser les foodtrucks"
+msgstr "Locate the foodtrucks"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Tasting rooms &amp; breweries"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Harvesting estates, tasting rooms and the local micro-breweries."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Current cuvées and brewers in the spotlight"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Tasting rooms, markets and sales points mapped"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Order directly from the estate or brewery"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Discover the winegrowers &amp; brewers"
+
+msgid "Lieux de vente"
+msgstr "Sales points"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Village markets, covered halls and producer shops."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Consolidated schedules and attendance days"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "All the producers of one market together"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Several baskets collected in a single stop"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "See the markets &amp; shops"
+
+msgid "Fonctionnement"
+msgstr "How it works"
+
+msgid "Un portail pensé pour tous"
+msgstr "A portal designed for everyone"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Simple, transparent and respectful of everyone's independence."
+
+msgid "Pour les consommateurs"
+msgstr "For consumers"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Individuals, families and common-sense lovers"
+
+msgid "Localisez près de vous"
+msgstr "Find what's near you"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Explore the interactive map or type your postcode to show the pros in your area."
+
+msgid "Commandez en direct"
+msgstr "Order directly"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Browse the fresh harvests or the menu, order with or without an account in a few clicks."
+
+msgid "Récupérez vos paniers"
+msgstr "Collect your baskets"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Pick up your prepared, numbered order at your usual market or delivery point."
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "For producers &amp; pros"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Market gardeners, livestock farmers, foodtrucks, restaurant owners"
+
+msgid "Votre vitrine personnalisée"
+msgstr "Your custom showcase"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Create your page with your products, your team, your pick-up points and regular schedules."
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Simplified sales management"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Publish your estimated harvests, prepare your numbered baskets per day and export your sales to CSV."
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Direct link &amp; independence"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Reach your customers by newsletter and SMS through your own messaging, with no commission."
+
+msgid "Dynamique Locale"
+msgstr "Local Momentum"
+
+msgid "Le portail en chiffres"
+msgstr "The portal in numbers"
+
+msgid "producteurs locaux"
+msgstr "local producers"
+
+msgid "producteur local"
+msgstr "local producer"
+
+msgid "foodtrucks"
+msgstr "foodtrucks"
+
+msgid "foodtruck"
+msgstr "foodtruck"
+
+msgid "restaurants"
+msgstr "restaurants"
+
+msgid "restaurant"
+msgstr "restaurant"
+
+msgid "traiteurs"
+msgstr "caterers"
+
+msgid "traiteur"
+msgstr "caterer"
+
+msgid "marchés identifiés"
+msgstr "markets identified"
+
+msgid "marché identifié"
+msgstr "market identified"
+
+msgid "boutiques paysannes"
+msgstr "farm shops"
+
+msgid "boutique paysanne"
+msgstr "farm shop"
+
+msgid "Pros inscrits"
+msgstr "Registered pros"
+
+msgid "Clients inscrits"
+msgstr "Registered customers"
+
+msgid "Visiteurs"
+msgstr "Visitors"
+
+msgid "stable"
+msgstr "stable"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "A digital commons serving the local area"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Designed to preserve producers' autonomy and transparency for consumers."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Open &amp; Free Code"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "A digital commons under AGPL-3.0, decentralised and replicable by any community or association."
+
+msgid "0% de commission"
+msgstr "0% commission"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "No financial middleman: the producer sets the price and receives 100% of the value."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Sovereign data &amp; GDPR"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Hosted in Europe, no data resale, no ad tracking, no profiling."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Dual licence &amp; sustainability"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "AGPL-3.0 free path to self-host your instance; managed SaaS offer and commercial licence for networks and communities, with a premium tier to come to fund the commons roadmap."
+
+msgid "Un hub qui évolue ensemble."
+msgstr "A hub that evolves together."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "The main instance is run and maintained by"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "the portal's features move forward collaboratively (user feedback,"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "contributions, public roadmap) and every area can replicate the tool —"
+
+msgid "voir le modèle de double licence"
+msgstr "see the dual licence model"
+
+msgid "Transparence"
+msgstr "Transparency"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "A realistic, public roadmap"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "The hub moves forward in small iterations, guided by feedback from producers and users on the ground — nothing promised that is not already underway."
+
+msgid "V1 — En ligne"
+msgstr "V1 — Live"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Public showcases, catalogue and weekly harvests"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Orders and numbered baskets per delivery day"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "Email communication via the producer's SMTP"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Accounting export of delivered baskets"
+
+msgid "V2 — En chantier"
+msgstr "V2 — Under construction"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "SMS announcement of ready baskets (gateway of the producer's choice)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Automatic address geocoding and map clustering"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Customisable showcases and a standard catalogue per trade"
+
+msgid "V3 — Horizon"
+msgstr "V3 — On the horizon"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Multi-producer basket in one order"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Shared instances per department / region"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Managed SaaS premium offer and automated deployment"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "Follow the detailed progress and public backlog on GitHub"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "Ready to switch to short supply chains?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "From today, find the artisans and producers next door or join the network for free."
+
+msgid "Inscrire mon activité pro"
+msgstr "Register my pro activity"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+msgid "Ventes"
+msgstr "Sales"
+
+msgid "Points &amp; créneaux"
+msgstr "Points &amp; schedules"
+
+msgid "Mes clients"
+msgstr "My customers"
+
+msgid "Paramètres"
+msgstr "Settings"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Join the Pro network"
+
+msgid "Connexion à mon espace"
+msgstr "Log in to my space"
+
+msgid "Récoltes"
+msgstr "Harvests"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s professional</strong> keeps the network alive on the ground"
+msgstr[1] "<strong>%(n)s professionals</strong> keep the network alive on the ground"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Latest day: %(n)s professional"
+msgstr[1] "Latest day: %(n)s professionals"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Latest day: %(n)s signed up"
+msgstr[1] "Latest day: %(n)s signed up"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Latest day: %(n)s visitor"
+msgstr[1] "Latest day: %(n)s visitors"
+
