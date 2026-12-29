@@ -641,3 +641,67 @@ msgstr[1] "Latest day: %(n)s visitors"
 
 msgid "Restauration &amp; Foodtrucks"
 msgstr "Dining &amp; Foodtrucks"
+
+
+msgid "Maraîcher·ère"
+msgstr "Market gardener"
+
+msgid "Arboriculteur·rice"
+msgstr "Orchard keeper"
+
+msgid "Éleveur·euse"
+msgstr "Livestock farmer"
+
+msgid "Fromager·ère"
+msgstr "Cheesemaker"
+
+msgid "Apiculteur·rice"
+msgstr "Beekeeper"
+
+msgid "Micro-brasseur·euse"
+msgstr "Micro-brewer"
+
+msgid "Conserverie"
+msgstr "Preserving workshop"
+
+msgid "Foodtruck"
+msgstr "Foodtruck"
+
+msgid "Traiteur·e"
+msgstr "Caterer"
+
+msgid "Restaurant"
+msgstr "Restaurant"
+
+msgid "Viticulteur·rice"
+msgstr "Winegrower"
+
+msgid "Autre production locale"
+msgstr "Other local production"
+
+msgid "Tout décocher"
+msgstr "Uncheck all"
+
+msgid "Appliquer"
+msgstr "Apply"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Select at least one item to apply the filter!"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "At least one choice must stay checked (checking both shows everything)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Several choices possible — at least one activity must stay checked."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Several choices possible — at least one production method must stay checked."
+
+msgid "Modes de production"
+msgstr "Production methods"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Zoom the map to a department (name or number), a region or a postcode — the cards follow the map view"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Remove all active filters"
