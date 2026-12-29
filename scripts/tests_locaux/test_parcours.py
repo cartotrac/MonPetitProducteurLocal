@@ -878,6 +878,16 @@ check("i18n : pied de page EN — colonnes et liens traduits",
 check("i18n : pied de page EN — baseline traduite",
       "Free, decentralised software" in html_en)
 
+# ------------- 24. i18n phase 1 : navigation publique traduite en EN
+html_en = c.get("/en/").content.decode()
+check("i18n : nav EN — boutons session et accès traduits",
+      "Log in" in html_en and "Become a Localien" in html_en
+      and "Pro space" in html_en)
+check("i18n : nav EN — burger et recherche traduits",
+      'aria-label="Open the menu"' in html_en
+      and 'data-libelle="Find"' in html_en
+      and "Find my local producers" in html_en)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

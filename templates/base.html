@@ -37,8 +37,8 @@
         {% if nb_espaces_pro > 1 %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
           {% csrf_token %}
-          <select name="espace" class="select-espace" title="Changer d'espace pro" aria-label="Changer d'espace pro" onchange="this.form.submit()">
-            <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 Espace client</option>
+          <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
+            <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
             {% for e in espaces_pro_liste %}
               <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
             {% endfor %}
@@ -58,20 +58,20 @@
     </div>
     <button class="nav-burger" type="button" id="nav-burger"
             aria-controls="nav-principal" aria-expanded="false"
-            aria-label="Ouvrir le menu">☰</button>
+            aria-label="{% trans "Ouvrir le menu" %}">☰</button>
     <div class="nav-links" id="nav-principal">
       {% if user.is_authenticated and nb_espaces_pro > 1 %}
       <form class="inline nav-espace-mobile" method="post" action="{% url 'portal:bascule_espace' %}">
         {% csrf_token %}
-        <select name="espace" class="select-espace" title="Changer d'espace pro" aria-label="Changer d'espace pro" onchange="this.form.submit()">
-          <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 Espace client</option>
+        <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
+          <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
           {% for e in espaces_pro_liste %}
             <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
           {% endfor %}
         </select>
       </form>
       {% endif %}
-      <a href="{% url 'portal:producer_search' %}" class="nav-chercher {% if request.path == '/recherche/' %}nav-actif{% endif %}" data-libelle="Trouver" title="Trouver mes producteurs locaux" aria-label="Trouver mes producteurs locaux"><span class="nav-chercher-icone"><span class="nav-chercher-colis">🧺</span><span class="nav-chercher-loupe">🔍</span></span></a>
+      <a href="{% url 'portal:producer_search' %}" class="nav-chercher {% if request.path == '/recherche/' %}nav-actif{% endif %}" data-libelle="{% trans "Trouver" %}" title="{% trans "Trouver mes producteurs locaux" %}" aria-label="{% trans "Trouver mes producteurs locaux" %}"><span class="nav-chercher-icone"><span class="nav-chercher-colis">🧺</span><span class="nav-chercher-loupe">🔍</span></span></a>
       {% if user.is_authenticated %}
         {% if mode_pro %}
           <a href="{% url 'portal:dashboard' %}" title="Dashboard" aria-label="Dashboard" data-libelle="Dashboard" class="nav-icone{% if request.path == '/espace-pro/' %} nav-actif{% endif %}">📊</a>
@@ -107,20 +107,20 @@
             </div>
           </div>
         {% else %}
-          <a href="{% url 'portal:my_orders' %}" class="{% if request.path == '/mes-commandes/' %}nav-actif{% endif %}">Mes commandes</a>
-          <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.path == '/mes-producteurs/' %}nav-actif{% endif %}">Mes producteurs</a>
-          <a href="{% url 'portal:profil_client' %}" class="{% if request.path == '/profil/' %}nav-actif{% endif %}">Mon profil</a>
+          <a href="{% url 'portal:my_orders' %}" class="{% if request.path == '/mes-commandes/' %}nav-actif{% endif %}">{% trans "Mes commandes" %}</a>
+          <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.path == '/mes-producteurs/' %}nav-actif{% endif %}">{% trans "Mes producteurs" %}</a>
+          <a href="{% url 'portal:profil_client' %}" class="{% if request.path == '/profil/' %}nav-actif{% endif %}">{% trans "Mon profil" %}</a>
           {% if not nb_espaces_pro %}
-          <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise" aria-label="Créer mon espace pro">🧑‍🌾 Créer mon espace pro</a>
+          <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise" %}" aria-label="{% trans "Créer mon espace pro" %}">🧑‍🌾 {% trans "Créer mon espace pro" %}</a>
           {% endif %}
         {% endif %}
         <form class="inline" method="post" action="{% url 'logout' %}">
-          {% csrf_token %}<button class="btn btn-session btn-session-rouge" type="submit" data-libelle="Se déconnecter" title="Se déconnecter" aria-label="Se déconnecter"><span class="pastille-session pastille-verte" aria-hidden="true"></span></button>
+          {% csrf_token %}<button class="btn btn-session btn-session-rouge" type="submit" data-libelle="{% trans "Se déconnecter" %}" title="{% trans "Se déconnecter" %}" aria-label="{% trans "Se déconnecter" %}"><span class="pastille-session pastille-verte" aria-hidden="true"></span></button>
         </form>
       {% else %}
-        <a href="{% url 'portal:register_client' %}" class="nav-compte" title="Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes" aria-label="Devenir Localien : créer un compte client gratuit">🧺 Devenir Localien</a>
-        <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck" aria-label="Créer mon espace pro">🧑‍🌾 Espace Pro</a>
-        <a class="btn btn-session btn-session-verte" href="{% url 'login' %}" data-libelle="Se connecter" title="Se connecter" aria-label="Se connecter"><span class="pastille-session pastille-rouge" aria-hidden="true"></span></a>
+        <a href="{% url 'portal:register_client' %}" class="nav-compte" title="{% trans "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes" %}" aria-label="{% trans "Devenir Localien : créer un compte client gratuit" %}">🧺 {% trans "Devenir Localien" %}</a>
+        <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck" %}" aria-label="{% trans "Créer mon espace pro" %}">🧑‍🌾 {% trans "Espace Pro" %}</a>
+        <a class="btn btn-session btn-session-verte" href="{% url 'login' %}" data-libelle="{% trans "Se connecter" %}" title="{% trans "Se connecter" %}" aria-label="{% trans "Se connecter" %}"><span class="pastille-session pastille-rouge" aria-hidden="true"></span></a>
       {% endif %}
     </div>
   </nav>
@@ -351,9 +351,9 @@
   </div>
 </footer>
 {% block extrajs %}{% endblock %}
-<div class="scroll-nav" aria-label="Navigation rapide dans la page">
-  <button class="scroll-btn" type="button" id="btn-scroll-haut" title="Revenir au bandeau" aria-label="Revenir au bandeau">↑</button>
-  <button class="scroll-btn" type="button" id="btn-scroll-bas" title="Aller au pied de page" aria-label="Aller au pied de page">↓</button>
+<div class="scroll-nav" aria-label="{% trans "Navigation rapide dans la page" %}">
+  <button class="scroll-btn" type="button" id="btn-scroll-haut" title="{% trans "Revenir au bandeau" %}" aria-label="{% trans "Revenir au bandeau" %}">↑</button>
+  <button class="scroll-btn" type="button" id="btn-scroll-bas" title="{% trans "Aller au pied de page" %}" aria-label="{% trans "Aller au pied de page" %}">↓</button>
 </div>
 <div class="session-flottante" aria-label="Session">
   {% if user.is_authenticated %}
