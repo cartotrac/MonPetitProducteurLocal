@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v7)",
-      "search-map.js?v=7" in html, "bump de version attendu")
+check("autour : script carte à jour (v8)",
+      "search-map.js?v=8" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -797,7 +797,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=7" in html_vins)
+      and "search-map.js?v=8" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -810,6 +810,20 @@ check("vins : pilule d'accès sur la page d'accueil",
       "visu=vins" in html_acc and "Vignerons &amp; Brasseurs" in html_acc)
 check("vins : lien pied de page",
       'href="/recherche/?visu=vins"' in html_acc)
+
+# ------------- 20. vue vins V4.2 : exclusions, icône filtre, logo AB
+r = c.get("/recherche/")
+html_prod = r.content.decode()
+check("producteurs : micro-brasseur absent du filtre",
+      "Micro-brasseur·euse" not in html_prod)
+check("producteurs : viticulteur toujours au filtre",
+      "Viticulteur·rice" in html_prod)
+check("vins : icône filtre 🍇 (plus de repli 🌾)",
+      "🍇</span> Viticulteur·rice" in html_vins)
+check("vins : vignette viticulteur avec logo AB",
+      "logo-ab.svg" in html_vins)
+check("all-in-1 : page 200 (légende à 4 groupes côté JS)",
+      c.get("/recherche/?visu=tout").status_code == 200)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
