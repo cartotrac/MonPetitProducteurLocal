@@ -936,3 +936,6 @@ msgstr "Escumosos"
 
 msgid "Raisins de table"
 msgstr "Raïm de taula"
+
+msgid "Agriculture raisonnée"
+msgstr "Agricultura raonada"

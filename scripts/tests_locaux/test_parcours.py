@@ -1017,6 +1017,8 @@ check("i18n : recherche OC — filtre modes traduit en occitan",
       "Mòdes de produccion" in c.get("/oc/recherche/").content.decode())
 check("i18n : recherche CA — filtre modes traduit en catalan",
       "Modes de producció" in c.get("/ca/recherche/").content.decode())
+check("i18n : sélecteur EN — aucun préfixe /fr/ (langue par défaut à la racine)",
+      "/fr/" not in html_en_home and 'name="next" value="/"' in html_en_home)
 check("i18n : FR et EN inchangés (hero + filtres)",
       "Trouver mes producteurs" in html_fr_home and "Find my producers" in html_en_home
       and "Modes de production" in c.get("/recherche/").content.decode()

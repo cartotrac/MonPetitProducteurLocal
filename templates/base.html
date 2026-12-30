@@ -338,7 +338,7 @@
         <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
           {% csrf_token %}
           <input type="hidden" name="language" value="{{ code }}">
-          <input type="hidden" name="next" value="{% if code == request.LANGUAGE_CODE %}{{ chemin_sans_prefixe }}{% else %}/{{ code }}{{ chemin_sans_prefixe }}{% endif %}">
+          <input type="hidden" name="next" value="{% if code == request.LANGUAGE_CODE or code == langue_par_defaut %}{{ chemin_sans_prefixe }}{% else %}/{{ code }}{{ chemin_sans_prefixe }}{% endif %}">
           <button type="submit" class="btn-langue{% if request.LANGUAGE_CODE == code %} actif{% endif %}">{{ code|upper }}</button>
         </form>
         {% endfor %}

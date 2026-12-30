@@ -936,3 +936,6 @@ msgstr "Sparkling wines"
 
 msgid "Raisins de table"
 msgstr "Table grapes"
+
+msgid "Agriculture raisonnée"
+msgstr "Sustainable agriculture"

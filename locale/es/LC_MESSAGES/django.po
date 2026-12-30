@@ -936,3 +936,6 @@ msgstr "Espumosos"
 
 msgid "Raisins de table"
 msgstr "Uvas de mesa"
+
+msgid "Agriculture raisonnée"
+msgstr "Agricultura razonada"

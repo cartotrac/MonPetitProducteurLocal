@@ -308,4 +308,5 @@ def instance_contexte(request):
         "google_connexion": bool(getattr(settings, "GOOGLE_CLIENT_ID", "")),
         "courriel_a_verifier": courriel_a_verifier,
         "chemin_sans_prefixe": chemin_sans_prefixe_langue(request),
+        "langue_par_defaut": settings.LANGUAGE_CODE,
     }

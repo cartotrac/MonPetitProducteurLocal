@@ -936,3 +936,6 @@ msgstr "Effervescents"
 
 msgid "Raisins de table"
 msgstr "Rasins de taula"
+
+msgid "Agriculture raisonnée"
+msgstr "Agricultura rasonada"
