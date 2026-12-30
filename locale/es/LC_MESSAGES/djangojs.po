@@ -159,3 +159,128 @@ msgstr "🔎 Municipio, dirección, departamento…"
 
 msgid "Rechercher un lieu : la carte zoome dessus"
 msgstr "Buscar un lugar: el mapa se acerca"
+
+msgid "Sandwichs &amp; plats"
+msgstr "Sándwiches y platos"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza a la leña"
+
+msgid "Burger gourmet"
+msgstr "Hamburguesa gourmet"
+
+msgid "Traiteur"
+msgstr "Catering"
+
+msgid "Rôtisseur"
+msgstr "Asador"
+
+msgid "Tacos &amp; mexicain"
+msgstr "Tacos y mexicano"
+
+msgid "Kebab &amp; grec"
+msgstr "Kebab y griego"
+
+msgid "Crêpes &amp; galettes"
+msgstr "Crepes y galletas"
+
+msgid "Fish &amp; chips — friture"
+msgstr "Fish &amp; chips — fritura"
+
+msgid "Wok, buns &amp; bao"
+msgstr "Wok, buns y bao"
+
+msgid "Glaces &amp; desserts"
+msgstr "Helados y postres"
+
+msgid "Buffets &amp; réceptions"
+msgstr "Bufés y recepciones"
+
+msgid "Pièces cocktail &amp; verrines"
+msgstr "Piezas de cóctel y verrines"
+
+msgid "Repas de fête &amp; banquets"
+msgstr "Comidas de fiesta y banquetes"
+
+msgid "Traiteur maritime"
+msgstr "Catering marítimo"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcutería fina"
+
+msgid "Cuisine du marché"
+msgstr "Cocina de mercado"
+
+msgid "Bistronomie"
+msgstr "Bistronomía"
+
+msgid "Gastronomique"
+msgstr "Gastronómico"
+
+msgid "Grillades &amp; viandes"
+msgstr "Parrilladas y carnes"
+
+msgid "Poissons &amp; fruits de mer"
+msgstr "Pescados y mariscos"
+
+msgid "Pizzeria"
+msgstr "Pizzería"
+
+msgid "Cuisine de terroir"
+msgstr "Cocina del terruño"
+
+msgid "Végétal &amp; végétarien"
+msgstr "Vegetal y vegetariano"
+
+msgid "Viande bovine"
+msgstr "Carne de vacuno"
+
+msgid "Volailles &amp; œufs"
+msgstr "Aves y huevos"
+
+msgid "Porc &amp; charcuterie"
+msgstr "Cerdo y charcutería"
+
+msgid "Agneau &amp; mouton"
+msgstr "Cordero y oveja"
+
+msgid "Lapins"
+msgstr "Conejos"
+
+msgid "Pisciculture &amp; aquaculture"
+msgstr "Piscicultura y acuicultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — caracoles"
+
+msgid "Vins rouges"
+msgstr "Vinos tintos"
+
+msgid "Vins blancs"
+msgstr "Vinos blancos"
+
+msgid "Vins rosés"
+msgstr "Vinos rosados"
+
+msgid "Effervescents"
+msgstr "Espumosos"
+
+msgid "Raisins de table"
+msgstr "Uvas de mesa"
+
+msgid "Voir la fiche →"
+msgstr "Ver la ficha →"
+
+msgid "Nos Produits →"
+msgstr "Nuestros productos →"
+
+msgid "Position non disponible."
+msgstr "Posición no disponible."
+
+msgid "📍 Vous"
+msgstr "📍 Tú"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s productor"
+msgstr[1] "%(n)s productores"

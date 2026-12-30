@@ -159,3 +159,128 @@ msgstr "🔎 City, address, department…"
 
 msgid "Rechercher un lieu : la carte zoome dessus"
 msgstr "Search for a place: the map zooms to it"
+
+msgid "Sandwichs &amp; plats"
+msgstr "Sandwiches &amp; dishes"
+
+msgid "Pizza au feu de bois"
+msgstr "Wood-fired pizza"
+
+msgid "Burger gourmet"
+msgstr "Gourmet burger"
+
+msgid "Traiteur"
+msgstr "Caterer"
+
+msgid "Rôtisseur"
+msgstr "Rotisseur"
+
+msgid "Tacos &amp; mexicain"
+msgstr "Tacos &amp; Mexican"
+
+msgid "Kebab &amp; grec"
+msgstr "Kebab &amp; Greek"
+
+msgid "Crêpes &amp; galettes"
+msgstr "Crêpes &amp; galettes"
+
+msgid "Fish &amp; chips — friture"
+msgstr "Fish &amp; chips — deep-fried"
+
+msgid "Wok, buns &amp; bao"
+msgstr "Wok, buns &amp; bao"
+
+msgid "Glaces &amp; desserts"
+msgstr "Ice creams &amp; desserts"
+
+msgid "Buffets &amp; réceptions"
+msgstr "Buffets &amp; receptions"
+
+msgid "Pièces cocktail &amp; verrines"
+msgstr "Cocktail pieces &amp; verrines"
+
+msgid "Repas de fête &amp; banquets"
+msgstr "Party meals &amp; banquets"
+
+msgid "Traiteur maritime"
+msgstr "Seafood caterer"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcuterie &amp; catering"
+
+msgid "Cuisine du marché"
+msgstr "Market cuisine"
+
+msgid "Bistronomie"
+msgstr "Bistro"
+
+msgid "Gastronomique"
+msgstr "Gastronomic"
+
+msgid "Grillades &amp; viandes"
+msgstr "Grills &amp; meats"
+
+msgid "Poissons &amp; fruits de mer"
+msgstr "Fish &amp; seafood"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Local cuisine"
+
+msgid "Végétal &amp; végétarien"
+msgstr "Vegetarian &amp; vegan"
+
+msgid "Viande bovine"
+msgstr "Beef"
+
+msgid "Volailles &amp; œufs"
+msgstr "Poultry &amp; eggs"
+
+msgid "Porc &amp; charcuterie"
+msgstr "Pork &amp; charcuterie"
+
+msgid "Agneau &amp; mouton"
+msgstr "Lamb &amp; mutton"
+
+msgid "Lapins"
+msgstr "Rabbits"
+
+msgid "Pisciculture &amp; aquaculture"
+msgstr "Fish farming &amp; aquaculture"
+
+msgid "Héliciculture — escargots"
+msgstr "Snail farming"
+
+msgid "Vins rouges"
+msgstr "Red wines"
+
+msgid "Vins blancs"
+msgstr "White wines"
+
+msgid "Vins rosés"
+msgstr "Rosé wines"
+
+msgid "Effervescents"
+msgstr "Sparkling wines"
+
+msgid "Raisins de table"
+msgstr "Table grapes"
+
+msgid "Voir la fiche →"
+msgstr "See the listing →"
+
+msgid "Nos Produits →"
+msgstr "Our Products →"
+
+msgid "Position non disponible."
+msgstr "Position unavailable."
+
+msgid "📍 Vous"
+msgstr "📍 You"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s producer"
+msgstr[1] "%(n)s producers"
