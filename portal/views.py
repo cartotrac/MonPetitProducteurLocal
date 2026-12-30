@@ -1918,7 +1918,7 @@ def dashboard(request):
             (c for c in cartes if c.statut == Carte.Statut.ACTIVE), None)
 
     # Check-list d'accueil (espaces neufs) : elle disparaît dès que
-    # les fondamentaux sont en place. Un compteur d'étapes
+    # les trois fondamentaux sont en place. Un compteur d'étapes
     # reste à faire guide le gérant ; rien ne s'affiche une fois
     # l'espace rodé, le dashboard reprend toute la place.
     onboarding = []
