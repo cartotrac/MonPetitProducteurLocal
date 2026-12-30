@@ -939,3 +939,612 @@ msgstr "Table grapes"
 
 msgid "Agriculture raisonnée"
 msgstr "Sustainable agriculture"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Legal notice — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "the instance admin"
+
+msgid "admin de l'instance"
+msgstr "instance admin"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Legal notice"
+
+msgid "Le portail en deux mots"
+msgstr "The portal in a nutshell"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal connects local pros — market gardeners, orchard growers, livestock farmers, cheesemakers, beekeepers, micro-brewers, conserveries, food trucks, caterers, restaurants — with their customers."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Each pro runs their own storefront (products, prices, delivery points, time slots), receives and manages their orders, and communicates directly with their customers by e-mail or SMS. Each customer finds pros near them, orders their baskets and tracks deliveries."
+
+msgid "L'application est"
+msgstr "The application is"
+
+msgid "en cours de développement"
+msgstr "under development"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "this demo instance is used to build the community and gather usage feedback (see “Your feedback” below), to shape a tool as close as possible to each trade's needs. Features evolve regularly: thank you for your patience — and your remarks."
+
+msgid "Instance et éditeur"
+msgstr "Instance and publisher"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "This portal instance is operated by"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", responsible for its content and for engaging the pros and customers listed on it."
+
+msgid "Hébergement"
+msgstr "Hosting"
+
+msgid "L'application est hébergée par"
+msgstr "The application is hosted by"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infrastructure located in the European Union), on a shared server with a PostgreSQL database."
+
+msgid "Responsabilité des contenus"
+msgstr "Content liability"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "The information published on the storefronts — products, prices, availability, delivery points and time slots — is entered by each pro: it is their sole responsibility. The publisher ensures the platform runs properly but does not guarantee the accuracy of each storefront's information."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Personal data (GDPR)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "The portal applies the principles of Regulation (EU) 2016/679:"
+
+msgid "minimisation"
+msgstr "minimisation"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— only the elements strictly necessary for pro / customer matching are stored (identity, contact details, order history for accounts; contact identity entered at order time otherwise);"
+
+msgid "finalité déterminée"
+msgstr "determined purpose"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— this data is used exclusively to process orders and pro ↔ customer communication (confirmations, basket-ready notices);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "no transfer to third parties, no resale"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", no profiling, no advertising."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Photos and visuals are hosted by the pros themselves (external links): the portal hosts no files sent by customers. Messaging settings (SMTP, SMS gateway) belong to each pro space: the instance admin has no access to these secrets."
+
+msgid "Vos droits"
+msgstr "Your rights"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(access, rectification, erasure, restriction, portability, objection) can be exercised with the instance admin and, for order data, with the pro concerned. Orders neither validated nor delivered are purged: retention is limited to the service's activity and the pros' accounting obligations. Full details are in the"
+
+msgid "politique de confidentialité"
+msgstr "privacy policy"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Your feedback: bugs, opinions and suggestions"
+
+msgid "Le portail est conçu"
+msgstr "The portal is designed"
+
+msgid "avec ses utilisateurs"
+msgstr "with its users"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "every piece of feedback — bug, awkwardness, idea — shapes the roadmap. Nothing is too small: anything that costs you a minute is of interest to us."
+
+msgid "Formulaire intégré"
+msgstr "Built-in form"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "the “Give my feedback” window, available at the top of every page, automatically suggests topics suited to your profile (visitor, customer, pro space manager) and, for managers, to your activity:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Give my feedback"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Two channels, depending on the topic"
+
+msgid "Sujet « portail »"
+msgstr "Topic “portal”"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— bug, ergonomics, account creation, missing information: write to the instance admin,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Topic “storefront or order”"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— prices, hours, time slots, listing content: contact the pro directly via the details shown on their storefront."
+
+msgid "Signaler un bug"
+msgstr "Report a bug"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Specify the page concerned, your browser, the steps that reproduce the problem and the expected result: that's what saves us the most time."
+
+msgid "Votre avis, selon votre profil"
+msgstr "Your feedback, by profile"
+
+msgid "Pour tous"
+msgstr "For everyone"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "the clarity of the goals: can you see at a glance what the portal offers and who it's for?"
+
+msgid "Visiteurs et clients"
+msgstr "Visitors and customers"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "how easy it is to access local producers' information — search, map, storefronts;"
+
+msgid "la facilité de création de compte ;"
+msgstr "how easy it is to create an account;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "ergonomics: ordering, tracking an order, managing your favourites."
+
+msgid "Gérants d'espaces pro"
+msgstr "Pro space managers"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "tell us what jams, designed for your trade:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Market gardeners and orchard growers"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "weekly harvests, baskets, quantity estimates;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Livestock farmers, cheesemakers, beekeepers, micro-brewers, conserveries"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "vocabulary and product lists dedicated to your production;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "daily menu, time slots and locations;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Caterers and restaurants"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "buffets, menus, showcasing your cooking;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…and for all trades: registration, order and customer management, communication (newsletter, announcements, SMS), vocabulary consistent with your trade, dashboard and settings ergonomics."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Philosophy and governance"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "The portal strengthens short supply chains and small pros' independence — it does not seek to stand between them and their customers: each professional remains master of their prices, products and clientele, and their production and customer data belong to them."
+
+msgid "La conception est"
+msgstr "The design is"
+
+msgid "contributive"
+msgstr "contributive"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "field feedback from professionals drives evolution choices, and each instance remains under the control of its local admin."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Developers and contributors"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal is a"
+
+msgid "logiciel libre"
+msgstr "free software"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(dual licence: free AGPL-3.0 path for self-hosting and ethical SaaS path), conceived as a commons: any local authority, CSA or association can deploy its instance for its area. The code is public — clone it, read the docs, fix a bug, suggest a feature: every contribution, whatever its level, is welcome."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Want to contribute — code, design, tests, documentation or field feedback? Get in touch with the instance admin,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "who will point you to the open workstreams, or open an issue directly on the"
+
+msgid "dépôt GitHub"
+msgstr "GitHub repository"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "See our contribution and licence policy in the files"
+
+msgid "et"
+msgstr "and"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Give developer feedback"
+
+msgid "📄 Documents associés"
+msgstr "📄 Related documents"
+
+msgid "Politique de confidentialité"
+msgstr "Privacy policy"
+
+msgid "Conditions d'utilisation"
+msgstr "Terms of use"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Terms of use — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Terms of use"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "These terms govern access to and use of the portal. They supplement the"
+
+msgid "mentions légales"
+msgstr "legal notice"
+
+msgid "et à la"
+msgstr "and to the"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Purpose of the service"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "The portal connects local producers with their customers: public storefronts, product orders, pickup points and time slots. The portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "is never a party to the sales contract"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "the order is placed and concluded directly between the customer and the producer, who remains solely responsible for their prices, products, qualities and delivery terms."
+
+msgid "👤 Comptes"
+msgstr "👤 Accounts"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "Creating an account (e-mail and password, or “Continue with Google”) requires accurate, up-to-date information. You are responsible for keeping your credentials confidential. Manifestly fraudulent or abusive accounts and content may be suspended by the instance admin."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Producers' commitments"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Each professional guarantees the accuracy of their storefront information (products, prices, availability, hours, pickup points) and compliance with their own obligations (activity regulations, taxation, hygiene). Demo spaces are marked with a 🧪 DEMO badge and may be deleted during demo-data purges."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Orders"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "The actual availability of products depends on harvests: the producer may adjust quantities before validation, and an order remains modifiable or cancellable according to the rules displayed on the portal until it is validated."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Service under development"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "This instance is a platform under construction (see"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "the service is provided “as is”, without any guarantee of uninterrupted availability; interruptions may occur for maintenance and evolution. Changes are announced to the service's users."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Intellectual property"
+
+msgid "Le portail est une"
+msgstr "The portal is a"
+
+msgid "application libre"
+msgstr "free application"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(public GitHub repository). The content published by producers (descriptions, visuals, prices) belongs to them; any resale or bulk extraction of the portal's data is forbidden without the instance admin's consent."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Applicable law"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "These terms are governed by French law. In the event of a dispute, an amicable solution will be sought first with the instance admin."
+
+msgid "Mentions légales"
+msgstr "Legal notice"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Privacy policy — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Privacy policy"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "This page describes what data the portal collects, why, and how to exercise your rights. It complements the"
+
+msgid "Responsable du traitement"
+msgstr "Data controller"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "The data controller is the operator of this portal instance (see"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "The data of your orders is jointly the responsibility of each producer concerned."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Data collected on accounts"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "When creating your account (customer or producer): first name, last name,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(login identifier), phone (optional),"
+
+msgid "photo de profil"
+msgstr "profile photo"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(external link hosted by you — Google Drive, cloud, network — the portal hosts no image uploaded by customers)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Over time: order and cart history, favourites (followed producers). For an order"
+
+msgid "sans compte"
+msgstr "without an account"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr ": only the name, e-mail and phone entered at the time of the order, to allow its handover and tracking."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Sign in « Continue with Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "If you use the « Continue with Google » button, the portal receives from Google your"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "e-mail address, your name and the public photo of your Google profile"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr ", only to create your account or sign you in. This information is neither sold, nor transferred, nor used for other purposes; the portal does not request other Google data and uses no sensitive API. You can at any time remove the Google connection or switch back to e-mail and password sign-in."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Purposes and legal bases"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "The data is used exclusively for: producer ↔ customer matching, order processing and pickup, and communication related to these orders (confirmation, basket ready, newsletters you subscribed to). Legal bases: performance of the order contract, and legitimate interest for the technical operation of the service. No data is used for advertising or profiling purposes."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Hosting and retention"
+
+msgid "Les données sont hébergées par"
+msgstr "The data is hosted by"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(European Union). Delivered and then purged orders are not kept beyond the needs of the service and the producers' accounting obligations. Producers' messaging settings (SMTP, SMS gateway) are encrypted server-side and are not accessible to the instance admin."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies and trackers"
+
+msgid "Le portail utilise uniquement le"
+msgstr "The portal only uses the"
+
+msgid "cookie de session"
+msgstr "session cookie"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (keeping you signed in, current cart) and the CSRF protection cookie. No advertising cookie, no third-party audience measurement, no resale of browsing data."
+
+msgid "✅ Vos droits"
+msgstr "✅ Your rights"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "In accordance with the GDPR, you have the rights of access, rectification, erasure, restriction, portability and objection. They are exercised with the instance admin (see the contact page in the"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr ") and with each producer for the order data concerning them. You can also modify or delete your information from your « My profile » page."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Export my data:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Delete my account (self-service)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Deletes your account, profile, favourites and preferences; your past orders remain with the producers,"
+
+msgid "anonymisées"
+msgstr "anonymised"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "irréversible"
+msgstr "irreversible"
+
+msgid "tapez"
+msgstr "type"
+
+msgid "SUPPRIMER"
+msgstr "DELETE"
+
+msgid "pour confirmer."
+msgstr "to confirm."
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Brand guidelines &amp; logo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »"
+
+msgid "Le logo du portail : un"
+msgstr "The portal's logo: an"
+
+msgid "anneau ouvert"
+msgstr "open ring"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— the loop of the short supply chain, where producer and consumer meet — from which springs a"
+
+msgid "pousse lancée vers l'avant"
+msgstr "sprout thrust forward"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": the living product, growth. The opening at the top right and the projected leaf give the dynamism: the circuit is not closed in on itself, it moves forward. A unique shape: neither a recycling arrow, nor a map pin, nor a lone leaf."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Files to download"
+
+msgid "Le SVG est le"
+msgstr "The SVG is the"
+
+msgid "fichier maître"
+msgstr "master file"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": scalable without limit, ideal for web, stationery and printed materials. The PNGs are generated on demand from the colour logo (white background) — the 120×120 is suitable for the Google consent screen logo."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ Full-colour SVG"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ Black SVG"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ Grey SVG"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ B&amp;W outline SVG"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ White-on-dark SVG"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (Google logo)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Variants"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "One single construction, several dressings: each version is superimposable on the other (same geometry). The « 256 colours » version is strictly identical to the full colours — the palette has only two solid areas, indexable without loss."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Full colours (master)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 green solid areas — reference version"
+
+msgid "Niveau de gris"
+msgstr "Grayscale"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 greys, same contrasts"
+
+msgid "Noir plein"
+msgstr "Solid black"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "single colour, very small sizes"
+
+msgid "Trait N&amp;B"
+msgstr "B&amp;W outline"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "no solid area: engraving, stamp"
+
+msgid "Blanc sur fond sombre"
+msgstr "White on dark background"
+
+msgid "mode nuit, textiles sombres"
+msgstr "night mode, dark textiles"
+
+msgid "Blanc pur sur sombre"
+msgstr "Pure white on dark"
+
+msgid "monochrome absolu"
+msgstr "absolute monochrome"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Colour palette"
+
+msgid "Élément"
+msgstr "Element"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Full colours (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Four-colour process (CMYK, approx.)"
+
+msgid "Boucle (anneau)"
+msgstr "Loop (ring)"
+
+msgid "Vert profond"
+msgstr "Deep green"
+
+msgid "Pousse &amp; feuille"
+msgstr "Sprout &amp; leaf"
+
+msgid "Vert vif"
+msgstr "Bright green"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "No gradient, no shadow, no outline: each solid area converts cleanly to offset, textile or engraving."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Usage rules"
+
+msgid "Marge de protection"
+msgstr "Clear space"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": reserve around the symbol a clear space equal to 25&nbsp;% of its diameter."
+
+msgid "Versions autorisées"
+msgstr "Authorised versions"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": full colours, 256 colours, four-colour process, greyscale, B&amp;W outline, white on dark background, solid black."
+
+msgid "Interdits"
+msgstr "Forbidden"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": gradients, shadows, rotation, distortion, new cutting of the loop, adding elements inside the ring."
+
+msgid "Taille minimale"
+msgstr "Minimum size"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px on screen, 8&nbsp;mm in print; below that, use the solid black version."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Google consent screen"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "For the branding of the OAuth consent screen (Google Cloud Console), use the button"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (Google logo) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": square image on white background, within the 200×200&nbsp;px and 1&nbsp;MB limit required by Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Legal notice — Instance and publisher"
