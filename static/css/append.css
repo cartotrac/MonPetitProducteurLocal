@@ -7442,3 +7442,24 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
   }
 }
 /* ===== fin REVUE V4.4 ========================================== */
+
+/* ===== REVUE V4.6 — Nav pro tablette : accordéon de 821 à 960 px.
+       Complète V4.5 (#154) sans modifier les règles jusqu'à 820 px. ===== */
+@media (min-width: 821px) and (max-width: 960px) {
+  .nav-gestion-titre {
+    display: flex !important; align-items: center; gap: 0.5rem;
+  }
+  .nav-links .nav-gestion .nav-gestion-titre::after {
+    content: attr(data-libelle) !important; display: block !important;
+    position: static !important; flex: 1; order: 1; text-align: left;
+    font-size: 0.92rem; font-weight: 600;
+  }
+  .nav-gestion-titre::before {
+    content: "▾"; order: 2; margin-left: 0; font-size: 0.7rem;
+    opacity: 0.8; transition: transform 0.15s ease;
+  }
+  .nav-gestion.ouvert .nav-gestion-titre::before { transform: rotate(180deg); }
+  .nav-gestion:not(.ouvert) > .nav-gestion-menu { display: none !important; }
+  .nav-gestion.ouvert > .nav-gestion-menu { display: block !important; }
+}
+/* ===== fin REVUE V4.6 ========================================== */

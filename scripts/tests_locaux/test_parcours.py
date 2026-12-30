@@ -986,6 +986,19 @@ html_re_fr = c.get("/recherche/").content.decode()
 check("i18n : recherche FR — activités et modes de production en français",
       "Maraîcher·ère" in html_re_fr and "Modes de production" in html_re_fr)
 
+# ------------- 30. navigation pro : breakpoint burger / accordéon
+base_html_txt = open(os.path.join(RACINE, "templates", "base.html"),
+                     encoding="utf-8").read()
+check("nav pro : accordéon JS aligné sur le burger à 960 px",
+      base_html_txt.count('window.matchMedia("(max-width: 960px)")') >= 2
+      and 'window.matchMedia("(max-width: 820px)")' not in base_html_txt)
+append_css_txt = open(os.path.join(RACINE, "static", "css", "append.css"),
+                      encoding="utf-8").read()
+check("nav pro : accordéon explicite sur la plage tablette 821–960 px",
+      "@media (min-width: 821px) and (max-width: 960px)" in append_css_txt
+      and ".nav-gestion:not(.ouvert) > .nav-gestion-menu" in append_css_txt
+      and ".nav-gestion.ouvert > .nav-gestion-menu" in append_css_txt)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

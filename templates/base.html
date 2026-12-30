@@ -519,7 +519,7 @@
   // Clic sur un lien standard (navigation directe) : fermer le menu sur mobile
   liens.querySelectorAll("a:not(.nav-gestion-titre)").forEach(function (lien) {
     lien.addEventListener("click", function () {
-      if (window.matchMedia("(max-width: 820px)").matches) {
+      if (window.matchMedia("(max-width: 960px)").matches) {
         fermerMenu();
       }
     });
@@ -549,7 +549,7 @@
     var titre = groupe.querySelector(".nav-gestion-titre");
     if (!titre) return;
     titre.addEventListener("click", function (evt) {
-      if (!window.matchMedia("(max-width: 820px)").matches) { return; }
+      if (!window.matchMedia("(max-width: 960px)").matches) { return; }
       evt.preventDefault();
       var ouvert = groupe.classList.toggle("ouvert");
       titre.setAttribute("aria-expanded", ouvert ? "true" : "false");
