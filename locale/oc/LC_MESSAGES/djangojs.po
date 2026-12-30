@@ -84,3 +84,78 @@ msgstr "🏪 Botigas"
 
 msgid "Basculer : "
 msgstr "Cambiar : "
+
+msgid "Zoom in"
+msgstr "Agrandir"
+
+msgid "Zoom out"
+msgstr "Reduire"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Òrto (vista aeriana)"
+
+msgid "Régions"
+msgstr "Regions"
+
+msgid "Départements"
+msgstr "Departaments"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponible a partir del zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercat"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Botiga"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DÉMO"
+
+msgid "Retirer des favoris"
+msgstr "Retirar dels favorits"
+
+msgid "Ajouter aux favoris"
+msgstr "Ajustar als favorits"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Retirar %(nom)s dels favorits"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Ajustar %(nom)s als favorits"
+
+msgid "Me géolocaliser"
+msgstr "Me localizatz"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalizacion es pas presa en carga per vòstre navigateur."
+
+msgid "Vous êtes ici"
+msgstr "Sètz aquí"
+
+msgid "Chez moi"
+msgstr "Mon ostal"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centrar sus mon adreça"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Mon explotacion"
+
+msgid "Revoir tous les résultats"
+msgstr "Reveire totes los resultats"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Recadrar sus totes los resultats"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Mon adreça"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Vos (geolocalizat)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Comuna, adreça, departament…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Cercar un luòc : la carta zooma dessús"

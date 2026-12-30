@@ -84,3 +84,78 @@ msgstr "🏪 Tiendas"
 
 msgid "Basculer : "
 msgstr "Cambiar a: "
+
+msgid "Zoom in"
+msgstr "Acercar"
+
+msgid "Zoom out"
+msgstr "Alejar"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aérea)"
+
+msgid "Régions"
+msgstr "Regiones"
+
+msgid "Départements"
+msgstr "Departamentos"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponible desde el zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercado"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Tienda"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Quitar de favoritos"
+
+msgid "Ajouter aux favoris"
+msgstr "Añadir a favoritos"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Quitar %(nom)s de favoritos"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Añadir %(nom)s a favoritos"
+
+msgid "Me géolocaliser"
+msgstr "Localizarme"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalización no es compatible con este navegador."
+
+msgid "Vous êtes ici"
+msgstr "Estás aquí"
+
+msgid "Chez moi"
+msgstr "Mi casa"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centrar en mi dirección"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Mi explotación"
+
+msgid "Revoir tous les résultats"
+msgstr "Ver todos los resultados de nuevo"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Ajustar a todos los resultados"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Mi dirección"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tú (geolocalizado)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Municipio, dirección, departamento…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Buscar un lugar: el mapa se acerca"

@@ -84,3 +84,78 @@ msgstr "🏪 Botigues"
 
 msgid "Basculer : "
 msgstr "Canviar a: "
+
+msgid "Zoom in"
+msgstr "Ampliar"
+
+msgid "Zoom out"
+msgstr "Reduïr"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aèria)"
+
+msgid "Régions"
+msgstr "Regions"
+
+msgid "Départements"
+msgstr "Departaments"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponible a partir del zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercat"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Botiga"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Treure dels favorits"
+
+msgid "Ajouter aux favoris"
+msgstr "Afegir als favorits"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Treure %(nom)s dels favorits"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Afegir %(nom)s als favorits"
+
+msgid "Me géolocaliser"
+msgstr "Localitza'm"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalització no és compatible amb aquest navegador."
+
+msgid "Vous êtes ici"
+msgstr "Ets aquí"
+
+msgid "Chez moi"
+msgstr "Casa meva"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centra a la meva adreça"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 La meva explotació"
+
+msgid "Revoir tous les résultats"
+msgstr "Torna a veure tots els resultats"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Enquadra tots els resultats"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 La meva adreça"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tu (geolocalitzat)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Municipi, adreça, departament…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Cerca un lloc: el mapa s'hi acosta"

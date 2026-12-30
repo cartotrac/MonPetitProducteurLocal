@@ -85,3 +85,77 @@ msgstr "🏪 Botteghe"
 msgid "Basculer : "
 msgstr "Passa a: "
 
+msgid "Zoom in"
+msgstr "Ingrandisci"
+
+msgid "Zoom out"
+msgstr "Riduci"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aerea)"
+
+msgid "Régions"
+msgstr "Regioni"
+
+msgid "Départements"
+msgstr "Dipartimenti"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponibile dal livello di zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercato"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Bottega"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Rimuovi dai preferiti"
+
+msgid "Ajouter aux favoris"
+msgstr "Aggiungi ai preferiti"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Rimuovi %(nom)s dai preferiti"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Aggiungi %(nom)s ai preferiti"
+
+msgid "Me géolocaliser"
+msgstr "Localizzami"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalizzazione non è supportata da questo browser."
+
+msgid "Vous êtes ici"
+msgstr "Sei qui"
+
+msgid "Chez moi"
+msgstr "Casa mia"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centra sul mio indirizzo"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 La mia azienda"
+
+msgid "Revoir tous les résultats"
+msgstr "Rivedi tutti i risultati"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Inquadra tutti i risultati"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Il mio indirizzo"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tu (geolocalizzato)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Comune, indirizzo, dipartimento…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Cerca un luogo: la mappa zooma lì"

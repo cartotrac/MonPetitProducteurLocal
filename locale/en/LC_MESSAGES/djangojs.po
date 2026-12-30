@@ -84,3 +84,78 @@ msgstr "🏪 Shops"
 
 msgid "Basculer : "
 msgstr "Switch to: "
+
+msgid "Zoom in"
+msgstr "Zoom in"
+
+msgid "Zoom out"
+msgstr "Zoom out"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Aerial view (ortho)"
+
+msgid "Régions"
+msgstr "Regions"
+
+msgid "Départements"
+msgstr "Departments"
+
+msgid "Disponible à partir du zoom "
+msgstr "Available from zoom level "
+
+msgid "🎪 Marché"
+msgstr "🎪 Market"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Shop"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Remove from favourites"
+
+msgid "Ajouter aux favoris"
+msgstr "Add to favourites"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Remove %(nom)s from favourites"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Add %(nom)s to favourites"
+
+msgid "Me géolocaliser"
+msgstr "Locate me"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "Geolocation is not supported by your browser."
+
+msgid "Vous êtes ici"
+msgstr "You are here"
+
+msgid "Chez moi"
+msgstr "My home"
+
+msgid "Centrer sur mon adresse"
+msgstr "Center on my address"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 My farm"
+
+msgid "Revoir tous les résultats"
+msgstr "Show all results again"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Fit to all results"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 My address"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 You (geolocated)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 City, address, department…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Search for a place: the map zooms to it"
