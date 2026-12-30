@@ -3537,8 +3537,9 @@ def order_direct_create(request):
         telephone_client = request.POST.get("telephone_client", "").strip()
         point = exploitant.points_livraison.filter(
             pk=request.POST.get("point_livraison")).first()
-        creneau = exploitant.creneaux.filter(
-            pk=request.POST.get("creneau")).first()
+        creneau_id = request.POST.get("creneau", "").strip()
+        creneau = (exploitant.creneaux.filter(pk=creneau_id).first()
+                   if creneau_id.isdigit() else None)
         try:
             date_livraison = datetime.date.fromisoformat(
                 request.POST["date_livraison"])
