@@ -1918,12 +1918,20 @@ def dashboard(request):
             (c for c in cartes if c.statut == Carte.Statut.ACTIVE), None)
 
     # Check-list d'accueil (espaces neufs) : elle disparaît dès que
-    # les trois fondamentaux sont en place. Un compteur d'étapes
+    # les fondamentaux sont en place. Un compteur d'étapes
     # reste à faire guide le gérant ; rien ne s'affiche une fois
     # l'espace rodé, le dashboard reprend toute la place.
     onboarding = []
     if (exploitant.user_id == request.user.id
             or request.user.is_superuser):
+        # La fiche d'abord (REVUE V4.8) : SIRET, logo et description
+        # conditionnent la crédibilité de la vitrine (badge SIRET
+        # vérifié côté client) et sont cités en premier dans le
+        # message d'inscription. Réservée au propriétaire : un membre
+        # ne peut pas éditer la fiche de l'espace.
+        onboarding.append(("fiche", bool(
+            exploitant.siret.strip() and exploitant.description.strip()
+            and exploitant.logo)))
         onboarding.append(("catalogue", len(produits) > 0))
     onboarding.extend([
         ("publication", SemaineRecolte.objects.filter(
