@@ -7547,3 +7547,16 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
     gap: 0;
   }
 }
+
+/* ===== REVUE V4.8 — Catalogue rapide : champ média confiné sur mobile.
+       À 390 px, le champ url + le bouton Drive de la ligne produit
+       dépassaient de 7 px du conteneur (constat V4.7, correction
+       reportée à ce lot catalogue). Le champ passe en pleine largeur
+       et le bouton Drive en dessous, sans toucher au rendu desktop. ===== */
+@media (max-width: 480px) {
+  .gestion-champ-large { flex: 1 1 100%; }
+  .gestion-media-champ { flex-wrap: wrap; max-width: 100%; }
+  .gestion-media-champ input[type="url"] { flex: 1 1 100%; width: 100%; }
+  .gestion-media-champ .btn-lien-drive { flex: 0 0 auto; }
+}
+/* ===== fin REVUE V4.8 ========================================== */
