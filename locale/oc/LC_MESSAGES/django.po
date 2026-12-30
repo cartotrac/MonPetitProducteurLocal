@@ -1157,7 +1157,7 @@ msgid "Envie de contribuer — code, design, tests, documentation ou retours ter
 msgstr "Enveja de contribuir — code, design, tèsts, documentacion o retorns terren ? Prenètz contacte amb l'admin de l'instància,"
 
 msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
-msgstr "que vos enamorarà... "
+msgstr "que vos orientarà cap als cantèrs dobèrts, o dobrissètz una issue directament sul"
 
 msgid "dépôt GitHub"
 msgstr "depositaire GitHub"
