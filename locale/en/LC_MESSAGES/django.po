@@ -1383,3 +1383,165 @@ msgstr "to confirm."
 
 msgid "Supprimer définitivement"
 msgstr "Delete permanently"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Brand guidelines &amp; logo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »"
+
+msgid "Le logo du portail : un"
+msgstr "The portal's logo: an"
+
+msgid "anneau ouvert"
+msgstr "open ring"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— the loop of the short supply chain, where producer and consumer meet — from which springs a"
+
+msgid "pousse lancée vers l'avant"
+msgstr "sprout thrust forward"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": the living product, growth. The opening at the top right and the projected leaf give the dynamism: the circuit is not closed in on itself, it moves forward. A unique shape: neither a recycling arrow, nor a map pin, nor a lone leaf."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Files to download"
+
+msgid "Le SVG est le"
+msgstr "The SVG is the"
+
+msgid "fichier maître"
+msgstr "master file"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": scalable without limit, ideal for web, stationery and printed materials. The PNGs are generated on demand from the colour logo (white background) — the 120×120 is suitable for the Google consent screen logo."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ Full-colour SVG"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ Black SVG"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ Grey SVG"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ B&amp;W outline SVG"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ White-on-dark SVG"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (Google logo)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Variants"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "One single construction, several dressings: each version is superimposable on the other (same geometry). The « 256 colours » version is strictly identical to the full colours — the palette has only two solid areas, indexable without loss."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Full colours (master)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 green solid areas — reference version"
+
+msgid "Niveau de gris"
+msgstr "Grayscale"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 greys, same contrasts"
+
+msgid "Noir plein"
+msgstr "Solid black"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "single colour, very small sizes"
+
+msgid "Trait N&amp;B"
+msgstr "B&amp;W outline"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "no solid area: engraving, stamp"
+
+msgid "Blanc sur fond sombre"
+msgstr "White on dark background"
+
+msgid "mode nuit, textiles sombres"
+msgstr "night mode, dark textiles"
+
+msgid "Blanc pur sur sombre"
+msgstr "Pure white on dark"
+
+msgid "monochrome absolu"
+msgstr "absolute monochrome"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Colour palette"
+
+msgid "Élément"
+msgstr "Element"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Full colours (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Four-colour process (CMYK, approx.)"
+
+msgid "Boucle (anneau)"
+msgstr "Loop (ring)"
+
+msgid "Vert profond"
+msgstr "Deep green"
+
+msgid "Pousse &amp; feuille"
+msgstr "Sprout &amp; leaf"
+
+msgid "Vert vif"
+msgstr "Bright green"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "No gradient, no shadow, no outline: each solid area converts cleanly to offset, textile or engraving."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Usage rules"
+
+msgid "Marge de protection"
+msgstr "Clear space"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": reserve around the symbol a clear space equal to 25&nbsp;% of its diameter."
+
+msgid "Versions autorisées"
+msgstr "Authorised versions"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": full colours, 256 colours, four-colour process, greyscale, B&amp;W outline, white on dark background, solid black."
+
+msgid "Interdits"
+msgstr "Forbidden"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": gradients, shadows, rotation, distortion, new cutting of the loop, adding elements inside the ring."
+
+msgid "Taille minimale"
+msgstr "Minimum size"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px on screen, 8&nbsp;mm in print; below that, use the solid black version."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Google consent screen"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "For the branding of the OAuth consent screen (Google Cloud Console), use the button"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (Google logo) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": square image on white background, within the 200×200&nbsp;px and 1&nbsp;MB limit required by Google."
