@@ -690,7 +690,7 @@ html = r.content.decode()
 # V3.63 : mention « Nous trouver » contextualisée.
 import re as _re2
 r = c.get("/exploitant/truck/")
-html_truck = r.content.decode()
+html_truck = r.content.decode().replace("&#x27;", "'")
 check("vitrine : mention Nous trouver nomade (jour/soir/demain)",
       _re2.search(r"📍 Nous trouver (aujourd'hui|ce soir|demain|"
                   r"ce (lundi|mardi|mercredi|jeudi|vendredi|samedi|"
@@ -701,7 +701,7 @@ CreneauLivraison.objects.create(
     exploitant=Exploitant.objects.get(slug="truck"),
     point_livraison=PointLivraison.objects.get(
         exploitant__slug="truck", nom="Point principal"),
-    jour=_dt.date.today().weekday(),
+    jour=timezone.localdate().weekday(),
     heure_debut=_dt.time(18, 0), heure_fin=_dt.time(21, 0),
     frequence=CreneauLivraison.Frequence.HEBDO)
 r = c.get("/exploitant/truck/")
