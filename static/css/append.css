@@ -3612,10 +3612,6 @@ body {
   padding-bottom: 3.2rem;
 }
 
-.footer-bottom-bar .muted {
-  color: #8c9d82 !important;
-}
-
 /* darkmode : la barre fixée en bas de page bascule aussi (fond sombre, texte lisible) */
 html.dark .footer-bottom-bar {
   background: #10160d;
