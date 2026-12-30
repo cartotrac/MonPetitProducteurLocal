@@ -676,7 +676,8 @@ html.dark .site-footer {
   border-top-color: #33511c;
 }
 html.dark .site-footer a, html.dark .footer-plan a { color: #aed581; }
-html.dark .badge { filter: saturate(0.9); }
+html.dark .badge { filter: saturate(0.9);  color: #e2ead9; }
+html.dark .badge-paysan { color: #4e342e; }
 html.dark .map-legend { background: rgba(20, 26, 16, 0.9);
   color: #e6e4da; }
 html.dark .btn-darkmode { background: rgba(255,255,255,0.1);
