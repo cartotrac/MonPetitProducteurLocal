@@ -69,6 +69,23 @@ def _serie_communaute(champ, lignes):
             "dernier": valeurs[-1]}
 
 
+def chemin_sans_prefixe_langue(request):
+    """Chemin de la page courante SANS le préfixe de langue (/en/...,
+    /es/... : la langue par défaut, fr, vit à la racine). Utilisé par
+    le sélecteur de langue du pied de page pour calculer le « next »
+    de chaque bouton."""
+    path = request.path
+    for code, _nom in getattr(settings, "LANGUAGES", []):
+        if code == settings.LANGUAGE_CODE:
+            continue
+        prefixe = "/" + code
+        if path == prefixe:
+            return "/"
+        if path.startswith(prefixe + "/"):
+            return path[len(prefixe):]
+    return path
+
+
 def instance_contexte(request):
     """Identité de l'admin de l'instance (pied de page, mentions légales) :
     réglable via settings.INSTANCE_ADMIN sans toucher aux templates.
@@ -290,4 +307,6 @@ def instance_contexte(request):
         # client OAuth est configuré (GOOGLE_CLIENT_ID dans .env).
         "google_connexion": bool(getattr(settings, "GOOGLE_CLIENT_ID", "")),
         "courriel_a_verifier": courriel_a_verifier,
+        "chemin_sans_prefixe": chemin_sans_prefixe_langue(request),
+        "langue_par_defaut": settings.LANGUAGE_CODE,
     }

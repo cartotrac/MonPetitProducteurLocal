@@ -1,0 +1,86 @@
+# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs), català.
+# Interface de la carte de recherche (search-map.js).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Hortolà·a"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Arboricultor·a"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Ramader·a"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Formatger·a"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Apicultor·a"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Microbrasser·a"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Conserveria"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtruck"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Traïdor·a"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Restaurant"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Viticultor·a"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Altra producció local"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Productors i explotacions locals"
+
+msgid "Restauration & foodtrucks"
+msgstr "Restauració i foodtrucks"
+
+msgid "Vignerons & brasseurs"
+msgstr "Vinyers i brassers"
+
+msgid "Marchés & boutiques"
+msgstr "Mercats i botigues"
+
+msgid "All-in-1 — tout afficher"
+msgstr "Tot-en-1: mostrar-ho tot"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Productors"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Restauració"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Vinyers i Brassers"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Mercats i Botigues"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Mercats"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Botigues"
+
+msgid "Basculer : "
+msgstr "Canviar a: "

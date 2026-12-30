@@ -56,7 +56,7 @@ parcours est signalée avant la fusion.
 13. Côté client (« Mes commandes ») : annulation d'une commande à
     valider (imputée au client, motif enregistré) ; une commande déjà
     validée par le producteur n'est plus annulable.
-14. Navigation pro tablette (section 30) : alignement du breakpoint
+14. Navigation pro tablette (section 31) : alignement du breakpoint
     JavaScript sur le burger à 960 px et accordéon CSS explicite sur la
     plage 821–960 px, complémentaire des règles mobile jusqu'à 820 px.
 

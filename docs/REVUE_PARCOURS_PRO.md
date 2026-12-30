@@ -92,8 +92,8 @@ fonctionnalités communes, saisies ; puis simulation métier par profil :
 - À 900 px, le libellé calculé est « Gestion » et le sous-menu suit `none → block → none`, avec `aria-expanded=false → true → false`.
 - À 390 et 820 px, l’ouverture/fermeture existante est conservée ; à 961 px, le burger est masqué et la navigation desktop reste fonctionnelle.
 - Captures ouvertes et fermées contrôlées : libellés et sous-liens lisibles, sans chevauchement dans l’accordéon.
-- Section 30 de `scripts/tests_locaux/test_parcours.py` : deux régressions statiques sur le seuil JavaScript et la plage CSS.
-- Suite complète : 175 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
+- Section 31 de `scripts/tests_locaux/test_parcours.py` : deux régressions statiques sur le seuil JavaScript et la plage CSS.
+- Suite complète après réintégration de `dev` : 187 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
 
 ### Reste à faire
 
