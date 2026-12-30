@@ -1083,6 +1083,28 @@ check("darkmode : badges lisibles (texte clair sur fond sombre, paysan sombre su
       "html.dark .badge{filter:saturate(0.9);color:#e2ead9}" in css_dark
       and "html.dark .badge-paysan{color:#4e342e}" in css_dark)
 
+# ------------- 35. bouton de session compact, sans pseudo-libellé
+append_css_txt = open(os.path.join(RACINE, "static", "css", "append.css"),
+                      encoding="utf-8").read()
+session_marker = "/* ===== REVUE V4.7 — Session compacte 34 px ===== */"
+session_compact_css = (append_css_txt.split(session_marker, 1)[1]
+                       if session_marker in append_css_txt else "")
+check("session : bouton et formulaire limités à 34 px, y compris à 820 px",
+      bool(session_compact_css)
+      and ".nav-links .btn-session" in session_compact_css
+      and ".nav-links form.inline:has(> .btn-session)" in session_compact_css
+      and session_compact_css.count("width: 34px") >= 2
+      and session_compact_css.count("height: 34px") >= 2
+      and "flex: 0 0 34px" in session_compact_css
+      and "@media (max-width: 820px)" in session_compact_css)
+check("session : aucun pseudo-libellé ne réapparaît dans le burger",
+      bool(session_compact_css)
+      and re.search(r"\.nav-links \.btn-session::after\s*\{[^}]*"
+                    r"content:\s*none\s*!important;[^}]*"
+                    r"display:\s*none\s*!important",
+                    session_compact_css, re.S) is not None
+      and "content: attr(data-libelle)" not in session_compact_css)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
