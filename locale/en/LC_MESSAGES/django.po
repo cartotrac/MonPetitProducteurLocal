@@ -1548,3 +1548,156 @@ msgstr ": square image on white background, within the 200×200&nbsp;px and 1&nb
 
 msgid "Mentions légales — Instance et éditeur"
 msgstr "Legal notice — Instance and publisher"
+
+msgid "récolte"
+msgstr "harvest"
+
+msgid "Ma fiche"
+msgstr "My listing"
+
+msgid "carte"
+msgstr "menu"
+
+msgid "🥕 Produits"
+msgstr "🥕 Products"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Create, edit, <strong>quick edit</strong> online"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Standard catalogue</strong> to copy to get started ; categories and units (kg, piece, bunch…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Weeks according to the chosen rhythm (daily, weekly…) : composition and publication"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Sales"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Orders &amp; baskets — views <strong>🗓️ calendar</strong> / <strong>📋 list</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Validate / refuse an order, <strong>direct order</strong> entered for a customer, CSV export of baskets"
+
+msgid "👤 Mes clients"
+msgstr "👤 My customers"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Customer and order tracking"
+
+msgid "📍 Modalités"
+msgstr "📍 Terms"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Delivery points and slots: on site or geolocated places (day, time)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Publications"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Settings"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Team: members of the holding"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>My profile</strong> : contact details, photo, e-mail and password"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Basket lifecycle"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NEW → VALIDATED → IN PREPARATION → READY → DELIVERED (marked by you) → RECEIVED (confirmed by the customer)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 Your trade on the portal"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 Your <strong>speciality</strong> is shown on the public listing ; remember to declare your <strong>locations &amp; opening hours</strong> to appear on the dining map"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Your <strong>menu</strong> and your <strong>opening hours</strong> are shown on the public listing ; remember to geolocate your points to appear on the dining map"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Your space %(nom)s at a glance"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Help tailored to your trade: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "%(r)s newsletter, occasional announcements — e-mail sent to customers (own configurable SMTP mailbox)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "%(r)s newsletter, occasional announcements — e-mail sent to customers with the space's mailbox"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> depending on your trade, profile, mailbox, visibility, publication rhythm"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Your <strong>%(c)s</strong> is managed in Publications"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Vocabulary and baskets adapted to the %(r)s ; remember to declare your <strong>market stands 🎪</strong> and <strong>shops 🏪</strong> to appear on the markets &amp; shops map"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 The portal at a glance"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Find"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modes: 🥬 local producers · 🍽️ caterers &amp; foodtrucks · 🎪 markets &amp; shops"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filters (organic, permaculture…), département / postcode, map, weather"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Listings"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Producer listing: showcase, this week's harvests, baskets, opening hours, contact"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Markets &amp; producer shops listings ; OSM / Google Maps route links"
+
+msgid "🛒 Commander"
+msgstr "🛒 Order"
+
+msgid "Sans compte"
+msgstr "No account"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "your e-mail is enough to order"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Recurring basket orders, delivery to the point or on site"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Localien space — free"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "My orders: history, adjust quantities, cancel"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "Confirm « Received » a delivered basket 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "My favourite producers ⭐ : followed harvests and publications"
+
+msgid "Profil et préférences de contact"
+msgstr "Profile and contact preferences"
+
+msgid "✨ Confort"
+msgstr "✨ Comfort"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Dark mode 🌙, floating buttons (scroll, session, search) — also designed for mobile"
+
+msgid "Aide : le portail en bref"
+msgstr "Help: the portal at a glance"
+
+msgid "Aide du portail"
+msgstr "Portal help"
+
+msgid "Fermer ✕"
+msgstr "Close ✕"

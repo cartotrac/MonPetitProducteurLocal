@@ -187,8 +187,8 @@ TIME_ZONE = "Europe/Paris"
 # ---------------------------------------------------------------- i18n
 # Multilingue (phase 1) : français par défaut SANS préfixe d'URL,
 # anglais sous /en/. La liste est volontairement le point d'entrée
-# des futures langues (de, it, es, ca, oc) : il suffira d'ajouter le
-# couple ici et de fournir le catalogue locale/<langue>/LC_MESSAGES.
+# langues prises en charge : il suffit d'ajouter le couple ici et de
+# fournir le catalogue locale/<langue>/LC_MESSAGES (django + djangojs).
 # Les traductions de l'interface vivent dans locale/ (gettext), le
 # contenu saisi par les pros (produits, vitrines) reste dans sa
 # langue d'origine — champs traduits optionnels = phase 3.
@@ -199,6 +199,11 @@ LANGUAGES = [
     ("oc", "Occitan"),
     ("ca", "Català"),
     ("it", "Italiano"),
+    ("gl", "Galego"),
+    ("pt", "Português"),
+    ("eu", "Euskara"),
+    ("de", "Deutsch"),
+    ("nl", "Nederlands"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 

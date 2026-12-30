@@ -1,0 +1,286 @@
+# MonPetitProducteurLocal — catalogue JavaScript eu (domaine djangojs).
+# Interface de la carte de recherche (search-map.js, phase 1).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0100\n"
+"PO-Revision-Date: 2026-12-29 21:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Baratzezaina"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Fruituzaina"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Abeltzaina"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Gaztagilea"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Erlezaina"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Mikro-garagardogilea"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Kontserbagilea"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtrucka"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Cateringa"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Jatetxea"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Ardogilea"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Beste tokiko ekoizpen bat"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Ekoizleak &amp; ustiategi lokalak"
+
+msgid "Restauration & foodtrucks"
+msgstr "Sukaldaritza &amp; foodtruckak"
+
+msgid "Vignerons & brasseurs"
+msgstr "Ardogileak &amp; garagardogileak"
+
+msgid "Marchés & boutiques"
+msgstr "Merkatuak &amp; dendak"
+
+msgid "All-in-1 — tout afficher"
+msgstr "Dena-bat — dena erakutsi"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Ekoizleak"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Sukaldaritza"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Ardogileak &amp; Garagardogileak"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Merkatuak &amp; Dendak"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Merkatuak"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Dendak"
+
+msgid "Basculer : "
+msgstr "Aldatu: "
+
+msgid "Zoom in"
+msgstr "Handitu"
+
+msgid "Zoom out"
+msgstr "Txikitu"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (aireko ikuspegia)"
+
+msgid "Régions"
+msgstr "Eskualdeak"
+
+msgid "Départements"
+msgstr "Departamenduak"
+
+msgid "Disponible à partir du zoom "
+msgstr "Zoom honetatik aurrera eskuragarri "
+
+msgid "🎪 Marché"
+msgstr "🎪 Merkatua"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Denda"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Gogokoetatik kendu"
+
+msgid "Ajouter aux favoris"
+msgstr "Gogokoetara gehitu"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "%(nom)s gogokoetatik kendu"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "%(nom)s gogokoetara gehitu"
+
+msgid "Me géolocaliser"
+msgstr "Nire kokapena bilatu"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "Geokokapena ez da bateragarria zure nabigatzailearekin."
+
+msgid "Vous êtes ici"
+msgstr "Hemen zaude"
+
+msgid "Chez moi"
+msgstr "Nire etxean"
+
+msgid "Centrer sur mon adresse"
+msgstr "Nire helbidean zentratu"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Nire ustiategia"
+
+msgid "Revoir tous les résultats"
+msgstr "Emaitza guztiak berriz ikusi"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Emaitza guztietan zentratu"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Nire helbidea"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Zu (geokokatuta)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Udalerria, helbidea, departamendua…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Leku bat bilatu: mapak zoom egiten du bertan"
+
+msgid "Sandwichs & plats"
+msgstr "Sandwichak &amp; platerak"
+
+msgid "Pizza au feu de bois"
+msgstr "Labean egindako pizza"
+
+msgid "Burger gourmet"
+msgstr "Hamburgesa gourmet"
+
+msgid "Traiteur"
+msgstr "Cateringa"
+
+msgid "Rôtisseur"
+msgstr "Errea"
+
+msgid "Tacos & mexicain"
+msgstr "Tacoak &amp; Mexiko"
+
+msgid "Kebab & grec"
+msgstr "Kebaba &amp; Grezia"
+
+msgid "Crêpes & galettes"
+msgstr "Krepeak &amp; galetteak"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — frijitua"
+
+msgid "Wok, buns & bao"
+msgstr "Woka, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Izozkiak &amp; postreak"
+
+msgid "Buffets & réceptions"
+msgstr "Buffetak &amp; hitzorduak"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Koktel-zatitxoak &amp; verrineak"
+
+msgid "Repas de fête & banquets"
+msgstr "Jaietako bazkariak &amp; otorduak"
+
+msgid "Traiteur maritime"
+msgstr "Itsasoko cateringa"
+
+msgid "Charcutier-traiteur"
+msgstr "Harategi-cateringa"
+
+msgid "Cuisine du marché"
+msgstr "Merkatuko sukaldaritza"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronomikoa"
+
+msgid "Grillades & viandes"
+msgstr "Parrilla &amp; haragia"
+
+msgid "Poissons & fruits de mer"
+msgstr "Arraina &amp; itsaskiak"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Lurreko sukaldaritza"
+
+msgid "Végétal & végétarien"
+msgstr "Landarea &amp; beganoa"
+
+msgid "Viande bovine"
+msgstr "Behi-haragia"
+
+msgid "Volailles & œufs"
+msgstr "Hegaztiak &amp; arrautzak"
+
+msgid "Porc & charcuterie"
+msgstr "Txerri-haragia &amp; hestebeteak"
+
+msgid "Agneau & mouton"
+msgstr "Arkumea &amp; ardia"
+
+msgid "Lapins"
+msgstr "Untxiak"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Arrain-hazkuntza &amp; akuikultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Barraskilo-hazkuntza — barraskiloak"
+
+msgid "Vins rouges"
+msgstr "Ardo gorriak"
+
+msgid "Vins blancs"
+msgstr "Ardo zuriak"
+
+msgid "Vins rosés"
+msgstr "Ardo arrosak"
+
+msgid "Effervescents"
+msgstr "Apartekariak"
+
+msgid "Raisins de table"
+msgstr "Mahats-mahatsak"
+
+msgid "Voir la fiche →"
+msgstr "Fitxa ikusi →"
+
+msgid "Nos Produits →"
+msgstr "Gure produktuak →"
+
+msgid "Position non disponible."
+msgstr "Kokapena ez dago eskuragarri."
+
+msgid "📍 Vous"
+msgstr "📍 Zu"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s ekoizle"
+msgstr[1] "%(n)s ekoizle"

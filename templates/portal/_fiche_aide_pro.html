@@ -1,54 +1,60 @@
-<h2>{{ exploitant_courant.emoji_vitrine }} Votre espace {{ exploitant_courant.nom_espace }} en bref</h2>
-<p class="muted">Aide adaptée à votre métier : {{ exploitant_courant.get_activite_display }}{% if exploitant_courant.specialite %} — {{ exploitant_courant.get_specialite_display }}{% endif %}.</p>
+{% load i18n %}
+{% trans "Récoltes" as recoltes_defaut %}{% trans "récolte" as recolte_defaut %}{% trans "Ma fiche" as ma_fiche_defaut %}{% trans "carte" as carte_defaut %}
+<h2>{% blocktrans with emoji=exploitant_courant.emoji_vitrine nom=exploitant_courant.nom_espace %}{{ emoji }} Votre espace {{ nom }} en bref{% endblocktrans %}</h2>
+<p class="muted">{% blocktrans with a=exploitant_courant.get_activite_display %}Aide adaptée à votre métier : {{ a }}{% endblocktrans %}{% if exploitant_courant.specialite %} — {{ exploitant_courant.get_specialite_display }}{% endif %}.</p>
 {% if est_proprietaire or user.is_superuser %}
-<h3>🥕 Produits</h3>
+<h3>{% trans "🥕 Produits" %}</h3>
 <ul>
-  <li>Créer, modifier, <strong>édition rapide</strong> en ligne</li>
-  <li><strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)</li>
+  <li>{% trans "Créer, modifier, <strong>édition rapide</strong> en ligne" %}</li>
+  <li>{% trans "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)" %}</li>
 </ul>
 {% endif %}
-<h3>{{ exploitant_courant.vocab.recoltes_emoji|default:"🧺" }} {{ exploitant_courant.vocab.recoltes|default:"Récoltes"|capfirst }}</h3>
+<h3>{{ exploitant_courant.vocab.recoltes_emoji|default:"🧺" }} {{ exploitant_courant.vocab.recoltes|default:recoltes_defaut|capfirst }}</h3>
 <ul>
-  <li>Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication</li>
+  <li>{% trans "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication" %}</li>
 </ul>
-<h3>🧾 Ventes</h3>
+<h3>{% trans "🧾 Ventes" %}</h3>
 <ul>
-  <li>Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong></li>
-  <li>Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers</li>
+  <li>{% trans "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>" %}</li>
+  <li>{% trans "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers" %}</li>
 </ul>
-<h3>👤 Mes clients</h3>
+<h3>{% trans "👤 Mes clients" %}</h3>
 <ul>
-  <li>Suivi des clients et de leurs commandes</li>
+  <li>{% trans "Suivi des clients et de leurs commandes" %}</li>
 </ul>
-<h3>📍 Modalités</h3>
+<h3>{% trans "📍 Modalités" %}</h3>
 <ul>
-  <li>Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)</li>
+  <li>{% trans "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)" %}</li>
 </ul>
-<h3>✉️ Publications</h3>
+<h3>{% trans "✉️ Publications" %}</h3>
 <ul>
-  <li>Newsletter de {{ exploitant_courant.vocab.recoltes|default:"récolte" }}, annonces ponctuelles — diffusion e-mail aux clients{% if est_proprietaire or user.is_superuser %} (messagerie SMTP propre configurable){% else %} avec la messagerie de l'espace{% endif %}</li>
+  {% if est_proprietaire or user.is_superuser %}
+  <li>{% blocktrans with r=exploitant_courant.vocab.recoltes|default:recolte_defaut %}Newsletter de {{ r }}, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable){% endblocktrans %}</li>
+  {% else %}
+  <li>{% blocktrans with r=exploitant_courant.vocab.recoltes|default:recolte_defaut %}Newsletter de {{ r }}, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace{% endblocktrans %}</li>
+  {% endif %}
 </ul>
-<h3>⚙️ Paramètres</h3>
+<h3>{% trans "⚙️ Paramètres" %}</h3>
 <ul>
 {% if est_proprietaire or user.is_superuser %}
-  <li><strong>{{ exploitant_courant.titre_fiche|default:"Ma fiche" }}</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication</li>
-  <li>👥 Équipe : membres de l'exploitation</li>
+  <li>{% blocktrans with t=exploitant_courant.titre_fiche|default:ma_fiche_defaut %}<strong>{{ t }}</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication{% endblocktrans %}</li>
+  <li>{% trans "👥 Équipe : membres de l'exploitation" %}</li>
 {% else %}
-  <li>👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe</li>
+  <li>{% trans "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe" %}</li>
 {% endif %}
 </ul>
-<h3>🔄 Cycle d'un panier</h3>
-<p class="aide-statuts">NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)</p>
-<h3>💡 Votre métier sur le portail</h3>
+<h3>{% trans "🔄 Cycle d'un panier" %}</h3>
+<p class="aide-statuts">{% trans "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)" %}</p>
+<h3>{% trans "💡 Votre métier sur le portail" %}</h3>
 <ul>
 {% if exploitant_courant.a_carte_boutique %}
-  <li>🧾 Votre <strong>{{ exploitant_courant.titre_carte_boutique|default:"carte" }}</strong> se gère dans Publications</li>
+  <li>{% blocktrans with c=exploitant_courant.titre_carte_boutique|default:carte_defaut %}🧾 Votre <strong>{{ c }}</strong> se gère dans Publications{% endblocktrans %}</li>
 {% endif %}
 {% if exploitant_courant.activite == "FOODTRUCK" %}
-  <li>🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration</li>
+  <li>{% trans "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration" %}</li>
 {% elif exploitant_courant.activite == "TRAITEUR" or exploitant_courant.activite == "RESTAURANT" %}
-  <li>🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration</li>
+  <li>{% trans "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration" %}</li>
 {% else %}
-  <li>🚜 Vocabulaire et paniers adaptés à la {{ exploitant_courant.vocab.recoltes|default:"récolte" }} ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques</li>
+  <li>{% blocktrans with r=exploitant_courant.vocab.recoltes|default:recolte_defaut %}🚜 Vocabulaire et paniers adaptés à la {{ r }} ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques{% endblocktrans %}</li>
 {% endif %}
 </ul>

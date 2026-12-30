@@ -1,0 +1,286 @@
+# MonPetitProducteurLocal — catalogue JavaScript pt (domaine djangojs).
+# Interface de la carte de recherche (search-map.js, phase 1).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0100\n"
+"PO-Revision-Date: 2026-12-29 21:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Hortelão·a"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Arboricultor·a"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Criador·a"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Queijeiro·a"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Apicultor·a"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Micro-cervejeiro·a"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Conserveira"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtruck"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Caterer"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Restaurante"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Vinhateiro·a"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Outra produção local"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Produtores &amp; explorações locais"
+
+msgid "Restauration & foodtrucks"
+msgstr "Restauração &amp; foodtrucks"
+
+msgid "Vignerons & brasseurs"
+msgstr "Vinhateiros &amp; cervejeiros"
+
+msgid "Marchés & boutiques"
+msgstr "Mercados &amp; lojas"
+
+msgid "All-in-1 — tout afficher"
+msgstr "Tudo-em-1 — mostrar tudo"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Produtores"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Restauração"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Vinhateiros &amp; Cervejeiros"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Mercados &amp; Lojas"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Mercados"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Lojas"
+
+msgid "Basculer : "
+msgstr "Alternar: "
+
+msgid "Zoom in"
+msgstr "Ampliar"
+
+msgid "Zoom out"
+msgstr "Reduzir"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aérea)"
+
+msgid "Régions"
+msgstr "Regiões"
+
+msgid "Départements"
+msgstr "Departamentos"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponível a partir do zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercado"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Loja"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Remover dos favoritos"
+
+msgid "Ajouter aux favoris"
+msgstr "Adicionar aos favoritos"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Remover %(nom)s dos favoritos"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Adicionar %(nom)s aos favoritos"
+
+msgid "Me géolocaliser"
+msgstr "Localizar-me"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "A geolocalização não é suportada pelo seu navegador."
+
+msgid "Vous êtes ici"
+msgstr "Está aqui"
+
+msgid "Chez moi"
+msgstr "Em minha casa"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centrar no meu endereço"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 A minha exploração"
+
+msgid "Revoir tous les résultats"
+msgstr "Rever todos os resultados"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Centrar em todos os resultados"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 O meu endereço"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Você (geolocalizado)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Comuna, endereço, departamento…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Procurar um local: o mapa faz zoom nele"
+
+msgid "Sandwichs & plats"
+msgstr "Sanduíches &amp; pratos"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza no forno de lenha"
+
+msgid "Burger gourmet"
+msgstr "Hambúrguer gourmet"
+
+msgid "Traiteur"
+msgstr "Caterer"
+
+msgid "Rôtisseur"
+msgstr "Assador"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos &amp; mexicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab &amp; grego"
+
+msgid "Crêpes & galettes"
+msgstr "Crepes &amp; galettes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Gelados &amp; sobremesas"
+
+msgid "Buffets & réceptions"
+msgstr "Buffets &amp; receções"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Petiscos &amp; verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Refeições de festa &amp; banquetes"
+
+msgid "Traiteur maritime"
+msgstr "Caterer marítimo"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcutaria-caterer"
+
+msgid "Cuisine du marché"
+msgstr "Cozinha de mercado"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronómico"
+
+msgid "Grillades & viandes"
+msgstr "Grelhados &amp; carnes"
+
+msgid "Poissons & fruits de mer"
+msgstr "Peixes &amp; frutos do mar"
+
+msgid "Pizzeria"
+msgstr "Pizzaria"
+
+msgid "Cuisine de terroir"
+msgstr "Cozinha do território"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetal &amp; vegetariano"
+
+msgid "Viande bovine"
+msgstr "Carne bovina"
+
+msgid "Volailles & œufs"
+msgstr "Aves &amp; ovos"
+
+msgid "Porc & charcuterie"
+msgstr "Porco &amp; charcutaria"
+
+msgid "Agneau & mouton"
+msgstr "Cordeiro &amp; carneiro"
+
+msgid "Lapins"
+msgstr "Coelhos"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura &amp; aquacultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — caracóis"
+
+msgid "Vins rouges"
+msgstr "Vinhos tintos"
+
+msgid "Vins blancs"
+msgstr "Vinhos brancos"
+
+msgid "Vins rosés"
+msgstr "Vinhos rosés"
+
+msgid "Effervescents"
+msgstr "Espumantes"
+
+msgid "Raisins de table"
+msgstr "Uvas de mesa"
+
+msgid "Voir la fiche →"
+msgstr "Ver a ficha →"
+
+msgid "Nos Produits →"
+msgstr "Os nossos produtos →"
+
+msgid "Position non disponible."
+msgstr "Posição não disponível."
+
+msgid "📍 Vous"
+msgstr "📍 Você"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s produtor"
+msgstr[1] "%(n)s produtores"
