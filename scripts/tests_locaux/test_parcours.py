@@ -1255,6 +1255,85 @@ for lang in ["fr"] + TOUTES_LANGUES:
     check(f"i18n : pied de page {lang} — Vignerons & Brasseurs AVANT Marchés & Boutiques, et aucun ?visu= après marches",
           -1 < i_rest < i_vins < i_mar and "visu=" not in pied38[i_mar + len("visu=marches"):])
 
+# ------------- 39. navigation pro : restauration des contrôles V4.5/V4.6
+# (REVUE V4.8) : les tests UI documentés dans docs/REVUE_PARCOURS_PRO.md
+# avaient été perdus lors des ajouts i18n, et le correctif JS V4.6
+# (seuil 960 px) était absent de base.html — il est rétabli ici.
+base39 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+check("nav tablette : les deux gestionnaires JS du menu suivent le seuil du burger (960 px), plus de 820 px résiduel",
+      base39.count('matchMedia("(max-width: 960px)")') >= 2
+      and 'matchMedia("(max-width: 820px)")' not in base39)
+append39 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("nav tablette : la plage CSS 821-960 px de l'accordéon V4.6 est présente",
+      "@media (min-width: 821px) and (max-width: 960px)" in append39
+      and ".nav-gestion.ouvert > .nav-gestion-menu" in append39
+      and ".nav-gestion:not(.ouvert) > .nav-gestion-menu" in append39)
+dash39 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                           "dashboard.html"), encoding="utf-8").read()
+check("dashboard : le raccourci G (catalogues) est conditionné au propriétaire/support",
+      re.search(r"\{%\s*if est_proprietaire or user\.is_superuser\s*%\}\s*\[\"G\"",
+                dash39) is not None)
+# Un membre rattaché ne voit ni étape catalogue ni raccourci G (V4.5).
+c39 = Client()
+c39.login(username="associe", password="pw12345!")
+espace_truck = Exploitant.objects.get(slug="truck")
+c39.session["mppl_espace_actif"] = espace_truck.pk
+c39.session.save()
+r39 = c39.get("/espace-pro/")
+html39 = r39.content.decode()
+check("dashboard membre : pas d'étape catalogue dans la check-list ni de raccourci G (V4.5)",
+      r39.status_code == 200
+      and "Créez votre catalogue" not in html39
+      and "Gérer les catalogues" not in html39,
+      r39.status_code)
+# Le propriétaire, lui, les voit.
+c39p = Client()
+c39p.login(username="ferme", password="pw12345!")
+espace_ferme = Exploitant.objects.get(slug="ferme")
+c39p.session["mppl_espace_actif"] = espace_ferme.pk
+c39p.session.save()
+r39p = c39p.get("/espace-pro/")
+check("dashboard propriétaire : étape catalogue et raccourci G présents (V4.5)",
+      r39p.status_code == 200
+      and "Créez votre catalogue" in r39p.content.decode()
+      and "Gérer les catalogues" in r39p.content.decode(),
+      r39p.status_code)
+
+# ------------- 40. onboarding pro : étape « fiche complète » (REVUE V4.8)
+r40 = c39p.get("/espace-pro/")
+html40 = r40.content.decode()
+check("onboarding : l'étape « fiche » est proposée au propriétaire, fiche incomplète (⬜)",
+      r40.status_code == 200
+      and re.search(r'<li class="[^"]*">\s*⬜\s*Complétez votre fiche',
+                    html40) is not None)
+# Compléter la fiche : SIRET + logo (la description est semée pour « ferme »).
+espace_ferme.siret = "12345678901234"
+espace_ferme.logo = "logos/ferme_test.png"
+espace_ferme.save()
+r40b = c39p.get("/espace-pro/")
+html40b = r40b.content.decode()
+check("onboarding : l'étape « fiche » est validée (✅) avec SIRET + logo + description",
+      re.search(r'<li class="onboarding-fait">\s*✅\s*Complétez votre fiche',
+                html40b) is not None)
+check("onboarding : l'étape « fiche » est réservée au propriétaire",
+      "Complétez votre fiche" not in c39.get("/espace-pro/").content.decode())
+
+# ------------- 41. catalogue rapide : champ média confiné à 390 px (V4.8)
+check("catalogue rapide mobile : le champ média passe en pleine largeur sous 480 px (V4.8)",
+      "REVUE V4.8" in append39
+      and re.search(r"@media \(max-width: 480px\)\s*\{[^@]*\.gestion-media-champ",
+                    append39, re.S) is not None
+      and re.search(r"\.gestion-media-champ\s*\{[^}]*flex-wrap:\s*wrap",
+                    append39, re.S) is not None)
+css_min41 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css",
+      "@media (max-width:480px){.gestion-champ-large{flex:1 1 100%}"
+      in css_min41 and ".gestion-media-champ{flex-wrap:wrap;max-width:100%}"
+      in css_min41)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
