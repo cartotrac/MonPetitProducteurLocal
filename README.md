@@ -110,3 +110,5 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 - `dev` : branche d'intégration (protégée) — une branche par sujet (`git checkout -b mon-sujet dev`), puis pull request vers `dev` ;
 - mise en production : pull request `dev` → `main`, fusionnée après relecture et test, puis déploiement sur le serveur ;
 - avant de créer une migration Django, prévenez l'équipe pour éviter les collisions de numérotation.
+
+<!-- test ci -->

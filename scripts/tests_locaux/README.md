@@ -65,7 +65,10 @@ parcours est signalée avant la fusion.
 15. Navigation pro tablette (section 32) : alignement du breakpoint
     JavaScript sur le burger à 960 px et accordéon CSS explicite sur la
     plage 821–960 px, complémentaire des règles mobile jusqu'à 820 px.
-16. Bouton de session compact (section 35) : pastille ronde de 34 px
+16. Commande directe mobile (section 34) : région de tableau défilable
+    accessible et création d'une commande avec créneau facultatif vide.
+
+17. Bouton de session compact (section 35) : pastille ronde de 34 px
     pour la connexion et la déconnexion, y compris à 820 px, sans
     pseudo-libellé dans le burger.
 

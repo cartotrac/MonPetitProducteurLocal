@@ -7493,6 +7493,12 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
 }
 /* ===== fin REVUE V4.6 ========================================== */
 
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* ===== REVUE V4.7 — Session compacte 34 px ===== */
 .nav-links .btn-session,
 .nav-links form.inline:has(> .btn-session) {
