@@ -1127,3 +1127,5 @@ for x in KO:
 if os.path.exists(BASE):
     os.remove(BASE)
 sys.exit(1 if KO else 0)
+
+# (lot pages légales — i18n 6 langues)
