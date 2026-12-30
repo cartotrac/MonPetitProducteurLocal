@@ -339,7 +339,7 @@
           {% csrf_token %}
           <input type="hidden" name="language" value="{{ l.code }}">
           <input type="hidden" name="next" value="{{ l.next }}">
-          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}"><span class="drapeau" aria-hidden="true">{{ l.drapeau }}</span>{{ l.code|upper }}</button>
+          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}">{{ l.code|upper }}</button>
         </form>
         {% endfor %}
       </div>
