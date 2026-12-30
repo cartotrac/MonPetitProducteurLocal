@@ -1179,3 +1179,78 @@ msgstr "Política de privacitat"
 
 msgid "Conditions d'utilisation"
 msgstr "Condicions d'ús"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Condicions d'ús — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Condicions d'ús"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Aquestes condicions regeixen l'accés i l'ús del portal. S'afegeixen a les"
+
+msgid "mentions légales"
+msgstr "avís legal"
+
+msgid "et à la"
+msgstr "i a la"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Objecte del servei"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "El portal posa en relació productors locals i els seus clients: aparadors públics, comandes de productes, punts i franges de recollida. El portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "no és mai part del contracte de venda"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "la comanda es passa i conclou directament entre el client i el productor, que roman l'únic responsable dels seus preus, dels seus productes, de les seves qualitats i de les modalitats de lliurament."
+
+msgid "👤 Comptes"
+msgstr "👤 Comptes"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "La creació d'un compte (correu i contrasenya, o « Continua amb Google ») suposa informació exacta i actualitzada. Sou responsable de la confidencialitat de les vostres credencials. Els comptes i continguts manifestament fraudulents o abusius poden ser suspesos per l'admin de la instància."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Compromisos dels productors"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Cada professional garanteix l'exactitud de la informació del seu aparador (produccions, preus, disponibilitats, horaris, punts de recollida) i el respecte de les obligacions que li són pròpies (normativa de la seva activitat, fiscalitat, higiene). Les explotacions de demostració es marquen amb una insignia 🧪 DEMO i es poden supprimer durant les purgues dels jocs de demostració."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Comandes"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "La disponibilitat real dels productes depèn de les collites: el productor pot ajustar les quantitats abans de la validació, i una comanda continua sent modificable o cancel·lable segons les regles mostrades al portal fins a la seva validació."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Servei en desenvolupament"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Aquesta instància és una plataforma en construcció (vegeu"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "el servei es proporciona « tal qual », sense garantia de disponibilitat ininterrompuda; es poden produir interrupcions per manteniment i evolució. Les evolucions s'anuncien als usuaris del servei."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Propietat intel·lectual"
+
+msgid "Le portail est une"
+msgstr "El portal és una"
+
+msgid "application libre"
+msgstr "aplicació lliure"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(repositori GitHub públic). Els continguts publicats pels productors (descripcions, visuals, preus) els pertanyen; tota revenda o extracció massiva de les dades del portal està prohibida sense acord de l'admin de la instància."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Dret applicable"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "Les presents condicions es regeixen pel dret francès. En cas de litigi, es cercarà prioritàriament una solució amistosa davant l'admin de la instància."
+
+msgid "Mentions légales"
+msgstr "Avís legal"
