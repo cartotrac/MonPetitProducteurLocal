@@ -1206,7 +1206,7 @@ msgid "n'est jamais partie au contrat de vente"
 msgstr "non è mai parte del contratto di vendita"
 
 msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
-msgstr "l'ordine èeners... l'ordine viene passato e concluso direttamente tra il cliente e il produttore, che resta l'unico responsabile dei propri prezzi, prodotti, qualità e modalità di consegna."
+msgstr "l'ordine viene passato e concluso direttamente tra il cliente e il produttore, che resta l'unico responsabile dei propri prezzi, prodotti, qualità e modalità di consegna."
 
 msgid "👤 Comptes"
 msgstr "👤 Account"
