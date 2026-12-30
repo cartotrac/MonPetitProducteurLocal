@@ -84,3 +84,203 @@ msgstr "🏪 Tiendas"
 
 msgid "Basculer : "
 msgstr "Cambiar a: "
+
+msgid "Zoom in"
+msgstr "Acercar"
+
+msgid "Zoom out"
+msgstr "Alejar"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aérea)"
+
+msgid "Régions"
+msgstr "Regiones"
+
+msgid "Départements"
+msgstr "Departamentos"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponible desde el zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercado"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Tienda"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Quitar de favoritos"
+
+msgid "Ajouter aux favoris"
+msgstr "Añadir a favoritos"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Quitar %(nom)s de favoritos"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Añadir %(nom)s a favoritos"
+
+msgid "Me géolocaliser"
+msgstr "Localizarme"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalización no es compatible con este navegador."
+
+msgid "Vous êtes ici"
+msgstr "Estás aquí"
+
+msgid "Chez moi"
+msgstr "Mi casa"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centrar en mi dirección"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Mi explotación"
+
+msgid "Revoir tous les résultats"
+msgstr "Ver todos los resultados de nuevo"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Ajustar a todos los resultados"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Mi dirección"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tú (geolocalizado)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Municipio, dirección, departamento…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Buscar un lugar: el mapa se acerca"
+
+msgid "Sandwichs & plats"
+msgstr "Sándwiches y platos"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza a la leña"
+
+msgid "Burger gourmet"
+msgstr "Hamburguesa gourmet"
+
+msgid "Traiteur"
+msgstr "Catering"
+
+msgid "Rôtisseur"
+msgstr "Asador"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos y mexicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab y griego"
+
+msgid "Crêpes & galettes"
+msgstr "Crepes y galletas"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns y bao"
+
+msgid "Glaces & desserts"
+msgstr "Helados y postres"
+
+msgid "Buffets & réceptions"
+msgstr "Bufés y recepciones"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Piezas de cóctel y verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Comidas de fiesta y banquetes"
+
+msgid "Traiteur maritime"
+msgstr "Catering marítimo"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcutería fina"
+
+msgid "Cuisine du marché"
+msgstr "Cocina de mercado"
+
+msgid "Bistronomie"
+msgstr "Bistronomía"
+
+msgid "Gastronomique"
+msgstr "Gastronómico"
+
+msgid "Grillades & viandes"
+msgstr "Parrilladas y carnes"
+
+msgid "Poissons & fruits de mer"
+msgstr "Pescados y mariscos"
+
+msgid "Pizzeria"
+msgstr "Pizzería"
+
+msgid "Cuisine de terroir"
+msgstr "Cocina del terruño"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetal y vegetariano"
+
+msgid "Viande bovine"
+msgstr "Carne de vacuno"
+
+msgid "Volailles & œufs"
+msgstr "Aves y huevos"
+
+msgid "Porc & charcuterie"
+msgstr "Cerdo y charcutería"
+
+msgid "Agneau & mouton"
+msgstr "Cordero y oveja"
+
+msgid "Lapins"
+msgstr "Conejos"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura y acuicultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — caracoles"
+
+msgid "Vins rouges"
+msgstr "Vinos tintos"
+
+msgid "Vins blancs"
+msgstr "Vinos blancos"
+
+msgid "Vins rosés"
+msgstr "Vinos rosados"
+
+msgid "Effervescents"
+msgstr "Espumosos"
+
+msgid "Raisins de table"
+msgstr "Uvas de mesa"
+
+msgid "Voir la fiche →"
+msgstr "Ver la ficha →"
+
+msgid "Nos Produits →"
+msgstr "Nuestros productos →"
+
+msgid "Position non disponible."
+msgstr "Posición no disponible."
+
+msgid "📍 Vous"
+msgstr "📍 Tú"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s productor"
+msgstr[1] "%(n)s productores"

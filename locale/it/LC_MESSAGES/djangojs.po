@@ -85,3 +85,202 @@ msgstr "🏪 Botteghe"
 msgid "Basculer : "
 msgstr "Passa a: "
 
+msgid "Zoom in"
+msgstr "Ingrandisci"
+
+msgid "Zoom out"
+msgstr "Riduci"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aerea)"
+
+msgid "Régions"
+msgstr "Regioni"
+
+msgid "Départements"
+msgstr "Dipartimenti"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponibile dal livello di zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercato"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Bottega"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Rimuovi dai preferiti"
+
+msgid "Ajouter aux favoris"
+msgstr "Aggiungi ai preferiti"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Rimuovi %(nom)s dai preferiti"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Aggiungi %(nom)s ai preferiti"
+
+msgid "Me géolocaliser"
+msgstr "Localizzami"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalizzazione non è supportata da questo browser."
+
+msgid "Vous êtes ici"
+msgstr "Sei qui"
+
+msgid "Chez moi"
+msgstr "Casa mia"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centra sul mio indirizzo"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 La mia azienda"
+
+msgid "Revoir tous les résultats"
+msgstr "Rivedi tutti i risultati"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Inquadra tutti i risultati"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Il mio indirizzo"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tu (geolocalizzato)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Comune, indirizzo, dipartimento…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Cerca un luogo: la mappa zooma lì"
+
+msgid "Sandwichs & plats"
+msgstr "Panini e piatti"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza a legna"
+
+msgid "Burger gourmet"
+msgstr "Hamburger gourmet"
+
+msgid "Traiteur"
+msgstr "Catering"
+
+msgid "Rôtisseur"
+msgstr "Rosticceria"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos e messicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab e greco"
+
+msgid "Crêpes & galettes"
+msgstr "Crêpes e gallette"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns e bao"
+
+msgid "Glaces & desserts"
+msgstr "Gelati e dessert"
+
+msgid "Buffets & réceptions"
+msgstr "Buffet e ricevimenti"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Cocktail e verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Pranzi di festa e banchetti"
+
+msgid "Traiteur maritime"
+msgstr "Catering marittimo"
+
+msgid "Charcutier-traiteur"
+msgstr "Salumiere/catering"
+
+msgid "Cuisine du marché"
+msgstr "Cucina di mercato"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronomica"
+
+msgid "Grillades & viandes"
+msgstr "Grigliate e carni"
+
+msgid "Poissons & fruits de mer"
+msgstr "Pesce e frutti di mare"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Cucina del territorio"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetale e vegetariana"
+
+msgid "Viande bovine"
+msgstr "Carne bovina"
+
+msgid "Volailles & œufs"
+msgstr "Pollame e uova"
+
+msgid "Porc & charcuterie"
+msgstr "Suino e salumi"
+
+msgid "Agneau & mouton"
+msgstr "Agnello e montone"
+
+msgid "Lapins"
+msgstr "Conigli"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicoltura e acquacoltura"
+
+msgid "Héliciculture — escargots"
+msgstr "Elicicoltura — lumache"
+
+msgid "Vins rouges"
+msgstr "Vini rossi"
+
+msgid "Vins blancs"
+msgstr "Vini bianchi"
+
+msgid "Vins rosés"
+msgstr "Vini rosati"
+
+msgid "Effervescents"
+msgstr "Spumanti"
+
+msgid "Raisins de table"
+msgstr "Uva da tavola"
+
+msgid "Voir la fiche →"
+msgstr "Vedi la scheda →"
+
+msgid "Nos Produits →"
+msgstr "I nostri prodotti →"
+
+msgid "Position non disponible."
+msgstr "Posizione non disponibile."
+
+msgid "📍 Vous"
+msgstr "📍 Tu"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s produttore"
+msgstr[1] "%(n)s produttori"

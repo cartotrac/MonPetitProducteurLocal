@@ -32,7 +32,7 @@ function esc(t) {
 }
 
 var bloc = document.getElementById("donnees-carte");
-var carte = L.map("carte-recherche").setView([46.6, 2.4], 6);
+var carte = L.map("carte-recherche", { zoomInTitle: traduire("Zoom in"), zoomOutTitle: traduire("Zoom out") }).setView([46.6, 2.4], 6);
 
 /* ------------------------------------------------------------------ fonds */
 /* Fond « Plan » : Plan IGN V2 (Géoplateforme IGN, données ouvertes, WMTS
@@ -87,9 +87,11 @@ Object.keys(COUCHES_ADMIN).forEach(function (nom) {
 });
 
 // Un seul contrôle de couches : fonds (plan/ortho) + superpositions
+var couchesAdminAff = {};
+for (var cleCouche in couchesAdmin) { couchesAdminAff[traduire(cleCouche)] = couchesAdmin[cleCouche]; }
 L.control.layers(
-  { "Plan": fondPlan, "Ortho (vue aérienne)": fondOrtho },
-  couchesAdmin,
+  { "Plan": fondPlan, [traduire("Ortho (vue aérienne)")]: fondOrtho },
+  couchesAdminAff,
   { position: "topleft" }
 ).addTo(carte);
 
@@ -114,7 +116,7 @@ function majCouleurs() {
       } else {
         input.disabled = true;
         lab.style.opacity = 0.45;
-        lab.title = "Disponible à partir du zoom " + (SEUILS[nom] || 0);
+        lab.title = traduire("Disponible à partir du zoom ") + (SEUILS[nom] || 0);
         // retirer la couche si elle était affichée
         if (input.checked && carte.hasLayer(couchesAdmin[nom])) {
           carte.removeLayer(couchesAdmin[nom]);
@@ -205,6 +207,14 @@ var ACTIVITES = {
 function traduire(texte) {
   return (typeof gettext === "function") ? gettext(texte) : texte;
 }
+/* Pluriel « producteur(s) » dans les popups (ngettext si dispo). */
+function nbProd(n) {
+  if (typeof ngettext === "function") {
+    return ngettext("%(n)s producteur", "%(n)s producteurs", n)
+      .replace("%(n)s", n);
+  }
+  return n + " producteur" + (n > 1 ? "s" : "");
+}
 
 /* ------------------- mode de visualisation (producteurs <-> restauration) */
 var blocCarte = document.getElementById("carte-recherche");
@@ -236,42 +246,42 @@ function activitesDuMode() {
 /* Spécialités foodtruck : libellés pour le popup du marqueur
    (le symbole du camion est complété par l'emoji de spécialité). */
 var SPECIALITES = {
-  "SANDWICHS": "Sandwichs & plats",
-  "PIZZA": "Pizza au feu de bois",
-  "BURGER": "Burger gourmet",
-  "TRAITEUR": "Traiteur",
-  "ROTISSEUR": "Rôtisseur",
-  "TACOS": "Tacos & mexicain",
-  "KEBAB": "Kebab & grec",
-  "GALETTE": "Crêpes & galettes",
-  "POISSON": "Fish & chips — friture",
-  "ASIATIQUE": "Wok, buns & bao",
-  "GLACIER": "Glaces & desserts",
-  "BUFFET": "Buffets & réceptions",
-  "COCKTAIL": "Pièces cocktail & verrines",
-  "FETES": "Repas de fête & banquets",
-  "MARITIME": "Traiteur maritime",
-  "CHARCUTIER": "Charcutier-traiteur",
-  "MARCHE": "Cuisine du marché",
-  "BISTRO": "Bistronomie",
-  "GASTRO": "Gastronomique",
-  "GRILL": "Grillades & viandes",
-  "MER": "Poissons & fruits de mer",
-  "PIZZERIA": "Pizzeria",
-  "TERROIR": "Cuisine de terroir",
-  "VEGETAL": "Végétal & végétarien",
-  "BOVINE": "Viande bovine",
-  "VOLAILLE": "Volailles & œufs",
-  "PORCINE": "Porc & charcuterie",
-  "OVINE": "Agneau & mouton",
-  "LAPIN": "Lapins",
-  "AQUACULTURE": "Pisciculture & aquaculture",
-  "ESCARGOT": "Héliciculture — escargots",
-  "ROUGE": "Vins rouges",
-  "BLANC": "Vins blancs",
-  "ROSE": "Vins rosés",
-  "EFFERVESCENT": "Effervescents",
-  "RAISINS": "Raisins de table"
+  "SANDWICHS": traduire("Sandwichs & plats"),
+  "PIZZA": traduire("Pizza au feu de bois"),
+  "BURGER": traduire("Burger gourmet"),
+  "TRAITEUR": traduire("Traiteur"),
+  "ROTISSEUR": traduire("Rôtisseur"),
+  "TACOS": traduire("Tacos & mexicain"),
+  "KEBAB": traduire("Kebab & grec"),
+  "GALETTE": traduire("Crêpes & galettes"),
+  "POISSON": traduire("Fish & chips — friture"),
+  "ASIATIQUE": traduire("Wok, buns & bao"),
+  "GLACIER": traduire("Glaces & desserts"),
+  "BUFFET": traduire("Buffets & réceptions"),
+  "COCKTAIL": traduire("Pièces cocktail & verrines"),
+  "FETES": traduire("Repas de fête & banquets"),
+  "MARITIME": traduire("Traiteur maritime"),
+  "CHARCUTIER": traduire("Charcutier-traiteur"),
+  "MARCHE": traduire("Cuisine du marché"),
+  "BISTRO": traduire("Bistronomie"),
+  "GASTRO": traduire("Gastronomique"),
+  "GRILL": traduire("Grillades & viandes"),
+  "MER": traduire("Poissons & fruits de mer"),
+  "PIZZERIA": traduire("Pizzeria"),
+  "TERROIR": traduire("Cuisine de terroir"),
+  "VEGETAL": traduire("Végétal & végétarien"),
+  "BOVINE": traduire("Viande bovine"),
+  "VOLAILLE": traduire("Volailles & œufs"),
+  "PORCINE": traduire("Porc & charcuterie"),
+  "OVINE": traduire("Agneau & mouton"),
+  "LAPIN": traduire("Lapins"),
+  "AQUACULTURE": traduire("Pisciculture & aquaculture"),
+  "ESCARGOT": traduire("Héliciculture — escargots"),
+  "ROUGE": traduire("Vins rouges"),
+  "BLANC": traduire("Vins blancs"),
+  "ROSE": traduire("Vins rosés"),
+  "EFFERVESCENT": traduire("Effervescents"),
+  "RAISINS": traduire("Raisins de table")
 };
 
 /* --------------------------------------------------------------- legende */
@@ -393,12 +403,11 @@ exploitants.forEach(function (e) {
                            { icon: iconeM }).bindPopup(
       "<strong>" + esc(e.nom) + "</strong>" +
       '<br><span class="muted">' +
-      (e.type === "MARCHE" ? "🎪 Marché" : "🏪 Boutique") +
-      " · " + e.nb_producteurs + " producteur" +
-      (e.nb_producteurs > 1 ? "s" : "") + "</span>" +
+      (e.type === "MARCHE" ? traduire("🎪 Marché") : traduire("🏪 Boutique")) +
+      " · " + nbProd(e.nb_producteurs) + "</span>" +
       (horairesM ? "<br>" + horairesM : "") +
       "<br>" + esc(e.ville || "") +
-      '<br><a href="' + esc(e.url) + '">Voir la fiche →</a>'
+      '<br><a href="' + esc(e.url) + '">' + traduire("Voir la fiche →") + '</a>'
     );
     markerM._activite = e.type;
     markers.push(markerM);
@@ -416,7 +425,7 @@ exploitants.forEach(function (e) {
     libelle += " — " + SPECIALITES[e.specialite];
   }
   var badgeDemo = e.est_demo
-    ? '<br><span class="badge badge-demo">🧪 DÉMO</span>' : "";
+    ? '<br><span class="badge badge-demo">'+traduire("🧪 DÉMO")+'</span>' : "";
   /* Marqueur compact : le symbole d'activité est le corps du marqueur,
      la couleur du mode de production est portée par une petite pastille
      en bas à droite (peu d'espace pris sur la carte). */
@@ -449,9 +458,8 @@ exploitants.forEach(function (e) {
       window.location.pathname + window.location.search + '">' +
       '<button type="submit" class="btn-favori-vignette' +
       (e.est_favori ? " actif" : "") + '" title="' +
-      (e.est_favori ? "Retirer des favoris" : "Ajouter aux favoris") +
-      '" aria-label="' + (e.est_favori ? "Retirer " : "Ajouter ") +
-      esc(e.nom_espace) + (e.est_favori ? " des favoris" : " aux favoris") +
+      traduire(e.est_favori ? "Retirer des favoris" : "Ajouter aux favoris") +
+      '" aria-label="' + traduire(e.est_favori ? "Retirer %(nom)s des favoris" : "Ajouter %(nom)s aux favoris").replace("%(nom)s", esc(e.nom_espace)) +
       '">' + (e.est_favori ? "⭐" : "☆") + "</button></form> ";
   }
   var marker = L.marker([e.latitude, e.longitude], { icon: icone }).bindPopup(
@@ -461,7 +469,7 @@ exploitants.forEach(function (e) {
     "<br>" + esc(e.ville || "") +
     positionDyn +
     "<br>" + favoriPopup +
-    '<a href="' + esc(e.url) + '">Nos Produits →</a>'
+    '<a href="' + esc(e.url) + '">' + traduire("Nos Produits →") + '</a>'
   );
   marker._category = e.mode_production;
   marker._activite = e.activite;
@@ -607,13 +615,13 @@ geolocCtrl.onAdd = function () {
     "leaflet-bar leaflet-control ctrl-geoloc");
   var btn = L.DomUtil.create("button", "btn-geoloc-cible", div);
   btn.type = "button";
-  btn.title = "Me géolocaliser";
-  btn.setAttribute("aria-label", "Me géolocaliser");
+  btn.title = traduire("Me géolocaliser");
+  btn.setAttribute("aria-label", traduire("Me géolocaliser"));
   btn.textContent = "🎯";
   L.DomEvent.disableClickPropagation(div);
   btn.addEventListener("click", function () {
     if (!navigator.geolocation) {
-      alert("La géolocalisation n'est pas supportée par votre navigateur.");
+      alert(traduire("La géolocalisation n'est pas supportée par votre navigateur."));
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -621,9 +629,9 @@ geolocCtrl.onAdd = function () {
         carte.setView([pos.coords.latitude, pos.coords.longitude], 11);
         L.circleMarker([pos.coords.latitude, pos.coords.longitude], {
           radius: 6, color: "#c62828", fillColor: "#ef5350", fillOpacity: 0.9
-        }).addTo(carte).bindPopup("Vous êtes ici").openPopup();
+        }).addTo(carte).bindPopup(traduire("Vous êtes ici")).openPopup();
       },
-      function () { alert("Position non disponible."); },
+      function () { alert(traduire("Position non disponible.")); },
       { timeout: 10000 }
     );
   });
@@ -638,8 +646,8 @@ geolocCtrl.onAdd = function () {
   if (chezMoi) {
     var maison = L.DomUtil.create("button", "btn-geoloc-cible", div);
     maison.type = "button";
-    maison.title = "Chez moi";
-    maison.setAttribute("aria-label", "Centrer sur mon adresse");
+    maison.title = traduire("Chez moi");
+    maison.setAttribute("aria-label", traduire("Centrer sur mon adresse"));
     maison.textContent = "🏠";
     maison.addEventListener("click", function () {
       if (chezMoi.lat !== null && chezMoi.lat !== undefined) {
@@ -647,11 +655,11 @@ geolocCtrl.onAdd = function () {
         L.circleMarker([chezMoi.lat, chezMoi.lon], {
           radius: 6, color: "#1565c0", fillColor: "#64b5f6",
           fillOpacity: 0.9
-        }).addTo(carte).bindPopup("🏠 Mon exploitation").openPopup();
+        }).addTo(carte).bindPopup(traduire("🏠 Mon exploitation")).openPopup();
       } else if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(function (pos) {
           carte.setView([pos.coords.latitude, pos.coords.longitude], 11);
-        }, function () { alert("Position non disponible."); },
+        }, function () { alert(traduire("Position non disponible.")); },
         { timeout: 10000 });
       }
     });
@@ -659,8 +667,8 @@ geolocCtrl.onAdd = function () {
   /* 🌍 Recadrage global : tous les marqueurs visibles à l'écran. */
   var monde = L.DomUtil.create("button", "btn-geoloc-cible", div);
   monde.type = "button";
-  monde.title = "Revoir tous les résultats";
-  monde.setAttribute("aria-label", "Recadrer sur tous les résultats");
+  monde.title = traduire("Revoir tous les résultats");
+  monde.setAttribute("aria-label", traduire("Recadrer sur tous les résultats"));
   monde.textContent = "🌍";
   monde.addEventListener("click", function () {
     if (exploitants.length) {
@@ -711,18 +719,18 @@ function mpplCadreAutour(lat, lon, libelle) {
     panneau.hidden = true;
   }
   function viaAdresse() {
-    cadreEtFerme(adresseMoi.lat, adresseMoi.lon, "🏠 Mon adresse");
+    cadreEtFerme(adresseMoi.lat, adresseMoi.lon, traduire("🏠 Mon adresse"));
   }
   function viaGeoloc() {
     if (!navigator.geolocation) {
-      alert("La géolocalisation n'est pas supportée par votre navigateur.");
+      alert(traduire("La géolocalisation n'est pas supportée par votre navigateur."));
       return;
     }
     navigator.geolocation.getCurrentPosition(function (pos) {
       stocke(CLE_CHOIX, "oui");
       stocke(CLE_POS, pos.coords.latitude + "," + pos.coords.longitude);
       cadreEtFerme(pos.coords.latitude, pos.coords.longitude,
-                   "📍 Vous (géolocalisé)");
+                   traduire("📍 Vous (géolocalalisé)"));
     }, function () {
       /* Refus ou échec : repli sur l'adresse du profil si présente,
          sinon la carte garde son cadrage par défaut. */
@@ -737,7 +745,7 @@ function mpplCadreAutour(lat, lon, libelle) {
     var pos = (lit(CLE_POS) || "").split(",");
     var lat = parseFloat(pos[0]), lon = parseFloat(pos[1]);
     if (!isNaN(lat) && !isNaN(lon)) {
-      cadreEtFerme(lat, lon, "📍 Vous");
+      cadreEtFerme(lat, lon, traduire("📍 Vous"));
     } else if (adresseMoi) {
       viaAdresse();
     }
@@ -835,9 +843,9 @@ function mpplCadreAutour(lat, lon, libelle) {
     var input = L.DomUtil.create("input", "recherche-input", boite);
     var liste = L.DomUtil.create("ul", "recherche-liste", boite);
     input.type = "search";
-    input.placeholder = "🔎 Commune, adresse, département…";
+    input.placeholder = traduire("🔎 Commune, adresse, département…");
     input.setAttribute("aria-label",
-      "Rechercher un lieu : la carte zoome dessus");
+      traduire("Rechercher un lieu : la carte zoome dessus"));
     liste.hidden = true;
     L.DomEvent.disableClickPropagation(div);
     L.DomEvent.disableScrollPropagation(div);
