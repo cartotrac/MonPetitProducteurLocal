@@ -1033,11 +1033,15 @@ check("i18n : /it/ répond 200 avec le hero italien",
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur = 6 langues (FR EN ES OC CA IT)",
       all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>")))
-check("i18n : sélecteur FR — next de IT = /it/ et drapeau actif FR visible",
-      'name="next" value="/it/"' in html_fr_home and "🇫🇷" in html_fr_home)
+check("i18n : sélecteur FR — next de IT = /it/ et icône drapeau actif 🇫🇷 à côté du sélecteur",
+      'name="next" value="/it/"' in html_fr_home
+      and '<span class="drapeau-actif" aria-hidden="true">🇫🇷</span>' in html_fr_home
+      and 'class="drapeau"' not in html_fr_home)
 html_it_home = c.get("/it/").content.decode()
-check("i18n : page /it/ — drapeau actif IT visible, next FR = / (jamais de préfixe /fr/)",
-      "🇮🇹" in html_it_home and 'name="next" value="/"' in html_it_home and "/fr/" not in html_it_home)
+check("i18n : page /it/ — icône drapeau actif 🇮🇹, next FR = / (jamais de préfixe /fr/), boutons en code seul",
+      '<span class="drapeau-actif" aria-hidden="true">🇮🇹</span>' in html_it_home
+      and 'name="next" value="/"' in html_it_home and "/fr/" not in html_it_home
+      and 'class="drapeau"' not in html_it_home)
 check("i18n : /it/jsi18n/ sert le catalogue JS italien",
       "Ortolano" in c.get("/it/jsi18n/").content.decode())
 check("i18n : recherche IT — filtre modes traduit en italien",
