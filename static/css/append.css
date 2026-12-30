@@ -7442,3 +7442,11 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
   }
 }
 /* ===== fin REVUE V4.4 ========================================== */
+
+/* ===== REVUE V4.5 — Nav mobile : seul l'état ouvert affiche le sous-menu.
+       ============================================================ */
+@media (max-width: 820px) {
+  .nav-gestion:not(.ouvert) > .nav-gestion-menu { display: none !important; }
+  .nav-gestion.ouvert > .nav-gestion-menu { display: block !important; }
+}
+/* ===== fin REVUE V4.5 ========================================== */
