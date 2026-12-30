@@ -198,6 +198,7 @@ LANGUAGES = [
     ("es", "Español"),
     ("oc", "Occitan"),
     ("ca", "Català"),
+    ("it", "Italiano"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 

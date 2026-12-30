@@ -332,14 +332,14 @@
     <div class="footer-bottom-bar">
       <p class="muted">🌱 MonPetitProducteurLocal — {% trans "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée." %}</p>
       {# i18n : sélecteur de langue — boucle sur settings.LANGUAGES (fr à la racine, les autres préfixées /xx/). Chaque bouton POSTe set_language avec SON « next » calculé depuis chemin_sans_prefixe (context processor) : basculer NAVIGUE vers l'URL de la langue choisie, le seul cookie ne suffit pas (prefix_default_language=False). #}
-      {% get_available_languages as langues_disponibles %}
       <div class="form-langue" title="{% trans "Choisir la langue de l'interface" %}">
-        {% for code, nom in langues_disponibles %}
+        <span class="drapeau-actif" aria-hidden="true">{{ drapeau_actif }}</span>
+        {% for l in selecteur_langues %}
         <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
           {% csrf_token %}
-          <input type="hidden" name="language" value="{{ code }}">
-          <input type="hidden" name="next" value="{% if code == request.LANGUAGE_CODE or code == langue_par_defaut %}{{ chemin_sans_prefixe }}{% else %}/{{ code }}{{ chemin_sans_prefixe }}{% endif %}">
-          <button type="submit" class="btn-langue{% if request.LANGUAGE_CODE == code %} actif{% endif %}">{{ code|upper }}</button>
+          <input type="hidden" name="language" value="{{ l.code }}">
+          <input type="hidden" name="next" value="{{ l.next }}">
+          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}"><span class="drapeau" aria-hidden="true">{{ l.drapeau }}</span>{{ l.code|upper }}</button>
         </form>
         {% endfor %}
       </div>
