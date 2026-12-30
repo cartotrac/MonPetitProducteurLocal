@@ -69,3 +69,4 @@ le pro avant publication.
 - `AGENTS_ALERT_EMAIL` (alerte en cas d'échec d'un agent ; vide = aucune)
 - `SITE_URL_PUBLIC` (liens absolus dans les e-mails des agents)
 - `MISTRAL_API_KEY`, `MISTRAL_API_BASE`, `MISTRAL_MODEL`
+
