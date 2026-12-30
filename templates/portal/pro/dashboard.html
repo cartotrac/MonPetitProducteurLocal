@@ -67,7 +67,7 @@
         {% if fait %}✅{% else %}⬜{% endif %}
         {% if cle == "catalogue" %}
           Créez votre catalogue d'{% if exploitant %}{{ exploitant.vocab.articles }}{% else %}articles{% endif %}
-          {% if not fait %}— <a href="{% url 'portal:product_list' %}">c'est par ici</a>{% endif %}
+          {% if not fait %}{% if est_proprietaire or user.is_superuser %}— <a href="{% url 'portal:product_list' %}">c'est par ici</a>{% endif %}{% endif %}
         {% elif cle == "publication" %}
           Publiez votre première publication (elle apparaît sur votre vitrine)
           {% if not fait %}— <a href="{% url 'portal:harvest_new' %}">publier maintenant</a>{% endif %}
@@ -266,7 +266,7 @@
   var raccourcis = [
     ["P", "Publier la période", "{% url 'portal:harvest_new' %}"],
     ["C", "Mes clients", "{% url 'portal:clients_suivi' %}"],
-    ["G", "Gérer les catalogues", "{% url 'portal:product_list' %}"],
+    {% if est_proprietaire or user.is_superuser %}["G", "Gérer les catalogues", "{% url 'portal:product_list' %}"],{% endif %}
     ["L", "Points & créneaux", "{% url 'portal:points_manage' %}"],
     ["V", "Voir ma vitrine", "#vitrine"]
   ];

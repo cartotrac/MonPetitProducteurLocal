@@ -1921,12 +1921,15 @@ def dashboard(request):
     # les trois fondamentaux sont en place. Un compteur d'étapes
     # reste à faire guide le gérant ; rien ne s'affiche une fois
     # l'espace rodé, le dashboard reprend toute la place.
-    onboarding = [
-        ("catalogue", len(produits) > 0),
+    onboarding = []
+    if (exploitant.user_id == request.user.id
+            or request.user.is_superuser):
+        onboarding.append(("catalogue", len(produits) > 0))
+    onboarding.extend([
         ("publication", SemaineRecolte.objects.filter(
             exploitant=exploitant, publiee=True).exists()),
         ("livraison", exploitant.points_livraison.exists()),
-    ]
+    ])
     onboarding_reste = sum(1 for _, fait in onboarding if not fait)
 
     # Rappel de rythme : la derniere publication publiee prend de l'age
@@ -3308,7 +3311,8 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
         "paires": paires,
         "catalogue_actif": catalogue,
         "lundi_defaut": lundi_defaut,
-        "est_proprietaire": exploitant.user_id == request.user.id,
+        "est_proprietaire": (exploitant.user_id == request.user.id
+                             or request.user.is_superuser),
     })
 
 

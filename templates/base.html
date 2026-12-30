@@ -85,7 +85,7 @@
             </div>
           </div>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="Publications : catalogue, récoltes, newsletter, annonces" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
+            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="{% if est_proprietaire or user.is_superuser %}Publications : catalogue, récoltes, newsletter, annonces{% else %}Publications : récoltes, newsletter, annonces{% endif %}" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
             <div class="nav-gestion-menu" id="menu-nav-publications">
               {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}">📚 Catalogue</a>{% endif %}
               <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
@@ -97,7 +97,7 @@
             </div>
           </div>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if '/parametres/' in request.path or '/equipe/' in request.path %} nav-actif{% endif %}" href="{% url 'portal:param_rubrique' 'profil' %}" title="Paramètres : profil, espace, équipe, messagerie" aria-label="Paramètres" data-libelle="Paramètres" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-parametres">⚙️</a>
+            <a class="nav-gestion-titre{% if '/parametres/' in request.path or '/equipe/' in request.path %} nav-actif{% endif %}" href="{% url 'portal:param_rubrique' 'profil' %}" title="{% if est_proprietaire or user.is_superuser %}Paramètres : profil, espace, équipe, messagerie{% else %}Paramètres : profil{% endif %}" aria-label="Paramètres" data-libelle="Paramètres" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-parametres">⚙️</a>
             <div class="nav-gestion-menu" id="menu-nav-parametres">
               <a href="{% url 'portal:param_rubrique' 'profil' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'profil' %}nav-actif{% endif %}">👤 Mon profil</a>
               {% if user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'gerant' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'gerant' %}nav-actif{% endif %}">🧑‍🌾 Profil gérant</a>{% endif %}
@@ -515,7 +515,7 @@
   // Clic sur un lien standard (navigation directe) : fermer le menu sur mobile
   liens.querySelectorAll("a:not(.nav-gestion-titre)").forEach(function (lien) {
     lien.addEventListener("click", function () {
-      if (window.matchMedia("(max-width: 820px)").matches) {
+      if (window.matchMedia("(max-width: 960px)").matches) {
         fermerMenu();
       }
     });
@@ -545,7 +545,7 @@
     var titre = groupe.querySelector(".nav-gestion-titre");
     if (!titre) return;
     titre.addEventListener("click", function (evt) {
-      if (!window.matchMedia("(max-width: 820px)").matches) { return; }
+      if (!window.matchMedia("(max-width: 960px)").matches) { return; }
       evt.preventDefault();
       var ouvert = groupe.classList.toggle("ouvert");
       titre.setAttribute("aria-expanded", ouvert ? "true" : "false");

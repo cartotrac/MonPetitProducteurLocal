@@ -11,6 +11,7 @@ Depuis la racine du dépôt, avec les dépendances du `requirements.txt`
 installées :
 
 ```bash
+python3 scripts/compacter_catalogues.py
 python3 scripts/tests_locaux/test_parcours.py
 ```
 
@@ -56,6 +57,14 @@ parcours est signalée avant la fusion.
 13. Côté client (« Mes commandes ») : annulation d'une commande à
     valider (imputée au client, motif enregistré) ; une commande déjà
     validée par le producteur n'est plus annulable.
+14. Parcours pro transverse (section 31) : pour les cinq personas du
+    protocole de revue, comparaison propriétaire/membre/support du dashboard,
+    de l'onboarding, des raccourcis, de l'aide, de la navigation et de
+    la saisie de publication, afin d'éviter les liens vers des actions
+    réservées au propriétaire.
+15. Navigation pro tablette (section 32) : alignement du breakpoint
+    JavaScript sur le burger à 960 px et accordéon CSS explicite sur la
+    plage 821–960 px, complémentaire des règles mobile jusqu'à 820 px.
 
 ## Pourquoi le schéma portal est créé « à la main »
 
