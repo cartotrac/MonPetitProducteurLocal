@@ -1176,6 +1176,17 @@ for tpl in ["mentions", "cgu", "confidentialite", "charte_logo"]:
         check(f"i18n : {tpl}.html — {len(ids_tpl)} msgids présents dans django.po ({lang})",
               not manquants)
 
+
+# ------------- 37. darkmode de la barre de pied de page fixée (footer-bottom-bar)
+css_min37 = open(os.path.join(RACINE, "static", "css", "append.min.css"), encoding="utf-8").read()
+check("footer : la barre fixée bascule en darkmode (fond sombre) dans append.min.css",
+      "html.dark .footer-bottom-bar{background:#10160d" in css_min37)
+check("footer : texte .muted de la barre lisible en darkmode dans append.min.css",
+      "html.dark .footer-bottom-bar .muted{color:#aab599!important}" in css_min37)
+css_src37 = open(os.path.join(RACINE, "static", "css", "append.css"), encoding="utf-8").read()
+check("footer : règles dark de la barre présentes dans la source append.css",
+      "html.dark .footer-bottom-bar" in css_src37
+      and "html.dark .footer-bottom-bar .muted" in css_src37)
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
