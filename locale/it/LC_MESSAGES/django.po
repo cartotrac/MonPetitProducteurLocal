@@ -1384,3 +1384,165 @@ msgstr "per confermare."
 
 msgid "Supprimer définitivement"
 msgstr "Elimina definitivamente"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Linee guida del brand &amp; logo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »"
+
+msgid "Le logo du portail : un"
+msgstr "Il logo del portale: un"
+
+msgid "anneau ouvert"
+msgstr "anello aperto"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— il loop della filiera corta, dove produttore e consumatore si incontrano — da cui nasce una"
+
+msgid "pousse lancée vers l'avant"
+msgstr "germoglio lanciato in avanti"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": il prodotto vivente, la crescita. L'apertura in alto a destra e la foglia proiettata danno il dinamismo: il circuito non è chiuso su se stesso, avanza. Una forma inedita: né freccia del riciclo, né puntina da mappa, né foglia sola."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 File da scaricare"
+
+msgid "Le SVG est le"
+msgstr "L'SVG è il"
+
+msgid "fichier maître"
+msgstr "file master"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": scalabile senza limiti, ideale per web, cancelleria e supporti stampati. I PNG vengono generati su richiesta dal logo a colori (sfondo bianco) — il 120×120 è adatto per il logo della schermata di consenso di Google."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG a colori pieni"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG nero"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG grigio"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG a filo N&amp;B"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG bianco su sfondo scuro"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (logo Google)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Varianti"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Una sola costruzione, diversi rivestimenti: ogni versione è sovrapponibile all'altra (stessa geometria). La versione « 256 colori » è strettamente identica ai colori pieni — la tavolozza ha solo due tinte piatte, indicizzabili senza perdita."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Colori pieni (master)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 tinte verdi — versione di riferimento"
+
+msgid "Niveau de gris"
+msgstr "Scala di grigi"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 grigi, stessi contrasti"
+
+msgid "Noir plein"
+msgstr "Nero pieno"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "un solo colore, dimensioni molto piccole"
+
+msgid "Trait N&amp;B"
+msgstr "Filo N&amp;B"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "nessuna tinta piatta: incisione, timbro"
+
+msgid "Blanc sur fond sombre"
+msgstr "Bianco su sfondo scuro"
+
+msgid "mode nuit, textiles sombres"
+msgstr "modalità notte, tessuti scuri"
+
+msgid "Blanc pur sur sombre"
+msgstr "Bianco puro su scuro"
+
+msgid "monochrome absolu"
+msgstr "monocromatico assoluto"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Tavolozza dei colori"
+
+msgid "Élément"
+msgstr "Elemento"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Colori pieni (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Quadricromia (CMYK, approx.)"
+
+msgid "Boucle (anneau)"
+msgstr "Loop (anello)"
+
+msgid "Vert profond"
+msgstr "Verde profondo"
+
+msgid "Pousse &amp; feuille"
+msgstr "Germoglio &amp; foglia"
+
+msgid "Vert vif"
+msgstr "Verde vivo"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Nessun gradiente, nessuna ombra, nessun contorno: ogni tinta piatta si converte pulitamente in offset, tessuto o incisione."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Regole d'uso"
+
+msgid "Marge de protection"
+msgstr "Margine di protezione"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": riservare attorno al simbolo uno spazio vuoto pari al 25&nbsp;% del suo diametro."
+
+msgid "Versions autorisées"
+msgstr "Versioni autorizzate"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": colori pieni, 256 colori, quadricromia, scala di grigi, filo N&amp;B, bianco su sfondo scuro, nero pieno."
+
+msgid "Interdits"
+msgstr "Vietato"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": gradienti, ombre, rotazione, deformazione, nuovo taglio del loop, aggiunta di elementi dentro l'anello."
+
+msgid "Taille minimale"
+msgstr "Dimensione minima"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px su schermo, 8&nbsp;mm in stampa; al di sotto, usare la versione nero pieno."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Schermata di consenso di Google"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Per il branding della schermata di consenso OAuth (Google Cloud Console), usare il pulsante"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (logo Google) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": immagine quadrata su sfondo bianco, entro il limite di 200×200&nbsp;px e 1&nbsp;MB richiesto da Google."
