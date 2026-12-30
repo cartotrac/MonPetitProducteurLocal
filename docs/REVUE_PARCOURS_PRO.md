@@ -203,3 +203,24 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 - Revue métier persona par persona : fromager, micro-brasseur,
   foodtruck, pizzéria italienne puis maraîcher, selon le protocole
   ci-dessus.
+
+## Journal d’itération — V4.9, pluriel « créneaux » et darkmode des badges
+
+### Constats et correctifs
+
+- Page « Mes points » : le filtre pluralize ajoutait un s à « créneau »,
+  d’où « créneaus ». Corrigé avec pluralize:"x" dans les stats et le
+  badge de chaque point.
+- Darkmode : la règle globale html.dark .badge imposait un texte clair
+  aux badges à fond clair fixe, les rendant invisibles (« voir sur la
+  carte », statuts de commande, etc.). Ajout de règles dark avec fond
+  sombre et texte clair dans append.css, contrastes WCAG AA >= 4.5,
+  append.min.css régénéré.
+- Tests : section 42 (pluriel rendu « 2 créneaux », règles source et
+  minifiées, contrastes).
+
+### Vocabulaire foodtruck en mode boutique — proposition non appliquée
+
+Le titre « Points de vente & horaires d'ouverture » vient du vocab du
+mode boutique. Pour les foodtrucks, proposition à valider :
+« Emplacements & arrêts » et « horaires d'arrêt ».

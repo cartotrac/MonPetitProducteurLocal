@@ -1335,6 +1335,55 @@ check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css
       in css_min41 and ".gestion-media-champ{flex-wrap:wrap;max-width:100%}"
       in css_min41)
 
+
+# ------------- 42. points : pluriel « créneaux » + darkmode des badges (V4.9)
+points42 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                             "points.html"), encoding="utf-8").read()
+check("points : pluralise « créneaux » avec x dans les stats et les badges (V4.9)",
+      'créneau{{ nb_creneaux|pluralize:"x" }}' in points42
+      and 'créneau{{ point.nb_creneaux|pluralize:"x" }}' in points42
+      and 'créneau{{ nb_creneaux|pluralize }}' not in points42
+      and 'créneau{{ point.nb_creneaux|pluralize }}' not in points42)
+# Rendu réel : deux créneaux sur le point principal de la ferme.
+pt_pluriel = PointLivraison.objects.get(
+    exploitant__slug="ferme", nom="Point principal")
+CreneauLivraison.objects.create(
+    exploitant=e_ferme, point_livraison=pt_pluriel, jour=4,
+    heure_debut=datetime.time(14, 0), heure_fin=datetime.time(16, 0),
+    frequence=CreneauLivraison.Frequence.HEBDO)
+r42 = c39p.get("/points-livraison/")
+html42 = r42.content.decode()
+check("points : « 2 créneaux » au lieu de « 2 créneaus » (V4.9)",
+      r42.status_code == 200 and "2 créneaux" in html42
+      and "2 créneaus" not in html42, r42.status_code)
+append42 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("darkmode : les badges à fond clair ont un fond sombre et un texte clair (V4.9)",
+      "REVUE V4.9" in append42
+      and "html.dark .badge-ok" in append42
+      and "html.dark .badge-VALIDATED" in append42
+      and "html.dark .badge-PENDING" in append42
+      and "html.dark .badge-REFUSED" in append42
+      and "html.dark .badge-DONE" in append42
+      and "html.dark .badge-marche" in append42
+      and "html.dark .badge-boutique" in append42)
+css_min42 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("darkmode : les règles V4.9 sont aussi dans append.min.css",
+      "html.dark .badge-ok,html.dark .badge-VALIDATED{background:#2e5b31;color:#d6f5d6}"
+      in css_min42
+      and "html.dark .badge-PENDING,html.dark .badge-encours,"
+      "html.dark .badge-PREPARATION,html.dark .badge-LIVRE{background:#4a4232;color:#ffd54f}"
+      in css_min42)
+check("darkmode V4.9 : contrastes WCAG AA >= 4.5 des badges corrigés",
+      _contraste("#d6f5d6", "#2e5b31") >= 4.5
+      and _contraste("#e6e4da", "#3a3f35") >= 4.5
+      and _contraste("#ffd54f", "#4a4232") >= 4.5
+      and _contraste("#ffcdd2", "#5b2c30") >= 4.5
+      and _contraste("#b2ebf2", "#164e5b") >= 4.5
+      and _contraste("#ffcc80", "#4a3520") >= 4.5
+      and _contraste("#f48fb1", "#4a2333") >= 4.5)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
