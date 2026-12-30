@@ -195,6 +195,9 @@ TIME_ZONE = "Europe/Paris"
 LANGUAGES = [
     ("fr", "Français"),
     ("en", "English"),
+    ("es", "Español"),
+    ("oc", "Occitan"),
+    ("ca", "Català"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 

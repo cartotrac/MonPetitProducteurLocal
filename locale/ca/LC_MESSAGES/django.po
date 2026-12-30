@@ -1,0 +1,938 @@
+# MonPetitProducteurLocal — catalogue català (domaine django).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Productors locals, mercats, restauració i foodtrucks — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "Portal lliure i circuits curts del territori"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "Del camp al teu plat, el millor dels teus"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "productors i artesans locals"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "MonPetitProducteurLocal reuneix hortalers, ramaders, formatgers, apicultors, foodtrucks, traïdors i restaurants de la teva regió. Comanda les teves collites de la setmana, troba els emplaçaments del dia i descobreix tots els mercats locals —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "en directe, sense intermediaris i sense comissió"
+
+msgid "Trouver mes producteurs"
+msgstr "Trobar els meus productors"
+
+msgid "Devenir Localien"
+msgstr "Fer-se Localien"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Unir-me com a Pro"
+
+msgid "Accès direct :"
+msgstr "Accés directe :"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Productors i Ramaders"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtrucks i Restauració"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Mercats i Botigues"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Vinyers i Brassers"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Restauració i Foodtrucks"
+
+msgid "All-in-1"
+msgstr "Tot-en-1"
+
+msgid "Recherche"
+msgstr "Cerca"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Mode restaurants, traïdors i foodtrucks"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Mode mercats i botigues de productors — identificats a partir dels punts i horaris declarats"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Mode vinyers colliters i microbrasseries — dominis, caves i cerveseries de proximitat"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Mode productors, restauració, mercats i botigues reunits en un mateix mapa"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Mode explotacions i productors locals"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Restauració i foodtrucks de proximitat"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Mercats i botigues de productors"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Trobar els meus vinyers i brassers"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "Tot l'univers localvore reunit"
+
+msgid "Trouver mon producteur local"
+msgstr "Trobar el meu productor local"
+
+msgid "Marchés"
+msgstr "Mercats"
+
+msgid "Boutiques de producteurs"
+msgstr "Botigues de productors"
+
+msgid "Activités"
+msgstr "Activitats"
+
+msgid "Producteurs"
+msgstr "Productors"
+
+msgid "Restauration"
+msgstr "Restauració"
+
+msgid "Marché, boutique…"
+msgstr "Mercat, botiga…"
+
+msgid "Plat, carte, nom…"
+msgstr "Plat, carta, nom…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Vi, cervesa, cuba, domini…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Producte, explotació, plat, mercat…"
+
+msgid "Produit, exploitation…"
+msgstr "Producte, explotació…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "On? Departament, regió o codi postal…"
+
+msgid "Bio (AB)"
+msgstr "Ecològic (AB)"
+
+msgid "Permaculture"
+msgstr "Permacultura"
+
+msgid "Agriculture paysanne"
+msgstr "Agricultura camperola"
+
+msgid "Raisonnée"
+msgstr "Raonada"
+
+msgid "Conventionnelle"
+msgstr "Convencional"
+
+msgid "Retirer les filtres"
+msgstr "Treure els filtres"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Treure els filtres i veure tots els mercats i botigues"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Treure els filtres i veure tots els productors"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Restaurants, traïdors i foodtrucks trobats"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Mercats i botigues identificats"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Vinyers/Brassers trobats"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "Tots els professionals, mercats i botigues trobats"
+
+msgid "Producteurs trouvés"
+msgstr "Productors trobats"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "Cap productor correspon a la teva cerca."
+
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "El portal lliure dels circuits curts: productors, artesans, mercats i restauració local."
+
+msgid "Consommateurs"
+msgstr "Consumidors"
+
+msgid "Professionnels"
+msgstr "Professionals"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Bé comú i Legal"
+
+msgid "Accueil"
+msgstr "Inici"
+
+msgid "Tous les producteurs"
+msgstr "Tots els productors"
+
+msgid "Mes commandes"
+msgstr "Les meves comandes"
+
+msgid "Mes producteurs favoris"
+msgstr "Els meus productors favorits"
+
+msgid "Mon profil"
+msgstr "El meu perfil"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Mencions legals i RGPD"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Condicions d'ús (CGU)"
+
+msgid "Confidentialité des données"
+msgstr "Privacitat de les dades"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Carta gràfica i logos"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Codi font (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Programari lliure, descentralitzat, sense comissions i respectuós amb la vida privada."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Tria l'idioma de la interfície"
+
+msgid "Ouvrir le menu"
+msgstr "Obrir el menú"
+
+msgid "Trouver"
+msgstr "Tancar"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Trobar els meus productors locals"
+
+msgid "Changer d'espace pro"
+msgstr "Canviar d'espai pro"
+
+msgid "Espace client"
+msgstr "Espai client"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Crea el teu compte Localien, és gratuït: comanda les teves cistelles, guarda els teus productors favorits i segueix les teves comandes"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Fer-se Localien: crear un compte client gratuït"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Crea el teu espai productor: explotació, botiga, traïdor o foodtruck"
+
+msgid "Créer mon espace pro"
+msgstr "Crear el meu espai pro"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Crear el meu espai pro: explotació, botiga, traïdor o foodtruck — es recupera la identitat del teu compte"
+
+msgid "Espace Pro"
+msgstr "Espai Pro"
+
+msgid "Se connecter"
+msgstr "Iniciar sessió"
+
+msgid "Se déconnecter"
+msgstr "Tancar sessió"
+
+msgid "Mes producteurs"
+msgstr "Els meus productors"
+
+msgid "Navigation rapide dans la page"
+msgstr "Navegació ràpida dins la pàgina"
+
+msgid "Revenir au bandeau"
+msgstr "Tornar a la capçalera"
+
+msgid "Aller au pied de page"
+msgstr "Anar al peu de pàgina"
+
+msgid "Entrées Métiers"
+msgstr "Entrades Oficis"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "Tots els sabors locals en un mateix lloc"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Tant si busques verdures fresques collides al punt, un plat saborós al restaurant, un foodtruck, la seva carta i emplaçaments, o botigues i mercats de productors:"
+
+msgid "Circuits courts"
+msgstr "Circuits curts"
+
+msgid "Petits producteurs locaux"
+msgstr "Petits productors locals"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Verdures i fruites de temporada, carns de granja, formatges afinats, ous, mels, conserves o begudes locals."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "Collites i disponibilitats de la setmana"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Comanda en directe, pagament sense càrrecs"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Recollida a la finca o en punt de recollida"
+
+msgid "Explorer les producteurs"
+msgstr "Explorar els productors"
+
+msgid "Fait maison"
+msgstr "Fet a casa"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Restaurants i Traïdors"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Taules camperoles, bistronomia compromesa i traïdors que valoren els productes del territori."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Ingredients procedents dels nostres productors locals"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Menús de temporada i formules de traïdor"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Opinions i coordenades directes dels caps"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Descobrir les bones taules"
+
+msgid "Itinérance"
+msgstr "Itinerància"
+
+msgid "Foodtrucks"
+msgstr "Foodtrucks"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Pizzes al foc de llenya, hamburgueses del territori, rostisseria artesanal i cuines del món."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Emplaçaments de vespre geolocalitzats dia a dia"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Carta del dia &amp; precomanda ràpida"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Retirada exprés al lloc sense cua d'espera"
+
+msgid "Localiser les foodtrucks"
+msgstr "Localitzar els foodtrucks"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Caves &amp; cerveseries"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Dominis colliters, caves de tast i microcerveseries del barri."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Cuvades i brassers del moment destacats"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Caves, mercats i punts de venda geolocalitzats"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Comanda directa al domini o a la cerveseria"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Descobrir els vinyers &amp; brassers"
+
+msgid "Lieux de vente"
+msgstr "Llocs de venda"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Mercats de poble, llotges cobertes i botigues de productors."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Horaris consolidats i dies de presència"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "Tots els productors d'un mateix mercat reunits"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Diversos cistells retirats en una sola parada"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "Veure els mercats &amp; botigues"
+
+msgid "Fonctionnement"
+msgstr "Funcionament"
+
+msgid "Un portail pensé pour tous"
+msgstr "Un portal pensat per a tothom"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Senzill, transparent i respectuós amb la independència de cadascú."
+
+msgid "Pour les consommateurs"
+msgstr "Per als consumidors"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Particulars, famílies i amants del bon seny"
+
+msgid "Localisez près de vous"
+msgstr "Localitzeu-vos a prop vostre"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Exploreu el mapa interactiu o escriviu el vostre codi postal per mostrar els pros de la vostra conca de vida."
+
+msgid "Commandez en direct"
+msgstr "Comanda en directe"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Percorreu les collites fresques o la carta, comanda amb o sense compte en pocs clics."
+
+msgid "Récupérez vos paniers"
+msgstr "Recupereu els vostres cistells"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Retireu la vostra comanda preparada i numerada al vostre mercat o punt de lliurament habitual."
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "Per als productors &amp; pros"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Hortalers, ramaders, foodtrucks, restauradors"
+
+msgid "Votre vitrine personnalisée"
+msgstr "La vostra vitrina personalitzada"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Creeu la vostra pàgina amb els vostres productes, el vostre equip, els vostres punts de recollida i els vostres horaris regulars."
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Gestió simplificada de les vendes"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Publiqueu les vostres collites estimades, prepareu els vostres cistells numerats per dia de lliurament i exporteu les vostres vendes en CSV."
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Enllaç directe &amp; independència"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Comuniqueu-vos amb els vostres clients per butlletí i SMS amb la vostra pròpia missatgeria, sense comissió."
+
+msgid "Dynamique Locale"
+msgstr "Dinàmica Local"
+
+msgid "Le portail en chiffres"
+msgstr "El portal en xifres"
+
+msgid "producteurs locaux"
+msgstr "productors locals"
+
+msgid "producteur local"
+msgstr "productor local"
+
+msgid "foodtrucks"
+msgstr "foodtrucks"
+
+msgid "foodtruck"
+msgstr "foodtruck"
+
+msgid "restaurants"
+msgstr "restaurants"
+
+msgid "restaurant"
+msgstr "restaurant"
+
+msgid "traiteurs"
+msgstr "traïdors"
+
+msgid "traiteur"
+msgstr "traïdor"
+
+msgid "marchés identifiés"
+msgstr "mercats identificats"
+
+msgid "marché identifié"
+msgstr "mercat identificat"
+
+msgid "boutiques paysannes"
+msgstr "botigues camperoles"
+
+msgid "boutique paysanne"
+msgstr "botiga camperola"
+
+msgid "Pros inscrits"
+msgstr "Pros inscrits"
+
+msgid "Clients inscrits"
+msgstr "Clients inscrits"
+
+msgid "Visiteurs"
+msgstr "Visitants"
+
+msgid "stable"
+msgstr "estable"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "Un bé comú digital al servei del territori"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Dissenyat per preservar l'autonomia dels productors i la transparència per als consumidors."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Codi Obert &amp; Lliure"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "Bé comú digital sota AGPL-3.0, descentralitzat i replicable per cada col·lectivitat o associació."
+
+msgid "0% de commission"
+msgstr "0% de comissió"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "Sense intermediari financer: el productor fixa el seu preu i percep el 100% del valor."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Dades sobiranes &amp; RGPD"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Allotjat a Europa, sense revenda de dades, sense rastrejadors publicitaris ni perfilatge."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Doble llicència &amp; perennitat"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "Via lliure AGPL-3.0 per autoallotjar la vostra instància; oferta SaaS gestionada i llicència comercial per a les xarxes e c"
+
+msgid "Un hub qui évolue ensemble."
+msgstr "Un hub que avança junts."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "La instància principal està animada i mantinguda per"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "les funcionalitats del portal avancen de manera col·laborativa (retorns d'ús,"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "contribucions, full de ruta públic) i cada territori pot replicar l'eina —"
+
+msgid "voir le modèle de double licence"
+msgstr "veure el model de doble llicència"
+
+msgid "Transparence"
+msgstr "Transparència"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "Un full de ruta realista i públic"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "El hub avança a poc a poc, guiat pels retorns de camp dels productors i dels usuaris — res de promeses buides"
+
+msgid "V1 — En ligne"
+msgstr "V1 — En línia"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Vitrines públiques, catàleg i collites setmanals"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Comandes i cistells numerats per dia de lliurament"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "Comunicació per correu electrònic via el SMTP del productor"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Export comptable dels cistells lliurats"
+
+msgid "V2 — En chantier"
+msgstr "V2 — En obra"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "Avís per SMS dels cistells a punt (passarel·la a elecció del productor)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Geocodificació automàtica de les adreces i clustering del mapa"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Vitrines personalitzables i catàleg estàndard per ofici"
+
+msgid "V3 — Horizon"
+msgstr "V3 — Horitzó"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Cistell multi-productors en una sola comanda"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Instàncies mutualitzades per departament / regió"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Oferta premium SaaS gestionada i desplegament automatitzat"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "Seguir l'avanç detallat i el backlog públic a GitHub"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "A punt per passar al circuit curt?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "Trobeu des d'avui els artesans i productors a prop de casa vostra o uniu-vos a la xarxa gratuïtament."
+
+msgid "Inscrire mon activité pro"
+msgstr "Inscriure la meva activitat pro"
+
+msgid "Tableau de bord"
+msgstr "Quadre de comandament"
+
+msgid "Ventes"
+msgstr "Vendes"
+
+msgid "Points &amp; créneaux"
+msgstr "Punts &amp; franges"
+
+msgid "Mes clients"
+msgstr "Els meus clients"
+
+msgid "Paramètres"
+msgstr "Paràmetres"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Unir-se a la xarxa Pro"
+
+msgid "Connexion à mon espace"
+msgstr "Connexió al meu espai"
+
+msgid "Récoltes"
+msgstr "Collites"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s professional</strong> fa viure la xarxa sobre el terren"
+msgstr[1] "<strong>%(n)s professionals</strong> fan viure la xarxa sobre el terren"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Darrer dia: %(n)s professional"
+msgstr[1] "Darrer dia: %(n)s professionals"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Darrer dia: %(n)s inscrit"
+msgstr[1] "Darrer dia: %(n)s inscrits"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Darrer dia: %(n)s visitant"
+msgstr[1] "Darrer dia: %(n)s visitants"
+
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Restauració &amp; Foodtrucks"
+
+msgid "Maraîcher·ère"
+msgstr "Hortaler·a"
+
+msgid "Arboriculteur·rice"
+msgstr "Arboricultor·a"
+
+msgid "Éleveur·euse"
+msgstr "Ramader·a"
+
+msgid "Fromager·ère"
+msgstr "Formatger·a"
+
+msgid "Apiculteur·rice"
+msgstr "Apicultor·a"
+
+msgid "Micro-brasseur·euse"
+msgstr "Microbrasser·a"
+
+msgid "Conserverie"
+msgstr "Conserveria"
+
+msgid "Foodtruck"
+msgstr "Foodtruck"
+
+msgid "Traiteur·e"
+msgstr "Traïdor·a"
+
+msgid "Restaurant"
+msgstr "Restaurant"
+
+msgid "Viticulteur·rice"
+msgstr "Viticultor·a"
+
+msgid "Autre production locale"
+msgstr "Altra producció local"
+
+msgid "Tout décocher"
+msgstr "Desmarcar-ho tot"
+
+msgid "Appliquer"
+msgstr "Aplicar"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Selecciona almenys un element per aplicar el filtre!"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "Almenys una opció ha de quedar marcada (les dues juntes mostren tot)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Diverses opcions possibles — almenys una activitat ha de quedar marcada."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Diverses opcions possibles — almenys un mode ha de quedar marcat."
+
+msgid "Modes de production"
+msgstr "Modes de producció"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Amplia el mapa sobre un departament (nom o número), una regió o un codi postal — les fitxes segueixen l'abast"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Treure tots els filtres actius"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "Veure aquests resultats al teu voltant?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "Radi de 30 km, no es desa cap dada."
+
+msgid "Me localiser"
+msgstr "Localitzar-me"
+
+msgid "Utiliser mon adresse"
+msgstr "Utilitzar la meva adreça"
+
+msgid "Non merci"
+msgstr "No, gràcies"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "Cap mercat ni botiga identificat en aquests resultats: els productors encara no han declarat cap parada de mercat o "
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "Cap productor geolocalitzat en aquests resultats: els espais afectats no han informat de posició al mapa."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Pàgines de resultats (dalt de la llista)"
+
+msgid "Pages de résultats"
+msgstr "Pàgines de resultats"
+
+msgid "Marché de producteurs"
+msgstr "Mercat de productors"
+
+msgid "Boutique de producteurs"
+msgstr "Botiga de productors"
+
+msgid "Marché"
+msgstr "Mercat"
+
+msgid "Boutique"
+msgstr "Botiga"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s productor"
+msgstr[1] "%(n)s productors"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Dies i &amp; horaris deduïts:"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "Cap franja declarada de moment."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "Identificat a partir de les entrades de %(n)s productor"
+msgstr[1] "Identificat a partir de les entrades de %(n)s productors"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "Cap mercat ni botiga de productors identificat de moment: els productors encara no han declarat cap parada de"
+
+msgid "Voir la fiche"
+msgstr "Veure la fitxa"
+
+msgid "Retirer des favoris"
+msgstr "Treure dels favorits"
+
+msgid "Ajouter aux favoris"
+msgstr "Afegir als favorits"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Treure %(nom)s dels favorits"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Afegir %(nom)s als favorits"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "Veure la vitrina de %(nom)s"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Agricultura Biològica (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "Logo AB — Agricultura Biològica"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Camperola"
+
+msgid "Conv."
+msgstr "Conv."
+
+msgid "Commander"
+msgstr "Comanda"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Emplaçaments &amp; horaris"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Horaris botigues, mercats, punts de recollida"
+
+msgid "Itinéraire google maps"
+msgstr "Itinerari google maps"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Horaris no informats — veure la fitxa de l'espai."
+
+msgid "vérifié"
+msgstr "verificat"
+
+msgid "DÉMO"
+msgstr "DEMO"
+
+msgid "SIRET vérifié"
+msgstr "SIRET verificat"
+
+msgid "Vignettes par page :"
+msgstr "Fitxes per pàgina:"
+
+msgid "Page précédente"
+msgstr "Pàgina anterior"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Treure tots els filtres actius (combinació completa)"
+
+msgid "Sandwichs & plats"
+msgstr "Entrepans i plats"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza al foc de llenya"
+
+msgid "Burger gourmet"
+msgstr "Hamburguesa gourmet"
+
+msgid "Traiteur"
+msgstr "Traïdor"
+
+msgid "Rôtisseur"
+msgstr "Rostisseria"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos i mexicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab i grec"
+
+msgid "Crêpes & galettes"
+msgstr "Creps i galetes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns i bao"
+
+msgid "Glaces & desserts"
+msgstr "Gelats i postres"
+
+msgid "Buffets & réceptions"
+msgstr "Bufets i recepcions"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Copes de cocktail i verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Dinars de festa i banquets"
+
+msgid "Traiteur maritime"
+msgstr "Traïdor marítim"
+
+msgid "Charcutier-traiteur"
+msgstr "Xarcuter-traïdor"
+
+msgid "Cuisine du marché"
+msgstr "Cuina de mercat"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronòmica"
+
+msgid "Grillades & viandes"
+msgstr "Graellades i carns"
+
+msgid "Poissons & fruits de mer"
+msgstr "Peix i marisc"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Cuina de territori"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetal i vegetariana"
+
+msgid "Viande bovine"
+msgstr "Carn de boví"
+
+msgid "Volailles & œufs"
+msgstr "Aus i ous"
+
+msgid "Porc & charcuterie"
+msgstr "Porc i embotits"
+
+msgid "Agneau & mouton"
+msgstr "Xai i ovella"
+
+msgid "Lapins"
+msgstr "Conills"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura i aquicultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — cargols"
+
+msgid "Vins rouges"
+msgstr "Vins negres"
+
+msgid "Vins blancs"
+msgstr "Vins blancs"
+
+msgid "Vins rosés"
+msgstr "Vins rosats"
+
+msgid "Effervescents"
+msgstr "Escumosos"
+
+msgid "Raisins de table"
+msgstr "Raïm de taula"
