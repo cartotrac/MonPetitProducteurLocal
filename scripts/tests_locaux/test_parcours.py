@@ -1083,6 +1083,40 @@ check("darkmode : badges lisibles (texte clair sur fond sombre, paysan sombre su
       "html.dark .badge{filter:saturate(0.9);color:#e2ead9}" in css_dark
       and "html.dark .badge-paysan{color:#4e342e}" in css_dark)
 
+
+# ------------- 34. i18n des 4 pages légales (mentions, CGU, confidentialité, charte)
+PAGES_LEGALES = [
+    ("/mentions-legales/", "⚖️ Mentions légales",
+     {"en": "⚖️ Legal notice", "es": "⚖️ Aviso legal", "oc": "⚖️ Aviís legal", "ca": "⚖️ Avís legal", "it": "⚖️ Note legali"}),
+    ("/conditions-utilisation/", "📋 Conditions d'utilisation",
+     {"en": "📋 Terms of use", "es": "📋 Condiciones de uso", "oc": "📋 Condicions d'utilizacion", "ca": "📋 Condicions d'ús", "it": "📋 Condizioni d'uso"}),
+    ("/confidentialite/", "🔒 Politique de confidentialité",
+     {"en": "🔒 Privacy policy", "es": "🔒 Política de privacidad", "oc": "🔒 Politica de confidencialitat", "ca": "🔒 Política de privacitat", "it": "🔒 Informativa sulla privacy"}),
+    ("/charte-logo/", "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »",
+     {"en": "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": "🌱 Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »"}),
+]
+for url, fr_h1, trads in PAGES_LEGALES:
+    rep_fr = c.get(url)
+    html_fr = rep_fr.content.decode()
+    check(f"i18n : {url} FR — h1 « {fr_h1[:16]}… » et statut 200",
+          rep_fr.status_code == 200 and fr_h1 in html_fr)
+    for lang, h1 in trads.items():
+        rep = c.get("/" + lang + url)
+        html = rep.content.decode()
+        check(f"i18n : /{lang}{url} — h1 traduite ({lang}) et h1 FR absente",
+              rep.status_code == 200 and h1 in html and fr_h1 not in html)
+for tpl in ["mentions", "cgu", "confidentialite", "charte_logo"]:
+    src_tpl = open(os.path.join(RACINE, "templates", "portal", tpl + ".html"), encoding="utf-8").read()
+    ids_tpl = []
+    for m in re.finditer(r'\{%\s*trans\s+"((?:[^"\\]|\\.)*)"\s*(?:as\s+\w+\s*)?%\}', src_tpl):
+        if m.group(1) not in ids_tpl:
+            ids_tpl.append(m.group(1))
+    for lang in ["en", "es", "oc", "ca", "it"]:
+        po = open(os.path.join(RACINE, "locale", lang, "LC_MESSAGES", "django.po"), encoding="utf-8").read()
+        manquants = [i for i in ids_tpl if ('msgid "' + i + '"') not in po]
+        check(f"i18n : {tpl}.html — {len(ids_tpl)} msgids présents dans django.po ({lang})",
+              not manquants)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
