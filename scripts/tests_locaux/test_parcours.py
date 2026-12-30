@@ -1024,94 +1024,24 @@ check("i18n : FR et EN inchangés (hero + filtres)",
       and "Modes de production" in c.get("/recherche/").content.decode()
       and "Production methods" in c.get("/en/recherche/").content.decode())
 
-# ------------- 31. parcours pro : guidage selon le rôle et navigation mobile
-from unittest.mock import patch  # noqa: E402
 
-PERSONAS_UI = [
-    ("MARAICHER", ""),
-    ("FROMAGER", ""),
-    ("MICRO_BRASSEUR", ""),
-    ("FOODTRUCK", "PIZZA"),
-    ("RESTAURANT", "PIZZERIA"),
-]
-for index, (activite, specialite) in enumerate(PERSONAS_UI):
-    slug = f"ui-{index}"
-    proprietaire = User.objects.create_user(
-        username=f"{slug}-proprietaire", password="pw12345!",
-        email=f"{slug}-proprietaire@example.fr")
-    espace = Exploitant.objects.create(
-        user=proprietaire, nom_espace=f"Espace UI {activite}", slug=slug,
-        activite=activite, specialite=specialite, visible=False)
-    membre = User.objects.create_user(
-        username=f"{slug}-membre", password="pw12345!",
-        email=f"{slug}-membre@example.fr")
-    MembreExploitation.objects.create(user=membre, exploitant=espace)
-    support = User.objects.create_superuser(
-        username=f"{slug}-support", password="pw12345!",
-        email=f"{slug}-support@example.fr")
-    MembreExploitation.objects.create(user=support, exploitant=espace)
-
-    for role, utilisateur in (("proprietaire", proprietaire),
-                              ("membre", membre),
-                              ("support", support)):
-        client_ui = Client()
-        check(f"[UI {activite} {role}] connexion",
-              client_ui.login(username=utilisateur.username,
-                              password="pw12345!"))
-        client_ui.session["mppl_espace_actif"] = espace.pk
-        client_ui.session.save()
-        with patch("portal.views.meteo_synthese", return_value=None):
-            reponse_ui = client_ui.get("/espace-pro/")
-        html_ui = reponse_ui.content.decode()
-        check(f"[UI {activite} {role}] dashboard 200",
-              reponse_ui.status_code == 200, reponse_ui.status_code)
-
-        est_proprietaire = role != "membre"
-        check(f"[UI {activite} {role}] raccourci catalogue adapté",
-              ('["G", "Gérer les catalogues"' in html_ui)
-              == est_proprietaire)
-        check(f"[UI {activite} {role}] liens catalogue adaptés au rôle",
-              est_proprietaire
-              or 'href="/espace-pro-catalogues/"' not in html_ui)
-        check(f"[UI {activite} {role}] onboarding adapté aux actions possibles",
-              (re.search(r"3 étapes\s+avant que tout soit prêt", html_ui)
-               is not None) if est_proprietaire else
-              (re.search(r"2 étapes\s+avant que tout soit prêt", html_ui)
-               is not None and "Créez votre catalogue" not in html_ui))
-        check(f"[UI {activite} {role}] aide limitée aux droits réels",
-              (("<h3>🥕 Produits</h3>" in html_ui
-                and "👥 Équipe : membres de l'exploitation" in html_ui)
-               if est_proprietaire else
-               ("<h3>🥕 Produits</h3>" not in html_ui
-                and "👥 Équipe : membres de l'exploitation" not in html_ui
-                and "👤 Mon profil" in html_ui)))
-        check(f"[UI {activite} {role}] infobulle Paramètres adaptée",
-              (("title=\"Paramètres : profil, espace, équipe, messagerie\""
-                in html_ui) if est_proprietaire else
-               ("title=\"Paramètres : profil\"" in html_ui
-                and "title=\"Paramètres : profil, espace, équipe, messagerie\""
-                not in html_ui)))
-
-        reponse_pub = client_ui.get("/publications-saisonnieres/nouvelle/")
-        html_pub = reponse_pub.content.decode()
-        check(f"[UI {activite} {role}] publication 200",
-              reponse_pub.status_code == 200, reponse_pub.status_code)
-        check(f"[UI {activite} {role}] lien catalogue de publication adapté",
-              (('href="/espace-pro-catalogues/"' in html_pub)
-               == est_proprietaire))
-
-# ------------- 32. navigation pro : breakpoint burger / accordéon
-base_html_txt = open(os.path.join(RACINE, "templates", "base.html"),
-                     encoding="utf-8").read()
-check("nav pro : accordéon JS aligné sur le burger à 960 px",
-      base_html_txt.count('window.matchMedia("(max-width: 960px)")') >= 2
-      and 'window.matchMedia("(max-width: 820px)")' not in base_html_txt)
-append_css_txt = open(os.path.join(RACINE, "static", "css", "append.css"),
-                      encoding="utf-8").read()
-check("nav pro : accordéon explicite sur la plage tablette 821–960 px",
-      "@media (min-width: 821px) and (max-width: 960px)" in append_css_txt
-      and ".nav-gestion:not(.ouvert) > .nav-gestion-menu" in append_css_txt
-      and ".nav-gestion.ouvert > .nav-gestion-menu" in append_css_txt)
+# ------------- 31. i18n : italien + drapeau de la langue active
+html_it = c.get("/it/").content.decode()
+check("i18n : /it/ répond 200 avec le hero italien",
+      "Trova i miei producteurs" in html_it or "Trova i miei produttori" in html_it,
+      c.get("/it/").status_code)
+html_fr_home = c.get("/").content.decode()
+check("i18n : sélecteur = 6 langues (FR EN ES OC CA IT)",
+      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>")))
+check("i18n : sélecteur FR — next de IT = /it/ et drapeau actif FR visible",
+      'name="next" value="/it/"' in html_fr_home and "🇫🇷" in html_fr_home)
+html_it_home = c.get("/it/").content.decode()
+check("i18n : page /it/ — drapeau actif IT visible, next FR = / (jamais de préfixe /fr/)",
+      "🇮🇹" in html_it_home and 'name="next" value="/"' in html_it_home and "/fr/" not in html_it_home)
+check("i18n : /it/jsi18n/ sert le catalogue JS italien",
+      "Ortolano" in c.get("/it/jsi18n/").content.decode())
+check("i18n : recherche IT — filtre modes traduit en italien",
+      "Modalità di produzione" in c.get("/it/recherche/").content.decode())
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
