@@ -690,25 +690,26 @@ html = r.content.decode()
 # V3.63 : mention « Nous trouver » contextualisée.
 import re as _re2
 r = c.get("/exploitant/truck/")
-html_truck = r.content.decode()
+html_truck = r.content.decode().replace("&#x27;", "'")
 check("vitrine : mention Nous trouver nomade (jour/soir/demain)",
       _re2.search(r"📍 Nous trouver (aujourd'hui|ce soir|demain|"
                   r"ce (lundi|mardi|mercredi|jeudi|vendredi|samedi|"
                   r"dimanche))", html_truck) is not None)
 # Cas « ce soir » : créneau du jour démarrant en soirée.
 import datetime as _dt
-CreneauLivraison.objects.create(
-    exploitant=Exploitant.objects.get(slug="truck"),
-    point_livraison=PointLivraison.objects.get(
-        exploitant__slug="truck", nom="Point principal"),
-    jour=_dt.date.today().weekday(),
-    heure_debut=_dt.time(18, 0), heure_fin=_dt.time(21, 0),
-    frequence=CreneauLivraison.Frequence.HEBDO)
+creneau_soir = CreneauLivraison.objects.get(
+    exploitant__slug="truck")
+creneau_soir.jour = timezone.localdate().weekday()
+creneau_soir.heure_debut = _dt.time(18, 0)
+creneau_soir.heure_fin = _dt.time(21, 0)
+creneau_soir.save()
 r = c.get("/exploitant/truck/")
 check("vitrine : nomade avec arrêt du soir -> « ce soir »",
       "📍 Nous trouver ce soir" in r.content.decode())
-CreneauLivraison.objects.filter(
-    heure_debut=_dt.time(18, 0)).delete()
+creneau_soir.jour = 3
+creneau_soir.heure_debut = _dt.time(10, 0)
+creneau_soir.heure_fin = _dt.time(12, 0)
+creneau_soir.save()
 check("vitrine : ferme (point marché) -> « sur les marchés »",
       "📍 Nous trouver sur les marchés" in html_ferme)
 
@@ -1254,6 +1255,134 @@ for lang in ["fr"] + TOUTES_LANGUES:
     i_mar = pied38.find("visu=marches")
     check(f"i18n : pied de page {lang} — Vignerons & Brasseurs AVANT Marchés & Boutiques, et aucun ?visu= après marches",
           -1 < i_rest < i_vins < i_mar and "visu=" not in pied38[i_mar + len("visu=marches"):])
+
+# ------------- 39. navigation pro : restauration des contrôles V4.5/V4.6
+# (REVUE V4.8) : les tests UI documentés dans docs/REVUE_PARCOURS_PRO.md
+# avaient été perdus lors des ajouts i18n, et le correctif JS V4.6
+# (seuil 960 px) était absent de base.html — il est rétabli ici.
+base39 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+check("nav tablette : les deux gestionnaires JS du menu suivent le seuil du burger (960 px), plus de 820 px résiduel",
+      base39.count('matchMedia("(max-width: 960px)")') >= 2
+      and 'matchMedia("(max-width: 820px)")' not in base39)
+append39 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("nav tablette : la plage CSS 821-960 px de l'accordéon V4.6 est présente",
+      "@media (min-width: 821px) and (max-width: 960px)" in append39
+      and ".nav-gestion.ouvert > .nav-gestion-menu" in append39
+      and ".nav-gestion:not(.ouvert) > .nav-gestion-menu" in append39)
+dash39 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                           "dashboard.html"), encoding="utf-8").read()
+check("dashboard : le raccourci G (catalogues) est conditionné au propriétaire/support",
+      re.search(r"\{%\s*if est_proprietaire or user\.is_superuser\s*%\}\s*\[\"G\"",
+                dash39) is not None)
+# Un membre rattaché ne voit ni étape catalogue ni raccourci G (V4.5).
+c39 = Client()
+c39.login(username="associe", password="pw12345!")
+espace_truck = Exploitant.objects.get(slug="truck")
+c39.session["mppl_espace_actif"] = espace_truck.pk
+c39.session.save()
+r39 = c39.get("/espace-pro/")
+html39 = r39.content.decode()
+check("dashboard membre : pas d'étape catalogue dans la check-list ni de raccourci G (V4.5)",
+      r39.status_code == 200
+      and "Créez votre catalogue" not in html39
+      and "Gérer les catalogues" not in html39,
+      r39.status_code)
+# Le propriétaire, lui, les voit.
+c39p = Client()
+c39p.login(username="ferme", password="pw12345!")
+espace_ferme = Exploitant.objects.get(slug="ferme")
+c39p.session["mppl_espace_actif"] = espace_ferme.pk
+c39p.session.save()
+r39p = c39p.get("/espace-pro/")
+check("dashboard propriétaire : étape catalogue et raccourci G présents (V4.5)",
+      r39p.status_code == 200
+      and "Créez votre catalogue" in r39p.content.decode()
+      and "Gérer les catalogues" in r39p.content.decode(),
+      r39p.status_code)
+
+# ------------- 40. onboarding pro : étape « fiche complète » (REVUE V4.8)
+r40 = c39p.get("/espace-pro/")
+html40 = r40.content.decode()
+check("onboarding : l'étape « fiche » est proposée au propriétaire, fiche incomplète (⬜)",
+      r40.status_code == 200
+      and re.search(r'<li class="[^"]*">\s*⬜\s*Complétez votre fiche',
+                    html40) is not None)
+# Compléter la fiche : SIRET + logo (la description est semée pour « ferme »).
+espace_ferme.siret = "12345678901234"
+espace_ferme.logo = "logos/ferme_test.png"
+espace_ferme.save()
+r40b = c39p.get("/espace-pro/")
+html40b = r40b.content.decode()
+check("onboarding : l'étape « fiche » est validée (✅) avec SIRET + logo + description",
+      re.search(r'<li class="onboarding-fait">\s*✅\s*Complétez votre fiche',
+                html40b) is not None)
+check("onboarding : l'étape « fiche » est réservée au propriétaire",
+      "Complétez votre fiche" not in c39.get("/espace-pro/").content.decode())
+
+# ------------- 41. catalogue rapide : champ média confiné à 390 px (V4.8)
+check("catalogue rapide mobile : le champ média passe en pleine largeur sous 480 px (V4.8)",
+      "REVUE V4.8" in append39
+      and re.search(r"@media \(max-width: 480px\)\s*\{[^@]*\.gestion-media-champ",
+                    append39, re.S) is not None
+      and re.search(r"\.gestion-media-champ\s*\{[^}]*flex-wrap:\s*wrap",
+                    append39, re.S) is not None)
+css_min41 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css",
+      "@media (max-width:480px){.gestion-champ-large{flex:1 1 100%}"
+      in css_min41 and ".gestion-media-champ{flex-wrap:wrap;max-width:100%}"
+      in css_min41)
+
+
+# ------------- 42. points : pluriel « créneaux » + darkmode des badges (V4.9)
+points42 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                             "points.html"), encoding="utf-8").read()
+check("points : pluralise « créneaux » avec x dans les stats et les badges (V4.9)",
+      'créneau{{ nb_creneaux|pluralize:"x" }}' in points42
+      and 'créneau{{ point.nb_creneaux|pluralize:"x" }}' in points42
+      and 'créneau{{ nb_creneaux|pluralize }}' not in points42
+      and 'créneau{{ point.nb_creneaux|pluralize }}' not in points42)
+# Rendu réel : deux créneaux sur le point principal de la ferme.
+pt_pluriel = PointLivraison.objects.get(
+    exploitant__slug="ferme", nom="Point principal")
+CreneauLivraison.objects.create(
+    exploitant=e_ferme, point_livraison=pt_pluriel, jour=4,
+    heure_debut=datetime.time(14, 0), heure_fin=datetime.time(16, 0),
+    frequence=CreneauLivraison.Frequence.HEBDO)
+r42 = c39p.get("/points-livraison/")
+html42 = r42.content.decode()
+check("points : « 2 créneaux » au lieu de « 2 créneaus » (V4.9)",
+      r42.status_code == 200 and "2 créneaux" in html42
+      and "2 créneaus" not in html42, r42.status_code)
+append42 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("darkmode : les badges à fond clair ont un fond sombre et un texte clair (V4.9)",
+      "REVUE V4.9" in append42
+      and "html.dark .badge-ok" in append42
+      and "html.dark .badge-VALIDATED" in append42
+      and "html.dark .badge-PENDING" in append42
+      and "html.dark .badge-REFUSED" in append42
+      and "html.dark .badge-DONE" in append42
+      and "html.dark .badge-marche" in append42
+      and "html.dark .badge-boutique" in append42)
+css_min42 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("darkmode : les règles V4.9 sont aussi dans append.min.css",
+      "html.dark .badge-ok,html.dark .badge-VALIDATED{background:#2e5b31;color:#d6f5d6}"
+      in css_min42
+      and "html.dark .badge-PENDING,html.dark .badge-encours,"
+      "html.dark .badge-PREPARATION,html.dark .badge-LIVRE{background:#4a4232;color:#ffd54f}"
+      in css_min42)
+check("darkmode V4.9 : contrastes WCAG AA >= 4.5 des badges corrigés",
+      _contraste("#d6f5d6", "#2e5b31") >= 4.5
+      and _contraste("#e6e4da", "#3a3f35") >= 4.5
+      and _contraste("#ffd54f", "#4a4232") >= 4.5
+      and _contraste("#ffcdd2", "#5b2c30") >= 4.5
+      and _contraste("#b2ebf2", "#164e5b") >= 4.5
+      and _contraste("#ffcc80", "#4a3520") >= 4.5
+      and _contraste("#f48fb1", "#4a2333") >= 4.5)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")

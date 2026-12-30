@@ -7547,3 +7547,37 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
     gap: 0;
   }
 }
+
+/* ===== REVUE V4.8 — Catalogue rapide : champ média confiné sur mobile.
+       À 390 px, le champ url + le bouton Drive de la ligne produit
+       dépassaient de 7 px du conteneur (constat V4.7, correction
+       reportée à ce lot catalogue). Le champ passe en pleine largeur
+       et le bouton Drive en dessous, sans toucher au rendu desktop. ===== */
+@media (max-width: 480px) {
+  .gestion-champ-large { flex: 1 1 100%; }
+  .gestion-media-champ { flex-wrap: wrap; max-width: 100%; }
+  .gestion-media-champ input[type="url"] { flex: 1 1 100%; width: 100%; }
+  .gestion-media-champ .btn-lien-drive { flex: 0 0 auto; }
+}
+/* ===== fin REVUE V4.8 ========================================== */
+
+/* ===== REVUE V4.9 — Badges à fond clair lisibles en darkmode =====
+   La règle globale html.dark .badge impose un texte clair. Les badges
+   de statut à fond clair fixe devenaient invisibles (fond clair +
+   texte clair). On leur donne un fond sombre et un texte clair,
+   avec des contrastes WCAG AA >= 4.5. */
+html.dark .badge-ok,
+html.dark .badge-VALIDATED { background: #2e5b31; color: #d6f5d6; }
+html.dark .badge-off { background: #3a3f35; color: #e6e4da; }
+html.dark .badge-PENDING,
+html.dark .badge-encours,
+html.dark .badge-PREPARATION,
+html.dark .badge-LIVRE { background: #4a4232; color: #ffd54f; }
+html.dark .badge-REFUSED,
+html.dark .badge-CANCELLED { background: #5b2c30; color: #ffcdd2; }
+html.dark .badge-DONE { background: #164e5b; color: #b2ebf2; }
+html.dark .badge-marche { background: #4a3520; color: #ffcc80;
+                          border-color: #7c5a2e; }
+html.dark .badge-boutique { background: #4a2333; color: #f48fb1;
+                            border-color: #7c3a52; }
+/* ===== fin REVUE V4.9 ========================================== */
