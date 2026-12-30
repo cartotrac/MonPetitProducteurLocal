@@ -65,7 +65,10 @@
     {% for cle, fait in onboarding %}
       <li class="{% if fait %}onboarding-fait{% endif %}">
         {% if fait %}✅{% else %}⬜{% endif %}
-        {% if cle == "catalogue" %}
+        {% if cle == "fiche" %}
+          Complétez votre fiche (SIRET, logo, description)
+          {% if not fait %}— <a href="{% url 'portal:param_rubrique' 'espace' %}">compléter maintenant</a>{% endif %}
+        {% elif cle == "catalogue" %}
           Créez votre catalogue d'{% if exploitant %}{{ exploitant.vocab.articles }}{% else %}articles{% endif %}
           {% if not fait %}{% if est_proprietaire or user.is_superuser %}— <a href="{% url 'portal:product_list' %}">c'est par ici</a>{% endif %}{% endif %}
         {% elif cle == "publication" %}
