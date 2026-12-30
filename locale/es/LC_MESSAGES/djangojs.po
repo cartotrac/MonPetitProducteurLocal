@@ -160,7 +160,7 @@ msgstr "🔎 Municipio, dirección, departamento…"
 msgid "Rechercher un lieu : la carte zoome dessus"
 msgstr "Buscar un lugar: el mapa se acerca"
 
-msgid "Sandwichs &amp; plats"
+msgid "Sandwichs & plats"
 msgstr "Sándwiches y platos"
 
 msgid "Pizza au feu de bois"
@@ -175,31 +175,31 @@ msgstr "Catering"
 msgid "Rôtisseur"
 msgstr "Asador"
 
-msgid "Tacos &amp; mexicain"
+msgid "Tacos & mexicain"
 msgstr "Tacos y mexicano"
 
-msgid "Kebab &amp; grec"
+msgid "Kebab & grec"
 msgstr "Kebab y griego"
 
-msgid "Crêpes &amp; galettes"
+msgid "Crêpes & galettes"
 msgstr "Crepes y galletas"
 
-msgid "Fish &amp; chips — friture"
-msgstr "Fish &amp; chips — fritura"
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritura"
 
-msgid "Wok, buns &amp; bao"
+msgid "Wok, buns & bao"
 msgstr "Wok, buns y bao"
 
-msgid "Glaces &amp; desserts"
+msgid "Glaces & desserts"
 msgstr "Helados y postres"
 
-msgid "Buffets &amp; réceptions"
+msgid "Buffets & réceptions"
 msgstr "Bufés y recepciones"
 
-msgid "Pièces cocktail &amp; verrines"
+msgid "Pièces cocktail & verrines"
 msgstr "Piezas de cóctel y verrines"
 
-msgid "Repas de fête &amp; banquets"
+msgid "Repas de fête & banquets"
 msgstr "Comidas de fiesta y banquetes"
 
 msgid "Traiteur maritime"
@@ -217,10 +217,10 @@ msgstr "Bistronomía"
 msgid "Gastronomique"
 msgstr "Gastronómico"
 
-msgid "Grillades &amp; viandes"
+msgid "Grillades & viandes"
 msgstr "Parrilladas y carnes"
 
-msgid "Poissons &amp; fruits de mer"
+msgid "Poissons & fruits de mer"
 msgstr "Pescados y mariscos"
 
 msgid "Pizzeria"
@@ -229,25 +229,25 @@ msgstr "Pizzería"
 msgid "Cuisine de terroir"
 msgstr "Cocina del terruño"
 
-msgid "Végétal &amp; végétarien"
+msgid "Végétal & végétarien"
 msgstr "Vegetal y vegetariano"
 
 msgid "Viande bovine"
 msgstr "Carne de vacuno"
 
-msgid "Volailles &amp; œufs"
+msgid "Volailles & œufs"
 msgstr "Aves y huevos"
 
-msgid "Porc &amp; charcuterie"
+msgid "Porc & charcuterie"
 msgstr "Cerdo y charcutería"
 
-msgid "Agneau &amp; mouton"
+msgid "Agneau & mouton"
 msgstr "Cordero y oveja"
 
 msgid "Lapins"
 msgstr "Conejos"
 
-msgid "Pisciculture &amp; aquaculture"
+msgid "Pisciculture & aquaculture"
 msgstr "Piscicultura y acuicultura"
 
 msgid "Héliciculture — escargots"

@@ -1055,7 +1055,7 @@ check("carte : contrôles (+/− 🎯🏠🌍) traduits via gettext dans search-
       and 'traduire("Me géolocaliser")' in js_src
       and 'traduire("Chez moi")' in js_src
       and 'traduire("Revoir tous les résultats")' in js_src
-      and 'traduire("Retirer %(nom)s des favoris")' in js_src)
+      and 'traduire(e.est_favori ? "Retirer %(nom)s des favoris"' in js_src)
 js_oc = c.get("/oc/jsi18n/").content.decode()
 check("i18n : /oc/jsi18n/ — nouveaux libellés carte traduits (oc)",
       "Me localizatz" in js_oc and "Agrandir" in js_oc and "Sètz aquí" in js_oc)

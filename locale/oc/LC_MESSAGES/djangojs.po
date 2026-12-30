@@ -160,8 +160,8 @@ msgstr "🔎 Comuna, adreça, departament…"
 msgid "Rechercher un lieu : la carte zoome dessus"
 msgstr "Cercar un luòc : la carta zooma dessús"
 
-msgid "Sandwichs &amp; plats"
-msgstr "Sandwichs &amp; plats"
+msgid "Sandwichs & plats"
+msgstr "Sandwichs & plats"
 
 msgid "Pizza au feu de bois"
 msgstr "Pizza al fuòc de lenha"
@@ -175,32 +175,32 @@ msgstr "Traitor"
 msgid "Rôtisseur"
 msgstr "Rostissariá"
 
-msgid "Tacos &amp; mexicain"
-msgstr "Tacos &amp; mexican"
+msgid "Tacos & mexicain"
+msgstr "Tacos & mexican"
 
-msgid "Kebab &amp; grec"
-msgstr "Kebab &amp; grèc"
+msgid "Kebab & grec"
+msgstr "Kebab & grèc"
 
-msgid "Crêpes &amp; galettes"
-msgstr "Crepas &amp; galetas"
+msgid "Crêpes & galettes"
+msgstr "Crepas & galetas"
 
-msgid "Fish &amp; chips — friture"
-msgstr "Fish &amp; chips — fritura"
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritura"
 
-msgid "Wok, buns &amp; bao"
-msgstr "Wok, buns &amp; bao"
+msgid "Wok, buns & bao"
+msgstr "Wok, buns & bao"
 
-msgid "Glaces &amp; desserts"
-msgstr "Glaças &amp; desserts"
+msgid "Glaces & desserts"
+msgstr "Glaças & desserts"
 
-msgid "Buffets &amp; réceptions"
-msgstr "Bufets &amp; recepcions"
+msgid "Buffets & réceptions"
+msgstr "Bufets & recepcions"
 
-msgid "Pièces cocktail &amp; verrines"
-msgstr "Pèças cocktail &amp; verrinas"
+msgid "Pièces cocktail & verrines"
+msgstr "Pèças cocktail & verrinas"
 
-msgid "Repas de fête &amp; banquets"
-msgstr "Repaisses de fèsta &amp; banquets"
+msgid "Repas de fête & banquets"
+msgstr "Repaisses de fèsta & banquets"
 
 msgid "Traiteur maritime"
 msgstr "Traitor maritim"
@@ -217,11 +217,11 @@ msgstr "Bistronomia"
 msgid "Gastronomique"
 msgstr "Gastronomica"
 
-msgid "Grillades &amp; viandes"
-msgstr "Grilhadas &amp; carns"
+msgid "Grillades & viandes"
+msgstr "Grilhadas & carns"
 
-msgid "Poissons &amp; fruits de mer"
-msgstr "Peissons &amp; fruits de mar"
+msgid "Poissons & fruits de mer"
+msgstr "Peissons & fruits de mar"
 
 msgid "Pizzeria"
 msgstr "Pizzeria"
@@ -229,26 +229,26 @@ msgstr "Pizzeria"
 msgid "Cuisine de terroir"
 msgstr "Cosina de terrièr"
 
-msgid "Végétal &amp; végétarien"
-msgstr "Vegetal &amp; vegetariana"
+msgid "Végétal & végétarien"
+msgstr "Vegetal & vegetariana"
 
 msgid "Viande bovine"
 msgstr "Vianda bovina"
 
-msgid "Volailles &amp; œufs"
-msgstr "Volailles &amp; uòus"
+msgid "Volailles & œufs"
+msgstr "Volailles & uòus"
 
-msgid "Porc &amp; charcuterie"
-msgstr "Pòrc &amp; charcutaria"
+msgid "Porc & charcuterie"
+msgstr "Pòrc & charcutaria"
 
-msgid "Agneau &amp; mouton"
-msgstr "Anhèl &amp; moton"
+msgid "Agneau & mouton"
+msgstr "Anhèl & moton"
 
 msgid "Lapins"
 msgstr "Lapins"
 
-msgid "Pisciculture &amp; aquaculture"
-msgstr "Piscicultura &amp; aquacultura"
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura & aquacultura"
 
 msgid "Héliciculture — escargots"
 msgstr "Elicicultura — caragòus"
