@@ -1,4 +1,4 @@
-
+successfully downloaded text file (SHA: 472c6ef4500a2905ce32eae031d90d48cfccb2e6)
 /* ---- Avatars (photo de profil externe, clients et équipe) ---- */
 .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
           flex: none; }
@@ -3615,6 +3615,13 @@ body {
 .footer-bottom-bar .muted {
   color: #8c9d82 !important;
 }
+
+/* darkmode : la barre fixée en bas de page bascule aussi (fond sombre, texte lisible) */
+html.dark .footer-bottom-bar {
+  background: #10160d;
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+html.dark .footer-bottom-bar .muted { color: #aab599 !important; }
 
 /* ---------- 3. PAGES D'AUTHENTIFICATION (LOGIN & REGISTER) ---------- */
 .auth-container {
