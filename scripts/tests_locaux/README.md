@@ -62,6 +62,9 @@ parcours est signalée avant la fusion.
     de l'onboarding, des raccourcis, de l'aide, de la navigation et de
     la saisie de publication, afin d'éviter les liens vers des actions
     réservées au propriétaire.
+15. Navigation pro tablette (section 32) : alignement du breakpoint
+    JavaScript sur le burger à 960 px et accordéon CSS explicite sur la
+    plage 821–960 px, complémentaire des règles mobile jusqu'à 820 px.
 
 ## Pourquoi le schéma portal est créé « à la main »
 

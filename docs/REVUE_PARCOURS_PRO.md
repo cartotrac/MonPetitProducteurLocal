@@ -103,6 +103,35 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 
 ### Reste à faire
 
-- Auditer l’harmonisation des seuils du burger (`960 px`) et de son accordéon (`820 px`).
+- Harmonisation des seuils du burger (`960 px`) et de son accordéon (`820 px`) traitée en V4.6 ci-dessous.
 - Poursuivre la revue métier priorisée : fromager, micro-brasseur, foodtruck, pizzéria puis maraîcher.
 - Étendre l’audit mobile aux longs formulaires de catalogue et de commande directe.
+
+## Journal d’itération — V4.6, navigation pro sur tablette
+
+### Périmètre et audit
+
+- Thème unique : harmoniser le burger affiché jusqu’à 960 px avec l’accordéon de ses groupes de navigation.
+- Audit Chromium aux largeurs 390, 820, 821, 900, 960 et 961 px, avec un compte membre.
+- Jusqu’à 820 px, l’accordéon existant fonctionnait. De 821 à 960 px, le burger restait visible mais le titre redevenait un lien direct et le sous-menu était affiché sans état fermé. À 961 px, la navigation desktop fonctionnait normalement.
+
+### Correctifs
+
+- Les deux gestionnaires JavaScript du menu utilisent désormais le même seuil que le burger, 960 px.
+- Une règle V4.6 limitée à la plage 821–960 px affiche le libellé et la flèche du groupe, puis fait de `.ouvert` l’unique état d’affichage du sous-menu.
+- Les règles V4.5 de la PR #154, limitées aux largeurs jusqu’à 820 px, sont conservées ; les deux plages d’affichage sont disjointes.
+
+### Vérifications
+
+- À 821, 900 et 960 px : menu fermé au chargement, premier tap ouvrant sans navigation, second tap refermant sans navigation.
+- À 900 px, le libellé calculé est « Gestion » et le sous-menu suit `none → block → none`, avec `aria-expanded=false → true → false`.
+- À 390 et 820 px, l’ouverture/fermeture existante est conservée ; à 961 px, le burger est masqué et la navigation desktop reste fonctionnelle.
+- Captures ouvertes et fermées contrôlées : libellés et sous-liens lisibles, sans chevauchement dans l’accordéon.
+- Section 32 de `scripts/tests_locaux/test_parcours.py` : deux régressions statiques sur le seuil JavaScript et la plage CSS.
+- Suite complète combinée avec V4.5 et `dev` : 322 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
+
+### Reste à faire
+
+- Traiter le chevauchement constaté à 900 px entre le bouton flottant et une action de commande au marché.
+- Étendre l’audit mobile aux longs formulaires de catalogue et de commande directe.
+- Poursuivre les revues métier priorisées : fromager, micro-brasseur, foodtruck, pizzéria puis maraîcher.
