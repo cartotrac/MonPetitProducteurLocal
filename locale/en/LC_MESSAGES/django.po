@@ -1254,3 +1254,132 @@ msgstr "These terms are governed by French law. In the event of a dispute, an am
 
 msgid "Mentions légales"
 msgstr "Legal notice"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Privacy policy — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Privacy policy"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "This page describes what data the portal collects, why, and how to exercise your rights. It complements the"
+
+msgid "Responsable du traitement"
+msgstr "Data controller"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "The data controller is the operator of this portal instance (see"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "The data of your orders is jointly the responsibility of each producer concerned."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Data collected on accounts"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "When creating your account (customer or producer): first name, last name,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(login identifier), phone (optional),"
+
+msgid "photo de profil"
+msgstr "profile photo"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(external link hosted by you — Google Drive, cloud, network — the portal hosts no image uploaded by customers)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Over time: order and cart history, favourites (followed producers). For an order"
+
+msgid "sans compte"
+msgstr "without an account"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr ": only the name, e-mail and phone entered at the time of the order, to allow its handover and tracking."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Sign in « Continue with Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "If you use the « Continue with Google » button, the portal receives from Google your"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "e-mail address, your name and the public photo of your Google profile"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr ", only to create your account or sign you in. This information is neither sold, nor transferred, nor used for other purposes; the portal does not request other Google data and uses no sensitive API. You can at any time remove the Google connection or switch back to e-mail and password sign-in."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Purposes and legal bases"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "The data is used exclusively for: producer ↔ customer matching, order processing and pickup, and communication related to these orders (confirmation, basket ready, newsletters you subscribed to). Legal bases: performance of the order contract, and legitimate interest for the technical operation of the service. No data is used for advertising or profiling purposes."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Hosting and retention"
+
+msgid "Les données sont hébergées par"
+msgstr "The data is hosted by"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(European Union). Delivered and then purged orders are not kept beyond the needs of the service and the producers' accounting obligations. Producers' messaging settings (SMTP, SMS gateway) are encrypted server-side and are not accessible to the instance admin."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies and trackers"
+
+msgid "Le portail utilise uniquement le"
+msgstr "The portal only uses the"
+
+msgid "cookie de session"
+msgstr "session cookie"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (keeping you signed in, current cart) and the CSRF protection cookie. No advertising cookie, no third-party audience measurement, no resale of browsing data."
+
+msgid "✅ Vos droits"
+msgstr "✅ Your rights"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "In accordance with the GDPR, you have the rights of access, rectification, erasure, restriction, portability and objection. They are exercised with the instance admin (see the contact page in the"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr ") and with each producer for the order data concerning them. You can also modify or delete your information from your « My profile » page."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Export my data:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Delete my account (self-service)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Deletes your account, profile, favourites and preferences; your past orders remain with the producers,"
+
+msgid "anonymisées"
+msgstr "anonymised"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "irréversible"
+msgstr "irreversible"
+
+msgid "tapez"
+msgstr "type"
+
+msgid "SUPPRIMER"
+msgstr "DELETE"
+
+msgid "pour confirmer."
+msgstr "to confirm."
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
