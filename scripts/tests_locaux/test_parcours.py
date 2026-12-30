@@ -697,18 +697,19 @@ check("vitrine : mention Nous trouver nomade (jour/soir/demain)",
                   r"dimanche))", html_truck) is not None)
 # Cas « ce soir » : créneau du jour démarrant en soirée.
 import datetime as _dt
-CreneauLivraison.objects.create(
-    exploitant=Exploitant.objects.get(slug="truck"),
-    point_livraison=PointLivraison.objects.get(
-        exploitant__slug="truck", nom="Point principal"),
-    jour=timezone.localdate().weekday(),
-    heure_debut=_dt.time(18, 0), heure_fin=_dt.time(21, 0),
-    frequence=CreneauLivraison.Frequence.HEBDO)
+creneau_soir = CreneauLivraison.objects.get(
+    exploitant__slug="truck")
+creneau_soir.jour = timezone.localdate().weekday()
+creneau_soir.heure_debut = _dt.time(18, 0)
+creneau_soir.heure_fin = _dt.time(21, 0)
+creneau_soir.save()
 r = c.get("/exploitant/truck/")
 check("vitrine : nomade avec arrêt du soir -> « ce soir »",
       "📍 Nous trouver ce soir" in r.content.decode())
-CreneauLivraison.objects.filter(
-    heure_debut=_dt.time(18, 0)).delete()
+creneau_soir.jour = 3
+creneau_soir.heure_debut = _dt.time(10, 0)
+creneau_soir.heure_fin = _dt.time(12, 0)
+creneau_soir.save()
 check("vitrine : ferme (point marché) -> « sur les marchés »",
       "📍 Nous trouver sur les marchés" in html_ferme)
 
