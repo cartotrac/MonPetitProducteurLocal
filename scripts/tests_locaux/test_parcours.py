@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 319f3dbe2382944ad5830f636df4a48369fe9d73)#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Tests à froid des parcours clés du portail (volet « docs & qualité »).
 
 Reconstruit une base sqlite jetable (schéma portal via schema_editor :
