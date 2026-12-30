@@ -1191,6 +1191,32 @@ css_src37 = open(os.path.join(RACINE, "static", "css", "append.css"), encoding="
 check("footer : règles dark de la barre présentes dans la source append.css",
       "html.dark .footer-bottom-bar" in css_src37
       and "html.dark .footer-bottom-bar .muted" in css_src37)
+
+
+def _lum(hexc):
+    h = hexc.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    f = lambda c: c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = f(r), f(g), f(b)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contraste(fg, bg):
+    lf, lb = _lum(fg), _lum(bg)
+    return (max(lf, lb) + 0.05) / (min(lf, lb) + 0.05)
+
+
+_regles_light37 = re.findall(r"(?<!html\.dark )\.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
+_regles_dark37 = re.findall(r"html\.dark \.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
+check("footer : une seule règle .muted en mode clair (le #8c9d82 trop clair ne doit plus écraser #5a6b52)",
+      _regles_light37 == ["#5a6b52"] and "#8c9d82" not in css_min37 and "#8c9d82" not in css_src37,
+      str(_regles_light37))
+check("footer : contraste WCAG AA (>= 4.5) du texte de la barre en mode clair sur fond #efe9df",
+      bool(_regles_light37) and _contraste(_regles_light37[-1], "#efe9df") >= 4.5,
+      f"ratio={_contraste(_regles_light37[-1], '#efe9df'):.2f}:1" if _regles_light37 else "pas de règle")
+check("footer : contraste WCAG AA (>= 4.5) du texte de la barre en darkmode sur fond #10160d",
+      bool(_regles_dark37) and _contraste(_regles_dark37[-1], "#10160d") >= 4.5,
+      f"ratio={_contraste(_regles_dark37[-1], '#10160d'):.2f}:1" if _regles_dark37 else "pas de règle")
 # ------------- 38. i18n 11 langues + popup aide ℹ️ traduit + ordre des liens du pied de page
 TOUTES_LANGUES = ["en", "es", "oc", "ca", "it", "gl", "pt", "eu", "de", "nl"]
 for lang in ["gl", "pt", "eu", "de", "nl"]:
