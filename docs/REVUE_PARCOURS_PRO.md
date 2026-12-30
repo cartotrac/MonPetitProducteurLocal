@@ -130,8 +130,32 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 - Section 32 de `scripts/tests_locaux/test_parcours.py` : deux régressions statiques sur le seuil JavaScript et la plage CSS.
 - Suite complète combinée avec V4.5 et `dev` : 322 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
 
+## Journal d’itération — V4.7, commande directe mobile
+
+### Périmètre et constats
+
+- Audit Chromium à 390 et 820 px du catalogue rapide, de l’édition détaillée d’un produit et de la commande directe ; contrôle desktop à 1280 px pour la commande.
+- À 390 px, la commande directe élargissait le document de 390 à 464 px : le tableau mesurait 448 px dans un conteneur de 316 px, sans défilement local.
+- La soumission avec le créneau facultatif « aucun » retournait une erreur 500, la vue transmettant une chaîne vide à un filtre de clé primaire.
+- L’édition détaillée du produit ne débordait pas. Le catalogue rapide conserve un champ média dépassant de 7 px à 390 px, sans élargissement du document : correction reportée à un lot catalogue.
+- Le prétendu chevauchement du bouton flottant à 900 px a été revérifié avec propriétaire et membre, menu ouvert/fermé et défilement par pas de 10 px : aucune intersection, donc aucun correctif.
+
+### Correctifs
+
+- Chaque tableau de produits est enveloppé dans une région `.table-scroll` nommée, focusable au clavier, avec `overflow-x: auto` : seul le tableau défile, plus la page.
+- Un identifiant de créneau vide ou non numérique devient `None` au lieu d’être transmis au filtre ORM ; le panier est créé sans créneau.
+
+### Vérifications
+
+- Avant : document 464 px à 390 px de viewport. Après : document 390 px ; conteneur 316 px, contenu 448 px, défilement local maximal 132 px et dernière colonne « 3,00 € » entièrement visible après défilement.
+- À 820 et 1280 px : aucun défilement horizontal, rendu desktop inchangé.
+- Soumission Chromium à 390 px avec « aucun » créneau : redirection réussie vers `/espace-paniers/1/` et panier n°1 affiché.
+- Trois régressions en section 34 : région accessible, CSS de confinement et POST de bout en bout avec créneau vide. Le test POST retournait 500 avant correction.
+- Suite complète après réintégration de `dev` : 203 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
+- Réintégration : les règles footer/drapeau présentes uniquement dans l’ancien fichier minifié sont reportées dans `append.css` avant régénération, sans perte du travail i18n.
+
 ### Reste à faire
 
-- Traiter le chevauchement constaté à 900 px entre le bouton flottant et une action de commande au marché.
-- Étendre l’audit mobile aux longs formulaires de catalogue et de commande directe.
+- Corriger le champ média du catalogue rapide à 390 px et poursuivre l’audit de ses longues lignes de produits.
+- Restaurer dans un lot qualité séparé les contrôles UI/navigation documentés aux sections 31–32 mais absents du script lors de cet audit.
 - Poursuivre les revues métier priorisées : fromager, micro-brasseur, foodtruck, pizzéria puis maraîcher.
