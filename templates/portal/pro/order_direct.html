@@ -74,27 +74,30 @@
   {% for cat, liste in paires %}
     <section class="harvest-cat">
       <h3>{{ cat.nom|default:"Autres produits" }}</h3>
-      <table class="table">
-        <thead><tr><th>Produit</th><th>Quantité</th>{% if mode == 'recolte' %}<th>Estimé</th><th>Reste (estimé)</th>{% endif %}<th>Prix de référence</th></tr></thead>
-        <tbody>
-        {% for produit in liste %}
-          <tr>
-            <td>{% if produit.emoji %}{{ produit.emoji }} {% endif %}{{ produit.nom }} <span class="muted">({{ produit.unite_courte }})</span>
-              {% if produit.prix is None %}<span class="badge badge-off">prix à définir</span>{% endif %}</td>
-            <td><input type="number" name="qty_{{ produit.pk }}" min="0"
-                       step="{% if produit.unite_vente == 'KG' %}0.01{% else %}1{% endif %}"
-                       placeholder="0"></td>
-            {% if mode == 'recolte' %}
-              {% with dispo=restes|get_item:produit.pk %}
-              <td class="muted">{% if dispo %}~ {{ dispo.0|qte }} {{ dispo.0|unite:produit }}{% else %}—{% endif %}</td>
-              <td>{% if dispo and dispo.1 > 0 %}<strong>~ {{ dispo.1|qte }} {{ dispo.1|unite:produit }}</strong>{% elif dispo %}<span class="muted">complet</span>{% else %}—{% endif %}</td>
-              {% endwith %}
-            {% endif %}
-            <td>{% if produit.prix %}{{ produit.prix }} €{% else %}—{% endif %}</td>
-          </tr>
-        {% endfor %}
-        </tbody>
-      </table>
+      <div class="table-scroll" tabindex="0" role="region"
+           aria-label="Produits commandés — {{ cat.nom|default:'Autres produits' }}">
+        <table class="table">
+          <thead><tr><th>Produit</th><th>Quantité</th>{% if mode == 'recolte' %}<th>Estimé</th><th>Reste (estimé)</th>{% endif %}<th>Prix de référence</th></tr></thead>
+          <tbody>
+          {% for produit in liste %}
+            <tr>
+              <td>{% if produit.emoji %}{{ produit.emoji }} {% endif %}{{ produit.nom }} <span class="muted">({{ produit.unite_courte }})</span>
+                {% if produit.prix is None %}<span class="badge badge-off">prix à définir</span>{% endif %}</td>
+              <td><input type="number" name="qty_{{ produit.pk }}" min="0"
+                         step="{% if produit.unite_vente == 'KG' %}0.01{% else %}1{% endif %}"
+                         placeholder="0"></td>
+              {% if mode == 'recolte' %}
+                {% with dispo=restes|get_item:produit.pk %}
+                <td class="muted">{% if dispo %}~ {{ dispo.0|qte }} {{ dispo.0|unite:produit }}{% else %}—{% endif %}</td>
+                <td>{% if dispo and dispo.1 > 0 %}<strong>~ {{ dispo.1|qte }} {{ dispo.1|unite:produit }}</strong>{% elif dispo %}<span class="muted">complet</span>{% else %}—{% endif %}</td>
+                {% endwith %}
+              {% endif %}
+              <td>{% if produit.prix %}{{ produit.prix }} €{% else %}—{% endif %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
   {% empty %}
     <p class="muted">Votre catalogue est vide.</p>
