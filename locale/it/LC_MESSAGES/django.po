@@ -1549,3 +1549,156 @@ msgstr ": immagine quadrata su sfondo bianco, entro il limite di 200×200&nbsp;p
 
 msgid "Mentions légales — Instance et éditeur"
 msgstr "Note legali — Istanza ed editore"
+
+msgid "récolte"
+msgstr "raccolto"
+
+msgid "Ma fiche"
+msgstr "La mia scheda"
+
+msgid "carte"
+msgstr "menu"
+
+msgid "🥕 Produits"
+msgstr "🥕 Prodotti"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Crea, modifica, <strong>modifica rapida</strong> online"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Catalogo standard</strong> da copiare per iniziare ; categorie e unità (kg, pezzo, mazzo…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Settimane secondo il ritmo scelto (giornaliero, settimanale…) : composizione e pubblicazione"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Vendite"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Ordini &amp; panieri — viste <strong>🗓️ calendario</strong> / <strong>📋 elenco</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Convalida / rifiuta un ordine, <strong>ordine diretto</strong> inserito per un cliente, esportazione CSV dei panieri"
+
+msgid "👤 Mes clients"
+msgstr "👤 I miei clienti"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Monitoraggio clienti e ordini"
+
+msgid "📍 Modalités"
+msgstr "📍 Modalità"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Punti di ritiro e fasce orarie: in sede o luoghi geolocalizzati (giorno, orario)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Pubblicazioni"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Impostazioni"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Team: membri dell'azienda"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>Il mio profilo</strong> : contatti, foto, e-mail e password"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Ciclo di un paniere"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NUOVO → CONVALIDATO → IN PREPARAZIONE → PRONTO → CONSEGNATO (contrassegnato da te) → RICEVUTO (confermato dal cliente)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 La tua attività sul portale"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 La tua <strong>specialità</strong> è mostrata sulla scheda pubblica ; ricorda di dichiarare i tuoi <strong>luoghi &amp; orari</strong> per apparire sulla mappa ristorazione"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Il tuo <strong>menu</strong> e i tuoi <strong>orari</strong> sono mostrati sulla scheda pubblica ; ricorda di geolocalizzare i tuoi punti per apparire sulla mappa ristorazione"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Il tuo spazio %(nom)s in breve"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Aiuto adattato alla tua attività: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "Newsletter di %(r)s, annunci occasionali — invio di e-mail ai clienti (casella SMTP propria configurabile)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "Newsletter di %(r)s, annunci occasionali — invio di e-mail ai clienti con la casella dello spazio"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> in base alla tua attività, profilo, casella, visibilità, ritmo di pubblicazione"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Il tuo <strong>%(c)s</strong> è gestito in Pubblicazioni"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Vocabolario e panieri adatti alla %(r)s ; ricorda di dichiarare le tue <strong>bancarelle di mercati 🎪</strong> e <strong>botteghe 🏪</strong> per apparire sulla mappa mercati &amp; botteghe"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 Il portale in breve"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Trova"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modalità: 🥬 produttori locali · 🍽️ ristoratori &amp; foodtruck · 🎪 mercati &amp; negozi"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filtri (bio, permacultura…), dipartimento / CAP, mappa, meteo"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Schede"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Scheda del produttore: vetrina, raccolti della settimana, panieri, orari, contatti"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Schede di mercati &amp; negozi dei produttori ; link per itinerari OSM / Google Maps"
+
+msgid "🛒 Commander"
+msgstr "🛒 Ordina"
+
+msgid "Sans compte"
+msgstr "Senza account"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "basta la tua e-mail per ordinare"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Ordini di panieri ricorrenti, ritiro al punto o in sede"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Spazio locale — gratuito"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "I miei ordini: storico, regola le quantità, annulla"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "Conferma « Ricevuto » un paniere consegnato 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "I miei produttori preferiti ⭐ : raccolti e pubblicazioni seguiti"
+
+msgid "Profil et préférences de contact"
+msgstr "Profilo e preferenze di contatto"
+
+msgid "✨ Confort"
+msgstr "✨ Comfort"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Modalità scura 🌙, pulsanti fluttuanti (scorrimento, sessione, ricerca) — pensati anche per il cellulare"
+
+msgid "Aide : le portail en bref"
+msgstr "Aiuto: il portale in breve"
+
+msgid "Aide du portail"
+msgstr "Aiuto del portale"
+
+msgid "Fermer ✕"
+msgstr "Chiudi ✕"

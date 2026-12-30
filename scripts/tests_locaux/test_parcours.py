@@ -999,8 +999,8 @@ html_ca = c.get("/ca/").content.decode()
 check("i18n : /ca/ répond 200 avec le hero catalan",
       "Trobar els meus productors" in html_ca, c.get("/ca/").status_code)
 html_fr_home = c.get("/").content.decode()
-check("i18n : sélecteur de langue du footer = 5 langues (FR EN ES OC CA)",
-      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>")))
+check("i18n : sélecteur de langue du footer = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
+      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>", ">GL</button>", ">PT</button>", ">EU</button>", ">DE</button>", ">NL</button>")))
 check("i18n : sélecteur FR — next de ES = /es/ (préfixe calculé)",
       'name="next" value="/es/"' in html_fr_home)
 html_en_home = c.get("/en/").content.decode()
@@ -1031,8 +1031,8 @@ check("i18n : /it/ répond 200 avec le hero italien",
       "Trova i miei producteurs" in html_it or "Trova i miei produttori" in html_it,
       c.get("/it/").status_code)
 html_fr_home = c.get("/").content.decode()
-check("i18n : sélecteur = 6 langues (FR EN ES OC CA IT)",
-      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>")))
+check("i18n : sélecteur = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
+      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>", ">GL</button>", ">PT</button>", ">EU</button>", ">DE</button>", ">NL</button>")))
 check("i18n : sélecteur FR — next de IT = /it/ et icône drapeau actif 🇫🇷 à côté du sélecteur",
       'name="next" value="/it/"' in html_fr_home
       and '<span class="drapeau-actif" aria-hidden="true">🇫🇷</span>' in html_fr_home
@@ -1145,13 +1145,17 @@ check("session : aucun pseudo-libellé ne réapparaît dans le burger",
 # ------------- 36. i18n des 4 pages légales (mentions, CGU, confidentialité, charte)
 PAGES_LEGALES = [
     ("/mentions-legales/", "⚖️ Mentions légales",
-     {"en": "⚖️ Legal notice", "es": "⚖️ Aviso legal", "oc": "⚖️ Aviís legal", "ca": "⚖️ Avís legal", "it": "⚖️ Note legali"}),
+     {"en": "⚖️ Legal notice", "es": "⚖️ Aviso legal", "oc": "⚖️ Aviís legal", "ca": "⚖️ Avís legal", "it": "⚖️ Note legali",
+      "gl": "⚖️ Mencións legais", "pt": "⚖️ Menções legais", "eu": "⚖️ Lege-oharrak", "de": "⚖️ Impressum", "nl": "⚖️ Juridische vermeldingen"}),
     ("/conditions-utilisation/", "📋 Conditions d'utilisation",
-     {"en": "📋 Terms of use", "es": "📋 Condiciones de uso", "oc": "📋 Condicions d'utilizacion", "ca": "📋 Condicions d'ús", "it": "📋 Condizioni d'uso"}),
+     {"en": "📋 Terms of use", "es": "📋 Condiciones de uso", "oc": "📋 Condicions d'utilizacion", "ca": "📋 Condicions d'ús", "it": "📋 Condizioni d'uso",
+      "gl": "📋 Condicións de utilización", "pt": "📋 Condições de utilização", "eu": "📋 Erabilera-baldintzak", "de": "📋 Nutzungsbedingungen", "nl": "📋 Gebruiksvoorwaarden"}),
     ("/confidentialite/", "🔒 Politique de confidentialité",
-     {"en": "🔒 Privacy policy", "es": "🔒 Política de privacidad", "oc": "🔒 Politica de confidencialitat", "ca": "🔒 Política de privacitat", "it": "🔒 Informativa sulla privacy"}),
+     {"en": "🔒 Privacy policy", "es": "🔒 Política de privacidad", "oc": "🔒 Politica de confidencialitat", "ca": "🔒 Política de privacitat", "it": "🔒 Informativa sulla privacy",
+      "gl": "🔒 Política de privacidade", "pt": "🔒 Política de privacidade", "eu": "🔒 Pribatutasun-politika", "de": "🔒 Datenschutzerklärung", "nl": "🔒 Privacybeleid"}),
     ("/charte-logo/", "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »",
-     {"en": "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": "🌱 Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »"}),
+     {"en": "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": "🌱 Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »",
+      "gl": "🌱 Carta &amp; logotipo — «o Brotón &amp; o Laño»", "pt": "🌱 Carta &amp; logótipo — «o Rebento &amp; o Laço»", "eu": "🌱 Gut gutuna &amp; logoa — «Kimua &amp; begizta»", "de": "🌱 Charta &amp; Logo — „die Spross &amp; die Schleife“", "nl": "🌱 Charter &amp; logo — „de Spruit &amp; de Lus“"}),
 ]
 for url, fr_h1, trads in PAGES_LEGALES:
     c36 = Client()  # client neuf à chaque page : le cookie de langue posé par les GET préfixés ne doit pas polluer le rendu FR
@@ -1170,7 +1174,7 @@ for tpl in ["mentions", "cgu", "confidentialite", "charte_logo"]:
     for m in re.finditer(r'\{%\s*trans\s+"((?:[^"\\]|\\.)*)"\s*(?:as\s+\w+\s*)?%\}', src_tpl):
         if m.group(1) not in ids_tpl:
             ids_tpl.append(m.group(1))
-    for lang in ["en", "es", "oc", "ca", "it"]:
+    for lang in ["en", "es", "oc", "ca", "it", "gl", "pt", "eu", "de", "nl"]:
         po = open(os.path.join(RACINE, "locale", lang, "LC_MESSAGES", "django.po"), encoding="utf-8").read()
         manquants = [i for i in ids_tpl if ('msgid "' + i + '"') not in po]
         check(f"i18n : {tpl}.html — {len(ids_tpl)} msgids présents dans django.po ({lang})",
@@ -1187,6 +1191,40 @@ css_src37 = open(os.path.join(RACINE, "static", "css", "append.css"), encoding="
 check("footer : règles dark de la barre présentes dans la source append.css",
       "html.dark .footer-bottom-bar" in css_src37
       and "html.dark .footer-bottom-bar .muted" in css_src37)
+# ------------- 38. i18n 11 langues + popup aide ℹ️ traduit + ordre des liens du pied de page
+TOUTES_LANGUES = ["en", "es", "oc", "ca", "it", "gl", "pt", "eu", "de", "nl"]
+for lang in ["gl", "pt", "eu", "de", "nl"]:
+    r38 = c.get("/" + lang + "/")
+    check(f"i18n : /{lang}/ répond 200 (nouvelle langue activée)",
+          r38.status_code == 200, r38.status_code)
+    check(f"i18n : /{lang}/ — hero non français (pas le texte FR)",
+          "Trouver mes producteurs" not in r38.content.decode())
+for lang in TOUTES_LANGUES:
+    po38 = open(os.path.join(RACINE, "locale", lang, "LC_MESSAGES", "django.po"),
+                encoding="utf-8").read()
+    check(f"i18n : locale/{lang}/django.po contient les nouveaux msgids (popup aide, pied de page)",
+          'msgid "Fermer ✕"' in po38 and 'msgid "🧺 Le portail en bref"' in po38
+          and 'msgid "Vignerons &amp; Brasseurs"' in po38 and 'msgid "Marchés &amp; Boutiques"' in po38)
+js_de = c.get("/de/jsi18n/").content.decode()
+check("i18n : /de/jsi18n/ sert le catalogue JS allemand",
+      "Produzent" in js_de, c.get("/de/jsi18n/").status_code)
+html_en38 = c.get("/en/").content.decode()
+check("i18n : popup aide ℹ️ EN — « The portal at a glance » présent, « Le portail en bref » absent",
+      "The portal at a glance" in html_en38 and "Le portail en bref" not in html_en38
+      and "Close ✕" in html_en38)
+html_fr38 = c.get("/").content.decode()
+check("i18n : popup aide ℹ️ FR — « Le portail en bref » et « Fermer ✕ » présents",
+      "Le portail en bref" in html_fr38 and "Fermer ✕" in html_fr38)
+for lang in ["fr"] + TOUTES_LANGUES:
+    url38 = "/" if lang == "fr" else "/" + lang + "/"
+    h38 = c.get(url38).content.decode()
+    pied38 = h38[h38.find("<footer"):]  # le hero contient aussi des liens ?visu= : on ne regarde que le pied de page
+    i_rest = pied38.find("visu=restauration")
+    i_vins = pied38.find("visu=vins")
+    i_mar = pied38.find("visu=marches")
+    check(f"i18n : pied de page {lang} — Vignerons & Brasseurs AVANT Marchés & Boutiques, et aucun ?visu= après marches",
+          -1 < i_rest < i_vins < i_mar and "visu=" not in pied38[i_mar + len("visu=marches"):])
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

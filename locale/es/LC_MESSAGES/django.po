@@ -1548,3 +1548,156 @@ msgstr ": imagen cuadrada sobre fondo blanco, dentro del límite de 200×200&nbs
 
 msgid "Mentions légales — Instance et éditeur"
 msgstr "Aviso legal — Instancia y editor"
+
+msgid "récolte"
+msgstr "cosecha"
+
+msgid "Ma fiche"
+msgstr "Mi ficha"
+
+msgid "carte"
+msgstr "carta"
+
+msgid "🥕 Produits"
+msgstr "🥕 Productos"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Crear, editar, <strong>edición rápida</strong> en línea"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Catálogo estándar</strong> para copiar y empezar ; categorías y unidades (kg, pieza, manojo…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Semanas según el ritmo elegido (diario, semanal…) : composición y publicación"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Ventas"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Pedidos &amp; cestas — vistas <strong>🗓️ calendario</strong> / <strong>📋 lista</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Validar / rechazar un pedido, <strong>pedido directo</strong> introducido para un cliente, exportación CSV de cestas"
+
+msgid "👤 Mes clients"
+msgstr "👤 Mis clientes"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Seguimiento de clientes y sus pedidos"
+
+msgid "📍 Modalités"
+msgstr "📍 Modalidades"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Puntos de entrega y horarios: en el lugar o lugares geolocalizados (día, hora)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Publicaciones"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Parámetros"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Equipo: miembros de la explotación"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>Mi perfil</strong> : datos de contacto, foto, correo y contraseña"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Ciclo de una cesta"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NUEVA → VALIDADA → EN PREPARACIÓN → LISTA → ENTREGADA (marcada por ti) → RECIBIDA (confirmada por el cliente)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 Tu oficio en el portal"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 Tu <strong>especialidad</strong> aparece en la ficha pública ; acuérdate de declarar tus <strong>emplazamientos &amp; horarios</strong> para aparecer en el mapa del modo restauración"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Tu <strong>carta</strong> y tus <strong>horarios</strong> aparecen en la ficha pública ; acuérdate de geolocalizar tus puntos para aparecer en el mapa del modo restauración"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Tu espacio %(nom)s en resumen"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Ayuda adaptada a tu oficio: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "Newsletter de %(r)s, anuncios puntuales — envío de correo a los clientes (buzón SMTP propio configurable)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "Newsletter de %(r)s, anuncios puntuales — envío de correo a los clientes con el buzón del espacio"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> según tu oficio, perfil, buzón, visibilidad, ritmo de publicación"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Tu <strong>%(c)s</strong> se gestiona en Publicaciones"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Vocabulario y cestas adaptados a la %(r)s ; acuérdate de declarar tus stands de <strong>mercados 🎪</strong> y <strong>tiendas 🏪</strong> para aparecer en el mapa del modo mercados &amp; tiendas"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 El portal en resumen"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Buscar"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modos: 🥬 productores locales · 🍽️ caterers &amp; foodtrucks · 🎪 mercados &amp; tiendas"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filtros (eco, permacultura…), departamento / código postal, mapa, tiempo"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Fichas"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Ficha del productor: escaparate, cosechas de la semana, cestas, horarios, contacto"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Fichas de mercados &amp; tiendas de productores ; enlaces de ruta OSM / Google Maps"
+
+msgid "🛒 Commander"
+msgstr "🛒 Pedir"
+
+msgid "Sans compte"
+msgstr "Sin cuenta"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "basta tu correo para pedir"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Pedidos de cestas recurrentes, entrega en el punto o en el lugar"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Espacio Localien — gratis"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "Mis pedidos: historial, ajustar cantidades, anular"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "Confirmar « Recibido » una cesta entregada 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "Mis productores favoritos ⭐ : cosechas y publicaciones seguidas"
+
+msgid "Profil et préférences de contact"
+msgstr "Perfil y preferencias de contacto"
+
+msgid "✨ Confort"
+msgstr "✨ Confort"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Modo oscuro 🌙, botones flotantes (scroll, sesión, búsqueda) — también pensado para el móvil"
+
+msgid "Aide : le portail en bref"
+msgstr "Ayuda: el portal en resumen"
+
+msgid "Aide du portail"
+msgstr "Ayuda del portal"
+
+msgid "Fermer ✕"
+msgstr "Cerrar ✕"

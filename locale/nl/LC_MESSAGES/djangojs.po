@@ -1,0 +1,286 @@
+# MonPetitProducteurLocal — catalogue JavaScript nl (domaine djangojs).
+# Interface de la carte de recherche (search-map.js, phase 1).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0100\n"
+"PO-Revision-Date: 2026-12-29 21:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Groentetuinier·ster"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Fruitkweker·ster"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Veehouder·ster"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Kaasmaker·ster"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Bijenhouder·ster"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Microbrouwer·ster"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Conservering"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtruck"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Cateraar·ster"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Restaurant"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Wijnboer·ster"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Andere lokale productie"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Producenten &amp; lokale bedrijven"
+
+msgid "Restauration & foodtrucks"
+msgstr "Horeca &amp; foodtrucks"
+
+msgid "Vignerons & brasseurs"
+msgstr "Wijnboeren &amp; brouwers"
+
+msgid "Marchés & boutiques"
+msgstr "Markten &amp; winkels"
+
+msgid "All-in-1 — tout afficher"
+msgstr "Alles-in-1 — alles tonen"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Producenten"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Horeca"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Wijnboeren &amp; Brouwers"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Markten &amp; Winkels"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Markten"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Winkels"
+
+msgid "Basculer : "
+msgstr "Omschakelen: "
+
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Ortho (luchtfoto)"
+
+msgid "Régions"
+msgstr "Regio's"
+
+msgid "Départements"
+msgstr "Departementen"
+
+msgid "Disponible à partir du zoom "
+msgstr "Beschikbaar vanaf zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Markt"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Winkel"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Uit favorieten verwijderen"
+
+msgid "Ajouter aux favoris"
+msgstr "Aan favorieten toevoegen"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "%(nom)s uit favorieten verwijderen"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "%(nom)s aan favorieten toevoegen"
+
+msgid "Me géolocaliser"
+msgstr "Mijn locatie bepalen"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "Geolocatie wordt niet ondersteund door uw browser."
+
+msgid "Vous êtes ici"
+msgstr "U bent hier"
+
+msgid "Chez moi"
+msgstr "Bij mij"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centreren op mijn adres"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Mijn bedrijf"
+
+msgid "Revoir tous les résultats"
+msgstr "Alle resultaten opnieuw tonen"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Inzoomen op alle resultaten"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Mijn adres"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 U (gelokaliseerd)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Gemeente, adres, departement…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Zoek een plaats: de kaart zoomt erop in"
+
+msgid "Sandwichs & plats"
+msgstr "Broodjes &amp; gerechten"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza uit de houtoven"
+
+msgid "Burger gourmet"
+msgstr "Gourmetburger"
+
+msgid "Traiteur"
+msgstr "Cateraar"
+
+msgid "Rôtisseur"
+msgstr "Braadspit"
+
+msgid "Tacos & mexicain"
+msgstr "Taco's &amp; Mexicaans"
+
+msgid "Kebab & grec"
+msgstr "Kebab &amp; Grieks"
+
+msgid "Crêpes & galettes"
+msgstr "Pannenkoeken & galetten"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — frituur"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Ijs &amp; desserts"
+
+msgid "Buffets & réceptions"
+msgstr "Buffetten &amp; recepties"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Cocktailhapjes &amp; verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Feestmalen &amp; banketten"
+
+msgid "Traiteur maritime"
+msgstr "Zeevoedselcateraar"
+
+msgid "Charcutier-traiteur"
+msgstr "Slager-cateraar"
+
+msgid "Cuisine du marché"
+msgstr "Marktkeuken"
+
+msgid "Bistronomie"
+msgstr "Bistrokeuken"
+
+msgid "Gastronomique"
+msgstr "Gastronomisch"
+
+msgid "Grillades & viandes"
+msgstr "Grill &amp; vlees"
+
+msgid "Poissons & fruits de mer"
+msgstr "Vis &amp; zeevruchten"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Keuken van het platteland"
+
+msgid "Végétal & végétarien"
+msgstr "Plantaardig &amp; vegetarisch"
+
+msgid "Viande bovine"
+msgstr "Rundvlees"
+
+msgid "Volailles & œufs"
+msgstr "Pluimvee &amp; eieren"
+
+msgid "Porc & charcuterie"
+msgstr "Varkensvlees &amp; charcuterie"
+
+msgid "Agneau & mouton"
+msgstr "Lams- & schapenvlees"
+
+msgid "Lapins"
+msgstr "Konijnen"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Viskweek &amp; aquacultuur"
+
+msgid "Héliciculture — escargots"
+msgstr "Slakkenkweek — escargots"
+
+msgid "Vins rouges"
+msgstr "Rode wijnen"
+
+msgid "Vins blancs"
+msgstr "Witte wijnen"
+
+msgid "Vins rosés"
+msgstr "Roséwijnen"
+
+msgid "Effervescents"
+msgstr "Mousserende wijnen"
+
+msgid "Raisins de table"
+msgstr "Tafeldruiven"
+
+msgid "Voir la fiche →"
+msgstr "Bekijk de fiche →"
+
+msgid "Nos Produits →"
+msgstr "Onze producten →"
+
+msgid "Position non disponible."
+msgstr "Positie niet beschikbaar."
+
+msgid "📍 Vous"
+msgstr "📍 U"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s producent"
+msgstr[1] "%(n)s producenten"

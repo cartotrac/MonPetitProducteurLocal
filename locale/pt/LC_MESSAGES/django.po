@@ -1,0 +1,1703 @@
+# MonPetitProducteurLocal — catalogue portugais (Português) (domaine django).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Produtores locais, mercados, restauração &amp; foodtrucks — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "Portal livre &amp; circuitos curtos do território"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "Do campo para a sua mesa, o melhor dos seus"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "produtores &amp; artesãos locais"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "O MonPetitProducteurLocal reúne os hortelões, criadores, queijeiros, apicultores, foodtrucks, caterers e restaurantes da sua região. Encomende as colheitas da semana, encontre os locais da noite e descubra todos os mercados locais —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "diretamente, sem intermediário e sem comissão"
+
+msgid "Trouver mes producteurs"
+msgstr "Encontrar os meus produtores"
+
+msgid "Devenir Localien"
+msgstr "Tornar-me Localien"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Aderir como Pro"
+
+msgid "Accès direct :"
+msgstr "Acesso direto:"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Produtores &amp; criadores"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtrucks &amp; Restauração"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Mercados &amp; Lojas"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Vinhateiros &amp; Cervejeiros"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Restauração & Foodtrucks"
+
+msgid "All-in-1"
+msgstr "Tudo-em-1"
+
+msgid "Recherche"
+msgstr "Pesquisar"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Modo restaurantes, caterers &amp; foodtrucks"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Modo mercados &amp; lojas de produtores — identificados a partir dos pontos e horários declarados"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Modo vinhateiros &amp; micro-cervejeiros — domaines, adegas e cervejeiras próximas"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Modo produtores, restauração, mercados &amp; lojas reunidos no mesmo mapa"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Modo explorações &amp; produtores locais"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Restauração &amp; foodtrucks próximos"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Mercados &amp; lojas de produtores"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Encontrar os meus vinhateiros e cervejeiros"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "Todo o universo locavore reunido"
+
+msgid "Trouver mon producteur local"
+msgstr "Encontrar o meu produtor local"
+
+msgid "Marchés"
+msgstr "Mercados"
+
+msgid "Boutiques de producteurs"
+msgstr "Lojas de produtores"
+
+msgid "Activités"
+msgstr "Atividades"
+
+msgid "Producteurs"
+msgstr "Produtores"
+
+msgid "Restauration"
+msgstr "Restauração"
+
+msgid "Marché, boutique…"
+msgstr "Mercado, loja…"
+
+msgid "Plat, carte, nom…"
+msgstr "Prato, ementa, nome…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Vinho, cerveja, cuvée, domaine…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Produto, exploração, prato, mercado…"
+
+msgid "Produit, exploitation…"
+msgstr "Produto, exploração…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "Onde? Departamento, região ou código postal…"
+
+msgid "Bio (AB)"
+msgstr "Bio (AB)"
+
+msgid "Permaculture"
+msgstr "Permacultura"
+
+msgid "Agriculture paysanne"
+msgstr "Agricultura camponesa"
+
+msgid "Raisonnée"
+msgstr "Razoada"
+
+msgid "Conventionnelle"
+msgstr "Convencional"
+
+msgid "Retirer les filtres"
+msgstr "Remover os filtros"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Remover os filtros e ver todos os mercados &amp; lojas"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Remover os filtros e ver todos os produtores"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Restaurantes, caterers &amp; foodtrucks encontrados"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Mercados &amp; lojas identificados"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Vinhateiros/Cervejeiros encontrados"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "Todos os profissionais, mercados &amp; lojas encontrados"
+
+msgid "Producteurs trouvés"
+msgstr "Produtores encontrados"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "Nenhum produtor corresponde à sua pesquisa."
+
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "O portal livre dos circuitos curtos: produtores, artesãos, mercados e restauração local."
+
+msgid "Consommateurs"
+msgstr "Consumidores"
+
+msgid "Professionnels"
+msgstr "Profissionais"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Bem Comum &amp; Legal"
+
+msgid "Accueil"
+msgstr "Acolhimento"
+
+msgid "Tous les producteurs"
+msgstr "Todos os produtores"
+
+msgid "Mes commandes"
+msgstr "As minhas encomendas"
+
+msgid "Mes producteurs favoris"
+msgstr "Os meus produtores favoritos"
+
+msgid "Mon profil"
+msgstr "O meu perfil"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Menções legais &amp; RGPD"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Condições de utilização (CGU)"
+
+msgid "Confidentialité des données"
+msgstr "Privacidade dos dados"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Carta gráfica &amp; Logótipos"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Código fonte (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Software livre, descentralizado, sem comissão e respeitador da vida privada."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Escolher o idioma da interface"
+
+msgid "Ouvrir le menu"
+msgstr "Abrir o menu"
+
+msgid "Trouver"
+msgstr "Encontrar"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Encontrar os meus produtores locais"
+
+msgid "Changer d'espace pro"
+msgstr "Mudar de espaço pro"
+
+msgid "Espace client"
+msgstr "Espaço cliente"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Crie a sua conta Localien, é grátis: encomende os seus cabazes, guarde os seus produtores favoritos e siga as suas encomendas"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Tornar-me Localien: criar uma conta de cliente gratuita"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Crie o seu espaço produtor: exploração, loja, caterer ou foodtruck"
+
+msgid "Créer mon espace pro"
+msgstr "Criar o meu espaço pro"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Criar o meu espaço pro: exploração, loja, caterer ou foodtruck — a identidade da sua conta é reutilizada"
+
+msgid "Espace Pro"
+msgstr "Espaço Pro"
+
+msgid "Se connecter"
+msgstr "Iniciar sessão"
+
+msgid "Se déconnecter"
+msgstr "Terminar sessão"
+
+msgid "Mes producteurs"
+msgstr "Os meus produtores"
+
+msgid "Navigation rapide dans la page"
+msgstr "Navegação rápida na página"
+
+msgid "Revenir au bandeau"
+msgstr "Voltar ao cabeçalho"
+
+msgid "Aller au pied de page"
+msgstr "Ir para o rodapé"
+
+msgid "Entrées Métiers"
+msgstr "Entradas de Ofícios"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "Todos os sabores locais no mesmo lugar"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Quer procure legumes frescos colhidos no ponto, um prato saboroso no restaurante, um foodtruck, a sua ementa e os seus locais, ou lojas e mercados de produtores:"
+
+msgid "Circuits courts"
+msgstr "Circuitos curtos"
+
+msgid "Petits producteurs locaux"
+msgstr "Pequenos produtores locais"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Legumes e fruta da época, carnes de criação ao ar livre, queijos curados, ovos, méis, conservas ou bebidas locais."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "Colheitas e disponibilidades da semana"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Encomenda direta, pagamento sem taxas"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Levantamento na quinta ou num ponto de recolha"
+
+msgid "Explorer les producteurs"
+msgstr "Explorar os produtores"
+
+msgid "Fait maison"
+msgstr "Feito em casa"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Restaurantes &amp; Caterers"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Mesas camponesas, bistrôsmos empenhados e caterers que valorizam os produtos da região."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Ingredientes provenientes dos nossos produtores locais"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Ementas da época e fórmulas de caterer"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Avaliações e contactos diretos dos chefs"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Descobrir as boas mesas"
+
+msgid "Itinérance"
+msgstr "Itinerância"
+
+msgid "Foodtrucks"
+msgstr "Foodtrucks"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Pizzas no forno de lenha, hamburgers do território, assador artesanal e cozinhas do mundo."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Locais da noite geolocalizados dia a dia"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Ementa do dia &amp; pré-encomenda rápida"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Levantamento expresso no local sem filas"
+
+msgid "Localiser les foodtrucks"
+msgstr "Localizar os foodtrucks"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Adegas &amp; cervejeiras"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Domaine colhedores, adegas de prova e micro-cervejeiras da região."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Cuvées e cervejeiros do momento em destaque"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Adegas, mercados e pontos de venda geolocalizados"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Encomenda direta no domaine ou na cervejeira"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Descobrir os vinhateiros &amp; cervejeiros"
+
+msgid "Lieux de vente"
+msgstr "Locais de venda"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Mercados de aldeia, halls cobertos e lojas de produtores."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Horários consolidados e dias de presença"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "Todos os produtores de um mesmo mercado reunidos"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Vários cabazes levantados numa única paragem"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "Ver os mercados &amp; lojas"
+
+msgid "Fonctionnement"
+msgstr "Funcionamento"
+
+msgid "Un portail pensé pour tous"
+msgstr "Um portal pensado para todos"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Simples, transparente e respeitador da independência de cada um."
+
+msgid "Pour les consommateurs"
+msgstr "Para os consumidores"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Particulares, famílias e amantes do bom senso"
+
+msgid "Localisez près de vous"
+msgstr "Localize perto de si"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Explore o mapa interativo ou introduza o seu código postal para mostrar os profissionais da sua área de residência."
+
+msgid "Commandez en direct"
+msgstr "Encomendar diretamente"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Percorra as colheitas frescas ou a ementa, encomende com ou sem conta em alguns cliques."
+
+msgid "Récupérez vos paniers"
+msgstr "Recolha os seus cabazes"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Levante a sua encomenda preparada e numerada no seu mercado ou ponto de entrega habitual."
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "Para os produtores &amp; profissionais"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Hortelões, criadores, foodtrucks, restauradores"
+
+msgid "Votre vitrine personnalisée"
+msgstr "A sua montra personalizada"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Crie a sua página com os seus produtos, a sua equipa, os seus pontos de recolha e os seus horários regulares."
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Gestão de vendas simplificada"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Publique as suas colheitas estimadas, prepare os seus cabazes numerados por dia e exporte as suas vendas em CSV."
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Ligação direta &amp; independência"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Comunique com os seus clientes por newsletter e SMS com a sua própria messaging, sem comissão."
+
+msgid "Dynamique Locale"
+msgstr "Dinâmica Local"
+
+msgid "Le portail en chiffres"
+msgstr "O portal em números"
+
+msgid "producteurs locaux"
+msgstr "produtores locais"
+
+msgid "producteur local"
+msgstr "produtor local"
+
+msgid "foodtrucks"
+msgstr "foodtrucks"
+
+msgid "foodtruck"
+msgstr "foodtruck"
+
+msgid "restaurants"
+msgstr "restaurantes"
+
+msgid "restaurant"
+msgstr "restaurante"
+
+msgid "traiteurs"
+msgstr "caterers"
+
+msgid "traiteur"
+msgstr "caterer"
+
+msgid "marchés identifiés"
+msgstr "mercados identificados"
+
+msgid "marché identifié"
+msgstr "mercado identificado"
+
+msgid "boutiques paysannes"
+msgstr "lojas camponesas"
+
+msgid "boutique paysanne"
+msgstr "loja camponesa"
+
+msgid "Pros inscrits"
+msgstr "Profissionais registados"
+
+msgid "Clients inscrits"
+msgstr "Clientes registados"
+
+msgid "Visiteurs"
+msgstr "Visitantes"
+
+msgid "stable"
+msgstr "estável"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "Um bem comum digital ao serviço do território"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Concebido para preservar a autonomia dos produtores e a transparência para os consumidores."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Código Aberto &amp; Livre"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "Bem comum digital sob AGPL-3.0, descentralizado e replicável por cada coletividade ou associação."
+
+msgid "0% de commission"
+msgstr "0% de comissão"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "Sem intermediário financeiro: o produtor fixa o seu preço e recebe 100% do valor."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Dados soberanos &amp; RGPD"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Alojado na Europa, sem revenda de dados, sem rastreador publicitário nem perfilagem."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Dupla licença &amp; sustentabilidade"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "Via livre AGPL-3.0 para autoalojar a sua instância; oferta SaaS gerida e licença comercial para redes e coletividades, e uma tarifa premium futura para financiar o caminho do bem comum."
+
+msgid "Un hub qui évolue ensemble."
+msgstr "Um hub que evolui em conjunto."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "A instância principal é animada e mantida por"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "as funcionalidades do portal avançam de forma colaborativa (feedback de utilização,"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "contribuições, folha de rota pública) e cada território pode replicar a ferramenta —"
+
+msgid "voir le modèle de double licence"
+msgstr "ver o modelo de dupla licença"
+
+msgid "Transparence"
+msgstr "Transparência"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "Uma folha de rota realista e pública"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "O hub avança em pequenas iterações, guiado pelo feedback de terreno dos utilizadores e utilizadores — nada é prometido que já não esteja em obra."
+
+msgid "V1 — En ligne"
+msgstr "V1 — Online"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Montras públicas, catálogo e colheitas semanais"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Encomendas e cabazes numerados por dia de entrega"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "Comunicação e-mail via o SMTP do produtor"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Exportação contabilística dos cabazes entregues"
+
+msgid "V2 — En chantier"
+msgstr "V2 — Em obra"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "Anúncio SMS dos cabazes prontos (gateway à escolha do produtor)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Geocodificação automática dos endereços e clustering do mapa"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Montras personalizáveis e catálogo padrão por ofício"
+
+msgid "V3 — Horizon"
+msgstr "V3 — Horizonte"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Cabaz multi-produtores numa única encomenda"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Instâncias mutualizadas por departamento / região"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Oferta premium SaaS gerida e implementação automatizada"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "Seguir o progresso detalhado e o backlog público no GitHub"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "Pronto para passar aos circuitos curtos?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "Encontre hoje os artesãos e produtores perto de si ou adira à rede gratuitamente."
+
+msgid "Inscrire mon activité pro"
+msgstr "Inscrever a minha atividade pro"
+
+msgid "Tableau de bord"
+msgstr "Painel de controlo"
+
+msgid "Ventes"
+msgstr "Vendas"
+
+msgid "Points &amp; créneaux"
+msgstr "Pontos &amp; horários"
+
+msgid "Mes clients"
+msgstr "Os meus clientes"
+
+msgid "Paramètres"
+msgstr "Parâmetros"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Aderir à rede Pro"
+
+msgid "Connexion à mon espace"
+msgstr "Ligação ao meu espaço"
+
+msgid "Récoltes"
+msgstr "Colheitas"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s profissional</strong> faz viver a rede no terreno"
+msgstr[1] "<strong>%(n)s profissionais</strong> fazem viver a rede no terreno"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Último dia: %(n)s profissional"
+msgstr[1] "Último dia: %(n)s profissionais"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Último dia: %(n)s inscrito"
+msgstr[1] "Último dia: %(n)s inscritos"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Último dia: %(n)s visitante"
+msgstr[1] "Último dia: %(n)s visitantes"
+
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Restauração &amp; Foodtrucks"
+
+msgid "Maraîcher·ère"
+msgstr "Hortelão·a"
+
+msgid "Arboriculteur·rice"
+msgstr "Arboricultor·a"
+
+msgid "Éleveur·euse"
+msgstr "Criador·a"
+
+msgid "Fromager·ère"
+msgstr "Queijeiro·a"
+
+msgid "Apiculteur·rice"
+msgstr "Apicultor·a"
+
+msgid "Micro-brasseur·euse"
+msgstr "Micro-cervejeiro·a"
+
+msgid "Conserverie"
+msgstr "Conserveira"
+
+msgid "Foodtruck"
+msgstr "Foodtruck"
+
+msgid "Traiteur·e"
+msgstr "Caterer"
+
+msgid "Restaurant"
+msgstr "Restaurante"
+
+msgid "Viticulteur·rice"
+msgstr "Vinhateiro·a"
+
+msgid "Autre production locale"
+msgstr "Outra produção local"
+
+msgid "Tout décocher"
+msgstr "Desmarcar tudo"
+
+msgid "Appliquer"
+msgstr "Aplicar"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Selecione pelo menos um item para aplicar o filtro!"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "Pelo menos uma escolha deve ficar marcada (ambas juntas mostram tudo)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Várias escolhas possíveis — pelo menos uma atividade deve ficar marcada."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Várias escolhas possíveis — pelo menos um modo deve ficar marcado."
+
+msgid "Modes de production"
+msgstr "Modos de produção"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Faz zoom no mapa num departamento (nome ou número), uma região ou um código postal — os mosaicos seguem a abrangência"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Remover todos os filtros ativos"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "Ver estes resultados perto de si?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "Raio de 30 km, nenhum dado guardado."
+
+msgid "Me localiser"
+msgstr "Localizar-me"
+
+msgid "Utiliser mon adresse"
+msgstr "Usar o meu endereço"
+
+msgid "Non merci"
+msgstr "Não obrigado"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "Nenhum mercado ou loja identificado nestes resultados: os produtores ainda não declararam stand de mercado ou ponto de venda geolocalizado."
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "Nenhum produtor geolocalizado nestes resultados: os espaços em questão não indicaram posição no mapa."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Páginas de resultados (topo da lista)"
+
+msgid "Pages de résultats"
+msgstr "Páginas de resultados"
+
+msgid "Marché de producteurs"
+msgstr "Mercado de produtores"
+
+msgid "Boutique de producteurs"
+msgstr "Loja de produtores"
+
+msgid "Marché"
+msgstr "Mercado"
+
+msgid "Boutique"
+msgstr "Loja"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s produtor"
+msgstr[1] "%(n)s produtores"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Dias &amp; horários deduzidos:"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "Ainda nenhum horário declarado."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "Identificado a partir das inserções de %(n)s produtor"
+msgstr[1] "Identificado a partir das inserções de %(n)s produtores"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "Ainda nenhum mercado ou loja de produtores identificado: os produtores ainda não declararam stand de mercado ou ponto de venda geolocalizado na sua ficha."
+
+msgid "Voir la fiche"
+msgstr "Ver a ficha"
+
+msgid "Retirer des favoris"
+msgstr "Remover dos favoritos"
+
+msgid "Ajouter aux favoris"
+msgstr "Adicionar aos favoritos"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Remover %(nom)s dos favoritos"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Adicionar %(nom)s aos favoritos"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "Ver a montra de %(nom)s"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Agricultura Biológica (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "Logótipo AB — Agricultura Biológica"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Camponesa"
+
+msgid "Conv."
+msgstr "Conv."
+
+msgid "Commander"
+msgstr "Encomendar"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Localizações &amp; horários"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Horários de lojas, mercados, pontos de recolha"
+
+msgid "Itinéraire google maps"
+msgstr "Itinerário google maps"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Horários não preenchidos — ver a ficha do espaço."
+
+msgid "vérifié"
+msgstr "verificado"
+
+msgid "DÉMO"
+msgstr "DEMO"
+
+msgid "SIRET vérifié"
+msgstr "SIRET verificado"
+
+msgid "Vignettes par page :"
+msgstr "Mosaicos por página:"
+
+msgid "Page précédente"
+msgstr "Página anterior"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Remover todos os filtros ativos (combinação completa)"
+
+msgid "Sandwichs & plats"
+msgstr "Sanduíches &amp; pratos"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza no forno de lenha"
+
+msgid "Burger gourmet"
+msgstr "Hambúrguer gourmet"
+
+msgid "Traiteur"
+msgstr "Caterer"
+
+msgid "Rôtisseur"
+msgstr "Assador"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos &amp; mexicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab &amp; grego"
+
+msgid "Crêpes & galettes"
+msgstr "Crepes &amp; galettes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Gelados &amp; sobremesas"
+
+msgid "Buffets & réceptions"
+msgstr "Buffets &amp; receções"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Petiscos &amp; verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Refeições de festa &amp; banquetes"
+
+msgid "Traiteur maritime"
+msgstr "Caterer marítimo"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcutaria-caterer"
+
+msgid "Cuisine du marché"
+msgstr "Cozinha de mercado"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronómico"
+
+msgid "Grillades & viandes"
+msgstr "Grelhados &amp; carnes"
+
+msgid "Poissons & fruits de mer"
+msgstr "Peixes &amp; frutos do mar"
+
+msgid "Pizzeria"
+msgstr "Pizzaria"
+
+msgid "Cuisine de terroir"
+msgstr "Cozinha do território"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetal &amp; vegetariano"
+
+msgid "Viande bovine"
+msgstr "Carne bovina"
+
+msgid "Volailles & œufs"
+msgstr "Aves &amp; ovos"
+
+msgid "Porc & charcuterie"
+msgstr "Porco &amp; charcutaria"
+
+msgid "Agneau & mouton"
+msgstr "Cordeiro &amp; carneiro"
+
+msgid "Lapins"
+msgstr "Coelhos"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura &amp; aquacultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — caracóis"
+
+msgid "Vins rouges"
+msgstr "Vinhos tintos"
+
+msgid "Vins blancs"
+msgstr "Vinhos brancos"
+
+msgid "Vins rosés"
+msgstr "Vinhos rosés"
+
+msgid "Effervescents"
+msgstr "Espumantes"
+
+msgid "Raisins de table"
+msgstr "Uvas de mesa"
+
+msgid "Agriculture raisonnée"
+msgstr "Agricultura racionalizada"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Menções legais — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "o admin da instância"
+
+msgid "admin de l'instance"
+msgstr "admin da instância"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Menções legais"
+
+msgid "Le portail en deux mots"
+msgstr "O portal em duas palavras"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "O MonPetitProducteurLocal coloca profissionais locais em contacto — hortelões, arboricultores, criadores, queijeiros, apicultores, micro-cervejeiros, conserveiras, foodtrucks, caterers, restaurantes — e os seus clientes."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Cada pro gere a sua montra (produções, preços, pontos de entrega, horários), recebe e gere as suas encomendas e comunica diretamente com os seus clientes por e-mail ou SMS. Cada cliente encontra os profissionais perto de si, encomenda os seus cabazes e segue as suas entregas."
+
+msgid "L'application est"
+msgstr "A aplicação está"
+
+msgid "en cours de développement"
+msgstr "em desenvolvimento"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "esta instância de demonstração serve para constituir a comunidade e recolher feedback de utilização (ver «Os seus contributos» abaixo), para construir uma ferramenta o mais próxima possível das necessidades de cada ofício. As funcionalidades evoluem regularmente: obrigado pela sua paciência — e pelos seus comentários."
+
+msgid "Instance et éditeur"
+msgstr "Instância e editor"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Esta instância do portal é explorada por"
+
+msgid "Logo"
+msgstr "Logótipo"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", responsável pelo seu conteúdo e pela animação dos profissionais e clientes aí referenciados."
+
+msgid "Hébergement"
+msgstr "Alojamento"
+
+msgid "L'application est hébergée par"
+msgstr "A aplicação é alojada por"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infraestrutura situada na União Europeia), num servidor partilhado com base de dados PostgreSQL."
+
+msgid "Responsabilité des contenus"
+msgstr "Responsabilidade pelos conteúdos"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "As informações publicadas nas montras — produções, preços, disponibilidades, pontos e horários de entrega — são inseridas por cada pro: são da sua exclusiva responsabilidade. O editor vela pelo bom funcionamento da plataforma mas não garante a exatidão das informações de cada montra."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Dados pessoais (RGPD)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "O portal aplica os princípios do Regulamento (UE) 2016/679:"
+
+msgid "minimisation"
+msgstr "minimização"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— apenas os elementos estritamente necessários à relação pro / cliente são registados (identidade, dados de contacto, histórico de encomendas para contas; identidade de contacto inserida no momento da encomenda caso contrário);"
+
+msgid "finalité déterminée"
+msgstr "finalidade determinada"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— estes dados sirven exclusivamente para tratar as encomendas e a comunicação pro ↔ cliente (confirmações, anúncios de cabazes prontos);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "nem cedência a terceiros, nem revenda"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", nem perfilagem, nem publicidade."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "As fotos e visuais são alojados pelos próprios profissionais (ligações externas): o portal não aloja nenhum ficheiro enviado pelos clientes. As definições de messaging (SMTP, gateway SMS) pertencem a cada espaço pro: o admin da instância não tem acesso a estes segredos."
+
+msgid "Vos droits"
+msgstr "Os seus direitos"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(acesso, retificação, apagamento, limitação, portabilidade, oposición) exercem-se junto do admin da instância e, para os dados de uma encomenda, junto do pro em questão. As encomendas não validadas e depois entregues são eliminadas: a conservação limita-se à atividade do serviço e às obrigações contabilísticas dos profissionais. O detalhe completo consta na"
+
+msgid "politique de confidentialité"
+msgstr "política de privacidade"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Os seus contributos: bugs, opiniões e sugestões"
+
+msgid "Le portail est conçu"
+msgstr "O portal é concebido"
+
+msgid "avec ses utilisateurs"
+msgstr "com os seus utilizadores"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "cada contributo — bug, deselegância, ideia — orienta a folha de rota. Nada é demasiado pequeno: o que lhe faz perder um minuto interessa-nos."
+
+msgid "Formulaire intégré"
+msgstr "Formulário integrado"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "a janela «Dar a minha opinião», disponível no topo de cada página, propõe automaticamente os temas adaptados ao seu perfil (visitante, cliente, gestor de espaço pro) e, para os gestores, à sua atividade:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Dar a minha opinião"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Dois canais, consoante o tema"
+
+msgid "Sujet « portail »"
+msgstr "Tema «portal»"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— bug, ergonomia, criação de conta, informação em falta: escreva ao admin da instância,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Tema «montra ou encomenda»"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— preço, horários, horários, conteúdo de uma ficha: contacte diretamente o pro através dos dados da sua montra."
+
+msgid "Signaler un bug"
+msgstr "Reportar um bug"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Precise a página em questão, o seu navegador, os passos que reproduzem o problema e o resultado esperado: é o que nos faz ganhar mais tempo."
+
+msgid "Votre avis, selon votre profil"
+msgstr "A sua opinião, consoante o seu perfil"
+
+msgid "Pour tous"
+msgstr "Para todos"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "a clareza dos objetivos: percebe-se de relance o que o portal oferece e para quem?"
+
+msgid "Visiteurs et clients"
+msgstr "Visitantes e clientes"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "a facilidade de acesso às informações dos produtores locais — pesquisa, mapa, montras;"
+
+msgid "la facilité de création de compte ;"
+msgstr "a facilidade de criação de conta;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "a ergonomia: encomendar, seguir uma encomenda, ger os seus favoritos."
+
+msgid "Gérants d'espaces pro"
+msgstr "Gestores de espaços pro"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "diga-nos o que emperra, pensado para o seu ofício:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Hortelões e arboricultores"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "colheitas semanais, cabazes, estimativa das quantidades;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Criadores, queijeiros, apicultores, micro-cervejeiros, conserveiras"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "vocabulário e listas de produtos dedicados à sua produção;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "mapa do dia, horários e locais;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Caterers e restaurantes"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "buffets, ementas, destaque da sua cozinha;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…e para todos os ofícios: a inscrição, a gestão de encomendas e clientes, a comunicação (newsletter, anúncios, SMS), a coerência do vocabulário com o seu ofício, a ergonomia do painel e dos parâmetros."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filosofia e governação"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "O portal reforça os circuitos curtos e a independência dos pequenos profissionais — não visa interpor-se entre eles e os seus clientes: cada profissional continua dono dos seus preços, dos seus produtos e da sua clientela, e os dados de produção e de clientela pertencem-lhe."
+
+msgid "La conception est"
+msgstr "A conceção é"
+
+msgid "contributive"
+msgstr "contributiva"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "o feedback de terreno dos profissionais alimenta as escolhas de evolução, e cada instância permanece sob o controlo do seu admin local."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Programadores e contribuidores"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "O MonPetitProducteurLocal é um"
+
+msgid "logiciel libre"
+msgstr "software livre"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(dupla licença: via livre AGPL-3.0 para autoalojamento e via SaaS ética), pensado como um bem comum: cada coletividade, AMAP ou associação pode implementar a sua instância para o seu território. O código é público — clonar, ler a documentação, corrigir um bug, propor uma funcionalidade: cada contributo, seja qual for o seu nível, é bem-vindo."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Quer contribuir — código, design, testes, documentação ou feedback de terreno? Contacte o admin da instância,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "que o orientará para as obras abertas, ou abra diretamente um issue no"
+
+msgid "dépôt GitHub"
+msgstr "repositório GitHub"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Consulte a nossa política de contribuição e de licença nos ficheiros"
+
+msgid "et"
+msgstr "e"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Dar feedback de programador"
+
+msgid "📄 Documents associés"
+msgstr "📄 Documentos associados"
+
+msgid "Politique de confidentialité"
+msgstr "Política de privacidade"
+
+msgid "Conditions d'utilisation"
+msgstr "Condições de utilização"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Condições de utilização — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Condições de utilização"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Estas condições regem o acesso e a utilização do portal. Acrescentam-se às"
+
+msgid "mentions légales"
+msgstr "menções legais"
+
+msgid "et à la"
+msgstr "e às"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Objeto do serviço"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "O portal coloca produtores locais e os seus clientes em contacto: montras públicas, encomendas de produtos, pontos e horários de recolha. O portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "nunca é parte no contrato de venda"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "a encomenda é feita e concluída diretamente entre o cliente e o produtor, que permanece o único responsável pelos seus preços, pelos seus produtos, pelas suas qualidades e pelas modalidades de entrega."
+
+msgid "👤 Comptes"
+msgstr "👤 Contas"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "A criação de uma conta (e-mail e palavra-passe, ou «Continuar com Google») supõe informações exatas e atualizadas. É responsável pela confidencialidade dos seus identificadores. Contas e conteúdos manifestamente fraudulentos ou abusivos podem ser suspensos pelo admin da instância."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Compromissos dos produtores"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Cada profissional garante a exatidão das informações da sua montra (produções, preços, disponibilidades, horários, pontos de recolha) e o respeito das obrigações que lhe são próprias (regulamentação da sua atividade, fiscalidade, higiene). As explorações de demonstração são sinalizadas por um crachá 🧪 DEMO e podem ser eliminadas aquando das limpezas dos conjuntos de demonstração."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Encomendas"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "A disponibilidade real dos produtos depende das colheitas: o produtor pode ajustar as quantidades antes da validação, e uma encomenda permanece alterável ou anulável segundo as regras apresentadas no portal até à sua validação."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Serviço em desenvolvimento"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Esta instância é uma plataforma em construção (ver"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "o serviço é fornecido «tal como está», sem garantia de disponibilidade ininterrupta; poderão ocorrer interrupções para manutenção e evolução. As evoluções são anunciadas aos utilizadores do serviço."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Propriedade intelectual"
+
+msgid "Le portail est une"
+msgstr "O portal é uma"
+
+msgid "application libre"
+msgstr "aplicação livre"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(repositório GitHub público). Os conteúdos publicados pelos produtores (descrições, visuais, preços) pertencem-lhes; qualquer revenda ou extração massiva dos dados do portal é proibida sem acordo do admin da instância."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Direito aplicável"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "As presentes condições estão sujeitas ao direito francês. Em caso de litígio, será procurada prioritariamente uma solução amigável junto do admin da instância."
+
+msgid "Mentions légales"
+msgstr "Menções legais"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Política de privacidade — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Política de privacidade"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Esta página descreve que dados são recolhidos pelo portal, porquê e como exercer os seus direitos. Complementa as"
+
+msgid "Responsable du traitement"
+msgstr "Responsável pelo tratamento"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "O responsável pelo tratamento é o operador desta instância do portal (ver"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Os dados das suas encomendas são da responsabilidade conjunta de cada produtor em questão."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Dados recolhidos nas contas"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Aquando da criação da sua conta (cliente ou produtor): nome próprio, apelido,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(identificador de ligação), telefone (opcional),"
+
+msgid "photo de profil"
+msgstr "foto de perfil"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(ligação externa alojada por si — Google Drive, cloud, rede — o portal não aloja nenhuma imagem enviada pelos clientes)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Ao longo da utilização: histórico de encomendas e cabazes, favoritos (produtores seguidos). Para uma encomenda"
+
+msgid "sans compte"
+msgstr "sem conta"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr "apenas o nome, e-mail e telefone introduzidos no momento da encomenda, para permitir a sua entrega e o seu seguimento."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Ligação «Continuar com Google»"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Se utilizar o botão «Continuar com Google», o portal recebe da Google o seu"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "endereço de e-mail, o seu nome e a foto pública do seu perfil Google"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr "unicamente para criar a sua conta ou iniciar sessão. Estas informações não são vendidas, nem cedidas, nem utilizadas para outros fins; o portal não pede outros dados Google e não utiliza nenhuma API sensível. Pode a qualquer momento eliminar a ligação Google ou voltar à ligação por e-mail e palavra-passe."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Finalidades e bases legais"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Os dados servem exclusivamente para: a relação produtor ↔ cliente, o tratamento das encomendas e a sua recolha, e a comunicação ligada a essas encomendas (confirmação, cabaz pronto, newsletters que encomendou). Bases legais: execução do contrato de encomenda e interesse legítimo para a exploração técnica do serviço. Nenhum dado é utilizado para fins publicitários ou de perfilagem."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Alojamento e conservação"
+
+msgid "Les données sont hébergées par"
+msgstr "Os dados são alojados por"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(União Europeia). As encomendas entregues e depois eliminadas não são conservadas além das necessidades do serviço e das obrigações contabilísticas dos produtores. As definições de messaging dos produtores (SMTP, gateway SMS) estão cifradas do lado do servidor e não são acessíveis ao admin da instância."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies e rastreadores"
+
+msgid "Le portail utilise uniquement le"
+msgstr "O portal utiliza unicamente o"
+
+msgid "cookie de session"
+msgstr "cookie de sessão"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "do Django (manutenção da ligação, cabaz em curso) e o cookie de proteção CSRF. Sem cookie publicitário, sem medição de audiência por terceiros, sem revenda de dados de navegação."
+
+msgid "✅ Vos droits"
+msgstr "✅ Os seus direitos"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "Em conformidade com o RGPD, dispõe dos direitos de acesso, retificação, apagamento, limitação, portabilidade e oposição. Exercem-se junto do admin da instância (ver página de contacto nas"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr "e junto de cada produtor para os dados de encomenda que lhe dizem respeito. Também pode alterar ou eliminar as suas informações a partir da sua página «O meu perfil»."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Exportar os meus dados:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Eliminar a minha conta (auto-serviço)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Apaga a sua conta, o seu perfil, os seus favoritos e as suas preferências; as suas encomendas passadas ficam nos produtores,"
+
+msgid "anonymisées"
+msgstr "anonimizadas"
+
+msgid "Action"
+msgstr "Ação"
+
+msgid "irréversible"
+msgstr "irreversível"
+
+msgid "tapez"
+msgstr "introduza"
+
+msgid "SUPPRIMER"
+msgstr "ELIMINAR"
+
+msgid "pour confirmer."
+msgstr "para confirmar."
+
+msgid "Supprimer définitivement"
+msgstr "Eliminar definitivamente"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Carta &amp; logótipo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Carta &amp; logótipo — «o Rebento &amp; o Laço»"
+
+msgid "Le logo du portail : un"
+msgstr "O logótipo do portal: um"
+
+msgid "anneau ouvert"
+msgstr "anel aberto"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— o laço do circuito curto, onde produtor e consumidor se encontram —, de onde irrompe um"
+
+msgid "pousse lancée vers l'avant"
+msgstr "rebento projetado para a frente"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": o produto vivo, o crescimento. A abertura em cima à direita e a folha projetada dão o dinamismo: o circuito não se fecha sobre si mesmo, avança. Uma forma inédita: nem seta de reciclagem, nem pin de mapa, nem folha sozinha."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Ficheiros para descarregar"
+
+msgid "Le SVG est le"
+msgstr "O SVG é o"
+
+msgid "fichier maître"
+msgstr "ficheiro mestre"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": ampliável sem limite, ideal para web, papelaria e suportes impressos. Os PNG são gerados a pedido a partir do logótipo a cores (fundo branco) — o 120×120 serve para o logótipo do ecrã de consentimento Google."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG cores cheias"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG preto"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG cinzento"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG traço P&amp;B"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG branco sobre escuro"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (logótipo Google)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Derivações"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Uma única construção, vários revestimentos: cada versão é sobreponível à outra (mesma geometria). A versão «256 cores» é estritamente idêntica às cores cheias — a paleta conta apenas dois chapados, indexáveis sem perda."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Cores cheias (mestre)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 chapados verdes — versão de referência"
+
+msgid "Niveau de gris"
+msgstr "Nível de cinzento"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 cinzentos, mesmos contrastes"
+
+msgid "Noir plein"
+msgstr "Preto cheio"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "uma única cor, tamanhos muito pequenos"
+
+msgid "Trait N&amp;B"
+msgstr "Traço P&amp;B"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "sem chapado: gravura, carimbo"
+
+msgid "Blanc sur fond sombre"
+msgstr "Branco sobre fundo escuro"
+
+msgid "mode nuit, textiles sombres"
+msgstr "modo noite, têxteis escuros"
+
+msgid "Blanc pur sur sombre"
+msgstr "Branco puro sobre escuro"
+
+msgid "monochrome absolu"
+msgstr "monocromático absoluto"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Carta de cores"
+
+msgid "Élément"
+msgstr "Elemento"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Cores cheias (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Quadricromia (CMYK, aprox.)"
+
+msgid "Boucle (anneau)"
+msgstr "Laço (anel)"
+
+msgid "Vert profond"
+msgstr "Verde profundo"
+
+msgid "Pousse &amp; feuille"
+msgstr "Rebento &amp; folha"
+
+msgid "Vert vif"
+msgstr "Verde vivo"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Sem degradé, sem sombra, sem contorno: cada chapado converte-se limpamente em offset, têxtil ou gravura."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Regras de utilização"
+
+msgid "Marge de protection"
+msgstr "Margem de proteção"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": reservar à volta do símbolo um vazio igual a 25&nbsp;% do seu diâmetro."
+
+msgid "Versions autorisées"
+msgstr "Versões autorizadas"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": cores cheias, 256 cores, quadricromia, cinzento, traço P&amp;B, branco sobre fundo escuro, preto cheio."
+
+msgid "Interdits"
+msgstr "Proibições"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": degradés, sombras, rotação, deformação, novo recorte do laço, adição de elementos no anel."
+
+msgid "Taille minimale"
+msgstr "Tamanho mínimo"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px no ecrã, 8&nbsp;mm em impresso; abaixo disso, usar a versão preto cheio."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Ecrã de consentimento Google"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Para o branding do ecrã de consentimento OAuth (Google Cloud Console), utilizar o botão"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (logótipo Google) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": imagem quadrada sobre fundo branco, dentro dos 200×200&nbsp;px e 1&nbsp;MB exigidos pela Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Menções legais — Instância e editor"
+
+msgid "récolte"
+msgstr "colheita"
+
+msgid "Ma fiche"
+msgstr "A minha ficha"
+
+msgid "carte"
+msgstr "ementa"
+
+msgid "🥕 Produits"
+msgstr "🥕 Produtos"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Criar, alterar, <strong>edição rápida</strong> online"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Catálogo padrão</strong> para copiar para começar ; categorias e unidades (kg, peça, molho…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Semanas segundo o ritmo escolhido (diário, semanal…) : Constituição e publicação"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Vendas"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Encomendas &amp; cabazes — vistas <strong>🗓️ calendário</strong> / <strong>📋 lista</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Validar / recusar uma encomenda, <strong>encomenda direta</strong> introduzida para um cliente, exportação CSV dos cabazes"
+
+msgid "👤 Mes clients"
+msgstr "👤 Os meus clientes"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Seguimento de clientes e das suas encomendas"
+
+msgid "📍 Modalités"
+msgstr "📍 Modalidades"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Pontos de entrega e horários: no local ou locais geolocalizados (dia, hora)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Publicações"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Parâmetros"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Equipa: membros da exploração"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>O meu perfil</strong> : dados de contacto, foto, e-mail e palavra-passe"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Ciclo de um cabaz"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NOVA → VALIDADA → EM PREPARAÇÃO → PRONTA → ENTREGUE (marcada por si) → RECEBIDA (confirmada pelo cliente)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 O seu ofício no portal"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 A sua <strong>especialidade</strong> aparece na ficha pública ; pense em declarar as suas <strong>localizações &amp; horários</strong> para aparecer no mapa do modo restauração"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ A sua <strong>ementa</strong> e os seus <strong>horários</strong> aparecem na ficha pública ; pense em geolocalizar os seus pontos para aparecer no mapa do modo restauração"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s O seu espaço %(nom)s em resumo"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Ajuda adaptada ao seu ofício: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "Newsletter de %(r)s, anúncios pontuais — envio de e-mail aos clientes (messaging SMTP própria configurável)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "Newsletter de %(r)s, anúncios pontuais — envio de e-mail aos clientes com a messaging do espaço"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> segundo o seu ofício, perfil, messaging, visibilidade, ritmo de publicação"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 A sua <strong>%(c)s</strong> gere-se em Publicações"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Vocabulário e cabazes adaptados à %(r)s ; pense em declarar os seus stands de <strong>mercados 🎪</strong> e <strong>lojas 🏪</strong> para aparecer no mapa do modo mercados &amp; lojas"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 O portal em resumo"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Encontrar"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modos: 🥬 produtores locais · 🍽️ caterers &amp; foodtrucks · 🎪 mercados &amp; lojas"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filtros (bio, permacultura…), departamento / código postal, mapa, meteorologia"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Fichas"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Ficha do produtor: montra, colheitas da semana, cabazes, horários, contacto"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Fichas de mercados &amp; lojas de produtores ; ligações de itinerário OSM / Google Maps"
+
+msgid "🛒 Commander"
+msgstr "🛒 Encomendar"
+
+msgid "Sans compte"
+msgstr "Sem conta"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "basta o seu e-mail para encomendar"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Encomendas de cabazes recorrentes, entrega no ponto ou no local"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Espaço Localien — gratuito"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "As minhas encomendas: histórico, ajustar as quantidades, anular"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "Confirmar «Recebido» um cabaz entregue 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "Os meus produtores favoritos ⭐ : colheitas e publicações seguidas"
+
+msgid "Profil et préférences de contact"
+msgstr "Perfil e preferências de contacto"
+
+msgid "✨ Confort"
+msgstr "✨ Conforto"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Modo escuro 🌙, botões flutuantes (scroll, sessão, pesquisa) — pensado também para telemóvel"
+
+msgid "Aide : le portail en bref"
+msgstr "Ajuda: o portal em resumo"
+
+msgid "Aide du portail"
+msgstr "Ajuda do portal"
+
+msgid "Fermer ✕"
+msgstr "Fechar ✕"
