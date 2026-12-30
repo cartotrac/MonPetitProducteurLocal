@@ -1024,7 +1024,83 @@ check("i18n : FR et EN inchangés (hero + filtres)",
       and "Modes de production" in c.get("/recherche/").content.decode()
       and "Production methods" in c.get("/en/recherche/").content.decode())
 
-# ------------- 31. navigation pro : breakpoint burger / accordéon
+# ------------- 31. parcours pro : guidage selon le rôle et navigation mobile
+from unittest.mock import patch  # noqa: E402
+
+PERSONAS_UI = [
+    ("MARAICHER", ""),
+    ("FROMAGER", ""),
+    ("MICRO_BRASSEUR", ""),
+    ("FOODTRUCK", "PIZZA"),
+    ("RESTAURANT", "PIZZERIA"),
+]
+for index, (activite, specialite) in enumerate(PERSONAS_UI):
+    slug = f"ui-{index}"
+    proprietaire = User.objects.create_user(
+        username=f"{slug}-proprietaire", password="pw12345!",
+        email=f"{slug}-proprietaire@example.fr")
+    espace = Exploitant.objects.create(
+        user=proprietaire, nom_espace=f"Espace UI {activite}", slug=slug,
+        activite=activite, specialite=specialite, visible=False)
+    membre = User.objects.create_user(
+        username=f"{slug}-membre", password="pw12345!",
+        email=f"{slug}-membre@example.fr")
+    MembreExploitation.objects.create(user=membre, exploitant=espace)
+    support = User.objects.create_superuser(
+        username=f"{slug}-support", password="pw12345!",
+        email=f"{slug}-support@example.fr")
+    MembreExploitation.objects.create(user=support, exploitant=espace)
+
+    for role, utilisateur in (("proprietaire", proprietaire),
+                              ("membre", membre),
+                              ("support", support)):
+        client_ui = Client()
+        check(f"[UI {activite} {role}] connexion",
+              client_ui.login(username=utilisateur.username,
+                              password="pw12345!"))
+        client_ui.session["mppl_espace_actif"] = espace.pk
+        client_ui.session.save()
+        with patch("portal.views.meteo_synthese", return_value=None):
+            reponse_ui = client_ui.get("/espace-pro/")
+        html_ui = reponse_ui.content.decode()
+        check(f"[UI {activite} {role}] dashboard 200",
+              reponse_ui.status_code == 200, reponse_ui.status_code)
+
+        est_proprietaire = role != "membre"
+        check(f"[UI {activite} {role}] raccourci catalogue adapté",
+              ('["G", "Gérer les catalogues"' in html_ui)
+              == est_proprietaire)
+        check(f"[UI {activite} {role}] liens catalogue adaptés au rôle",
+              est_proprietaire
+              or 'href="/espace-pro-catalogues/"' not in html_ui)
+        check(f"[UI {activite} {role}] onboarding adapté aux actions possibles",
+              (re.search(r"3 étapes\s+avant que tout soit prêt", html_ui)
+               is not None) if est_proprietaire else
+              (re.search(r"2 étapes\s+avant que tout soit prêt", html_ui)
+               is not None and "Créez votre catalogue" not in html_ui))
+        check(f"[UI {activite} {role}] aide limitée aux droits réels",
+              (("<h3>🥕 Produits</h3>" in html_ui
+                and "👥 Équipe : membres de l'exploitation" in html_ui)
+               if est_proprietaire else
+               ("<h3>🥕 Produits</h3>" not in html_ui
+                and "👥 Équipe : membres de l'exploitation" not in html_ui
+                and "👤 Mon profil" in html_ui)))
+        check(f"[UI {activite} {role}] infobulle Paramètres adaptée",
+              (("title=\"Paramètres : profil, espace, équipe, messagerie\""
+                in html_ui) if est_proprietaire else
+               ("title=\"Paramètres : profil\"" in html_ui
+                and "title=\"Paramètres : profil, espace, équipe, messagerie\""
+                not in html_ui)))
+
+        reponse_pub = client_ui.get("/publications-saisonnieres/nouvelle/")
+        html_pub = reponse_pub.content.decode()
+        check(f"[UI {activite} {role}] publication 200",
+              reponse_pub.status_code == 200, reponse_pub.status_code)
+        check(f"[UI {activite} {role}] lien catalogue de publication adapté",
+              (('href="/espace-pro-catalogues/"' in html_pub)
+               == est_proprietaire))
+
+# ------------- 32. navigation pro : breakpoint burger / accordéon
 base_html_txt = open(os.path.join(RACINE, "templates", "base.html"),
                      encoding="utf-8").read()
 check("nav pro : accordéon JS aligné sur le burger à 960 px",
