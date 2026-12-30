@@ -1383,3 +1383,165 @@ msgstr "per confirmar."
 
 msgid "Supprimer définitivement"
 msgstr "Suprimeix definitivament"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Carta de marca &amp; logotip — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »"
+
+msgid "Le logo du portail : un"
+msgstr "El logotip del portal: un"
+
+msgid "anneau ouvert"
+msgstr "anell obert"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— el bucle del circuit curt, on productor i consumidor es troben — del qual neix una"
+
+msgid "pousse lancée vers l'avant"
+msgstr "brot llançat cap endavant"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": el producte viu, el creixement. L'obertura a dalt a la dreta i el full projectat donen el dinamisme: el circuit no està tancat sobre si mateix, avança. Una forma inèdita: ni fletxa de reciclatge, ni agulla de mapa, ni full sol."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Fitxers per descarregar"
+
+msgid "Le SVG est le"
+msgstr "L'SVG és el"
+
+msgid "fichier maître"
+msgstr "fitxer mestre"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": ampliable sense límit, ideal per al web, la papereria i els suports impresos. Els PNG es generen a demanda des del logotip en color (fons blanc) — el 120×120 serveix per al logotip de la pantalla de consentiment de Google."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG en colors"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG negre"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG gris"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG de traç N&amp;B"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG blanc sobre fons fosc"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (logotip Google)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Variants"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Una sola construcció, diversos vestits: cada versió és superposable a l'altra (mateixa geometria). La versió « 256 colors » és estrictament idèntica als colors plens — la paleta només té dues tintes planes, indexables sense pèrdua."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Colors plens (mestre)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 tintes verdes — versió de referència"
+
+msgid "Niveau de gris"
+msgstr "Nivell de grisos"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 grisos, mateixos contrastos"
+
+msgid "Noir plein"
+msgstr "Negre ple"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "un sol color, mides molt petites"
+
+msgid "Trait N&amp;B"
+msgstr "Traç N&amp;B"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "cap tinta plana: gravat, tampó"
+
+msgid "Blanc sur fond sombre"
+msgstr "Blanc sobre fons fosc"
+
+msgid "mode nuit, textiles sombres"
+msgstr "mode nit, tèxtils foscos"
+
+msgid "Blanc pur sur sombre"
+msgstr "Blanc pur sobre fosc"
+
+msgid "monochrome absolu"
+msgstr "monocrom absolut"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Paleta de colors"
+
+msgid "Élément"
+msgstr "Element"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Colors plens (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Quadricromia (CMYK, aprox.)"
+
+msgid "Boucle (anneau)"
+msgstr "Bucle (anell)"
+
+msgid "Vert profond"
+msgstr "Verd profund"
+
+msgid "Pousse &amp; feuille"
+msgstr "Brot &amp; fulla"
+
+msgid "Vert vif"
+msgstr "Verd viu"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Sense degradat, sense ombra, sense contorn: cada tinta plana es converteix netament en offset, en tèxtil o en gravat."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Regles d'ús"
+
+msgid "Marge de protection"
+msgstr "Marge de protecció"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": reservar al voltant del símbol un buit igual al 25&nbsp;% del seu diàmetre."
+
+msgid "Versions autorisées"
+msgstr "Versions autoritzades"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": colors plens, 256 colors, quadricromia, grisos, traç N&amp;B, blanc sobre fons fosc, negre ple."
+
+msgid "Interdits"
+msgstr "Prohibits"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": degradats, ombres, rotació, deformació, nou retall del bucle, afegir elements dins l'anell."
+
+msgid "Taille minimale"
+msgstr "Mida mínima"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px a la pantalla, 8&nbsp;mm en imprès; per sota, utilitzeu la versió en negre ple."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Pantalla de consentiment de Google"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Per al branding de la pantalla de consentiment OAuth (Google Cloud Console), utilitzeu el botó"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (logotip Google) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": imatge quadrada sobre fons blanc, dins del límit de 200×200&nbsp;px i 1&nbsp;Mo que exigeix Google."
