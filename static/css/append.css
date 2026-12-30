@@ -3604,7 +3604,10 @@ html.dark .home-valeurs {
   font-size: 0.82rem;
 }
 
-.footer-bottom-bar .muted {
+/* specificity (0,3,0) > .site-footer .muted (0,2,0) : la barre fixée est DANS le
+   <footer class="site-footer"> (fond vert sombre, texte clair #cfe0c2) mais a
+   son propre fond clair #efe9df — son texte .muted doit rester foncé (#5a6b52) */
+.site-footer .footer-bottom-bar .muted {
   color: #5a6b52 !important;
 }
 
@@ -3617,7 +3620,7 @@ html.dark .footer-bottom-bar {
   background: #10160d;
   border-top-color: rgba(255, 255, 255, 0.18);
 }
-html.dark .footer-bottom-bar .muted { color: #aab599 !important; }
+html.dark .site-footer .footer-bottom-bar .muted { color: #aab599 !important; }
 
 /* ---------- 3. PAGES D'AUTHENTIFICATION (LOGIN & REGISTER) ---------- */
 .auth-container {
