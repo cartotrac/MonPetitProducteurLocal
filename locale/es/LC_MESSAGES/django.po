@@ -939,3 +939,612 @@ msgstr "Uvas de mesa"
 
 msgid "Agriculture raisonnée"
 msgstr "Agricultura razonada"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Aviso legal — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "el administrador de la instancia"
+
+msgid "admin de l'instance"
+msgstr "administrador de la instancia"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Aviso legal"
+
+msgid "Le portail en deux mots"
+msgstr "El portal en pocas palabras"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal pone en relación a los productores locales — hortelanos, fruticultores, ganaderos, queseros, apicultores, microcerveceros, conserverías, foodtrucks, caterers, restaurantes — con sus clientes."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Cada profesional gestiona su escaparate (producciones, precios, puntos de entrega, horarios), recibe y gestiona sus pedidos y se comunica directamente con sus clientes por correo o SMS. Cada cliente encuentra productores cerca de él, encarga sus cestas y sigue sus entregas."
+
+msgid "L'application est"
+msgstr "La aplicación está"
+
+msgid "en cours de développement"
+msgstr "en desarrollo"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "esta instancia de demostración sirve para constituir la comunidad y recoger opiniones de uso (véase « Sus comentarios » más abajo), para construir una herramienta lo más cercana posible a las necesidades de cada oficio. Las funcionalidades evolucionan con frecuencia: gracias por su paciencia — y por sus observaciones."
+
+msgid "Instance et éditeur"
+msgstr "Instancia y editor"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Esta instancia del portal es explotada por"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", responsable de su contenido y de la animación de los profesionales y clientes que figuran en ella."
+
+msgid "Hébergement"
+msgstr "Alojamiento"
+
+msgid "L'application est hébergée par"
+msgstr "La aplicación está alojada por"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infraestructura situada en la Unión Europea), en un servidor compartido con base de datos PostgreSQL."
+
+msgid "Responsabilité des contenus"
+msgstr "Responsabilidad de los contenidos"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "La información publicada en los escaparates — producciones, precios, disponibilidades, puntos y horarios de entrega — la introduce cada profesional: es de su exclusiva responsabilidad. El editor vela por el buen funcionamiento de la plataforma pero no garantiza la exactitud de la información de cada escaparate."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Datos personales (RGPD)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "El portal aplica los principios del Reglamento (UE) 2016/679:"
+
+msgid "minimisation"
+msgstr "minimización"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— solo se registran los elementos estrictamente necesarios para poner en relación profesional/cliente (identidad, datos de contacto, historial de pedidos en las cuentas; identidad de contacto introducida en el momento del pedido en caso contrario);"
+
+msgid "finalité déterminée"
+msgstr "finalidad determinada"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— estos datos sirven exclusivamente para tratar los pedidos y la comunicación profesional ↔ cliente (confirmaciones, avisos de cestas listas);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "ni cesión a terceros, ni reventa"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", ni perfilado, ni publicidad."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Las fotos e imágenes están alojadas por los propios profesionales (enlaces externos): el portal no aloja ningún archivo enviado por los clientes. Los parámetros de mensajería (SMTP, pasarela SMS) pertenecen a cada espacio profesional: el administrador de la instancia no tiene acceso a estos secretos."
+
+msgid "Vos droits"
+msgstr "Sus derechos"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(acceso, rectificación, supresión, limitación, portabilidad, oposición) se ejercen ante el administrador de la instancia y, para los datos de un pedido, ante el profesional correspondiente. Los pedidos no validados ni entregados se purgan: la conservación se limita a la actividad del servicio y a las obligaciones contables de los profesionales. El detalle completo figura en la"
+
+msgid "politique de confidentialité"
+msgstr "política de privacidad"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Sus comentarios: errores, opiniones y sugerencias"
+
+msgid "Le portail est conçu"
+msgstr "El portal está diseñado"
+
+msgid "avec ses utilisateurs"
+msgstr "con sus usuarios"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "cada opinión — error, torpeza, idea — orienta la hoja de ruta. Nada es demasiado pequeño: lo que te hace perder un minuto nos interesa."
+
+msgid "Formulaire intégré"
+msgstr "Formulario integrado"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "la ventana « Dar mi opinión », disponible en la parte superior de cada página, propone automáticamente los temas adaptados a su perfil (visitante, cliente, gestor de espacio profesional) y, para los gestores, a su actividad:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Dar mi opinión"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Dos canales, según el tema"
+
+msgid "Sujet « portail »"
+msgstr "Tema « portal »"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— error, ergonomía, creación de cuenta, información faltante: escriba al administrador de la instancia,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Tema « escaparate u pedido »"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— precios, horarios, franjas, contenido de una ficha: contacte directamente con el profesional a través de los datos mostrados en su escaparate."
+
+msgid "Signaler un bug"
+msgstr "Señalar un error"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Precise la página afectada, su navegador, los pasos que reproducen el problema y el resultado esperado: es lo que más tiempo nos ahorra."
+
+msgid "Votre avis, selon votre profil"
+msgstr "Su opinión, según su perfil"
+
+msgid "Pour tous"
+msgstr "Para todos"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "la claridad de los objetivos: ¿se entiende de un vistazo qué propone el portal y para quién?"
+
+msgid "Visiteurs et clients"
+msgstr "Visitantes y clientes"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "la facilidad de acceso a la información de los productores locales — búsqueda, mapa, escaparates;"
+
+msgid "la facilité de création de compte ;"
+msgstr "la facilidad para crear una cuenta;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "la ergonomía: pedir, seguir un pedido, gestionar sus favoritos."
+
+msgid "Gérants d'espaces pro"
+msgstr "Gestores de espacios profesionales"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "cuéntenos lo que falla, pensado para su oficio:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Hortelanos y fruticultores"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "cosechas semanales, cestas, estimación de cantidades;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Ganaderos, queseros, apicultores, microcerveceros, conserverías"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "vocabulario y listas de productos dedicados a su producción;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "carta del día, franjas y lugares;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Catering y restaurantes"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "bufés, cartas, puesta en valor de su cocina;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…y para todos los oficios: el registro, la gestión de pedidos y clientes, la comunicación (newsletter, anuncios, SMS), la coherencia del vocabulario con su oficio, la ergonomía del panel y los ajustes."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filosofía y gobernanza"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "El portal refuerza los circuitos cortos y la independencia de los pequeños productores — no pretende interponerse entre ellos y sus clientes: cada profesional sigue siendo dueño de sus precios, sus productos y su clientela, y los datos de producción y de clientes le pertenecen."
+
+msgid "La conception est"
+msgstr "El diseño es"
+
+msgid "contributive"
+msgstr "contributiva"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "los comentarios de campo de los profesionales alimentan las decisiones de evolución, y cada instancia permanece bajo el control de su administrador local."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Desarrolladores y contribuidores"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal es un"
+
+msgid "logiciel libre"
+msgstr "software libre"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(doble licencia: vía libre AGPL-3.0 para autoalojamiento y vía SaaS ética), pensado como un bien común: cada colectividad, AMAP o asociación puede desplegar su instancia para su territorio. El código es público — clónalo, lee la documentación, corrige un error, propone una funcionalidad: cada contribución, sea cual sea su nivel, es bienvenida."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "¿Quieres contribuir — código, diseño, pruebas, documentación o comentarios de campo? Ponte en contacto con el administrador de la instancia,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "que te orientará hacia los frentes de trabajo abiertos, o abre una issue directamente en el"
+
+msgid "dépôt GitHub"
+msgstr "repositorio GitHub"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Consulta nuestra política de contribución y licencia en los archivos"
+
+msgid "et"
+msgstr "y"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Dar opinión de desarrollador"
+
+msgid "📄 Documents associés"
+msgstr "📄 Documentos asociados"
+
+msgid "Politique de confidentialité"
+msgstr "Política de privacidad"
+
+msgid "Conditions d'utilisation"
+msgstr "Condiciones de uso"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Condiciones de uso — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Condiciones de uso"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Estos términos rigen el acceso y el uso del portal. Se añaden al"
+
+msgid "mentions légales"
+msgstr "aviso legal"
+
+msgid "et à la"
+msgstr "y a la"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Objeto del servicio"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "El portal pone en relación a productores locales y sus clientes: escaparates públicos, pedidos de productos, puntos y horarios de recogida. El portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "nunca es parte del contrato de venta"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "el pedido se realiza y concluye directamente entre el cliente y el productor, que sigue siendo el único responsable de sus precios, sus productos, sus cualidades y las modalidades de entrega."
+
+msgid "👤 Comptes"
+msgstr "👤 Cuentas"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "Crear una cuenta (correo electrónico y contraseña, o « Continuar con Google ») requiere información exacta y actualizada. Usted es responsable de la confidencialidad de sus identificadores. Las cuentas y contenidos manifiestamente fraudulentos o abusivos pueden ser suspendidos por el administrador de la instancia."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Compromisos de los productores"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Cada profesional garantiza la exactitud de la información de su escaparate (producciones, precios, disponibilidades, horarios, puntos de recogida) y el cumplimiento de sus propias obligaciones (reglamentación de su actividad, fiscalidad, higiene). Las explotaciones de demostración se señalan con una insignia 🧪 DEMO y pueden eliminarse durante las purgas de los juegos de demostración."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Pedidos"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "La disponibilidad real de los productos depende de las cosechas: el productor puede ajustar las cantidades antes de la validación, y un pedido sigue siendo modificable o cancelable según las reglas mostradas en el portal hasta su validación."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Servicio en desarrollo"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Esta instancia es una plataforma en construcción (véase"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "el servicio se proporciona « tal cual », sin garantía de disponibilidad ininterrumpida; podrán producirse interrupciones por mantenimiento y evolución. Las evoluciones se anuncian a los usuarios del servicio."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Propiedad intelectual"
+
+msgid "Le portail est une"
+msgstr "El portal es una"
+
+msgid "application libre"
+msgstr "aplicación libre"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(repositorio GitHub público). Los contenidos publicados por los productores (descripciones, imágenes, precios) les pertenecen; cualquier reventa o extracción masiva de los datos del portal está prohibida sin el acuerdo del administrador de la instancia."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Derecho aplicable"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "Las presentes condiciones se rigen por el derecho francés. En caso de litigio, se buscará prioritariamente una solución amistosa ante el administrador de la instancia."
+
+msgid "Mentions légales"
+msgstr "Aviso legal"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Política de privacidad — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Política de privacidad"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Esta página describe qué datos recoge el portal, por qué y cómo ejercer sus derechos. Completa el"
+
+msgid "Responsable du traitement"
+msgstr "Responsable del tratamiento"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "El responsable del tratamiento es el operador de esta instancia del portal (véase"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Los datos de sus pedidos son responsabilidad conjunta de cada productor concerné."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Datos recogidos en las cuentas"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Al crear su cuenta (cliente o productor): nombre, apellidos,"
+
+msgid "e-mail"
+msgstr "correo electrónico"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(identificador de inicio de sesión), teléfono (opcional),"
+
+msgid "photo de profil"
+msgstr "foto de perfil"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(enlace externo alojado por usted — Google Drive, nube, red — el portal no aloja ninguna imagen enviada por los clientes)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Con el uso: historial de pedidos y carritos, favoritos (productores seguidos). Para un pedido"
+
+msgid "sans compte"
+msgstr "sin cuenta"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr ": solo el nombre, correo electrónico y teléfono introducidos en el momento del pedido, para permitir su entrega y seguimiento."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Conexión « Continuar con Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Si usa el botón « Continuar con Google », el portal recibe de Google su"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "dirección de correo electrónico, su nombre y la foto pública de su perfil de Google"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr ", únicamente para crear su cuenta o iniciar sesión. Esta información no se vende, ni se cede, ni se usa con otros fines; el portal no solicita otros datos de Google ni utiliza ninguna API sensible. Puede en cualquier momento eliminar la conexión con Google o volver a iniciar sesión con correo electrónico y contraseña."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Finalidades y bases legales"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Los datos se utilizan exclusivamente para: la puesta en contacto productor ↔ cliente, el tratamiento de los pedidos y su recogida, y la comunicación relacionada con dichos pedidos (confirmación, cesta lista, boletines a los que se ha suscrito). Bases legales: ejecución del contrato de pedido e interés legítimo para la explotación técnica del servicio. Ningún dato se utiliza con fines publicitarios o de elaboración de perfiles."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Alojamiento y conservación"
+
+msgid "Les données sont hébergées par"
+msgstr "Los datos están alojados por"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Unión Europea). Los pedidos entregados y luego eliminados no se conservan más allá de las necesidades del servicio y de las obligaciones contables de los productores. Los parámetros de mensajería de los productores (SMTP, pasarela SMS) están cifrados en el servidor y no son accesibles para el administrador de la instancia."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies y rastreadores"
+
+msgid "Le portail utilise uniquement le"
+msgstr "El portal solo utiliza la"
+
+msgid "cookie de session"
+msgstr "cookie de sesión"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (mantener la sesión iniciada, carrito actual) y la cookie de protección CSRF. Sin cookie publicitaria, sin medición de audiencia de terceros, sin reventa de datos de navegación."
+
+msgid "✅ Vos droits"
+msgstr "✅ Sus derechos"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "De acuerdo con el RGPD, usted dispone de los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición. Se ejercen ante el administrador de la instancia (véase la página de contacto en las"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr ") y ante cada productor para los datos de pedido que le conciernen. También puede modificar o eliminar su información desde su página « Mi perfil »."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Exportar mis datos:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Eliminar mi cuenta (autoservicio)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Elimina su cuenta, perfil, favoritos y preferencias; sus pedidos anteriores permanecen con los productores,"
+
+msgid "anonymisées"
+msgstr "anonimizados"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "irréversible"
+msgstr "irreversible"
+
+msgid "tapez"
+msgstr "escriba"
+
+msgid "SUPPRIMER"
+msgstr "ELIMINAR"
+
+msgid "pour confirmer."
+msgstr "para confirmar."
+
+msgid "Supprimer définitivement"
+msgstr "Eliminar definitivamente"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Carta de marca &amp; logotipo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »"
+
+msgid "Le logo du portail : un"
+msgstr "El logotipo del portal: un"
+
+msgid "anneau ouvert"
+msgstr "anillo abierto"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— el bucle del circuito corto, donde productor y consumidor se encuentran — del que brota un"
+
+msgid "pousse lancée vers l'avant"
+msgstr "brote lanzado hacia adelante"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": el producto vivo, el crecimiento. La abertura en la parte superior derecha y la hoja proyectada dan el dinamismo: el circuito no está cerrado sobre sí mismo, avanza. Una forma inédita: ni flecha de reciclaje, ni chincheta de mapa, ni hoja sola."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Archivos para descargar"
+
+msgid "Le SVG est le"
+msgstr "El SVG es el"
+
+msgid "fichier maître"
+msgstr "archivo maestro"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": ampliable sin límite, ideal para web, papelería y soportes impresos. Los PNG se generan bajo demanda desde el logotipo en color (fondo blanco) — el 120×120 sirve para el logo de la pantalla de consentimiento de Google."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG en colores"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG negro"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG gris"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG de trazo N&amp;B"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG blanco sobre oscuro"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (logo Google)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Variantes"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Una sola construcción, varios acabados: cada versión es superponible a la otra (misma geometría). La versión « 256 colores » es estrictamente idéntica a los colores plenos — la paleta solo tiene dos tintas planas, indexables sin pérdida."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Colores plenos (maestro)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 tintas verdes — versión de referencia"
+
+msgid "Niveau de gris"
+msgstr "Nivel de grises"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 grises, mismos contrastes"
+
+msgid "Noir plein"
+msgstr "Negro pleno"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "un solo color, tamaños muy pequeños"
+
+msgid "Trait N&amp;B"
+msgstr "Trazo N&amp;B"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "sin tintas planas: grabado, tampón"
+
+msgid "Blanc sur fond sombre"
+msgstr "Blanco sobre fondo oscuro"
+
+msgid "mode nuit, textiles sombres"
+msgstr "modo nocturno, textiles oscuros"
+
+msgid "Blanc pur sur sombre"
+msgstr "Blanco puro sobre oscuro"
+
+msgid "monochrome absolu"
+msgstr "monocromo absoluto"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Paleta de colores"
+
+msgid "Élément"
+msgstr "Elemento"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Colores plenos (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Cuatricromía (CMYK, aprox.)"
+
+msgid "Boucle (anneau)"
+msgstr "Bucle (anillo)"
+
+msgid "Vert profond"
+msgstr "Verde profundo"
+
+msgid "Pousse &amp; feuille"
+msgstr "Brote &amp; hoja"
+
+msgid "Vert vif"
+msgstr "Verde vivo"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Sin degradado, sin sombra, sin contorno: cada tinta plana se convierte limpiamente en offset, textil o grabado."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Reglas de uso"
+
+msgid "Marge de protection"
+msgstr "Margen de protección"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": reservar alrededor del símbolo un espacio vacío igual al 25&nbsp;% de su diámetro."
+
+msgid "Versions autorisées"
+msgstr "Versiones autorizadas"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": colores plenos, 256 colores, cuatricromía, grises, trazo N&amp;B, blanco sobre fondo oscuro, negro pleno."
+
+msgid "Interdits"
+msgstr "Prohibido"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": degradados, sombras, rotación, deformación, nuevo recorte del bucle, añadir elementos dentro del anillo."
+
+msgid "Taille minimale"
+msgstr "Tamaño mínimo"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px en pantalla, 8&nbsp;mm en impreso; por debajo, usar la versión en negro pleno."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Pantalla de consentimiento de Google"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Para el branding de la pantalla de consentimiento OAuth (Google Cloud Console), use el botón"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (logo Google) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": imagen cuadrada sobre fondo blanco, dentro del límite de 200×200&nbsp;px y 1&nbsp;MB que exige Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Aviso legal — Instancia y editor"
