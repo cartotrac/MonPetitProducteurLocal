@@ -1095,8 +1095,8 @@ PAGES_LEGALES = [
     ("/charte-logo/", "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »",
      {"en": "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": "🌱 Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »"}),
 ]
-c34 = Client()  # client neuf : le cookie de langue posé par les GET /en/ /es/… des sections 30-31 ne doit pas polluer le rendu FR
 for url, fr_h1, trads in PAGES_LEGALES:
+    c34 = Client()  # client neuf à chaque page : le cookie de langue posé par les GET préfixés ne doit pas polluer le rendu FR
     rep_fr = c34.get(url)
     html_fr = rep_fr.content.decode()
     check(f"i18n : {url} FR — h1 « {fr_h1[:16]}… » et statut 200",
