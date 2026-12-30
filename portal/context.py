@@ -69,6 +69,33 @@ def _serie_communaute(champ, lignes):
             "dernier": valeurs[-1]}
 
 
+DRAPEAUX_LANGUES = {
+    "fr": "🇫🇷", "en": "🇬🇧", "es": "🇪🇸", "it": "🇮🇹",
+    "oc": "🏴", "ca": "🏴",
+}
+
+
+def selecteur_langues(request):
+    """Boutons du sélecteur de langue (pied de page) : code, nom, drapeau,
+    état actif et « next » calculé — la langue par défaut (fr) vit à la
+    racine, elle n'est jamais préfixée (prefix_default_language=False)."""
+    chemin = chemin_sans_prefixe_langue(request)
+    courant = request.LANGUAGE_CODE
+    defaut = settings.LANGUAGE_CODE
+    boutons = []
+    for code, nom in getattr(settings, "LANGUAGES", []):
+        if code == courant or code == defaut:
+            next_url = chemin
+        else:
+            next_url = "/" + code + chemin
+        boutons.append({
+            "code": code, "nom": nom,
+            "drapeau": DRAPEAUX_LANGUES.get(code, "🏳️"),
+            "actif": code == courant, "next": next_url,
+        })
+    return boutons
+
+
 def chemin_sans_prefixe_langue(request):
     """Chemin de la page courante SANS le préfixe de langue (/en/...,
     /es/... : la langue par défaut, fr, vit à la racine). Utilisé par
@@ -309,4 +336,6 @@ def instance_contexte(request):
         "courriel_a_verifier": courriel_a_verifier,
         "chemin_sans_prefixe": chemin_sans_prefixe_langue(request),
         "langue_par_defaut": settings.LANGUAGE_CODE,
+        "selecteur_langues": selecteur_langues(request),
+        "drapeau_actif": DRAPEAUX_LANGUES.get(request.LANGUAGE_CODE, "🏳️"),
     }
