@@ -1186,11 +1186,15 @@ css_min37 = open(os.path.join(RACINE, "static", "css", "append.min.css"), encodi
 check("footer : la barre fixée bascule en darkmode (fond sombre) dans append.min.css",
       "html.dark .footer-bottom-bar{background:#10160d" in css_min37)
 check("footer : texte .muted de la barre lisible en darkmode dans append.min.css",
-      "html.dark .footer-bottom-bar .muted{color:#aab599!important}" in css_min37)
+      "html.dark .site-footer .footer-bottom-bar .muted{color:#aab599!important}" in css_min37)
 css_src37 = open(os.path.join(RACINE, "static", "css", "append.css"), encoding="utf-8").read()
 check("footer : règles dark de la barre présentes dans la source append.css",
       "html.dark .footer-bottom-bar" in css_src37
-      and "html.dark .footer-bottom-bar .muted" in css_src37)
+      and "html.dark .site-footer .footer-bottom-bar .muted" in css_src37)
+check("footer : la règle .muted de la barre a une spécificité SUPÉRIEURE à .site-footer .muted (0,3,0 > 0,2,0) — la barre est DANS le <footer> vert mais a son fond clair",
+      ".site-footer .footer-bottom-bar .muted{color:#5a6b52!important}" in css_min37
+      and ".site-footer .muted{color:#cfe0c2!important}" in css_min37
+      and ".site-footer .footer-bottom-bar .muted" in css_src37)
 
 
 def _lum(hexc):
@@ -1206,8 +1210,8 @@ def _contraste(fg, bg):
     return (max(lf, lb) + 0.05) / (min(lf, lb) + 0.05)
 
 
-_regles_light37 = re.findall(r"(?<!html\.dark )\.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
-_regles_dark37 = re.findall(r"html\.dark \.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
+_regles_light37 = re.findall(r"(?<!html\.dark )\.site-footer \.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
+_regles_dark37 = re.findall(r"html\.dark \.site-footer \.footer-bottom-bar \.muted\{color:(#[0-9a-fA-F]{6})", css_min37)
 check("footer : une seule règle .muted en mode clair (le #8c9d82 trop clair ne doit plus écraser #5a6b52)",
       _regles_light37 == ["#5a6b52"] and "#8c9d82" not in css_min37 and "#8c9d82" not in css_src37,
       str(_regles_light37))
