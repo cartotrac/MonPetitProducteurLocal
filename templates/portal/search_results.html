@@ -33,7 +33,7 @@
   <input type="hidden" name="par_page" value="{{ par_page }}">
   {% if visu == "marches" %}
   <details class="filtre-multi">
-    <summary>Activités 🎪 &amp; 🏪{% if type_marche_choisi %} ({{ type_marche_choisi|length }}){% endif %} ▾</summary>
+    <summary>{% trans "Activités" %} 🎪 &amp; 🏪{% if type_marche_choisi %} ({{ type_marche_choisi|length }}){% endif %} ▾</summary>
     <div class="filtre-multi-menu">
       <div class="filtre-multi-actions">
         <button type="button" class="filtre-tout-decocher" hidden>✕ {% trans "Tout décocher" %}</button>
@@ -110,11 +110,11 @@
       {% if autour %}
       {# Bandeau « Autour de moi » (?autour=1) : caché par défaut, révélé par search-map.js sauf choix déjà fait en session. #}
       <div id="bandeau-autour" hidden>
-        <p class="bandeau-autour-texte">📍 Voir ces résultats autour de vous ?<span class="muted"> Rayon de 30 km, aucune donnée enregistrée.</span></p>
+        <p class="bandeau-autour-texte">📍 {% trans "Voir ces résultats autour de vous ?" %}<span class="muted"> {% trans "Rayon de 30 km, aucune donnée enregistrée." %}</span></p>
         <div class="bandeau-autour-boutons">
-          <button type="button" id="autour-geoloc">📍 Me localiser</button>
-          {% if adresse_moi %}<button type="button" id="autour-adresse">🏠 Utiliser mon adresse</button>{% endif %}
-          <button type="button" id="autour-non">✖ Non merci</button>
+          <button type="button" id="autour-geoloc">📍 {% trans "Me localiser" %}</button>
+          {% if adresse_moi %}<button type="button" id="autour-adresse">🏠 {% trans "Utiliser mon adresse" %}</button>{% endif %}
+          <button type="button" id="autour-non">✖ {% trans "Non merci" %}</button>
         </div>
       </div>
       {{ adresse_moi|json_script:"adresse-moi" }}
@@ -126,10 +126,7 @@
       {{ graph_restauration|json_script:"stats-serie-restauration" }}
       {{ graph_marches|json_script:"stats-serie-marches" }}
       {% if resultats_vides %}
-      <p class="muted">{% if visu == "marches" %}Aucun marché ou boutique identifié dans ces résultats :
-         les producteurs n'ont pas encore déclaré de stand de marché ou de
-         point de vente géolocalisé.{% else %}Aucun producteur géolocalisé dans ces résultats :
-         les espaces concernés n'ont pas renseigné de position sur la carte.{% endif %}</p>
+      <p class="muted">{% if visu == "marches" %}{% trans "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé." %}{% else %}{% trans "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte." %}{% endif %}</p>
     {% endif %}
   </div>
 </section>
@@ -143,7 +140,7 @@
 {% endcomment %}
 <div class="pagination-barre pagination-haut" id="pagination-haut" hidden>
   <span class="pagination-info" id="pagination-info-haut"></span>
-  <nav class="pagination-liens" id="pagination-liens-haut" aria-label="Pages de résultats (haut de liste)"></nav>
+  <nav class="pagination-liens" id="pagination-liens-haut" aria-label="{% trans "Pages de résultats (haut de liste)" %}"></nav>
 </div>
 
 {% if visu == "marches" %}
@@ -151,30 +148,28 @@
   {% for m in marches %}
     <div class="card vignette-producteur vignette-marche"{% if m.latitude and m.longitude %} data-lat="{{ m.latitude|unlocalize }}" data-lng="{{ m.longitude|unlocalize }}"{% endif %}>
       <div class="vignette-titre">
-        <span class="badge badge-activite vignette-badge-activite" title="{% if m.est_marche %}Marché de producteurs{% else %}Boutique de producteurs{% endif %}">{{ m.symbole }}</span>
+        <span class="badge badge-activite vignette-badge-activite" title="{% if m.est_marche %}{% trans "Marché de producteurs" %}{% else %}{% trans "Boutique de producteurs" %}{% endif %}">{{ m.symbole }}</span>
         <h2><a href="{{ m.url }}">{{ m.nom }}</a></h2>
-        {% if m.est_marche %}<span class="badge badge-marche">🎪 Marché</span>{% else %}<span class="badge badge-boutique">🏪 Boutique</span>{% endif %}
+        {% if m.est_marche %}<span class="badge badge-marche">🎪 {% trans "Marché" %}</span>{% else %}<span class="badge badge-boutique">🏪 {% trans "Boutique" %}</span>{% endif %}
       </div>
       <p class="muted vignette-localite"><span>{{ m.ville }}{% if m.code_postal %} ({{ m.code_postal }}){% endif %}</span>
-        <span class="badge">{{ m.nb_producteurs }} producteur{{ m.nb_producteurs|pluralize }}</span></p>
+        <span class="badge">{% blocktrans count n=m.nb_producteurs %}{{ n }} producteur{% plural %}{{ n }} producteurs{% endblocktrans %}</span></p>
       <div class="vignette-reste">
         <div class="vignette-horaires" role="note">
-          <strong>🗓️ Jours &amp; horaires déduits :</strong>
+          <strong>🗓️ {% trans "Jours &amp; horaires déduits :" %}</strong>
           {% for h in m.horaires_txt %}
             <span>🗓️ {{ h }}</span>
           {% endfor %}
-          {% if not m.horaires_txt %}<span class="muted">Aucun créneau déclaré pour l'instant.</span>{% endif %}
+          {% if not m.horaires_txt %}<span class="muted">{% trans "Aucun créneau déclaré pour l'instant." %}</span>{% endif %}
         </div>
       </div>
       <p class="vignette-pied">
-        <span class="vignette-activite-libelle">Identifié d'après les saisies de {{ m.nb_producteurs }} producteur{{ m.nb_producteurs|pluralize }}</span>
-        <a class="btn btn-sm" href="{{ m.url }}">Voir la fiche →</a>
+        <span class="vignette-activite-libelle">{% blocktrans count n=m.nb_producteurs %}Identifié d'après les saisies de {{ n }} producteur{% plural %}Identifié d'après les saisies de {{ n }} producteurs{% endblocktrans %}</span>
+        <a class="btn btn-sm" href="{{ m.url }}">{% trans "Voir la fiche" %} →</a>
       </p>
     </div>
   {% empty %}
-    <p>Aucun marché ou boutique de producteurs identifié pour l'instant :
-       les producteurs n'ont pas encore déclaré de stand de marché ou de
-       point de vente géolocalisé sur leur fiche.</p>
+    <p>{% trans "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche." %}</p>
     {% if filtre_actif %}<p><a class="btn btn-sm btn-retirer-filtre" href="{% url 'portal:producer_search' %}?visu={{ visu }}{% if not demo %}&demo=0{% endif %}">✕ {% trans "Retirer les filtres et voir tous les marchés &amp; boutiques" %}</a></p>{% endif %}
   {% endfor %}
 </div>
@@ -187,46 +182,46 @@
           {% csrf_token %}
           <input type="hidden" name="next" value="{{ request.get_full_path }}">
           <button type="submit" class="btn-favori-vignette{% if exploitant.slug in favoris_slugs %} actif{% endif %}"
-                  title="{% if exploitant.slug in favoris_slugs %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}"
-                  aria-label="{% if exploitant.slug in favoris_slugs %}Retirer {{ exploitant.nom_espace }} des favoris{% else %}Ajouter {{ exploitant.nom_espace }} aux favoris{% endif %}">{% if exploitant.slug in favoris_slugs %}⭐{% else %}☆{% endif %}</button>
+                  title="{% if exploitant.slug in favoris_slugs %}{% trans "Retirer des favoris" %}{% else %}{% trans "Ajouter aux favoris" %}{% endif %}"
+                  aria-label="{% if exploitant.slug in favoris_slugs %}{% blocktrans with nom=exploitant.nom_espace %}Retirer {{ nom }} des favoris{% endblocktrans %}{% else %}{% blocktrans with nom=exploitant.nom_espace %}Ajouter {{ nom }} aux favoris{% endblocktrans %}{% endif %}">{% if exploitant.slug in favoris_slugs %}⭐{% else %}☆{% endif %}</button>
         </form>
       {% endif %}
       <div class="vignette-entete-bloc">
-        <a class="vignette-entete" href="{% url 'portal:producer_detail' exploitant.slug %}" title="Voir la vitrine de {{ exploitant.nom_espace }}">
+        <a class="vignette-entete" href="{% url 'portal:producer_detail' exploitant.slug %}" title="{% blocktrans with nom=exploitant.nom_espace %}Voir la vitrine de {{ nom }}{% endblocktrans %}">
           {% if exploitant.logo_url %}
             <img class="card-logo logo-forme-{{ exploitant.logo_forme|lower }}" src="{{ exploitant.logo_url }}" alt="Logo {{ exploitant.nom_espace }}">
           {% else %}
-            <span class="card-logo card-logo-emoji logo-forme-{{ exploitant.logo_forme|lower }}" title="{{ exploitant.get_activite_display }}">{{ exploitant.emoji_activite }}</span>
+            <span class="card-logo card-logo-emoji logo-forme-{{ exploitant.logo_forme|lower }}" title="{{ exploitant.activite_libelle }}">{{ exploitant.emoji_activite }}</span>
           {% endif %}
           <span class="vignette-titre"><h2>{{ exploitant.nom_espace }}</h2></span>
         </a>
         <p class="vignette-sous-titre">
-          <span title="{{ exploitant.get_activite_display }}{% if exploitant.specialite %} — {{ exploitant.get_specialite_display }}{% endif %}">{{ exploitant.emoji_vitrine }}</span>
+          <span title="{{ exploitant.activite_libelle }}{% if exploitant.specialite %} — {{ exploitant.specialite_libelle }}{% endif %}">{{ exploitant.emoji_vitrine }}</span>
           {# V4.2 : vignettes — le mode de production porte son LOGO : AB en logo officiel simplifié, pictogrammes pour les autres. #}
-          {% if exploitant.mode_production == 'AB' %}<span class="badge badge-ab-logo" title="Agriculture Biologique (AB)"><img class="logo-mode-production" src="{% static 'img/logo-ab.svg' %}" alt="Logo AB — Agriculture Biologique" loading="lazy"></span>
-          {% elif exploitant.mode_production == 'PERMA' %}<span class="badge badge-perma" title="Permaculture">🌍 Perma.</span>
-          {% elif exploitant.mode_production == 'PAYSAN' %}<span class="badge badge-paysan" title="Agriculture paysanne">🧑‍🌾 Paysanne</span>
-          {% elif exploitant.mode_production == 'RAISONNE' %}<span class="badge badge-raisonne" title="Agriculture raisonnée">🌻 Raisonnée</span>
-          {% elif exploitant.mode_production == 'CONV' %}<span class="badge badge-conventionnelle" title="Conventionnelle">Conv.</span>
+          {% if exploitant.mode_production == 'AB' %}<span class="badge badge-ab-logo" title="{% trans "Agriculture Biologique (AB)" %}"><img class="logo-mode-production" src="{% static 'img/logo-ab.svg' %}" alt="{% trans "Logo AB — Agriculture Biologique" %}" loading="lazy"></span>
+          {% elif exploitant.mode_production == 'PERMA' %}<span class="badge badge-perma" title="{% trans "Permaculture" %}">🌍 {% trans "Perma." %}</span>
+          {% elif exploitant.mode_production == 'PAYSAN' %}<span class="badge badge-paysan" title="{% trans "Agriculture paysanne" %}">🧑‍🌾 {% trans "Paysanne" %}</span>
+          {% elif exploitant.mode_production == 'RAISONNE' %}<span class="badge badge-raisonne" title="{% trans "Agriculture raisonnée" %}">🌻 {% trans "Raisonnée" %}</span>
+          {% elif exploitant.mode_production == 'CONV' %}<span class="badge badge-conventionnelle" title="{% trans "Conventionnelle" %}">{% trans "Conv." %}</span>
           {% endif %}
         </p>
       </div>
       <p class="muted vignette-localite"><span>{{ exploitant.ville }}{% if exploitant.code_postal %} ({{ exploitant.code_postal }}){% elif exploitant.departement %} ({{ exploitant.departement }}){% endif %}</span>
-        <a class="btn btn-sm btn-commander" href="{% url 'portal:order_create' exploitant.slug %}">🛒 Commander</a></p>
+        <a class="btn btn-sm btn-commander" href="{% url 'portal:order_create' exploitant.slug %}">🛒 {% trans "Commander" %}</a></p>
       <div class="vignette-reste">
         {% if exploitant.description %}<p>{{ exploitant.description|truncatewords:20 }}</p>{% endif %}
         <div class="vignette-horaires" role="note">
-          <strong>📍 {% if exploitant.activite == 'FOODTRUCK' %}Emplacements &amp; horaires{% else %}Horaires boutiques, marchés, points relais{% endif %} :</strong>
+          <strong>📍 {% if exploitant.activite == 'FOODTRUCK' %}{% trans "Emplacements &amp; horaires" %}{% else %}{% trans "Horaires boutiques, marchés, points relais" %}{% endif %} :</strong>
           {% for h in exploitant.horaires %}
-            <span>🗓️ {{ h.txt }}{% if h.point %} — {% if h.itineraire %}<a href="{{ h.itineraire }}" target="_blank" rel="noopener" title="Itinéraire google maps">{{ h.point }}</a>{% else %}{{ h.point }}{% endif %}{% endif %}</span>
+            <span>🗓️ {{ h.txt }}{% if h.point %} — {% if h.itineraire %}<a href="{{ h.itineraire }}" target="_blank" rel="noopener" title="{% trans "Itinéraire google maps" %}">{{ h.point }}</a>{% else %}{{ h.point }}{% endif %}{% endif %}</span>
           {% endfor %}
-          {% if not exploitant.horaires %}<span class="muted">Horaires non renseignés — voir la fiche de l'espace.</span>{% endif %}
+          {% if not exploitant.horaires %}<span class="muted">{% trans "Horaires non renseignés — voir la fiche de l'espace." %}</span>{% endif %}
         </div>
       </div>
       <p class="vignette-pied">
-        <span class="vignette-activite-libelle">{{ exploitant.get_activite_display }}{% if exploitant.siret_valide %} <strong>vérifié</strong>{% endif %}</span>
-        {% if exploitant.est_demo %}<span class="badge badge-demo vignette-demo-badge">🧪 DÉMO</span>{% endif %}
-        {% if exploitant.siret_valide %}<span class="medaille-siret" title="SIRET vérifié">✓</span>{% endif %}
+        <span class="vignette-activite-libelle">{{ exploitant.activite_libelle }}{% if exploitant.siret_valide %} <strong>{% trans "vérifié" %}</strong>{% endif %}</span>
+        {% if exploitant.est_demo %}<span class="badge badge-demo vignette-demo-badge">🧪 {% trans "DÉMO" %}</span>{% endif %}
+        {% if exploitant.siret_valide %}<span class="medaille-siret" title="{% trans "SIRET vérifié" %}">✓</span>{% endif %}
       </p>
     </div>
   {% empty %}
@@ -242,10 +237,10 @@
 {% endcomment %}
 <div class="pagination-barre">
   <span class="pagination-info" id="pagination-info-bas"></span>
-  <nav class="pagination-liens" id="pagination-liens-bas" aria-label="Pages de résultats" hidden></nav>
+  <nav class="pagination-liens" id="pagination-liens-bas" aria-label="{% trans "Pages de résultats" %}" hidden></nav>
   <form method="get" class="pagination-taille" id="pagination-taille">
     {% for nom, valeur in filtres_get %}<input type="hidden" name="{{ nom }}" value="{{ valeur }}">{% endfor %}
-    <label for="id_par_page">Vignettes par page :</label>
+    <label for="id_par_page">{% trans "Vignettes par page :" %}</label>
     <select id="id_par_page" name="par_page">
       {% for t in par_page_choices %}
       <option value="{{ t }}"{% if t == par_page %} selected{% endif %}>{{ t }}</option>
@@ -411,7 +406,7 @@ window.mpplSoumettre = function (form, garderVue) {
       nav.innerHTML = "";
       nav.hidden = nbPages <= 1;
       if (nbPages <= 1) { return; }
-      if (page > 1) { nav.appendChild(lien(page - 1, "←", "Page précédente")); }
+      if (page > 1) { nav.appendChild(lien(page - 1, "←", "{% trans "Page précédente" %}")); }
       fenetre(nbPages).forEach(function (n) {
         if (n === "…") {
           var e = document.createElement("span");
@@ -635,7 +630,7 @@ window.mpplSoumettre = function (form, garderVue) {
     b.type = "button";
     b.className = "pastille-filtre-carte";
     b.textContent = "✕ Retirer les filtres";
-    b.title = "Retirer tous les filtres actifs (combinaison complète)";
+    b.title = "{% trans "Retirer tous les filtres actifs (combinaison complète)" %}";
     b.addEventListener("click", function () {
       form.querySelectorAll("input[type=checkbox]").forEach(
         function (c) { c.checked = true; });

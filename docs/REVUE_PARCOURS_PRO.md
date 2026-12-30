@@ -95,8 +95,8 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 
 ### Vérifications
 
-- Nouvelle section 30 de `scripts/tests_locaux/test_parcours.py` : comparaison propriétaire/membre/support sur les cinq personas, dashboard et publication.
-- Suite complète exécutée après correction : 308 réussites, aucun échec ; `manage.py check` sans erreur.
+- Nouvelle section 31 de `scripts/tests_locaux/test_parcours.py` : comparaison propriétaire/membre/support sur les cinq personas, dashboard et publication.
+- Suite complète exécutée après correction et réintégration de `dev` : 320 réussites, aucun échec ; `manage.py check` sans erreur.
 - CSS minifié régénéré avec `scripts/optimiser_css.py`.
 - Chromium mobile : avant correction, le menu actif restait en `display: block` après le second tap ; après correction, les états sont `none → block → none`, cohérents avec `aria-expanded=false → true → false`.
 - Contrôle visuel de la capture du menu ouvert : liens alignés, lisibles et sans chevauchement.

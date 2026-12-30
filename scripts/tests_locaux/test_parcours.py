@@ -986,7 +986,45 @@ html_re_fr = c.get("/recherche/").content.decode()
 check("i18n : recherche FR — activités et modes de production en français",
       "Maraîcher·ère" in html_re_fr and "Modes de production" in html_re_fr)
 
-# ------------- 30. parcours pro : guidage selon le rôle et navigation mobile
+
+# ------------- 30. i18n : castillan, occitan, catalan (3 langues complètes)
+html_es = c.get("/es/").content.decode()
+check("i18n : /es/ répond 200 avec le hero espagnol",
+      "Encontrar mis productores" in html_es and "Modes de producció" not in html_es,
+      c.get("/es/").status_code)
+html_oc = c.get("/oc/").content.decode()
+check("i18n : /oc/ répond 200 avec le hero occitan",
+      "Trobar mos productors" in html_oc, c.get("/oc/").status_code)
+html_ca = c.get("/ca/").content.decode()
+check("i18n : /ca/ répond 200 avec le hero catalan",
+      "Trobar els meus productors" in html_ca, c.get("/ca/").status_code)
+html_fr_home = c.get("/").content.decode()
+check("i18n : sélecteur de langue du footer = 5 langues (FR EN ES OC CA)",
+      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>")))
+check("i18n : sélecteur FR — next de ES = /es/ (préfixe calculé)",
+      'name="next" value="/es/"' in html_fr_home)
+html_en_home = c.get("/en/").content.decode()
+check("i18n : sélecteur EN — next de FR = / (retrait du préfixe)",
+      'name="next" value="/"' in html_en_home and 'name="next" value="/es/"' in html_en_home)
+js_es = c.get("/es/jsi18n/").content.decode()
+check("i18n : /es/jsi18n/ sert le catalogue JS espagnol",
+      "\u697c" in js_es or "Hortelano" in js_es, c.get("/es/jsi18n/").status_code)
+html_re_es = c.get("/es/recherche/").content.decode()
+check("i18n : recherche ES — panneau filtres traduit (activités + modes)",
+      "Modos de producción" in html_re_es and "Modes de production" not in html_re_es
+      and "Hortelano" in html_re_es)
+check("i18n : recherche OC — filtre modes traduit en occitan",
+      "Mòdes de produccion" in c.get("/oc/recherche/").content.decode())
+check("i18n : recherche CA — filtre modes traduit en catalan",
+      "Modes de producció" in c.get("/ca/recherche/").content.decode())
+check("i18n : sélecteur EN — aucun préfixe /fr/ (langue par défaut à la racine)",
+      "/fr/" not in html_en_home and 'name="next" value="/"' in html_en_home)
+check("i18n : FR et EN inchangés (hero + filtres)",
+      "Trouver mes producteurs" in html_fr_home and "Find my producers" in html_en_home
+      and "Modes de production" in c.get("/recherche/").content.decode()
+      and "Production methods" in c.get("/en/recherche/").content.decode())
+
+# ------------- 31. parcours pro : guidage selon le rôle et navigation mobile
 from unittest.mock import patch  # noqa: E402
 
 PERSONAS_UI = [
