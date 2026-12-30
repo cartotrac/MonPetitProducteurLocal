@@ -1083,6 +1083,43 @@ check("darkmode : badges lisibles (texte clair sur fond sombre, paysan sombre su
       "html.dark .badge{filter:saturate(0.9);color:#e2ead9}" in css_dark
       and "html.dark .badge-paysan{color:#4e342e}" in css_dark)
 
+# ------------- 34. commande directe mobile : tableau sans débordement de page
+order_direct_txt = open(os.path.join(RACINE, "templates", "portal", "pro",
+                                    "order_direct.html"), encoding="utf-8").read()
+check("commande directe mobile : tableau dans une région défilable accessible",
+      'class="table-scroll"' in order_direct_txt
+      and 'tabindex="0"' in order_direct_txt
+      and 'role="region"' in order_direct_txt)
+append_css_txt = open(os.path.join(RACINE, "static", "css", "append.css"),
+                      encoding="utf-8").read()
+check("commande directe mobile : débordement horizontal confiné au tableau",
+      re.search(r"\.table-scroll\s*\{[^}]*overflow-x:\s*auto",
+                append_css_txt, re.S) is not None)
+client_direct = Client(raise_request_exception=False)
+client_direct.login(username="ferme", password="pw12345!")
+espace_direct = Exploitant.objects.get(slug="ferme")
+client_direct.session["mppl_espace_actif"] = espace_direct.pk
+client_direct.session.save()
+produit_direct = Produit.objects.filter(
+    exploitant=espace_direct, nom="Article").first()
+point_direct = PointLivraison.objects.filter(exploitant=espace_direct).first()
+r = client_direct.post("/espace-commandes/directe/", {
+    "nom_client": "Client direct mobile",
+    "email_client": "direct.mobile@example.fr",
+    "telephone_client": "",
+    "date_livraison": timezone.localdate().isoformat(),
+    "point_livraison": str(point_direct.pk),
+    "creneau": "",
+    "note": "",
+    f"qty_{produit_direct.pk}": "1",
+})
+commande_direct = Commande.objects.filter(
+    nom_client="Client direct mobile").first()
+check("commande directe : créneau vide accepté et panier créé",
+      r.status_code == 302 and commande_direct is not None
+      and commande_direct.paniers.filter(creneau__isnull=True).exists(),
+      r.status_code)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
