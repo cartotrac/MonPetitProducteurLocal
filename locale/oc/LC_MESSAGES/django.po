@@ -1254,3 +1254,132 @@ msgstr "Las presenta condicions son sometudas al drech francés. En cas de litig
 
 msgid "Mentions légales"
 msgstr "Aviís legal"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Politica de confidencialitat — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Politica de confidencialitat"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Aquesta pagina descriu qué donadas son collectadas pel portal, perqué, e coma exercir vòstres dreches. Completa las"
+
+msgid "Responsable du traitement"
+msgstr "Responsable del tractament"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "Lo responsable del tractament es l'expleitant d'aquesta instància del portal (veire"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Las donadas de vòstras comandas relèvan conjuntament de cada productor concernit."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Donadas collectadas suls comptes"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "A la creacion de vòstre compte (client o productor) : prenom, nom,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(identificant de connexion), telefòn (facultatiu),"
+
+msgid "photo de profil"
+msgstr "fòto de perfil"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(ligam extèrn albergat per vosautres — Google Drive, nívol, ret — lo portal alberga pas cap d'imatge envoyé per los clients)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Al fil de l'usatge : istoric de las comandas e panèrs, favorits (productors seguts). Per una comanda"
+
+msgid "sans compte"
+msgstr "sens compte"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr ": solament lo nom, e-mail e telefòn picats al moment de la comanda, per permetre sa remesa e son seguit."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Connexion « Seguir amb Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Se utilizatz lo boton « Seguir amb Google », lo portal recep de Google vòstra"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "adreça e-mail, vòstre nom e la fòto publica de vòstre perfil Google"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr ", unicament per crear vòstre compte o vos connectar. Aquestas informacions son ni vendudas, ni cedidas, ni utilizadas per d'autras fins ; lo portal demanda pas d'autras donadas Google e utiliza pas cap d'API sensibla. Podètz en tot temps eliminar la connexion Google o tornar a la connexion per e-mail e senhal."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Finalitats e basas legalas"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Las donadas servisson unicament a : la mesa en relacion productor ↔ client, lo tractament de las comandas e lor reculh, e la comunicacion ligada a aquestas comandas (confirmacion, panèr pron, bulletins als quals vos sètz abonat). Basas legalas : execucion del contracte de comanda, e interès legitimate per l'expleitacion tecnica del servici. Cap de donada es utilizada per de fins publicitàrias o de perfilatge."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Albergament e conservacion"
+
+msgid "Les données sont hébergées par"
+msgstr "Las donadas son albergadas per"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Union europèa). Las comandas liuradas puèi purgadas son pas conservadas mai enlà de las necessitats del servici e de las obligacions comptablas dels productors. Los paramètres de messatjariá dels productors (SMTP, passarèla SMS) son chifrats sul servidor e son pas accessibles a l'admin de l'instància."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies e traçaires"
+
+msgid "Le portail utilise uniquement le"
+msgstr "Lo portal utiliza unicament lo"
+
+msgid "cookie de session"
+msgstr "cookie de session"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (mantenir la connexion, panèr en cors) e lo cookie de proteccion CSRF. Pas de cookie publicitari, pas de mesura d'audiència tèrça, pas de revenda de donadas de navigacion."
+
+msgid "✅ Vos droits"
+msgstr "✅ Vòstres dreches"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "Conformament al RGPD, dispausatz dels dreches d'accès, de rectificacion, de supression, de limitacion, de portabilitat e d'oposicion. S'exercisson près de l'admin de l'instància (veire la pagina de contact dins las"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr ") e près de cada productor per las donadas de comanda lo concernissent. Podètz tanben modificar o eliminar vòstras informacions dempuèi vòstra pagina « Mon perfil »."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Exportar mas donadas :"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Suprimir mon compte (auto-servici)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Suprimís vòstre compte, vòstre perfil, vòstres favorits e preferéncias ; vòstras comandas passadas demòran près dels productors,"
+
+msgid "anonymisées"
+msgstr "anonimizadas"
+
+msgid "Action"
+msgstr "Accion"
+
+msgid "irréversible"
+msgstr "irreversibla"
+
+msgid "tapez"
+msgstr "picatz"
+
+msgid "SUPPRIMER"
+msgstr "SUPRIMIR"
+
+msgid "pour confirmer."
+msgstr "per confirmar."
+
+msgid "Supprimer définitivement"
+msgstr "Suprimir definitivament"
