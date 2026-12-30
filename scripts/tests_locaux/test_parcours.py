@@ -589,7 +589,7 @@ check("vitrine : carte Nous trouver à droite de l'en-tête",
 check("vitrine : vignette gérant dans À propos",
       "apropos-gerant" in html and "Gérant de l'espace" in html)
 check("vitrine : rubrique équipe absente sans membres",
-      "<h2>👥" not in html)
+      "<h2>" not in html)
 check("vitrine : aucun commentaire template rendu",
       "{#" not in html)
 # Un espace AVEC un membre rattaché : la rubrique équipe revient,
@@ -605,7 +605,7 @@ MembreExploitation.objects.create(
 r = c.get("/exploitant/truck/")
 html = r.content.decode()
 check("vitrine : rubrique équipe présente avec un membre",
-      "<h2>👥" in html and "Ali Socié" in html)
+      "<h2>" in html and "Ali Socié" in html)
 check("vitrine : membre affiché, gérant exclu de l'équipe",
       "Ali Socié" in html and html.count("Gérant de l'espace") == 1)
 check("vitrine : avatars carrés (gérant + équipe)",
@@ -646,7 +646,7 @@ r = c.get("/exploitant/ferme/")
 html_ferme = r.content.decode()
 check("vitrine : plus de bloc Présentation séparé (V3.60)",
       "module-presentation" not in html_ferme
-      and "📝 Présentation" not in html_ferme)
+      and " Présentation" not in html_ferme)
 check("vitrine : description dans le bloc À propos fusionné",
       "légumes de saison" in html_ferme
       and html_ferme.find("apropos-flex")
@@ -692,7 +692,7 @@ import re as _re2
 r = c.get("/exploitant/truck/")
 html_truck = r.content.decode()
 check("vitrine : mention Nous trouver nomade (jour/soir/demain)",
-      _re2.search(r"📍 Nous trouver (aujourd'hui|ce soir|demain|"
+      _re2.search(r" Nous trouver (aujourd'hui|ce soir|demain|"
                   r"ce (lundi|mardi|mercredi|jeudi|vendredi|samedi|"
                   r"dimanche))", html_truck) is not None)
 # Cas « ce soir » : créneau du jour démarrant en soirée.
@@ -706,11 +706,11 @@ CreneauLivraison.objects.create(
     frequence=CreneauLivraison.Frequence.HEBDO)
 r = c.get("/exploitant/truck/")
 check("vitrine : nomade avec arrêt du soir -> « ce soir »",
-      "📍 Nous trouver ce soir" in r.content.decode())
+      " Nous trouver ce soir" in r.content.decode())
 CreneauLivraison.objects.filter(
     heure_debut=_dt.time(18, 0)).delete()
 check("vitrine : ferme (point marché) -> « sur les marchés »",
-      "📍 Nous trouver sur les marchés" in html_ferme)
+      " Nous trouver sur les marchés" in html_ferme)
 
 r = c.get("/")
 html = r.content.decode()
@@ -718,7 +718,7 @@ check("nav : bouton burger présent (repli < 961px)",
       'id="nav-burger"' in html)
 check("nav : zone liens présente", 'id="nav-principal"' in html)
 
-# ------------- 17. viticulteur (nouveau métier 🍇)
+# ------------- 17. viticulteur (nouveau métier )
 u_viti = User.objects.create_user(username="viti", password="pw12345!",
                                   email="viti@example.fr")
 e_viti = Exploitant.objects.create(
@@ -753,17 +753,17 @@ r = c.get("/exploitant/viti/")
 html_v = r.content.decode()
 check("viticulteur : vitrine 200", r.status_code == 200, r.status_code)
 check("viticulteur : titre de bloc activité + spécialité",
-      "🍇🍷 Viticulteur·rice — Vins rouges" in html_v)
+      " Viticulteur·rice — Vins rouges" in html_v)
 check("viticulteur : bouton Commander au domaine",
       "Commander au domaine" in html_v)
 check("viticulteur : mention Nous trouver au caveau",
-      "📍 Nous trouver au caveau" in html_v)
+      " Nous trouver au caveau" in html_v)
 check("viticulteur : carte du moment affichée",
       "Cuvée du moment" in html_v and "Vin rouge du domaine" in html_v)
 check("viticulteur : vocabulaire cuvée (titre semaine)",
       e_viti.vocab["recolte"] == "cuvée"
       and e_viti.libelle_fiche == "Mon domaine"
-      and e_viti.emoji_vitrine == "🍇🍷", e_viti.vocab["recolte"])
+      and e_viti.emoji_vitrine == "", e_viti.vocab["recolte"])
 check("viticulteur : titre de semaine aux cuvées",
       e_viti.titre_semaine == "Mes cuvées du mois", e_viti.titre_semaine)
 # Recherche : le filtre viticulteur vit dans la vue vins uniquement.
@@ -831,8 +831,8 @@ check("producteurs : micro-brasseur absent du filtre",
       "Micro-brasseur·euse" not in html_prod)
 check("producteurs : viticulteur absent du filtre (vue vins)",
       "Viticulteur·rice" not in html_prod)
-check("vins : icône filtre 🍇 (plus de repli 🌾)",
-      "🍇</span> Viticulteur·rice" in html_vins)
+check("vins : icône filtre  (plus de repli )",
+      "</span> Viticulteur·rice" in html_vins)
 check("vins : vignette viticulteur avec logo AB",
       "logo-ab.svg" in html_vins)
 check("all-in-1 : page 200 (légende à 4 groupes côté JS)",
@@ -1033,13 +1033,13 @@ check("i18n : /it/ répond 200 avec le hero italien",
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
       all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>", ">GL</button>", ">PT</button>", ">EU</button>", ">DE</button>", ">NL</button>")))
-check("i18n : sélecteur FR — next de IT = /it/ et icône drapeau actif 🇫🇷 à côté du sélecteur",
+check("i18n : sélecteur FR — next de IT = /it/ et icône drapeau actif  à côté du sélecteur",
       'name="next" value="/it/"' in html_fr_home
-      and '<span class="drapeau-actif" aria-hidden="true">🇫🇷</span>' in html_fr_home
+      and '<span class="drapeau-actif" aria-hidden="true"></span>' in html_fr_home
       and 'class="drapeau"' not in html_fr_home)
 html_it_home = c.get("/it/").content.decode()
-check("i18n : page /it/ — icône drapeau actif 🇮🇹, next FR = / (jamais de préfixe /fr/), boutons en code seul",
-      '<span class="drapeau-actif" aria-hidden="true">🇮🇹</span>' in html_it_home
+check("i18n : page /it/ — icône drapeau actif , next FR = / (jamais de préfixe /fr/), boutons en code seul",
+      '<span class="drapeau-actif" aria-hidden="true"></span>' in html_it_home
       and 'name="next" value="/"' in html_it_home and "/fr/" not in html_it_home
       and 'class="drapeau"' not in html_it_home)
 check("i18n : /it/jsi18n/ sert le catalogue JS italien",
@@ -1048,9 +1048,9 @@ check("i18n : recherche IT — filtre modes traduit en italien",
       "Modalità di produzione" in c.get("/it/recherche/").content.decode())
 
 
-# ------------- 32. i18n JS de la carte (zoom, 🎯🏠🌍) + sélecteur de langue fixe
+# ------------- 32. i18n JS de la carte (zoom, ) + sélecteur de langue fixe
 js_src = open(os.path.join(RACINE, "static", "js", "search-map.js"), encoding="utf-8").read()
-check("carte : contrôles (+/− 🎯🏠🌍) traduits via gettext dans search-map.js",
+check("carte : contrôles (+/− ) traduits via gettext dans search-map.js",
       'zoomInTitle: traduire("Zoom in")' in js_src
       and 'traduire("Me géolocaliser")' in js_src
       and 'traduire("Chez moi")' in js_src
@@ -1147,15 +1147,15 @@ PAGES_LEGALES = [
     ("/mentions-legales/", "⚖️ Mentions légales",
      {"en": "⚖️ Legal notice", "es": "⚖️ Aviso legal", "oc": "⚖️ Aviís legal", "ca": "⚖️ Avís legal", "it": "⚖️ Note legali",
       "gl": "⚖️ Mencións legais", "pt": "⚖️ Menções legais", "eu": "⚖️ Lege-oharrak", "de": "⚖️ Impressum", "nl": "⚖️ Juridische vermeldingen"}),
-    ("/conditions-utilisation/", "📋 Conditions d'utilisation",
-     {"en": "📋 Terms of use", "es": "📋 Condiciones de uso", "oc": "📋 Condicions d'utilizacion", "ca": "📋 Condicions d'ús", "it": "📋 Condizioni d'uso",
-      "gl": "📋 Condicións de utilización", "pt": "📋 Condições de utilização", "eu": "📋 Erabilera-baldintzak", "de": "📋 Nutzungsbedingungen", "nl": "📋 Gebruiksvoorwaarden"}),
-    ("/confidentialite/", "🔒 Politique de confidentialité",
-     {"en": "🔒 Privacy policy", "es": "🔒 Política de privacidad", "oc": "🔒 Politica de confidencialitat", "ca": "🔒 Política de privacitat", "it": "🔒 Informativa sulla privacy",
-      "gl": "🔒 Política de privacidade", "pt": "🔒 Política de privacidade", "eu": "🔒 Pribatutasun-politika", "de": "🔒 Datenschutzerklärung", "nl": "🔒 Privacybeleid"}),
-    ("/charte-logo/", "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »",
-     {"en": "🌱 Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": "🌱 Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": "🌱 Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": "🌱 Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": "🌱 Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »",
-      "gl": "🌱 Carta &amp; logotipo — «o Brotón &amp; o Laño»", "pt": "🌱 Carta &amp; logótipo — «o Rebento &amp; o Laço»", "eu": "🌱 Gut gutuna &amp; logoa — «Kimua &amp; begizta»", "de": "🌱 Charta &amp; Logo — „die Spross &amp; die Schleife“", "nl": "🌱 Charter &amp; logo — „de Spruit &amp; de Lus“"}),
+    ("/conditions-utilisation/", " Conditions d'utilisation",
+     {"en": " Terms of use", "es": " Condiciones de uso", "oc": " Condicions d'utilizacion", "ca": " Condicions d'ús", "it": " Condizioni d'uso",
+      "gl": " Condicións de utilización", "pt": " Condições de utilização", "eu": " Erabilera-baldintzak", "de": " Nutzungsbedingungen", "nl": " Gebruiksvoorwaarden"}),
+    ("/confidentialite/", " Politique de confidentialité",
+     {"en": " Privacy policy", "es": " Política de privacidad", "oc": " Politica de confidencialitat", "ca": " Política de privacitat", "it": " Informativa sulla privacy",
+      "gl": " Política de privacidade", "pt": " Política de privacidade", "eu": " Pribatutasun-politika", "de": " Datenschutzerklärung", "nl": " Privacybeleid"}),
+    ("/charte-logo/", " Charte &amp; logo — « la Pousse &amp; la Boucle »",
+     {"en": " Brand guidelines &amp; logo — « the Sprout &amp; the Loop »", "es": " Carta de marca &amp; logotipo — « el Brote &amp; el Bucle »", "oc": " Charta &amp; logò — « la Pòussa &amp; la Bocla »", "ca": " Carta de marca &amp; logotip — « el Brot &amp; el Bucle »", "it": " Linee guida del brand &amp; logo — « il Germoglio &amp; il Loop »",
+      "gl": " Carta &amp; logotipo — «o Brotón &amp; o Laño»", "pt": " Carta &amp; logótipo — «o Rebento &amp; o Laço»", "eu": " Gut gutuna &amp; logoa — «Kimua &amp; begizta»", "de": " Charta &amp; Logo — „die Spross &amp; die Schleife“", "nl": " Charter &amp; logo — „de Spruit &amp; de Lus“"}),
 ]
 for url, fr_h1, trads in PAGES_LEGALES:
     c36 = Client()  # client neuf à chaque page : le cookie de langue posé par les GET préfixés ne doit pas polluer le rendu FR
@@ -1233,7 +1233,7 @@ for lang in TOUTES_LANGUES:
     po38 = open(os.path.join(RACINE, "locale", lang, "LC_MESSAGES", "django.po"),
                 encoding="utf-8").read()
     check(f"i18n : locale/{lang}/django.po contient les nouveaux msgids (popup aide, pied de page)",
-          'msgid "Fermer ✕"' in po38 and 'msgid "🧺 Le portail en bref"' in po38
+          'msgid "Fermer ✕"' in po38 and 'msgid " Le portail en bref"' in po38
           and 'msgid "Vignerons &amp; Brasseurs"' in po38 and 'msgid "Marchés &amp; Boutiques"' in po38)
 js_de = c.get("/de/jsi18n/").content.decode()
 check("i18n : /de/jsi18n/ sert le catalogue JS allemand",
@@ -1255,15 +1255,14 @@ for lang in ["fr"] + TOUTES_LANGUES:
     check(f"i18n : pied de page {lang} — Vignerons & Brasseurs AVANT Marchés & Boutiques, et aucun ?visu= après marches",
           -1 < i_rest < i_vins < i_mar and "visu=" not in pied38[i_mar + len("visu=marches"):])
 
-# ---------------------------------------------------------------- bilan
-print("== RÉUSSITES ==")
-for x in OK:
-    print(" OK", x)
-print("== ÉCHECS ==")
-for x in KO:
-    print(" KO", x)
-if os.path.exists(BASE):
-    os.remove(BASE)
-sys.exit(1 if KO else 0)
-
-# (lot pages légales — i18n 6 langues)
+# ------------- 39. navigation pro : restauration des contrôles V4.5/V4.6
+# (REVUE V4.8) : les tests UI documentés dans docs/REVUE_PARCOURS_PRO.md
+# avaient été perdus lors des ajouts i18n, et le correctif JS V4.6
+# (seuil 960 px) était absent de base.html — il est rétabli ici.
+base39 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+check("nav tablette : les deux gestionnaires JS du menu suivent le seuil du burger (960 px), plus de 820 px résiduel",
+      base39.count('matchMedia("(max-width: 960px)")') >= 2
+      and 'matchMedia("(max-width: 820px)")' not in base39)
+append39 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()

@@ -27,18 +27,18 @@
   <nav class="nav container">
     <div class="nav-gauche">
       {% if request.resolver_match.url_name == "producer_search" and not request.GET.apercu %}
-      <button type="button" id="bascule-demo" class="bascule-demo bascule-demo-nav{% if demo %} actif{% endif %}" title="{% if demo %}🎃 Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1){% else %}🧡 Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1){% endif %}" aria-pressed="{% if demo %}true{% else %}false{% endif %}" aria-label="Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)">
-        <span class="bascule-icone">{% if demo %}🎃{% else %}🧡{% endif %}</span>
+      <button type="button" id="bascule-demo" class="bascule-demo bascule-demo-nav{% if demo %} actif{% endif %}" title="{% if demo %} Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1){% else %} Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1){% endif %}" aria-pressed="{% if demo %}true{% else %}false{% endif %}" aria-label="Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)">
+        <span class="bascule-icone">{% if demo %}{% else %}{% endif %}</span>
       </button>
       {% endif %}
       <a class="brand" href="{% url 'portal:home' %}" id="brand-accueil"><img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="Logo MonPetitProducteurLocal" width="30" height="30"> MonPetitProducteurLocal{% if mode_pro %}<span class="brand-demo-badge" title="Instance de démonstration">DÉMO</span>{% endif %}</a>
-      <button class="btn-darkmode" type="button" id="btn-darkmode" title="Basculer en mode sombre" aria-label="Basculer en mode sombre">🌙</button>
+      <button class="btn-darkmode" type="button" id="btn-darkmode" title="Basculer en mode sombre" aria-label="Basculer en mode sombre"></button>
       {% if user.is_authenticated and nb_espaces_pro %}
         {% if nb_espaces_pro > 1 %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
           {% csrf_token %}
           <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
-            <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
+            <option value="client"{% if not mode_pro %} selected{% endif %}> {% trans "Espace client" %}</option>
             {% for e in espaces_pro_liste %}
               <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
             {% endfor %}
@@ -47,11 +47,11 @@
         {% endif %}
         {% if mode_pro %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
-          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="grand-public" title="Revenir en grand public : commander au nom propre (alias)" aria-label="Revenir en grand public">🧺</button>
+          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="grand-public" title="Revenir en grand public : commander au nom propre (alias)" aria-label="Revenir en grand public"></button>
         </form>
         {% else %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
-          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="pro" title="Accéder à mon espace pro" aria-label="Accéder à mon espace pro">{% if nb_espaces_pro == 1 %}{{ exploitant_courant.emoji_vitrine }}{% else %}🚜{% endif %}</button>
+          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="pro" title="Accéder à mon espace pro" aria-label="Accéder à mon espace pro">{% if nb_espaces_pro == 1 %}{{ exploitant_courant.emoji_vitrine }}{% else %}{% endif %}</button>
         </form>
         {% endif %}
       {% endif %}
@@ -64,45 +64,45 @@
       <form class="inline nav-espace-mobile" method="post" action="{% url 'portal:bascule_espace' %}">
         {% csrf_token %}
         <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
-          <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
+          <option value="client"{% if not mode_pro %} selected{% endif %}> {% trans "Espace client" %}</option>
           {% for e in espaces_pro_liste %}
             <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
           {% endfor %}
         </select>
       </form>
       {% endif %}
-      <a href="{% url 'portal:producer_search' %}" class="nav-chercher {% if request.path == '/recherche/' %}nav-actif{% endif %}" data-libelle="{% trans "Trouver" %}" title="{% trans "Trouver mes producteurs locaux" %}" aria-label="{% trans "Trouver mes producteurs locaux" %}"><span class="nav-chercher-icone"><span class="nav-chercher-colis">🧺</span><span class="nav-chercher-loupe">🔍</span></span></a>
+      <a href="{% url 'portal:producer_search' %}" class="nav-chercher {% if request.path == '/recherche/' %}nav-actif{% endif %}" data-libelle="{% trans "Trouver" %}" title="{% trans "Trouver mes producteurs locaux" %}" aria-label="{% trans "Trouver mes producteurs locaux" %}"><span class="nav-chercher-icone"><span class="nav-chercher-colis"></span><span class="nav-chercher-loupe"></span></span></a>
       {% if user.is_authenticated %}
         {% if mode_pro %}
-          <a href="{% url 'portal:dashboard' %}" title="Dashboard" aria-label="Dashboard" data-libelle="Dashboard" class="nav-icone{% if request.path == '/espace-pro/' %} nav-actif{% endif %}">📊</a>
+          <a href="{% url 'portal:dashboard' %}" title="Dashboard" aria-label="Dashboard" data-libelle="Dashboard" class="nav-icone{% if request.path == '/espace-pro/' %} nav-actif{% endif %}"></a>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if '/clients' in request.path or '/espace-ventes' in request.path or '/espace-commandes' in request.path or '/espace-paniers' in request.path or '/points-livraison' in request.path or '/mes-producteurs' in request.path %} nav-actif{% endif %}" href="{% url 'portal:clients_suivi' %}" title="Gestion : clients, ventes, modalités, favoris" aria-label="Gestion" data-libelle="Gestion" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-gestion">🗂️</a>
+            <a class="nav-gestion-titre{% if '/clients' in request.path or '/espace-ventes' in request.path or '/espace-commandes' in request.path or '/espace-paniers' in request.path or '/points-livraison' in request.path or '/mes-producteurs' in request.path %} nav-actif{% endif %}" href="{% url 'portal:clients_suivi' %}" title="Gestion : clients, ventes, modalités, favoris" aria-label="Gestion" data-libelle="Gestion" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-gestion">️</a>
             <div class="nav-gestion-menu" id="menu-nav-gestion">
-              <a href="{% url 'portal:clients_suivi' %}" class="{% if request.resolver_match.url_name == 'clients_suivi' %}nav-actif{% endif %}">👤 Mes clients</a>
-              <a href="{% url 'portal:ventes' %}" class="{% if request.resolver_match.url_name == 'ventes' %}nav-actif{% endif %}">🧾 Ventes</a>
-              <a href="{% url 'portal:points_manage' %}" class="{% if request.resolver_match.url_name == 'points_manage' %}nav-actif{% endif %}">📍 Modalités</a>
+              <a href="{% url 'portal:clients_suivi' %}" class="{% if request.resolver_match.url_name == 'clients_suivi' %}nav-actif{% endif %}"> Mes clients</a>
+              <a href="{% url 'portal:ventes' %}" class="{% if request.resolver_match.url_name == 'ventes' %}nav-actif{% endif %}"> Ventes</a>
+              <a href="{% url 'portal:points_manage' %}" class="{% if request.resolver_match.url_name == 'points_manage' %}nav-actif{% endif %}"> Modalités</a>
               <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.resolver_match.url_name == 'mes_producteurs' %}nav-actif{% endif %}">⭐ Mes favoris</a>
             </div>
           </div>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="Publications : catalogue, récoltes, newsletter, annonces" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
+            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="Publications : catalogue, récoltes, newsletter, annonces" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications"></a>
             <div class="nav-gestion-menu" id="menu-nav-publications">
-              {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}">📚 Catalogue</a>{% endif %}
-              <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
+              {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}"> Catalogue</a>{% endif %}
+              <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %} {% trans "Récoltes" %}{% endif %}</a>
               {% if exploitant_courant and exploitant_courant.a_carte_boutique %}
-              <a href="{% url 'portal:cartes_manage' %}" class="{% if request.resolver_match.url_name == 'cartes_manage' %}nav-actif{% endif %}">🧾 {{ exploitant_courant.titre_carte_boutique }}</a>
+              <a href="{% url 'portal:cartes_manage' %}" class="{% if request.resolver_match.url_name == 'cartes_manage' %}nav-actif{% endif %}"> {{ exploitant_courant.titre_carte_boutique }}</a>
               {% endif %}
               <a href="{% url 'portal:pub_rubrique' 'newsletter' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'newsletter' %}nav-actif{% endif %}">✉️ Newsletter</a>
-              <a href="{% url 'portal:pub_rubrique' 'annonces' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'annonces' %}nav-actif{% endif %}">📌 Annonces</a>
+              <a href="{% url 'portal:pub_rubrique' 'annonces' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'annonces' %}nav-actif{% endif %}"> Annonces</a>
             </div>
           </div>
           <div class="nav-gestion">
             <a class="nav-gestion-titre{% if '/parametres/' in request.path or '/equipe/' in request.path %} nav-actif{% endif %}" href="{% url 'portal:param_rubrique' 'profil' %}" title="Paramètres : profil, espace, équipe, messagerie" aria-label="Paramètres" data-libelle="Paramètres" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-parametres">⚙️</a>
             <div class="nav-gestion-menu" id="menu-nav-parametres">
-              <a href="{% url 'portal:param_rubrique' 'profil' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'profil' %}nav-actif{% endif %}">👤 Mon profil</a>
-              {% if user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'gerant' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'gerant' %}nav-actif{% endif %}">🧑‍🌾 Profil gérant</a>{% endif %}
+              <a href="{% url 'portal:param_rubrique' 'profil' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'profil' %}nav-actif{% endif %}"> Mon profil</a>
+              {% if user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'gerant' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'gerant' %}nav-actif{% endif %}">‍ Profil gérant</a>{% endif %}
               {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'espace' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'espace' %}nav-actif{% endif %}">{{ exploitant_courant.titre_fiche }}</a>{% endif %}
-              {% if est_proprietaire %}<a href="{% url 'portal:equipe_manage' %}" class="{% if request.resolver_match.url_name == 'equipe_manage' %}nav-actif{% endif %}">👥 Mon équipe</a>{% endif %}
+              {% if est_proprietaire %}<a href="{% url 'portal:equipe_manage' %}" class="{% if request.resolver_match.url_name == 'equipe_manage' %}nav-actif{% endif %}"> Mon équipe</a>{% endif %}
               {% if est_proprietaire %}<a href="{% url 'portal:param_rubrique' 'messagerie' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'messagerie' %}nav-actif{% endif %}">✉️ Messagerie</a>{% endif %}
             </div>
           </div>
@@ -111,15 +111,15 @@
           <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.path == '/mes-producteurs/' %}nav-actif{% endif %}">{% trans "Mes producteurs" %}</a>
           <a href="{% url 'portal:profil_client' %}" class="{% if request.path == '/profil/' %}nav-actif{% endif %}">{% trans "Mon profil" %}</a>
           {% if not nb_espaces_pro %}
-          <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise" %}" aria-label="{% trans "Créer mon espace pro" %}">🧑‍🌾 {% trans "Créer mon espace pro" %}</a>
+          <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise" %}" aria-label="{% trans "Créer mon espace pro" %}">‍ {% trans "Créer mon espace pro" %}</a>
           {% endif %}
         {% endif %}
         <form class="inline" method="post" action="{% url 'logout' %}">
           {% csrf_token %}<button class="btn btn-session btn-session-rouge" type="submit" data-libelle="{% trans "Se déconnecter" %}" title="{% trans "Se déconnecter" %}" aria-label="{% trans "Se déconnecter" %}"><span class="pastille-session pastille-verte" aria-hidden="true"></span></button>
         </form>
       {% else %}
-        <a href="{% url 'portal:register_client' %}" class="nav-compte" title="{% trans "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes" %}" aria-label="{% trans "Devenir Localien : créer un compte client gratuit" %}">🧺 {% trans "Devenir Localien" %}</a>
-        <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck" %}" aria-label="{% trans "Créer mon espace pro" %}">🧑‍🌾 {% trans "Espace Pro" %}</a>
+        <a href="{% url 'portal:register_client' %}" class="nav-compte" title="{% trans "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes" %}" aria-label="{% trans "Devenir Localien : créer un compte client gratuit" %}"> {% trans "Devenir Localien" %}</a>
+        <a class="btn btn-outline nav-btn-pro" href="{% url 'portal:register_producer' %}" title="{% trans "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck" %}" aria-label="{% trans "Créer mon espace pro" %}">‍ {% trans "Espace Pro" %}</a>
         <a class="btn btn-session btn-session-verte" href="{% url 'login' %}" data-libelle="{% trans "Se connecter" %}" title="{% trans "Se connecter" %}" aria-label="{% trans "Se connecter" %}"><span class="pastille-session pastille-rouge" aria-hidden="true"></span></a>
       {% endif %}
     </div>
@@ -137,15 +137,15 @@
     <button type="button" class="bloc-session-entete" id="bloc-session-entete" aria-expanded="true">
       
       {% if salutation.ambassadeur %}<span class="badge-ambassadeur badge-ambassadeur-{{ salutation.ambassadeur.format }}" title="Ambassadeur du portail — merci !">{{ salutation.ambassadeur.libelle }}</span>{% endif %}
-      <span>👋 Ravi de vous retrouver aujourd'hui, <strong>{{ salutation.nom }}</strong> !</span>
+      <span> Ravi de vous retrouver aujourd'hui, <strong>{{ salutation.nom }}</strong> !</span>
       {% if salutation.role_complet %}<span class="badge badge-activite">{{ salutation.role_complet }}</span>
-      {% else %}<span class="badge badge-activite">🧺 Client Localien</span>{% endif %}
-      <span class="bloc-session-avis-titre" data-ouvrir-retour role="button" tabindex="0" title="Donner mon avis" aria-label="Donner mon avis">📣</span>
-      {% if courriel_a_verifier %}<span class="bloc-session-etat">📬 E-mail à vérifier</span>{% endif %}
+      {% else %}<span class="badge badge-activite"> Client Localien</span>{% endif %}
+      <span class="bloc-session-avis-titre" data-ouvrir-retour role="button" tabindex="0" title="Donner mon avis" aria-label="Donner mon avis"></span>
+      {% if courriel_a_verifier %}<span class="bloc-session-etat"> E-mail à vérifier</span>{% endif %}
       <span class="bloc-session-chevron" aria-hidden="true">▾</span>
       <div class="bloc-session-stats">
-        {% if salutation.stats %}<span class="stats-item"><span class="badge badge-demo bloc-session-stat" data-stats="visiteurs" role="button" tabindex="0" title="Visites du portail (sessions distinctes) — cliquez pour l'historique">👀 {{ salutation.stats.visiteurs }} visiteur{{ salutation.stats.visiteurs|pluralize }}</span><div class="stats-pop" data-serie="visiteurs">
-        <strong>📈 Historique des visites</strong>
+        {% if salutation.stats %}<span class="stats-item"><span class="badge badge-demo bloc-session-stat" data-stats="visiteurs" role="button" tabindex="0" title="Visites du portail (sessions distinctes) — cliquez pour l'historique"> {{ salutation.stats.visiteurs }} visiteur{{ salutation.stats.visiteurs|pluralize }}</span><div class="stats-pop" data-serie="visiteurs">
+        <strong> Historique des visites</strong>
         <div class="stats-options">
           <select class="stats-opt" data-opt="periode" title="Période affichée">
             <option value="7">7 jours</option>
@@ -165,8 +165,8 @@
         <div class="stats-chart" data-role="chart"></div>
         <p class="muted">Cliquez à nouveau ou ailleurs pour fermer.</p>
       </div></span>{% endif %}
-        {% if salutation.stats %}<span class="stats-item"><span class="badge badge-ab bloc-session-stat" data-stats="clients" role="button" tabindex="0" title="Clients Localien inscrits — cliquez pour l'historique">👥 {{ salutation.stats.clients }} client{{ salutation.stats.clients|pluralize }} inscrit{{ salutation.stats.clients|pluralize }}</span><div class="stats-pop" data-serie="clients">
-        <strong>📈 Historique des clients inscrits</strong>
+        {% if salutation.stats %}<span class="stats-item"><span class="badge badge-ab bloc-session-stat" data-stats="clients" role="button" tabindex="0" title="Clients Localien inscrits — cliquez pour l'historique"> {{ salutation.stats.clients }} client{{ salutation.stats.clients|pluralize }} inscrit{{ salutation.stats.clients|pluralize }}</span><div class="stats-pop" data-serie="clients">
+        <strong> Historique des clients inscrits</strong>
         <div class="stats-options">
           <select class="stats-opt" data-opt="periode" title="Période affichée">
             <option value="7">7 jours</option>
@@ -186,8 +186,8 @@
         <div class="stats-chart" data-role="chart"></div>
         <p class="muted">Cliquez à nouveau ou ailleurs pour fermer.</p>
       </div></span>{% endif %}
-        {% if salutation.stats.pros and request.resolver_match.url_name == "producer_search" %}<span class="stats-item"><span class="badge badge-activite bloc-session-stat" data-stats="producteurs" role="button" tabindex="0" title="Professionnels inscrits — cliquez pour l'historique">🤝 Communauté de {{ salutation.stats.pros }} utilisateur{{ salutation.stats.pros|pluralize }} pro</span><div class="stats-pop" data-serie="producteurs">
-        <strong>📈 Historique des professionnels inscrits</strong>
+        {% if salutation.stats.pros and request.resolver_match.url_name == "producer_search" %}<span class="stats-item"><span class="badge badge-activite bloc-session-stat" data-stats="producteurs" role="button" tabindex="0" title="Professionnels inscrits — cliquez pour l'historique"> Communauté de {{ salutation.stats.pros }} utilisateur{{ salutation.stats.pros|pluralize }} pro</span><div class="stats-pop" data-serie="producteurs">
+        <strong> Historique des professionnels inscrits</strong>
         <div class="stats-options">
           <select class="stats-opt" data-opt="periode" title="Période affichée">
             <option value="7">7 jours</option>
@@ -207,8 +207,8 @@
         <div class="stats-chart" data-role="chart"></div>
         <p class="muted">Cliquez à nouveau ou ailleurs pour fermer.</p>
       </div></span>{% endif %}
-        {% if salutation.stats.pros and request.resolver_match.url_name == "producer_search" %}<span class="stats-item"><span class="badge badge-ab bloc-session-stat" data-stats="segments" role="button" tabindex="0" title="Détail par famille de métier — cliquez pour les courbes 📈">{{ salutation.stats.locaux }} 🚜🥬 · présents sur {{ salutation.stats.marches|add:salutation.stats.boutiques }} marchés 🎪 &amp; boutiques 🏪 · et {{ salutation.stats.restauration }} 🍽️🚚</span><div class="stats-pop" data-serie="locaux,restauration,marches">
-        <strong>📈 Détail par famille de métier</strong>
+        {% if salutation.stats.pros and request.resolver_match.url_name == "producer_search" %}<span class="stats-item"><span class="badge badge-ab bloc-session-stat" data-stats="segments" role="button" tabindex="0" title="Détail par famille de métier — cliquez pour les courbes ">{{ salutation.stats.locaux }}  · présents sur {{ salutation.stats.marches|add:salutation.stats.boutiques }} marchés  &amp; boutiques  · et {{ salutation.stats.restauration }} ️</span><div class="stats-pop" data-serie="locaux,restauration,marches">
+        <strong> Détail par famille de métier</strong>
         <div class="stats-options">
           <select class="stats-opt" data-opt="periode" title="Période affichée">
             <option value="7">7 jours</option>
@@ -233,7 +233,7 @@
     <div class="bloc-session-corps" id="bloc-session-corps">
       {% if courriel_a_verifier %}
       <div class="bloc-session-ligne">
-        <p class="bloc-session-verif">📬 <strong>Vérifiez votre e-mail</strong> pour sécuriser votre compte (récupération de mot de passe, connexion Google).</p>
+        <p class="bloc-session-verif"> <strong>Vérifiez votre e-mail</strong> pour sécuriser votre compte (récupération de mot de passe, connexion Google).</p>
         <form method="post" class="inline bloc-session-verif-form" action="{% url 'portal:renvoyer_verification' %}">
           {% csrf_token %}
           <input type="hidden" name="suivant" value="{{ request.path }}">
@@ -243,7 +243,7 @@
       {% endif %}
       <div class="bloc-session-ligne">
         <p class="bloc-session-avis-texte">Une remarque, un bug, une idée pour améliorer le portail ?</p>
-        <button type="button" class="btn btn-outline btn-sm bloc-session-avis" data-ouvrir-retour>📣 Donner mon avis</button>
+        <button type="button" class="btn btn-outline btn-sm bloc-session-avis" data-ouvrir-retour> Donner mon avis</button>
       </div>
     </div>
   </div>
@@ -304,15 +304,15 @@
         <h4>{% trans "Professionnels" %}</h4>
         <nav class="footer-links-list">
           {% if user.is_authenticated and mode_pro %}
-            <a href="{% url 'portal:dashboard' %}">📊 {% trans "Tableau de bord" %}</a>
-            <a href="{% url 'portal:ventes' %}">🧾 {% trans "Ventes" %}</a>
-            <a href="{% url 'portal:points_manage' %}">📍 {% trans "Points &amp; créneaux" %}</a>
-            <a href="{% url 'portal:clients_suivi' %}">👤 {% trans "Mes clients" %}</a>
-            <a href="{% url 'portal:harvest_list' %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
+            <a href="{% url 'portal:dashboard' %}"> {% trans "Tableau de bord" %}</a>
+            <a href="{% url 'portal:ventes' %}"> {% trans "Ventes" %}</a>
+            <a href="{% url 'portal:points_manage' %}"> {% trans "Points &amp; créneaux" %}</a>
+            <a href="{% url 'portal:clients_suivi' %}"> {% trans "Mes clients" %}</a>
+            <a href="{% url 'portal:harvest_list' %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %} {% trans "Récoltes" %}{% endif %}</a>
             <a href="{% url 'portal:param_rubrique' 'profil' %}">⚙️ {% trans "Paramètres" %}</a>
           {% else %}
-            <a href="{% url 'portal:register_producer' %}">🧑‍🌾 {% trans "Rejoindre le réseau Pro" %}</a>
-            <a href="{% url 'login' %}">🔐 {% trans "Connexion à mon espace" %}</a>
+            <a href="{% url 'portal:register_producer' %}">‍ {% trans "Rejoindre le réseau Pro" %}</a>
+            <a href="{% url 'login' %}"> {% trans "Connexion à mon espace" %}</a>
           {% endif %}
         </nav>
       </div>
@@ -330,7 +330,7 @@
     </div>
 
     <div class="footer-bottom-bar">
-      <p class="muted">🌱 MonPetitProducteurLocal — {% trans "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée." %}</p>
+      <p class="muted"> MonPetitProducteurLocal — {% trans "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée." %}</p>
       {# i18n : sélecteur de langue — boucle sur settings.LANGUAGES (fr à la racine, les autres préfixées /xx/). Chaque bouton POSTe set_language avec SON « next » calculé depuis chemin_sans_prefixe (context processor) : basculer NAVIGUE vers l'URL de la langue choisie, le seul cookie ne suffit pas (prefix_default_language=False). #}
       <div class="form-langue" title="{% trans "Choisir la langue de l'interface" %}">
         <span class="drapeau-actif" aria-hidden="true">{{ drapeau_actif }}</span>
@@ -440,7 +440,7 @@
       if (session) {
         session.classList.toggle("visible", flottant);
       }
-      /* Bouton de bascule d'espace (🧺 / métier pro) : même
+      /* Bouton de bascule d'espace ( / métier pro) : même
          comportement que dark et « Trouver » — fixé dans la
          colonne flottante quand le bandeau a disparu. */
       if (espace) {
@@ -515,7 +515,10 @@
   // Clic sur un lien standard (navigation directe) : fermer le menu sur mobile
   liens.querySelectorAll("a:not(.nav-gestion-titre)").forEach(function (lien) {
     lien.addEventListener("click", function () {
-      if (window.matchMedia("(max-width: 820px)").matches) {
+      // REVUE V4.8 : le burger s'affiche jusqu'à 960 px (V3.54) ; le
+      // seuil du menu doit suivre, sinon il reste ouvert entre 821 et
+      // 960 px (le correctif V4.6 documenté avait été perdu).
+      if (window.matchMedia("(max-width: 960px)").matches) {
         fermerMenu();
       }
     });
@@ -545,7 +548,10 @@
     var titre = groupe.querySelector(".nav-gestion-titre");
     if (!titre) return;
     titre.addEventListener("click", function (evt) {
-      if (!window.matchMedia("(max-width: 820px)").matches) { return; }
+      // REVUE V4.8 : même seuil que le burger (960 px) pour l'accordéon
+      // des groupes Pro — sans cela, entre 821 et 960 px le titre
+      // navigue au lieu d'ouvrir le sous-menu (régression V4.6).
+      if (!window.matchMedia("(max-width: 960px)").matches) { return; }
       evt.preventDefault();
       var ouvert = groupe.classList.toggle("ouvert");
       titre.setAttribute("aria-expanded", ouvert ? "true" : "false");
@@ -561,7 +567,7 @@
   if (!bouton) { return; }
   function appliquer(sombre) {
     document.documentElement.classList.toggle("dark", sombre);
-    bouton.textContent = sombre ? "☀️" : "🌙";
+    bouton.textContent = sombre ? "☀️" : "";
     bouton.title = sombre ? "Revenir en mode clair"
                           : "Basculer en mode sombre";
   }
@@ -579,11 +585,11 @@
 </script>
 {% if mode_pro %}
 <dialog id="dialog-demo-portail" class="dialog-demo">
-  <h2>🚧 Portail en cours de développement</h2>
+  <h2> Portail en cours de développement</h2>
   <p><strong>Bienvenue sur l'instance de démonstration !</strong></p>
   <p>Ce portail est un outil en cours de construction : cette instance
      a vocation à constituer la communauté des producteurs locaux.</p>
-  <p>🎯 <strong>Vos retours sont précieux</strong> : chaque remarque d'usage —
+  <p> <strong>Vos retours sont précieux</strong> : chaque remarque d'usage —
      ce qui manque, ce qui coince, ce qui vous ferait gagner du temps —
      nous aide à construire un outil qui réponde au mieux aux besoins
      de votre métier. Partagez-les via la page contact de votre espace
@@ -623,7 +629,7 @@
   <div class="choix-inscription-card">
     <button class="choix-inscription-fermer" type="button" data-fermer-dlg="dlg-choix-client" aria-label="Fermer">✕</button>
     <div class="choix-inscription-header">
-      <span class="choix-icon">🧺</span>
+      <span class="choix-icon"></span>
       <h2>Devenir Localien</h2>
       <p>Choisissez votre mode de création de compte gratuit pour commander vos paniers et suivre vos producteurs.</p>
     </div>
@@ -658,7 +664,7 @@
   <div class="choix-inscription-card">
     <button class="choix-inscription-fermer" type="button" data-fermer-dlg="dlg-choix-pro" aria-label="Fermer">✕</button>
     <div class="choix-inscription-header">
-      <span class="choix-icon">🧑‍🌾</span>
+      <span class="choix-icon">‍</span>
       <h2>Créer mon Espace Pro</h2>
       <p>Maraîchers, éleveurs, artisans, traiteurs, foodtrucks : activez votre vitrine locale et gérez vos ventes en direct.</p>
     </div>
@@ -760,10 +766,10 @@
 
 {% if retour_form %}
 <dialog id="dialog-retour" class="dialog-retour" aria-label="Donner mon avis">
-  <h3>📣 Votre retour</h3>
+  <h3> Votre retour</h3>
   <div class="retour-onglets" role="tablist">
-    <button type="button" class="retour-onglet actif" data-onglet="utilisateur">👤 Utilisateur</button>
-    <button type="button" class="retour-onglet" data-onglet="dev">👨‍💻 Développeur</button>
+    <button type="button" class="retour-onglet actif" data-onglet="utilisateur"> Utilisateur</button>
+    <button type="button" class="retour-onglet" data-onglet="dev">‍ Développeur</button>
   </div>
   <form method="post" action="{% url 'portal:retour_create' %}">
     {% csrf_token %}
@@ -771,7 +777,7 @@
     {{ retour_form.piege }}
     {{ retour_form.non_field_errors }}
     <p id="retour-ligne-profil"><label>Vous êtes</label>
-      <strong id="retour-profil-libelle">{% if retour_form.profil.value == "GERANT" %}👨‍🌾 {{ salutation.role_libelle }} · {{ salutation.espace }}{% elif retour_form.profil.value == "DEV" %}👨‍💻 Développeur / contributeur{% elif retour_form.profil.value == "CLIENT" %}🧺 Client Localien{% else %}👀 Visiteur sans compte{% endif %}</strong>
+      <strong id="retour-profil-libelle">{% if retour_form.profil.value == "GERANT" %}‍ {{ salutation.role_libelle }} · {{ salutation.espace }}{% elif retour_form.profil.value == "DEV" %}‍ Développeur / contributeur{% elif retour_form.profil.value == "CLIENT" %} Client Localien{% else %} Visiteur sans compte{% endif %}</strong>
       {{ retour_form.profil.errors }}
       <input type="hidden" name="profil" id="id_profil" value="{{ retour_form.profil.value|default:'VISITEUR' }}">
     </p>
@@ -810,7 +816,7 @@
 {% endif %}
 
 <script>
-/* Œil de vérification 👁 : chaque champ de mot de passe reçoit un
+/* Œil de vérification  : chaque champ de mot de passe reçoit un
    bouton qui affiche ou masque la saisie — pour relire son mot de
    passe avant de l'envoyer (inscription, connexion, profil,
    messagerie SMTP/SMS…). */
@@ -824,14 +830,14 @@
       var bouton = document.createElement("button");
       bouton.type = "button";
       bouton.className = "mdp-revele-bouton";
-      bouton.textContent = "👁";
+      bouton.textContent = "";
       bouton.title = "Afficher le mot de passe";
       bouton.setAttribute("aria-label",
                            "Afficher ou masquer le mot de passe");
       bouton.addEventListener("click", function () {
         var visible = champ.type === "text";
         champ.type = visible ? "password" : "text";
-        bouton.textContent = visible ? "👁" : "🙈";
+        bouton.textContent = visible ? "" : "";
         bouton.title = visible ? "Afficher le mot de passe"
                                : "Masquer le mot de passe";
       });
@@ -877,9 +883,9 @@
   var COULEURS = { locaux: "#3a7d2c",
                    restauration: "#c2571f",
                    marches: "#7b3fa0" };
-  var LIBELLES = { locaux: "🥬 producteurs",
-                   restauration: "🍽️🚚 restauration",
-                   marches: "🎪🏪 marchés & boutiques" };
+  var LIBELLES = { locaux: " producteurs",
+                   restauration: "️ restauration",
+                   marches: " marchés & boutiques" };
   function clesPop(pop) {
     var cle = pop.getAttribute("data-serie") || "";
     return cle.indexOf(",") >= 0 ? cle.split(",") : null;
@@ -1078,7 +1084,7 @@
   document.querySelectorAll("[data-ouvrir-retour]").forEach(
     function (b) {
       b.addEventListener("click", function (evt) {
-        /* Icône 📣 du titre du bloc session : ouvrir la fenêtre sans
+        /* Icône  du titre du bloc session : ouvrir la fenêtre sans
            replier/déplier le bloc (le clic ne remonte pas au bouton). */
         evt.stopPropagation();
         var onglet = (b.dataset.ongletRetour === "dev")

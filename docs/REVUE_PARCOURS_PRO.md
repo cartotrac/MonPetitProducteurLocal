@@ -22,7 +22,7 @@ fonctionnalités communes, saisies ; puis simulation métier par profil :
 
 ## Fiches personas (clients bêta types)
 
-### 🧀 Fromager — producteur transformateur
+###  Fromager — producteur transformateur
 - Activité : `FROMAGER`. Vocabulaire : fromages, unités la pièce / le kg,
   affinage. Parcours critiques : catalogue (crèmes, tommes, yaourts),
   publications saisonnières (production limitée, aléas d'affinage), points de
@@ -31,14 +31,14 @@ fonctionnalités communes, saisies ; puis simulation métier par profil :
   duplication des publications récurrentes, note de période (clairières
   saisonnières de production).
 
-### 🍺 Micro-brasseur — producteur transformateur
+###  Micro-brasseur — producteur transformateur
 - Activité : `MICRO_BRASSEUR`. Vocabulaire : bières, unités la pièce / le kg
   (malt), fûts. Parcours critiques : catalogues par gamme, publications des
   séries limitées, vitrine.
 - Points d'attention : séries éphémères = duplication, prix fût vs bouteille,
-  médias (photos de brasserie), émojis (🍺 déjà présent).
+  médias (photos de brasserie), émojis ( déjà présent).
 
-### 🚚 Foodtruck — restauration nomade
+###  Foodtruck — restauration nomade
 - Activité : `FOODTRUCK` (+ spécialité). Vocabulaire : plats, cartes (le
   `vocab` bascule recolte→carte). Parcours critiques : cartes vitrines
   hebdo, points d'arrêt (créneaux), duplication carte de semaine,
@@ -46,14 +46,14 @@ fonctionnalités communes, saisies ; puis simulation métier par profil :
 - Points d'attention : réagencement graphique par catégorie, publication
   ultra-fréquente, mobile (édition depuis un téléphone sur le terrain).
 
-### 🍕 Pizzéria italienne — restauration fixe
+###  Pizzéria italienne — restauration fixe
 - Activité : `PIZZERIA` (mapping existant : RESTAURANT à spécialité PIZZERIA
   — vérifier le vocab). Parcours critiques : carte fixe (catalogue
   permanent), mise à jour des prix en masse, médias des plats.
-- Points d'attention : édition massive (💾 tout enregistrer), cartes du jour
+- Points d'attention : édition massive ( tout enregistrer), cartes du jour
   dupliquées, harmonisation vitrine client, allergènes en descriptif.
 
-### 🥕 Maraîcher — producteur végétal
+###  Maraîcher — producteur végétal
 - Activité : `MARAICHER` (profil historique, déjà bien servi). Parcours
   critiques : publications saisonnières hebdo, reprise des valeurs, grande
   liste de produits (40+), réordonnancement par catégorie de saison.
@@ -159,3 +159,47 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 - Corriger le champ média du catalogue rapide à 390 px et poursuivre l’audit de ses longues lignes de produits.
 - Restaurer dans un lot qualité séparé les contrôles UI/navigation documentés aux sections 31–32 mais absents du script lors de cet audit.
 - Poursuivre les revues métier priorisées : fromager, micro-brasseur, foodtruck, pizzéria puis maraîcher.
+
+## Journal d’itération — V4.8, onboarding fiche, nav tablette et catalogue mobile
+
+### Périmètre et méthode
+
+- Trois correctifs validés par Cart OtraC le 2026-12-30 à la suite de
+  l'audit des parcours métiers (agents de dev « parcours métiers »,
+  déclenchement à la demande) :
+  (1) check-list d'onboarding : étape « fiche complète » ;
+  (2) navigation pro tablette : rétablissement du correctif JS V4.6
+      perdu (seuil 960 px) et restauration des contrôles UI V4.5/V4.6
+      dans le script de tests ;
+  (3) catalogue rapide : champ média confiné à 390 px (reste à faire
+      documenté en V4.7).
+- Audit statique des vues, gabarits, CSS et du script de tests ; la
+  minification CSS est régénérée avec `scripts/optimiser_css.py`.
+
+### Constats et correctifs
+
+| Priorité | Constat | Correctif V4.8 |
+|---|---|---|
+| Haute | Entre 821 et 960 px, le titre des groupes Pro naviguait au lieu d'ouvrir l'accordéon : les deux `matchMedia` du menu étaient restés à 820 px alors que le burger et les règles CSS V4.6 sont à 960 px. | `templates/base.html` : les deux seuils JS passent à 960 px. |
+| Haute | La check-list d'onboarding ne guidait pas vers la fiche (SIRET, logo, description), citée pourtant en premier dans le message d'inscription et conditionnant la crédibilité de la vitrine. | `dashboard` : nouvelle étape « fiche » (propriétaire/support uniquement), lien vers Paramètres → Mon espace. |
+| Moyenne | Le champ média du catalogue rapide dépassait de 7 px à 390 px (reste à faire V4.7). | `append.css` : bloc V4.8 sous 480 px, champ en pleine largeur et bouton Drive en dessous ; `append.min.css` régénéré. |
+| Moyenne | Les contrôles UI V4.5/V4.6 documentés avaient disparu du script de tests lors des ajouts i18n. | `test_parcours.py` : sections 39 (navigation et rôles), 40 (onboarding fiche), 41 (champ média). |
+
+### Vérifications
+
+- `py_compile` des vues et du script de tests ; équilibre des tags du
+  gabarit dashboard ; correspondance des régressions statiques avec les
+  fichiers modifiés ; minification locale strictement identique au
+  minifié de `dev` avant modification (contrôle de fidélité de
+  `scripts/optimiser_css.py`).
+- La suite complète tourne en CI (check « parcours ») ; la validation
+  visuelle mobile à 390 px reste à faire sur préproduction.
+
+### Reste à faire
+
+- Audit mobile des longs formulaires : l'édition détaillée produit
+  (`form.as_p`, sans tableau) et la commande directe (`.table-scroll`
+  V4.7) sont conformes statiquement ; validation visuelle à planifier.
+- Revue métier persona par persona : fromager, micro-brasseur,
+  foodtruck, pizzéria italienne puis maraîcher, selon le protocole
+  ci-dessus.

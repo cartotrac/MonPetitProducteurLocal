@@ -2,11 +2,11 @@
 {% block title %}Dashboard — MonPetitProducteurLocal{% endblock %}
 {% block retour_dashboard %}{% endblock %}
 {% block content %}
-<h1>Bienvenue {{ exploitant.nom_espace }} 👋</h1>
+<h1>Bienvenue {{ exploitant.nom_espace }} </h1>
 
 {% if exploitant.est_demo %}
 <div class="card bandeau-demo-pro" role="status">
-  <span class="bandeau-demo-badge">🧪 ESPACE DE DÉMONSTRATION</span>
+  <span class="bandeau-demo-badge"> ESPACE DE DÉMONSTRATION</span>
   <strong>{{ exploitant.nom_espace }} est un espace fictif.</strong>
   Tout ce que vous y faites (publications, commandes, paniers) sert à
   découvrir le portail : les données sont réinitialisables par le
@@ -22,7 +22,7 @@
     <strong>{{ meteo.temperature }} °C — {{ meteo.libelle }}</strong>
     <div class="muted">Max {{ meteo.max }} °C / min {{ meteo.min }} °C ·
       vent {{ meteo.vent }} km/h · pluie du jour : {{ meteo.pluie }} mm</div>
-    <div class="muted meteo-lieu">📍 {{ meteo.lieu }} — météo en direct</div>
+    <div class="muted meteo-lieu"> {{ meteo.lieu }} — météo en direct</div>
   </div>
   <div class="meteo-date muted" title="Date et heure du jour">
     Nous sommes le {% now "l j F Y" %},<br>il est {% now "H:i" %}
@@ -32,7 +32,7 @@
 
 {% if phrases_livraison %}
 <div class="points-defile-bande">
-  <span class="points-defile-titre">🗓️ Livraisons :</span>
+  <span class="points-defile-titre">️ Livraisons :</span>
   <div class="points-defile">
     <div class="points-defile-piste">
       {% for phrase in phrases_livraison %}<span class="point-puce">{{ phrase }}</span>{% endfor %}
@@ -42,7 +42,7 @@
 </div>
 {% elif points %}
 <div class="points-defile-bande">
-  <span class="points-defile-titre">📍 Livraisons :</span>
+  <span class="points-defile-titre"> Livraisons :</span>
   <div class="points-defile">
     <div class="points-defile-piste">
       {% for p in points %}<span class="point-puce">{{ p.emoji_type }} {{ p.nom }} — {{ p.ville }}{% if p.code_postal %} ({{ p.code_postal }}){% endif %}</span>{% endfor %}
@@ -57,7 +57,7 @@
 {% if onboarding_reste %}
 <div class="card onboarding" id="onboarding">
   <div class="onboarding-titre">
-    <strong>🚀 Bienvenue dans votre espace</strong>
+    <strong> Bienvenue dans votre espace</strong>
     <span class="muted">{{ onboarding_reste }} étape{{ onboarding_reste|pluralize }}
       avant que tout soit prêt</span>
   </div>
@@ -65,7 +65,10 @@
     {% for cle, fait in onboarding %}
       <li class="{% if fait %}onboarding-fait{% endif %}">
         {% if fait %}✅{% else %}⬜{% endif %}
-        {% if cle == "catalogue" %}
+        {% if cle == "fiche" %}
+          Complétez votre fiche (SIRET, logo, description)
+          {% if not fait %}— <a href="{% url 'portal:param_rubrique' 'espace' %}">compléter maintenant</a>{% endif %}
+        {% elif cle == "catalogue" %}
           Créez votre catalogue d'{% if exploitant %}{{ exploitant.vocab.articles }}{% else %}articles{% endif %}
           {% if not fait %}{% if est_proprietaire or user.is_superuser %}— <a href="{% url 'portal:product_list' %}">c'est par ici</a>{% endif %}{% endif %}
         {% elif cle == "publication" %}
@@ -95,8 +98,8 @@
      favoris). Ligne 2 : CATALOGUE puis PUBLICATION DE LA PÉRIODE
      puis saisie directe — ordre demandé par les gérants ; le libellé
      de la publication suit la fréquence réglée (titre_semaine).{% endcomment %}
-  <a class="btn btn-outline" href="{% url 'portal:clients_suivi' %}">👤 Mes clients</a>
-  <a class="btn btn-outline" href="{% url 'portal:points_manage' %}">📍 Points & créneaux</a>
+  <a class="btn btn-outline" href="{% url 'portal:clients_suivi' %}"> Mes clients</a>
+  <a class="btn btn-outline" href="{% url 'portal:points_manage' %}"> Points & créneaux</a>
   <a class="btn btn-outline" href="{% url 'portal:mes_producteurs' %}">⭐ Mes favoris</a>
 </div>
 <p class="muted raccourcis-astuce">⌨️ Gagnez du temps : touches rapides <kbd>P</kbd> publier,
@@ -105,11 +108,11 @@
 <div class="quick-actions quick-actions-ligne2">
   {% if exploitant.a_carte_boutique %}
     {% if est_proprietaire or user.is_superuser %}
-      <a class="btn btn-outline" href="{% url 'portal:product_list' %}">📚 Catalogue</a>
+      <a class="btn btn-outline" href="{% url 'portal:product_list' %}"> Catalogue</a>
     {% endif %}
-    <a class="btn" href="{% url 'portal:harvest_new' %}">🛍️ {{ exploitant.titre_semaine }}</a>
-    <a class="btn btn-outline" href="{% url 'portal:cartes_manage' %}">🧾 {{ exploitant.titre_carte_boutique }}</a>
-    <a class="btn btn-outline" href="{% url 'portal:order_direct' %}">📝 Commande directe</a>
+    <a class="btn" href="{% url 'portal:harvest_new' %}">️ {{ exploitant.titre_semaine }}</a>
+    <a class="btn btn-outline" href="{% url 'portal:cartes_manage' %}"> {{ exploitant.titre_carte_boutique }}</a>
+    <a class="btn btn-outline" href="{% url 'portal:order_direct' %}"> Commande directe</a>
   {% else %}
     <a class="btn" href="{% url 'portal:harvest_new' %}">{{ exploitant.vocab.nouvelle_recolte }}</a>
     <a class="btn btn-outline" href="{% url 'portal:harvest_list' %}">{{ exploitant.vocab.recoltes_emoji }} {{ exploitant.vocab.recoltes_titre }}</a>
@@ -126,15 +129,15 @@
       <a class="btn btn-sm" href="{% url 'portal:order_list_filtered' 'NOUVELLE' %}">Traiter</a>
     </div>
   {% empty %}
-    <p class="etat-vide"><span class="etat-vide-emoji">🎉</span>
+    <p class="etat-vide"><span class="etat-vide-emoji"></span>
        Aucune commande en attente : tout est traité ! Les nouvelles
        commandes des clients apparaîtront ici.
-       <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}">📝 Saisir une commande au marché</a></p>
+       <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}"> Saisir une commande au marché</a></p>
   {% endfor %}
 </details>
 
 <details id="paniers" class="bloc-replie" open>
-  <summary><h2>🧺 {{ exploitant.vocab.paniers_titre }} en cours <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
+  <summary><h2> {{ exploitant.vocab.paniers_titre }} en cours <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
   <p>{% if paniers_en_cours %}<span class="badge badge-PREPARATION">en cours</span>{% endif %}
      {{ paniers_en_cours }} {{ exploitant.vocab.panier }}{{ paniers_en_cours|pluralize }} en préparation ou à livrer —
      <a href="{% url 'portal:ventes' %}">gérer les ventes</a></p>
@@ -143,7 +146,7 @@
 
 {% if est_proprietaire or user.is_superuser %}
 <details id="catalogue" class="bloc-replie" open>
-  <summary class="summary-avec-actions"><h2>📚 Catalogue <span class="muted aide-replier">({{ nb_produits }} {{ exploitant.vocab.article }}{{ nb_produits|pluralize }})</span></h2>
+  <summary class="summary-avec-actions"><h2> Catalogue <span class="muted aide-replier">({{ nb_produits }} {{ exploitant.vocab.article }}{{ nb_produits|pluralize }})</span></h2>
     <a class="btn btn-outline btn-sm" href="{% url 'portal:product_list' %}">✏️ Gérer</a></summary>
   <p class="muted">Vos {{ exploitant.vocab.articles }} personnalisés — importés des listes de
      référence ou créés par vos soins, avec leurs catégories — alimentent les
@@ -154,7 +157,7 @@
 {% endif %}
 
 <details id="recoltes" class="bloc-replie" open>
-  <summary><h2>🗓️ {{ exploitant.titre_publications }} <span class="muted aide-replier">(ligne de publication — cliquez pour replier/déplier)</span></h2></summary>
+  <summary><h2>️ {{ exploitant.titre_publications }} <span class="muted aide-replier">(ligne de publication — cliquez pour replier/déplier)</span></h2></summary>
   {% if est_proprietaire or user.is_superuser %}
   <form method="post" action="{% url 'portal:frequence_publication' %}" class="inline-form freq-form">
     {% csrf_token %}
@@ -203,7 +206,7 @@
   <div class="zone-edition-pub card" id="edition-publication">
     <h3>{% if publication_choisie %}{{ exploitant.vocab.recolte|capfirst }} du {{ publication_choisie.lundi|date:"d/m/Y" }}{% if publication_choisie.publiee %} <span class="badge badge-ok">publiée</span>{% else %} <span class="badge badge-off">brouillon</span>{% endif %}{% else %}Nouvelle {{ exploitant.vocab.recolte }} — période du {{ lundi_edition|date:"d/m/Y" }}{% endif %}
       <a class="btn btn-outline btn-sm" href="{% url 'portal:dashboard' %}">✖ Refermer</a></h3>
-    {% if edition_source %}<p class="muted">💡 Les valeurs marquées « reprise » viennent de la publication
+    {% if edition_source %}<p class="muted"> Les valeurs marquées « reprise » viennent de la publication
        du {{ edition_source.lundi|date:"d/m/Y" }} : modifiez uniquement ce qui change.</p>{% endif %}
     {% with semaine=publication_choisie paires=edition_paires source=edition_source lundi_defaut=edition_lundi_defaut retour="dashboard" %}
       {% include "portal/pro/_saisie_recolte.html" %}
@@ -214,7 +217,7 @@
 
 {% if exploitant.a_carte_boutique %}
 <details id="boutique" class="bloc-replie" open>
-  <summary class="summary-avec-actions"><h2>🧾 {{ exploitant.titre_carte_boutique }} <span class="muted aide-replier">— produits fixes · {{ nb_cartes }} version{{ nb_cartes|pluralize }}</span></h2>
+  <summary class="summary-avec-actions"><h2> {{ exploitant.titre_carte_boutique }} <span class="muted aide-replier">— produits fixes · {{ nb_cartes }} version{{ nb_cartes|pluralize }}</span></h2>
     <a class="btn btn-outline btn-sm" href="{% url 'portal:cartes_manage' %}">✏️ Gérer</a></summary>
   {% if carte_active %}
     <p><strong>{{ carte_active.nom }}</strong> <span class="badge badge-ok">publiée</span> —
@@ -231,12 +234,12 @@
 {% endif %}
 
 <details id="points" class="bloc-replie" open>
-  <summary><h2>📍 {{ exploitant.vocab.points }} &amp; {{ exploitant.vocab.creneaux }} <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
+  <summary><h2> {{ exploitant.vocab.points }} &amp; {{ exploitant.vocab.creneaux }} <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
   {% if points %}
     <p>{{ points|length }} {{ exploitant.vocab.points_min }} —
        <a href="{% url 'portal:points_manage' %}">gérer les points et créneaux</a></p>
   {% else %}
-    <p class="etat-vide"><span class="etat-vide-emoji">📍</span>
+    <p class="etat-vide"><span class="etat-vide-emoji"></span>
        Aucun {{ exploitant.vocab.point }} : créez-en un (marché, exploitation, dépôt) pour
        que les clients choisissent où récupérer leurs {{ exploitant.vocab.paniers_min }}.
        <a class="btn" href="{% url 'portal:points_manage' %}">➕ En ajouter</a></p>
@@ -244,7 +247,7 @@
 </details>
 
 <details id="vitrine" class="bloc-replie harvest-bloc" open>
-  <summary><h2>👁 Ma vitrine en direct <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
+  <summary><h2> Ma vitrine en direct <span class="muted aide-replier">(cliquez pour replier/déplier)</span></h2></summary>
   <p><a class="btn btn-outline btn-sm" href="{% url 'portal:producer_detail' exploitant.slug %}" target="_blank">Ouvrir la page publique ↗</a></p>
   <iframe class="apercu-vitrine" src="{% url 'portal:producer_detail' exploitant.slug %}?apercu=1"
           title="Aperçu de la vitrine publique" loading="lazy"></iframe>
