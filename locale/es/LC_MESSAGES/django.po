@@ -1254,3 +1254,132 @@ msgstr "Las presentes condiciones se rigen por el derecho francés. En caso de l
 
 msgid "Mentions légales"
 msgstr "Aviso legal"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Política de privacidad — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Política de privacidad"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Esta página describe qué datos recoge el portal, por qué y cómo ejercer sus derechos. Completa el"
+
+msgid "Responsable du traitement"
+msgstr "Responsable del tratamiento"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "El responsable del tratamiento es el operador de esta instancia del portal (véase"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Los datos de sus pedidos son responsabilidad conjunta de cada productor concerné."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Datos recogidos en las cuentas"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Al crear su cuenta (cliente o productor): nombre, apellidos,"
+
+msgid "e-mail"
+msgstr "correo electrónico"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(identificador de inicio de sesión), teléfono (opcional),"
+
+msgid "photo de profil"
+msgstr "foto de perfil"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(enlace externo alojado por usted — Google Drive, nube, red — el portal no aloja ninguna imagen enviada por los clientes)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Con el uso: historial de pedidos y carritos, favoritos (productores seguidos). Para un pedido"
+
+msgid "sans compte"
+msgstr "sin cuenta"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr ": solo el nombre, correo electrónico y teléfono introducidos en el momento del pedido, para permitir su entrega y seguimiento."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Conexión « Continuar con Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Si usa el botón « Continuar con Google », el portal recibe de Google su"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "dirección de correo electrónico, su nombre y la foto pública de su perfil de Google"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr ", únicamente para crear su cuenta o iniciar sesión. Esta información no se vende, ni se cede, ni se usa con otros fines; el portal no solicita otros datos de Google ni utiliza ninguna API sensible. Puede en cualquier momento eliminar la conexión con Google o volver a iniciar sesión con correo electrónico y contraseña."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Finalidades y bases legales"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Los datos se utilizan exclusivamente para: la puesta en contacto productor ↔ cliente, el tratamiento de los pedidos y su recogida, y la comunicación relacionada con dichos pedidos (confirmación, cesta lista, boletines a los que se ha suscrito). Bases legales: ejecución del contrato de pedido e interés legítimo para la explotación técnica del servicio. Ningún dato se utiliza con fines publicitarios o de elaboración de perfiles."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Alojamiento y conservación"
+
+msgid "Les données sont hébergées par"
+msgstr "Los datos están alojados por"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Unión Europea). Los pedidos entregados y luego eliminados no se conservan más allá de las necesidades del servicio y de las obligaciones contables de los productores. Los parámetros de mensajería de los productores (SMTP, pasarela SMS) están cifrados en el servidor y no son accesibles para el administrador de la instancia."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies y rastreadores"
+
+msgid "Le portail utilise uniquement le"
+msgstr "El portal solo utiliza la"
+
+msgid "cookie de session"
+msgstr "cookie de sesión"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (mantener la sesión iniciada, carrito actual) y la cookie de protección CSRF. Sin cookie publicitaria, sin medición de audiencia de terceros, sin reventa de datos de navegación."
+
+msgid "✅ Vos droits"
+msgstr "✅ Sus derechos"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "De acuerdo con el RGPD, usted dispone de los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición. Se ejercen ante el administrador de la instancia (véase la página de contacto en las"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr ") y ante cada productor para los datos de pedido que le conciernen. También puede modificar o eliminar su información desde su página « Mi perfil »."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Exportar mis datos:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Eliminar mi cuenta (autoservicio)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Elimina su cuenta, perfil, favoritos y preferencias; sus pedidos anteriores permanecen con los productores,"
+
+msgid "anonymisées"
+msgstr "anonimizados"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "irréversible"
+msgstr "irreversible"
+
+msgid "tapez"
+msgstr "escriba"
+
+msgid "SUPPRIMER"
+msgstr "ELIMINAR"
+
+msgid "pour confirmer."
+msgstr "para confirmar."
+
+msgid "Supprimer définitivement"
+msgstr "Eliminar definitivamente"
