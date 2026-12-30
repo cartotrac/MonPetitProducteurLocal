@@ -515,7 +515,10 @@
   // Clic sur un lien standard (navigation directe) : fermer le menu sur mobile
   liens.querySelectorAll("a:not(.nav-gestion-titre)").forEach(function (lien) {
     lien.addEventListener("click", function () {
-      if (window.matchMedia("(max-width: 820px)").matches) {
+      // REVUE V4.8 : le burger s'affiche jusqu'à 960 px (V3.54) ; le
+      // seuil du menu doit suivre, sinon il reste ouvert entre 821 et
+      // 960 px (le correctif V4.6 documenté avait été perdu).
+      if (window.matchMedia("(max-width: 960px)").matches) {
         fermerMenu();
       }
     });
@@ -545,7 +548,10 @@
     var titre = groupe.querySelector(".nav-gestion-titre");
     if (!titre) return;
     titre.addEventListener("click", function (evt) {
-      if (!window.matchMedia("(max-width: 820px)").matches) { return; }
+      // REVUE V4.8 : même seuil que le burger (960 px) pour l'accordéon
+      // des groupes Pro — sans cela, entre 821 et 960 px le titre
+      // navigue au lieu d'ouvrir le sous-menu (régression V4.6).
+      if (!window.matchMedia("(max-width: 960px)").matches) { return; }
       evt.preventDefault();
       var ouvert = groupe.classList.toggle("ouvert");
       titre.setAttribute("aria-expanded", ouvert ? "true" : "false");
