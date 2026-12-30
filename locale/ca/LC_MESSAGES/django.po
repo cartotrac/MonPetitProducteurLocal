@@ -1545,3 +1545,6 @@ msgstr "« ⬇️ PNG 120×120 (logotip Google) »"
 
 msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
 msgstr ": imatge quadrada sobre fons blanc, dins del límit de 200×200&nbsp;px i 1&nbsp;Mo que exigeix Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Avís legal — Instància i editor"
