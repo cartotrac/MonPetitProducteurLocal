@@ -1,6 +1,7 @@
 from django.contrib.auth.models import User
 from django.db import models, transaction
 from django.urls import reverse
+from django.utils.translation import gettext
 
 
 def logo_chemin(instance, filename):
@@ -247,6 +248,20 @@ class Exploitant(models.Model):
     @property
     def emoji_specialite(self):
         return self.SPECIALITE_EMOJIS.get(self.specialite, "")
+
+    @property
+    def activite_libelle(self):
+        """Libellé d'activité traduit dans la langue active au rendu
+        (vignettes, infobullles) — get_activite_display seul reste
+        en français (labels des TextChoices)."""
+        return gettext(self.get_activite_display())
+
+    @property
+    def specialite_libelle(self):
+        """Libellé de spécialité traduit (vide si aucune spécialité)."""
+        if not self.specialite:
+            return ""
+        return gettext(self.get_specialite_display())
 
     @property
     def emoji_vitrine(self):
