@@ -3592,10 +3592,24 @@ html.dark .home-valeurs {
 }
 
 .footer-bottom-bar {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 1.2rem;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1140;
+  background: #efe9df;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.4rem 0.8rem;
   text-align: center;
   font-size: 0.82rem;
+}
+
+.footer-bottom-bar .muted {
+  color: #5a6b52 !important;
+}
+
+body {
+  padding-bottom: 3.2rem;
 }
 
 .footer-bottom-bar .muted {
@@ -7426,6 +7440,12 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
        langue), chacun porte l'URL de sa langue dans « next ».
        ============================================================ */
 .form-langue-item { display: inline-flex; }
+.drapeau-actif {
+  font-size: 1.05rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  line-height: 1;
+}
 /* ===== fin i18n PHASE 1.1 ======================================= */
 
 
@@ -7472,3 +7492,9 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
   .nav-gestion.ouvert > .nav-gestion-menu { display: block !important; }
 }
 /* ===== fin REVUE V4.6 ========================================== */
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
