@@ -1545,3 +1545,6 @@ msgstr "« ⬇️ PNG 120×120 (Google logo) »"
 
 msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
 msgstr ": square image on white background, within the 200×200&nbsp;px and 1&nbsp;MB limit required by Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Legal notice — Instance and publisher"
