@@ -31,6 +31,27 @@ def exploitant_contexte(request):
                    else exploitant_pour(request.user))
         liste_espaces = (espaces_pro(request.user)
                          if request.user.is_authenticated else [])
+        # App « agents » : éléments manquants de la fiche publique et
+        # brouillon LLM en attente de relecture (affichés sur le
+        # dashboard pro). Tout est enveloppé : un souci ici ne doit
+        # jamais casser l'affichage des pages.
+        fiche_manquants = []
+        brouillon_agent = None
+        if courant is not None:
+            try:
+                from agents.onboarding import fiche_manquants as _fm
+                fiche_manquants = _fm(courant)
+            except Exception:
+                fiche_manquants = []
+            try:
+                from agents.models import SuggestionAgent
+                brouillon_agent = (SuggestionAgent.objects
+                    .filter(exploitant=courant,
+                            type=SuggestionAgent.Type.BROUILLON_FICHE,
+                            statut=SuggestionAgent.Statut.PROPOSEE)
+                    .order_by("-cree_le").first())
+            except Exception:
+                brouillon_agent = None
         return {
             "exploitant_courant": courant,
             "mode_pro": actif is not None,
@@ -43,11 +64,14 @@ def exploitant_contexte(request):
                 actif is not None
                 and (actif.user_id == request.user.id
                      or request.user.is_superuser)),
+            "fiche_manquants": fiche_manquants,
+            "brouillon_agent": brouillon_agent,
         }
     except Exception:
         return {"exploitant_courant": None, "mode_pro": False,
                 "nb_espaces_pro": 0, "espaces_pro_liste": [],
-                "est_proprietaire": False}
+                "est_proprietaire": False,
+                "fiche_manquants": [], "brouillon_agent": None}
 
 
 def _serie_communaute(champ, lignes):

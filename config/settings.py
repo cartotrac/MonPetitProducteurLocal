@@ -70,6 +70,9 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
     "portal.apps.PortalConfig",
+    # Agents métiers (cron manage.py lancer_agents) : outbox fiable,
+    # audit AgentRun, suggestions au pro — voir docs/AGENTS.md.
+    "agents",
 ]
 
 MIDDLEWARE = [
@@ -277,3 +280,20 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Fichiers uploadés : 2 Mo max (logos et photos produits)
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
+
+# --- Agents métiers (app « agents », lancés par cron : manage.py
+# lancer_agents — voir docs/AGENTS.md) ---
+# Verrou anti-chevauchement des lancements cron :
+AGENTS_LOCK_FILE = env("AGENTS_LOCK_FILE", str(BASE_DIR / "agents.lock"))
+# E-mail d'alerte en cas d'échec d'un agent (vide = pas d'alerte) :
+AGENTS_ALERT_EMAIL = env("AGENTS_ALERT_EMAIL", "")
+# URL publique de l'instance, utilisée pour les liens absolus dans les
+# e-mails envoyés par les agents :
+SITE_URL_PUBLIC = env("SITE_URL_PUBLIC", "https://mppl.cartotrac.fr")
+# Agent LLM « brouillon de fiche » (Mistral, hébergement UE) : sans clé,
+# l'agent est ignoré proprement (statut IGNORE). N'envoie à Mistral que
+# des données PUBLIQUES de l'espace (jamais SIRET, adresse, téléphone,
+# e-mail) — voir agents/llm.py :
+MISTRAL_API_KEY = env("MISTRAL_API_KEY", "")
+MISTRAL_API_BASE = env("MISTRAL_API_BASE", "https://api.mistral.ai/v1")
+MISTRAL_MODEL = env("MISTRAL_MODEL", "mistral-small-latest")

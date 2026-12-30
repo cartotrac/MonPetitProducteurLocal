@@ -81,6 +81,49 @@
 </div>
 {% endif %}
 
+{% if fiche_manquants %}
+<div class="card onboarding" id="fiche-complete">
+  <div class="onboarding-titre">
+    <strong>📋 Votre fiche publique à compléter</strong>
+    <span class="muted">{{ fiche_manquants|length }} information{{ fiche_manquants|pluralize }} manquante{{ fiche_manquants|pluralize }}</span>
+  </div>
+  <ul class="onboarding-liste">
+    {% for cle in fiche_manquants %}
+      <li>⬜
+        {% if cle == "siret" %}Votre numéro SIRET (affiché sur la fiche publique)
+        {% elif cle == "logo" %}Un logo pour votre espace
+        {% elif cle == "description" %}Une présentation de votre espace (quelques lignes)
+        {% elif cle == "adresse" %}L'adresse de l'exploitation
+        {% elif cle == "geocodage" %}La position exacte sur la carte
+        {% elif cle == "telephone" %}Un numéro de téléphone de contact
+        {% elif cle == "point_livraison" %}Au moins un point de livraison / retrait
+        {% elif cle == "produit" %}Au moins un produit au catalogue
+        {% else %}{{ cle }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  {% if est_proprietaire or user.is_superuser %}
+  <p><a href="{% url 'portal:parametres' %}">Compléter ma fiche dans les paramètres →</a></p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if brouillon_agent %}
+<div class="card onboarding" id="brouillon-agent">
+  <div class="onboarding-titre">
+    <strong>🤖 Un brouillon de présentation vous est proposé</strong>
+    <span class="muted">généré à partir de vos seules informations publiques — relisez avant de publier</span>
+  </div>
+  <blockquote>{{ brouillon_agent.payload.texte }}</blockquote>
+  {% if est_proprietaire or user.is_superuser %}
+  <form method="post" action="{% url 'portal:suggestion_appliquer' brouillon_agent.pk %}">
+    {% csrf_token %}
+    <button type="submit" class="btn">✅ Utiliser ce texte pour ma fiche</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+
 {% if retard_publication %}
 <div class="card rappel-publication">
   ⏰ Dernière publication publiée il y a {{ retard_publication }} jours :

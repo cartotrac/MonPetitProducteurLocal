@@ -4,6 +4,8 @@ name: Tests des parcours
 # (scripts/tests_locaux/test_parcours.py) tourne à chaque PR vers dev
 # et à chaque poussée sur dev/main. Elle ne dépend d'aucun service :
 # base sqlite jetable, e-mails en mémoire, pas d'accès réseau requis.
+# La suite des agents métiers (scripts/tests_locaux/test_agents.py)
+# tourne dans les mêmes conditions.
 
 on:
   pull_request:
@@ -29,4 +31,8 @@ jobs:
         env:
           # config.settings exige SECRET_KEY hors DEBUG : en DEBUG,
           # la suite de tests fournit la sienne (settings_test.py).
+          DJANGO_DEBUG: "1"
+      - name: Tests à froid des agents métiers
+        run: python3 scripts/tests_locaux/test_agents.py
+        env:
           DJANGO_DEBUG: "1"

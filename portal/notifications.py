@@ -10,6 +10,10 @@ SMS : passerelle HTTP Free Mobile (notificationsAPI, identifiants dans
 l'admin Django → Configuration messagerie). Les autres passerelles
 (OVH, Twilio, HTTP perso) resteront à brancher en V2.
 
+Fiabilité : un envoi qui échoue est empilé dans l'outbox (app « agents »)
+pour être retenté en arrière-plan par le cron — l'action en cours
+(commande, panier) n'est jamais bloquée ni annulée.
+
 Modèles personnalisables par l'exploitant (ModeleMessage), avec défauts
 embarqués et repli propre si le modèle personnalisé est cassé.
 """
@@ -154,6 +158,24 @@ def _connexion_smtp_exploitant(exploitant):
     return connexion, expediteur
 
 
+def _file_retry(panier, canal, type_msg, objet, corps):
+    """Envoi échoué : on empile le message dans l'outbox (app « agents")
+    pour une nouvelle tentative en arrière-plan par le cron. Filet de
+    sécurité uniquement — jamais bloquant pour l'action en cours."""
+    try:
+        from agents.outbox import enqueue
+        enqueue(canal=canal,
+                destinataire=(panier.telephone_client
+                             if canal == PreferenceContact.Canal.SMS
+                             else panier.email_client),
+                sujet=objet, corps=corps,
+                cle="notif:%s:%s:%s" % (panier.pk, type_msg, canal),
+                exploitant=panier.exploitant, type_msg=type_msg,
+                ref_id=panier.pk)
+    except Exception:
+        pass  # l'outbox est un filet de sécurité : jamais bloquant
+
+
 def notifier_client(request, panier, type_msg):
     """Notifie le client du panier selon son canal préféré (e-mail par
     défaut). L'e-mail part par le SMTP de l'exploitation s'il en a
@@ -189,6 +211,8 @@ def notifier_client(request, panier, type_msg):
         if ok:
             messages.success(request, "📱 SMS " + info + ".")
         else:
+            _file_retry(panier, PreferenceContact.Canal.SMS, type_msg,
+                        objet, corps)
             messages.info(request, "ℹ️ SMS non envoyé (" + info
                           + "). La commande, elle, est bien enregistrée.")
         return ok
@@ -218,6 +242,8 @@ def notifier_client(request, panier, type_msg):
             send_mail(objet, corps, expediteur, [panier.email_client],
                       fail_silently=False)
     except Exception as err:
+        _file_retry(panier, PreferenceContact.Canal.EMAIL, type_msg,
+                    objet, corps)
         messages.info(request, "ℹ️ Notification e-mail non envoyée (échec "
                       "SMTP : " + str(err) + "). La commande, elle, est "
                       "bien enregistrée.")

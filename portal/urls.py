@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import views
+from . import agent_views, views
 
 app_name = "portal"
 
@@ -49,6 +49,8 @@ urlpatterns = [
     path("espace-pro/organiser-article/", views.catalogue_organiser,
          name="catalogue_organiser"),
     path("espace-pro/", views.dashboard, name="dashboard"),
+    path("espace-pro/suggestion/<int:pk>/appliquer/",
+         agent_views.appliquer_suggestion, name="suggestion_appliquer"),
     path("parametres/", views.parametres, name="parametres"),
     path("parametres/<str:rubrique>/", views.param_rubrique,
          name="param_rubrique"),
