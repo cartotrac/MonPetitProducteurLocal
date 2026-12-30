@@ -939,3 +939,243 @@ msgstr "Raïm de taula"
 
 msgid "Agriculture raisonnée"
 msgstr "Agricultura raonada"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Avís legal — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "l'admin de la instància"
+
+msgid "admin de l'instance"
+msgstr "admin de la instància"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Avís legal"
+
+msgid "Le portail en deux mots"
+msgstr "El portal en poques paraules"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal posa en relació els productors locals — hortolans, arboricultors, ramaders, formatgers, apicultors, microbrassers, conserves, foodtrucks, traïdors, restaurants — amb els seus clients."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Cada pro gestiona el seu aparador (produccions, preus, punts de lliurament, franges), rep i gestiona les seves comandes i es comunica directament amb els seus clients per correu o SMS. Cada client troba els productors a prop seu, encarrega les seves cistelles i segueix els lliuraments."
+
+msgid "L'application est"
+msgstr "L'aplicació és"
+
+msgid "en cours de développement"
+msgstr "en desenvolupament"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "aquesta instància de demostració serveix per constituir la comunitat i recollir opinions d'ús (vegeu « Els vostres comentaris » més avall), per construir una eina el més a prop possible de les necessitats de cada ofici. Les funcionalitats evolucionen regularment: gràcies per la vostra paciència — i pels vostres comentaris."
+
+msgid "Instance et éditeur"
+msgstr "Instància i editor"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Aquesta instància del portal és explotada per"
+
+msgid "Logo"
+msgstr "Logotip"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", responsable del seu contingut i de l'animació dels productors i clients que hi estan referenciats."
+
+msgid "Hébergement"
+msgstr "Allotjament"
+
+msgid "L'application est hébergée par"
+msgstr "L'aplicació està allotjada per"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infraestructura situada a la Unió Europea), en un servidor compartit amb base de dades PostgreSQL."
+
+msgid "Responsabilité des contenus"
+msgstr "Responsabilitat dels continguts"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "La informació publicada als aparadors — produccions, preus, disponibilitats, punts i franges de lliurament — és introduïda per cada pro: n'és de la seva exclusiva responsabilitat. L'editor vetlla pel bon funcionament de la plataforma però no garanteix l'exactitud de la informació de cada aparador."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Dades personals (RGPD)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "El portal aplica els principis del Reglament (UE) 2016/679:"
+
+msgid "minimisation"
+msgstr "minimització"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— només es registren els elements estrictament necessaris per a la posada en relació pro/client (identitat, dades de contacte, historial de comandes per als comptes; identitat de contacte introduïda en el moment de la comanda altrament);"
+
+msgid "finalité déterminée"
+msgstr "finalitat determinada"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— aquestes dades serveixen exclusivament per tractar les comandes i la comunicació pro ↔ client (confirmacions, anuncis de cistelles a punt);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "ni cessió a tercers, ni revenda"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", ni perfilat, ni publicitat."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Les fotos i visuals estan allotjats pels mateixos productors (enllaços externs): el portal no allotja cap fitxer enviat pels clients. Els paràmetres de missatgeria (SMTP, passarel·la SMS) pertanyen a cada espai pro: l'admin de la instància no té accés a aquests secrets."
+
+msgid "Vos droits"
+msgstr "Els vostres drets"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(accés, rectificació, supressió, limitació, portabilitat, oposició) s'exerceixen davant l'admin de la instància i, per a les dades d'una comanda, davant el pro concernit. Les comandes no validades ni lliurades es purguen: la conservació es limita a l'activitat del servei i a les obligacions comptables dels productors. El detall complet figura a la"
+
+msgid "politique de confidentialité"
+msgstr "política de privacitat"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Els vostres comentaris: errors, opinions i suggeriments"
+
+msgid "Le portail est conçu"
+msgstr "El portal està concebut"
+
+msgid "avec ses utilisateurs"
+msgstr "amb els seus usuaris"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "cada comentari — error, maldestre, idea — orienta el full de ruta. Res és massa petit: el que et fa perdre un minut ens interessa."
+
+msgid "Formulaire intégré"
+msgstr "Formulari integrat"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "la finestra « Dona la meva opinió », disponible a la capçalera de cada pàgina, proposa automàticament els temes adaptats al vostre perfil (visitant, client, gestor d'espai pro) i, per als gestors, a la vostra activitat:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Dona la meva opinió"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Dos canals, segons el tema"
+
+msgid "Sujet « portail »"
+msgstr "Tema « portal »"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— error, ergonomia, creació de compte, informació mancant: escriviu a l'admin de la instància,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Tema « aparador o comanda »"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— preus, horaris, franges, contingut d'una fitxa: contacteu directament amb el pro a través de les dades mostrades al seu aparador."
+
+msgid "Signaler un bug"
+msgstr "Reporta un error"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Preciseu la pàgina afectada, el vostre navegador, els passos que reprodueixen el problema i el resultat esperat: és el que ens fa estalviar més temps."
+
+msgid "Votre avis, selon votre profil"
+msgstr "La vostra opinió, segons el vostre perfil"
+
+msgid "Pour tous"
+msgstr "Per a tothom"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "la claredat dels objectius: s'entén d'un cop d'ull què proposa el portal i per a qui?"
+
+msgid "Visiteurs et clients"
+msgstr "Visitants i clients"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "la facilitat d'accés a la informació dels productors locals — cerca, mapa, aparadors;"
+
+msgid "la facilité de création de compte ;"
+msgstr "la facilitat de creació de compte;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "l'ergonomia: fer comandes, seguir una comanda, gestionar els favorits."
+
+msgid "Gérants d'espaces pro"
+msgstr "Gestors d'espais pro"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "digueu-nos què falla, pensat per al vostre ofici:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Hortolans i arboricultors"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "collites setmanals, cistelles, estimació de quantitats;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Ramaders, formatgers, apicultors, microbrassers, conserves"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "vocabulari i llistes de productes dedicats a la vostra producció;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "carta del dia, franges i llocs;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Traïdors i restaurants"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "bufets, cartes, posada en valor de la vostra cuina;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…i per a tots els oficis: la inscripció, la gestió de comandes i clients, la comunicació (bulletí, anuncis, SMS), la coherència del vocabulari amb el vostre ofici, l'ergonomia del tauler i dels paràmetres."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filosofia i governança"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "El portal reforça els circuits curts i la independència dels petits productors — no pretén interposar-se entre ells i els seus clients: cada professional continua sent amo dels seus preus, dels seus productes i de la seva clientela, i les dades de producció i de clientela li pertanyen."
+
+msgid "La conception est"
+msgstr "El disseny és"
+
+msgid "contributive"
+msgstr "contributiva"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "els comentaris de camp dels professionals alimenten les eleccions d'evolució, i cada instància roman sota el control del seu admin local."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Desenvolupadors i contribuïdors"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal és un"
+
+msgid "logiciel libre"
+msgstr "programari lliure"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(doble llicència: via lliure AGPL-3.0 per a l'autoallotjament i via SaaS ètica), pensat com un bé comú: cada col·lectivitat, AMAP o associació pot desplegar la seva instància per al seu territori. El codi és públic — cloneu-lo, llegiu la documentació, corregiu un error, proposeu una funcionalitat: cada contribució, sigui quin sigui el seu nivell, és benvinguda."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Voleu contribuir — codi, disseny, proves, documentació o comentaris de camp? Poseu-vos en contacte amb l'admin de la instància,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "que us orientarà cap als fronts de treball oberts, o obriu una issue directament al"
+
+msgid "dépôt GitHub"
+msgstr "repositori GitHub"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Consulteu la nostra política de contribució i llicència als fitxers"
+
+msgid "et"
+msgstr "i"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Dona un comentari de desenvolupador"
+
+msgid "📄 Documents associés"
+msgstr "📄 Documents associats"
+
+msgid "Politique de confidentialité"
+msgstr "Política de privacitat"
+
+msgid "Conditions d'utilisation"
+msgstr "Condicions d'ús"
