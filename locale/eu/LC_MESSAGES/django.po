@@ -1,0 +1,1703 @@
+# MonPetitProducteurLocal — catalogue basque (Euskara) (domaine django).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Tokiko ekoizleak, merkatuak, sukaldaritza &amp; foodtruckak — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "Zirkuitio laburren portal librea"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "Baratzatik zure mahaira, zure"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "tokiko ekoizle &amp; artisauen onena"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "MonPetitProducteurLocal-ek zure eskualdeko baratzezainak, abeltzainak, gaztagileak, erlezainak, foodtruckak, cateringak eta jatetxeak biltzen ditu. Aste honetako uztak eskatu, aurkitu gauerdiko kokapenak eta aurkitu tokiko merkatu guztiak —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "zuzenean, bitartekaririk eta komisiorik gabe"
+
+msgid "Trouver mes producteurs"
+msgstr "Nire ekoizleak aurkitu"
+
+msgid "Devenir Localien"
+msgstr "Localien bihurtu"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Pro gisa sartu"
+
+msgid "Accès direct :"
+msgstr "Zuzeneko sarbidea:"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Ekoizleak &amp; abeltzainak"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtruckak &amp; sukaldaritza"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Merkatuak &amp; dendak"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Ardogileak &amp; garagardogileak"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Sukaldaritza & Foodtruckak"
+
+msgid "All-in-1"
+msgstr "Dena-bat"
+
+msgid "Recherche"
+msgstr "Bilatu"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Jatetxe, catering eta &amp; foodtruck modua"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Ekoizleen merkatu eta dendak — deklaratutako puntu eta ordutegietan oinarrituta identifikatuta"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Ardogile eta mikro-garagardogile modua — mahastiak, dastaketa-gelak eta garagardotegi hurbilak"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Ekoizle, sukaldaritza, merkatu eta dendak mapa berean elkartuta"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Ustiategi eta &amp; tokiko ekoizle modua"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Inguruko sukaldaritza &amp; foodtruckak"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Ekoizleen merkatu eta dendak"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Nire ardogile eta garagardogileak aurkitu"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "Locavore unibertso osoa elkartuta"
+
+msgid "Trouver mon producteur local"
+msgstr "Nire tokiko ekoizlea aurkitu"
+
+msgid "Marchés"
+msgstr "Merkatuak"
+
+msgid "Boutiques de producteurs"
+msgstr "Ekoizleen dendak"
+
+msgid "Activités"
+msgstr "Jarduerak"
+
+msgid "Producteurs"
+msgstr "Ekoizleak"
+
+msgid "Restauration"
+msgstr "Sukaldaritza"
+
+msgid "Marché, boutique…"
+msgstr "Merkatua, denda…"
+
+msgid "Plat, carte, nom…"
+msgstr "Platera, txartela, izena…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Ardoa, garagardoa, kuvee, mahastia…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Produktua, ustiategia, platera, merkatua…"
+
+msgid "Produit, exploitation…"
+msgstr "Produktua, ustiategia…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "Non? Departamendua, eskualdea edo posta-kodea…"
+
+msgid "Bio (AB)"
+msgstr "Bio (AB)"
+
+msgid "Permaculture"
+msgstr "Permakultura"
+
+msgid "Agriculture paysanne"
+msgstr "Nekazaritza herritarra"
+
+msgid "Raisonnée"
+msgstr "Arrazoitua"
+
+msgid "Conventionnelle"
+msgstr "Konbentzionala"
+
+msgid "Retirer les filtres"
+msgstr "Iragazkiak kendu"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Iragazkiak kendu eta merkatu eta denda guztiak ikusi"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Iragazkiak kendu eta ekoizle guztiak ikusi"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Aurkitatutako jatetxe, catering eta &amp; foodtruckak"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Identifikatutako merkatu eta dendak"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Aurkitatutako ardogile/garagardogileak"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "Profesional, merkatu eta denda guztiak aurkitu dira"
+
+msgid "Producteurs trouvés"
+msgstr "Ekoizleak aurkitu dira"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "Ez dago zure bilaketarekin bat datorren ekoizlerik."
+
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "Zirkuitio laburren portal librea: ekoizleak, artisauak, merkatuak eta tokiko sukaldaritza."
+
+msgid "Consommateurs"
+msgstr "Kontsumitzaileak"
+
+msgid "Professionnels"
+msgstr "Profesionalak"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Ondasun komuna &amp; Legala"
+
+msgid "Accueil"
+msgstr "Hasiera"
+
+msgid "Tous les producteurs"
+msgstr "Ekoizle guztiak"
+
+msgid "Mes commandes"
+msgstr "Nire eskariak"
+
+msgid "Mes producteurs favoris"
+msgstr "Nire ekoizle gogokoenak"
+
+msgid "Mon profil"
+msgstr "Nire profila"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Lege-oharrak &amp; GDPR"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Erabilera-baldintzak (CGU)"
+
+msgid "Confidentialité des données"
+msgstr "Datuen konfidentzialtasuna"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Estilo-gida &amp; logoak"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Iturburu-kodea (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Software librea, deszentralizatua, komisiorik gabe eta pribatutasuna errespetatzen duena."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Interfazearen hizkuntza aukeratu"
+
+msgid "Ouvrir le menu"
+msgstr "Menua ireki"
+
+msgid "Trouver"
+msgstr "Aurkitu"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Nire tokiko ekoizleak aurkitu"
+
+msgid "Changer d'espace pro"
+msgstr "Pro espazioa aldatu"
+
+msgid "Espace client"
+msgstr "Bezeroen gunea"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Sortu zure Localien kontua, doakoa da: eskatu zure saskiak, gorde zure ekoizle gogokoenak eta jarraitu zure eskariak"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Localien bihurtu: doako bezero-kontua sortu"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Sortu zure ekoizle espazioa: ustiategia, denda, cateringa edo foodtrucka"
+
+msgid "Créer mon espace pro"
+msgstr "Nire pro espazioa sortu"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Nire pro espazioa sortu: ustiategia, denda, cateringa edo foodtrucka — zure kontuko nortasuna berrerabiltzen da"
+
+msgid "Espace Pro"
+msgstr "Pro espazioa"
+
+msgid "Se connecter"
+msgstr "Hasi saioa"
+
+msgid "Se déconnecter"
+msgstr "Amaitu saioa"
+
+msgid "Mes producteurs"
+msgstr "Nire ekoizleak"
+
+msgid "Navigation rapide dans la page"
+msgstr "Orrialdeko nabigazio azkarra"
+
+msgid "Revenir au bandeau"
+msgstr "Goiburura itzuli"
+
+msgid "Aller au pied de page"
+msgstr "Orriaren oinera joan"
+
+msgid "Entrées Métiers"
+msgstr "Lanbide-sarrerak"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "Tokiko zapore guztiak leku berean"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Barazki freskoak bilatzen ari zara, heldutasunean bilduak; jatetxe bateko plater gozoa; foodtruck bat bere txartel eta kokapenekin; edo ekoizleen dendak eta merkatuak:"
+
+msgid "Circuits courts"
+msgstr "Zirkuitio laburrak"
+
+msgid "Petits producteurs locaux"
+msgstr "Tokiko ekoizle txikiak"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Sasoiko barazkiak eta fruituak, larreko haragia, onduko gaztak, arrautzak, eztiak, kontserbak edo tokiko edariak."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "Aste honetako uztak eta eskuragarritasuna"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Zuzeneko eskaria, ordainketa doakoa"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Ustiategian edo pickup puntu batean jasotzea"
+
+msgid "Explorer les producteurs"
+msgstr "Ekoizleak esploratzea"
+
+msgid "Fait maison"
+msgstr "Etxean egina"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Jatetxeak &amp; cateringak"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Mahai herritarrak, konprometitutako bistroak eta bertako produktuak baloratzen dituzten cateringak."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Tokiko ekoizleen ingredientak"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Sasoiko menuak eta catering formula"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Chef-en iritziak eta kontaktu zuzena"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Mahi onak aurkitzea"
+
+msgid "Itinérance"
+msgstr "Ibiltaritza"
+
+msgid "Foodtrucks"
+msgstr "Foodtruckak"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Labean egindako pizzak, lurreko hamburgesak, artisau errea eta munduko sukaldaritzak."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Gaueko kokapenak, egunero geokokatuta"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Eguneko txartela &amp; aurretiazko eskaria"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Tokian azkar jasotzea, ilararik gabe"
+
+msgid "Localiser les foodtrucks"
+msgstr "Foodtruckak lokalizatu"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Dastaketa-gelak &amp; garagardotegiak"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Biltzen duten mahastiak, dastaketa-gelak eta bertako mikro-garagardotegiak."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Une honetako kuvee eta garagardogileak nabarmenduta"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Geokokatutako dastaketa-gelak, merkatuak eta salmenta-puntuak"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Zuzeneko eskaria mahastian edo garagardotegian"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Ardogileak &amp; garagardogileak aurkitzea"
+
+msgid "Lieux de vente"
+msgstr "Salmenta-puntuak"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Herrixketako merkatuak, estalpeko hallak eta ekoizleen dendak."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Ordutegi bateratuak eta presentzia-egunak"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "Merkatu bereko ekoizle guztiak elkartuta"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Hainbat saski geldialdi bakarrean"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "Merkatuak &amp; dendak ikusi"
+
+msgid "Fonctionnement"
+msgstr "Funtzionamendua"
+
+msgid "Un portail pensé pour tous"
+msgstr "Guztiontzat pentsatutako portal bat"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Sinplea, gardena eta bakoitzaren independentzia errespetatzen duena."
+
+msgid "Pour les consommateurs"
+msgstr "Kontsumitzaileentzat"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Pertsonak, familiak eta zentzu onaren zaleak"
+
+msgid "Localisez près de vous"
+msgstr "Kokatu zaitez hurbil"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Esplora ezazu mapa interaktiboa edo idatzi zure posta-kodea zure bizitza-eremuko profesionalak bistaratzeko."
+
+msgid "Commandez en direct"
+msgstr "Zuzenean eskatu"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Nabigatu uzta freskoetan edo txartelean, eta eskatu konturik gabe klik gutxi batzuetan."
+
+msgid "Récupérez vos paniers"
+msgstr "Jaso zure saskiak"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Jaso zure prestatutako eta zenbakitutako eskaria zure ohiko merkatuan edo entrega-puntuan."
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "Ekoizle eta profesionalentzat"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Baratzezainak, abeltzainak, foodtruckak, jatetxeak"
+
+msgid "Votre vitrine personnalisée"
+msgstr "Zure leiho pertsonalizatua"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Sortu zure orria zure produktuekin, zure taldearekin, zure jasotze-puntuekin eta zure ohiko ordutegiekin."
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Salmenten kudeaketa sinplifikatua"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Argitaratu zure kalkulatutako uztak, prestatu eguneko zenbakitutako saskiak eta esportatu zure salmentak CSVan."
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Zuzeneko lotura &amp; independentzia"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Komunikatu zure bezeroekin newsletter eta SMS bidez zure mesularitza propioaren bidez, komisiorik gabe."
+
+msgid "Dynamique Locale"
+msgstr "Tokiko dinamika"
+
+msgid "Le portail en chiffres"
+msgstr "Portala zenbakitan"
+
+msgid "producteurs locaux"
+msgstr "tokiko ekoizleak"
+
+msgid "producteur local"
+msgstr "tokiko ekoizlea"
+
+msgid "foodtrucks"
+msgstr "foodtruckak"
+
+msgid "foodtruck"
+msgstr "foodtrucka"
+
+msgid "restaurants"
+msgstr "jatetxeak"
+
+msgid "restaurant"
+msgstr "jatetxea"
+
+msgid "traiteurs"
+msgstr "cateringak"
+
+msgid "traiteur"
+msgstr "cateringa"
+
+msgid "marchés identifiés"
+msgstr "identifikatutako merkatuak"
+
+msgid "marché identifié"
+msgstr "identifikatutako merkatua"
+
+msgid "boutiques paysannes"
+msgstr "baserriko dendak"
+
+msgid "boutique paysanne"
+msgstr "baserriko denda"
+
+msgid "Pros inscrits"
+msgstr "Izena emandako profesionalak"
+
+msgid "Clients inscrits"
+msgstr "Izena emandako bezeroak"
+
+msgid "Visiteurs"
+msgstr "Bisitariak"
+
+msgid "stable"
+msgstr "egonkorra"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "Lurraldeari zerbitzua ematen dion ondasun digital komuna"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Ekoizleen autonomia eta kontsumitzaileentzako gardentasuna zaintzeko diseinatua."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Kode irekia &amp; librea"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "AGPL-3.0peko ondasun digital komuna, deszentralizatua eta edozein kolektibitate edo elkarteak erreplikatu dezakeena."
+
+msgid "0% de commission"
+msgstr "%0eko komisioa"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "Ez dago finantza-bitartekaririk: ekoizleak bere prezioa finkatzen du eta balioaren %100 jasotzen du."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Datu burujabeak &amp; GDPR"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Europan ostatua, datuak birsaldu gabe, publizitate-aztarnaririk gabe eta profilik gabeko."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Lizentzia bikoitza &amp; iraunkortasuna"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "AGPL-3.0 bide librea zure instantzia auto-ostaturako; kudeatutako SaaS eskaintza eta sare eta kolektibitateentzako lizentzia komertziala, eta etorkizuneko premium tarifa ondasun komunaren bidea finantzatzeko."
+
+msgid "Un hub qui évolue ensemble."
+msgstr "Elkarrekin hazten den hub bat."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "Instantzia nagusia honen bidez animatu eta mantentzen da:"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "portalaren funtzionalitateak elkarrekin aurrera doaz (erabilera-feedbacka,"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "ekarpenak, bide-orri publikoa) eta lurralde bakoitzak tresna erreplikatu dezake —"
+
+msgid "voir le modèle de double licence"
+msgstr "ikus lizentzia bikoitzaren eredua"
+
+msgid "Transparence"
+msgstr "Gardentasuna"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "Bide-orri errealista eta publikoa"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "Hub-a urrats txikietan aurrera doa, ekoizleen eta erabiltzaileen lurreko feedbackak gidatuta — ez da ezer agintzen obraan dagoenik ez badago."
+
+msgid "V1 — En ligne"
+msgstr "V1 — Online"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Leiho publikoak, katalogoa eta asteguneko uztak"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Eskaerak eta entrega-eguneko zenbakitutako saskiak"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "E-posta komunikazioa ekoizlearen SMTParen bidez"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Entregatutako saskien kontabilitate-esportazioa"
+
+msgid "V2 — En chantier"
+msgstr "V2 — Obran"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "Saski presten SMS iragarpena (ekoizleak aukeratutako pasabidea)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Helbideen geokodeketa automatikoa eta maparen clustering-a"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Leiho pertsonalizagarriak eta lanbideko katalogo estandarra"
+
+msgid "V3 — Horizon"
+msgstr "V3 — Etorkizuna"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Ekoizle anitzeko saskia eskari bakarrean"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Departamendu / eskualdeko instantzia partekatuak"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Kudeatutako premium SaaS eskaintza eta zabalkunde automatizatua"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "GitHub-en aurrerapen xehatua eta backlog publikoa jarraitu"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "Prest zaude zirkuitio laburrera pasatzera?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "Aurkitu gaur zure inguruetako artisau eta ekoizleak edo batu sarera doan."
+
+msgid "Inscrire mon activité pro"
+msgstr "Nire jarduera profesionala erregistratu"
+
+msgid "Tableau de bord"
+msgstr "Aginte-panela"
+
+msgid "Ventes"
+msgstr "Salmentak"
+
+msgid "Points &amp; créneaux"
+msgstr "Puntuak &amp; ordutegiak"
+
+msgid "Mes clients"
+msgstr "Nire bezeroak"
+
+msgid "Paramètres"
+msgstr "Ezarpenak"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Pro sarean sartu"
+
+msgid "Connexion à mon espace"
+msgstr "Nire espaziorako konexioa"
+
+msgid "Récoltes"
+msgstr "Uztaroak"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s profesional</strong>ek bizirik mantentzen du sarea lurrean"
+msgstr[1] "<strong>%(n)s profesionalek</strong> bizirik mantentzen dute sarea lurrean"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Azken eguna: %(n)s profesional"
+msgstr[1] "Azken eguna: %(n)s profesional"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Azken eguna: %(n)s izena eman du"
+msgstr[1] "Azken eguna: %(n)s izena eman dute"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Azken eguna: %(n)s bisitari"
+msgstr[1] "Azken eguna: %(n)s bisitari"
+
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Sukaldaritza &amp; Foodtruckak"
+
+msgid "Maraîcher·ère"
+msgstr "Baratzezaina"
+
+msgid "Arboriculteur·rice"
+msgstr "Fruituzaina"
+
+msgid "Éleveur·euse"
+msgstr "Abeltzaina"
+
+msgid "Fromager·ère"
+msgstr "Gaztagilea"
+
+msgid "Apiculteur·rice"
+msgstr "Erlezaina"
+
+msgid "Micro-brasseur·euse"
+msgstr "Mikro-garagardogilea"
+
+msgid "Conserverie"
+msgstr "Kontserbagilea"
+
+msgid "Foodtruck"
+msgstr "Foodtrucka"
+
+msgid "Traiteur·e"
+msgstr "Cateringa"
+
+msgid "Restaurant"
+msgstr "Jatetxea"
+
+msgid "Viticulteur·rice"
+msgstr "Ardogilea"
+
+msgid "Autre production locale"
+msgstr "Beste tokiko ekoizpen bat"
+
+msgid "Tout décocher"
+msgstr "Dena desmarkatu"
+
+msgid "Appliquer"
+msgstr "Aplikatu"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Hautatu gutxienez elementu bat iragazkia aplikatzeko!"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "Gutxienez aukera bat markatuta geratu behar da (biak batera dena erakusten dute)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Hainbat aukera posible — jarduera bat gutxienez markatuta geratu behar da."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Hainbat aukera posible — modu bat gutxienez markatuta geratu behar da."
+
+msgid "Modes de production"
+msgstr "Ekoizpen-moduak"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Mapak deparamendu (izen edo zenbaki), eskualde edo posta-kode batera zooma egiten du — tesela eremuaren araberakoa da"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Kendu iragazki aktibo guztiak"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "Emaitza hauek zure inguruetan ikusi?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "30 km-ko erradioa, ez da daturik gordetzen."
+
+msgid "Me localiser"
+msgstr "Nire kokapena bilatu"
+
+msgid "Utiliser mon adresse"
+msgstr "Nire helbidea erabili"
+
+msgid "Non merci"
+msgstr "Ez, eskerrik asko"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "Ez da merkatu edo dendarik identifikatuta emaitza hauetan: ekoizleek oraindik ez dute merkatu-stand edo salmenta-puntu geokokaturik deklaratu."
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "Ez da ekoizle geokokaturik emaitza hauetan: dagozkien espazioek ez dute kokapenik sartu mapan."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Emaitzen orriak (gora)"
+
+msgid "Pages de résultats"
+msgstr "Emaitzen orriak"
+
+msgid "Marché de producteurs"
+msgstr "Ekoizleen merkatua"
+
+msgid "Boutique de producteurs"
+msgstr "Ekoizleen denda"
+
+msgid "Marché"
+msgstr "Merkatua"
+
+msgid "Boutique"
+msgstr "Denda"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s ekoizle"
+msgstr[1] "%(n)s ekoizle"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Egunak &amp; ordutegiak aterata:"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "Oraindik ez da ordutegirik deklaratu."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "%(n)s ekoizlearen sarreretatik identifikatuta"
+msgstr[1] "%(n)s ekoizleen sarreretatik identifikatuta"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "Oraindik ez da merkatu edo ekoizleen dendarik identifikatuta: ekoizleek oraindik ez dute merkatu-stand edo salmenta-puntu geokokaturik deklaratu beren fitxan."
+
+msgid "Voir la fiche"
+msgstr "Fitxa ikusi"
+
+msgid "Retirer des favoris"
+msgstr "Gogokoetatik kendu"
+
+msgid "Ajouter aux favoris"
+msgstr "Gogokoetara gehitu"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "%(nom)s gogokoetatik kendu"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "%(nom)s gogokoetara gehitu"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "%(nom)s-en leihoa ikusi"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Nekazaritza Biologikoa (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "AB logoa — Nekazaritza Biologikoa"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Herritarra"
+
+msgid "Conv."
+msgstr "Konb."
+
+msgid "Commander"
+msgstr "Eskatu"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Kokapenak &amp; ordutegiak"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Denda, merkatu eta jasotze-puntuen ordutegiak"
+
+msgid "Itinéraire google maps"
+msgstr "Google maps ibilbidea"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Ordutegiak bete gabe — ikusi espazioaren fitxa."
+
+msgid "vérifié"
+msgstr "egiaztatuta"
+
+msgid "DÉMO"
+msgstr "DEMO"
+
+msgid "SIRET vérifié"
+msgstr "SIRET egiaztatua"
+
+msgid "Vignettes par page :"
+msgstr "Teselak orrialdeko:"
+
+msgid "Page précédente"
+msgstr "Aurreko orria"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Kendu iragazki aktibo guztiak (konbinazio osoa)"
+
+msgid "Sandwichs & plats"
+msgstr "Sandwichak &amp; platerak"
+
+msgid "Pizza au feu de bois"
+msgstr "Labean egindako pizza"
+
+msgid "Burger gourmet"
+msgstr "Hamburgesa gourmet"
+
+msgid "Traiteur"
+msgstr "Cateringa"
+
+msgid "Rôtisseur"
+msgstr "Errea"
+
+msgid "Tacos & mexicain"
+msgstr "Tacoak &amp; Mexiko"
+
+msgid "Kebab & grec"
+msgstr "Kebaba &amp; Grezia"
+
+msgid "Crêpes & galettes"
+msgstr "Krepeak &amp; galetteak"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — frijitua"
+
+msgid "Wok, buns & bao"
+msgstr "Woka, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Izozkiak &amp; postreak"
+
+msgid "Buffets & réceptions"
+msgstr "Buffetak &amp; hitzorduak"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Koktel-zatitxoak &amp; verrineak"
+
+msgid "Repas de fête & banquets"
+msgstr "Jaietako bazkariak &amp; otorduak"
+
+msgid "Traiteur maritime"
+msgstr "Itsasoko cateringa"
+
+msgid "Charcutier-traiteur"
+msgstr "Harategi-cateringa"
+
+msgid "Cuisine du marché"
+msgstr "Merkatuko sukaldaritza"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronomikoa"
+
+msgid "Grillades & viandes"
+msgstr "Parrilla &amp; haragia"
+
+msgid "Poissons & fruits de mer"
+msgstr "Arraina &amp; itsaskiak"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Lurreko sukaldaritza"
+
+msgid "Végétal & végétarien"
+msgstr "Landarea &amp; beganoa"
+
+msgid "Viande bovine"
+msgstr "Behi-haragia"
+
+msgid "Volailles & œufs"
+msgstr "Hegaztiak &amp; arrautzak"
+
+msgid "Porc & charcuterie"
+msgstr "Txerri-haragia &amp; hestebeteak"
+
+msgid "Agneau & mouton"
+msgstr "Arkumea &amp; ardia"
+
+msgid "Lapins"
+msgstr "Untxiak"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Akuikultura &amp; akuikultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Barraskilo-hazkuntza — barraskiloak"
+
+msgid "Vins rouges"
+msgstr "Ardo gorriak"
+
+msgid "Vins blancs"
+msgstr "Ardo zuriak"
+
+msgid "Vins rosés"
+msgstr "Ardo arrosak"
+
+msgid "Effervescents"
+msgstr "Apartekariak"
+
+msgid "Raisins de table"
+msgstr "Mahats-mahatsak"
+
+msgid "Agriculture raisonnée"
+msgstr "Nekazaritza arrazoitua"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Lege-oharrak — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "instantziako administratzailea"
+
+msgid "admin de l'instance"
+msgstr "instantziako administratzailea"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Lege-oharrak"
+
+msgid "Le portail en deux mots"
+msgstr "Portala bi hitzetan"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal-ek tokiko profesionalak elkarrekin harremanetan jartzen ditu — baratzezainak, fruituzainak, abeltzainak, gaztagileak, erlezainak, mikro-garagardogileak, kontserbagileak, foodtruckak, cateringak, jatetxeak — eta haien bezeroak."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Profesional bakoitzak bere leihoa kudeatzen du (ekoizpenak, prezioak, entrega-puntuak, ordutegiak), eskariak jasotzen eta kudeatzen ditu, eta zuzenean komunikatzen da bere bezeroekin e-posta edo SMS bidez. Bezero bakoitzak bere inguruak bilatzen ditu, saskiak eskatzen ditu eta entrega jarraitzen du."
+
+msgid "L'application est"
+msgstr "Aplikazioa"
+
+msgid "en cours de développement"
+msgstr "garapenean dago"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "demo instantzia honek komunitatea osatzeko eta erabilera-feedbacka biltzeko balio du (ikus «Zure iritziak» behean), lanbide bakoitzaren beharretatik hurbilen dagoen tresna bat eraikitzeko. Funtzionalitateak aldian-aldian hobetzen dira: eskerrik asko zure pazientziagatik — eta zure oharrak."
+
+msgid "Instance et éditeur"
+msgstr "Instantzia eta argitaratzailea"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Portal instantzia hau honen bidez ustiatzen da:"
+
+msgid "Logo"
+msgstr "Logoa"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", edukien eta bertan aipatzen diren profesional eta bezeroen arduraduna."
+
+msgid "Hébergement"
+msgstr "Ostatua"
+
+msgid "L'application est hébergée par"
+msgstr "Aplikazioa honen bidez ostatua dago:"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(azpiegitura Europar Batasunean), PostgreSQL datu-basea duen zerbitzari partekatu batean."
+
+msgid "Responsabilité des contenus"
+msgstr "Edukien gaineko erantzukizuna"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "Leihoetan argitaratutako informazioa — ekoizpenak, prezioak, eskuragarritasuna, entrega-puntuak eta -ordutegiak — profesional bakoitzak sartzen du: berari dagokio soilik. Argitaratzaileak plataformaren funtzionamendu egokia zaintzen du, baina ez du bermatzen leiho bakoitzaren informazioaren zehaztasuna."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Datu pertsonalak (GDPR)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "Portalak 2016/679 (EB) Erregelamenduaren printzipioak aplikatzen ditu:"
+
+msgid "minimisation"
+msgstr "minimizazioa"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— profesional / bezero arteko harremana egiteko behar-beharrezkoak diren elementuak soilik erregistratzen dira (nortasuna, kontaktu-datuak, eskari-historia kontuetarako; eskaria konturik gabe eginez gero, eskaria unean sartutako kontaktu-nortasuna);"
+
+msgid "finalité déterminée"
+msgstr "helburu zehatza"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— datu hauek soilik erabiltzen dira eskariak eta haien jasotzea eta horiei lotutako komunikazioa kudeatzeko ( baieztapenak, saski presten iragarpenak);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "ez zaie hirugarrenei saltzen, ezta birsaldu ere"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", ezta profila egiteko ere, ezta publizitaterako ere."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Argazkiak eta bisualak profesionalek beriek ostatzen dituzte (kanpo-estekak): portak ez du bezeroek bidalitako fitxategirik ostatzen. Mesularitza-ezarpenak (SMTP, SMS pasabidea) espazio profesional bakoitzarenak dira: instantziako administratzaileak ez du sekretu horietara sarbiderik."
+
+msgid "Vos droits"
+msgstr "Zure eskubideak"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(sarbidea, zuzenketa, ezabatzea, muga, eramangarritasuna, aurkaritza) instantziako administratzailearen aurrean gauzatzen dira eta, eskari bateko datuei dagokienez, dagokion profesionalaren aurrean. Eskariak ez dira onartu eta gero entregatu ondoren gordetzen: gordetzeak zerbitzuaren jarduerara eta profesionalen kontabilitate-betebeharretara mugatzen da. Xehetasun osoa honen dago:"
+
+msgid "politique de confidentialité"
+msgstr "pribatutasun-politika"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Zure iritziak: akatsak, iritziak eta iradokizunak"
+
+msgid "Le portail est conçu"
+msgstr "Portala honela diseinatuta dago:"
+
+msgid "avec ses utilisateurs"
+msgstr "bere erabiltzaileekin"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "feedback oro — akatsa, gaizki-ulertzea, ideia — bide-orria orientatzen du. Ezer ez da txikiegia: zuri minutu bat kostatzen dizunak interesatzen zaigu."
+
+msgid "Formulaire intégré"
+msgstr "Formulario integratua"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "«Nire iritzia eman» leihoa, orri bakoitzaren goian, automatikoki zure profilera egokitutako gaiak proposatzen ditu (bisitaria, bezeroa, pro espazioko kudeatzailea) eta, kudeatzaileentzat, zure jardueraren arabera:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Nire iritzia eman"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Bi kanal, gaiaren arabera"
+
+msgid "Sujet « portail »"
+msgstr "«Portala» gaia"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— akatsa, ergonomia, kontua sortzea, informazio falta: idatzi instantziako administratzaileari,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "«Leihoa edo eskaria» gaia"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— prezioa, ordutegiak, ordutegiak, fitxa bateko edukia: jarri zuzenean harremanetan profesionalarekin bere leihoan ageri diren datuetan."
+
+msgid "Signaler un bug"
+msgstr "Akats bat jakinarazi"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Zehaztu dagokion orria, zure nabigatzailea, arazoa birproduzitzeko urratsak eta espero den emaitza: horrek irabazten digun denbora gehien da."
+
+msgid "Votre avis, selon votre profil"
+msgstr "Zure iritzia, zure profilaren arabera"
+
+msgid "Pour tous"
+msgstr "Guztiontzat"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "helburuen argitasuna: begiratu batean ulertzen da zer eskaintzen duen portalak eta nori zuzenduta dagoen?"
+
+msgid "Visiteurs et clients"
+msgstr "Bisitari eta bezeroak"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "tokiko ekoizleen informaziorako sarbide erraztasuna — bilaketa, mapa, leihoak;"
+
+msgid "la facilité de création de compte ;"
+msgstr "kontua sortzeko erraztasuna;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "ergonomia: eskatu, eskari bat jarraitu, gogokoenak kudeatu."
+
+msgid "Gérants d'espaces pro"
+msgstr "Pro espazioetako kudeatzaileak"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "esan zer trabatzen zaizun, zure lanbiderako pentsatuta:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Baratzezain eta fruituzainak"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "asteguneko uztaroak, saskiak, kantitateen kalkulua;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Abeltzainak, gaztagileak, erlezainak, mikro-garagardogileak, kontserbagileak"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "zure ekoizpenera egokitutako hiztegia eta produktuen zerrendak;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "eguneko mapa, ordutegiak eta lekuak;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Cateringak eta jatetxeak"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "buffetak, txartelak, zure sukaldaritza nabarmentzea;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…eta lanbide guztietarako: izena ematea, eskariak eta bezeroak kudeatzea, komunikazioa (newsletterra, iragarpenak, SMS), hiztegiaren koherentzia zure lanbidearekin, aginte-panelaren eta ezarpenen ergonomia."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filosofia eta gobernantza"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "Portalak zirkuitio laburrak eta profesional txikien independentzia indartzen ditu — ez du haien eta haien bezeroen artean tartekatu nahi: profesional bakoitzak bere prezio, produktu eta bezeroak izaten jarraitzen du, eta ekoizpen eta bezero datuak berarenak dira."
+
+msgid "La conception est"
+msgstr "Diseinua"
+
+msgid "contributive"
+msgstr "parte-hartzailea da"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "profesionalen lurreko feedbackak bilakaeraren aukerak elikatzen ditu, eta instantzia bakoitzak bere tokiko administratzailearen kontrolpean jarraitzen du."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Garatzaileak eta kolaboratzaileak"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal hau da:"
+
+msgid "logiciel libre"
+msgstr "software librea"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(lizentzia bikoitza: AGPL-3.0 bide librea auto-ostatzerako eta SaaS etiko bidea), ondasun komuna gisa pentsatua: edozein kolektibitate, AMAP edo elkarteak bere lurralderako instantzia bat zabal dezake. Kodea publikoa da — klonatu, dokumentazioa irakurri, akats bat zuzendu, funtzionalitate bat proposatu: edozein ekarpen, maila edozein dela ere, ongi etorria da."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Ekarpena egin nahi duzu — kodea, diseinua, probak, dokumentazioa edo lurreko feedbacka? Jarri harremanetan instantziako administratzailearekin,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "zeinak obra irekietara bideratuko zaituen, edo ireki zuzenean issue bat honen:"
+
+msgid "dépôt GitHub"
+msgstr "GitHub biltegia"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Kontsulta ezazu gure ekarpen eta lizentzia politika fitxategi hauetan:"
+
+msgid "et"
+msgstr "eta"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Garatzaileentzako feedbacka eman"
+
+msgid "📄 Documents associés"
+msgstr "📄 Lotutako dokumentuak"
+
+msgid "Politique de confidentialité"
+msgstr "Pribatutasun-politika"
+
+msgid "Conditions d'utilisation"
+msgstr "Erabilera-baldintzak"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Erabilera-baldintzak — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Erabilera-baldintzak"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Baldintza hauek portalaren sarbidea eta erabilera arautzen dituzte. Gehitu egiten zaizkie"
+
+msgid "mentions légales"
+msgstr "lege-oharrei"
+
+msgid "et à la"
+msgstr "eta"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Zerbitzuaren helburua"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "Portalak tokiko ekoizleak eta haien bezeroak harremanetan jartzen ditu: leiho publikoa, produktuen eskariak, jasotze-puntuak eta -ordutegiak. Portala"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "inoiz ez da salmenta-kontratuaren alderdi"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "eskaria zuzenean egiten eta amaitzen da bezeroaren eta ekoizlearen artean, eta ekoizlea da bere prezio, produktu, kalitate eta entrega-modalitateen arduradun bakarra."
+
+msgid "👤 Comptes"
+msgstr "👤 Kontuak"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "Kontu bat sortzeak (e-posta eta pasahitza, edo «Google-rekin jarraitu») datu zehatzak eta eguneratuak eskatzen ditu. Zure identifikatzaileen konfidentzialitatearen arduraduna zara. Agerian faltsuak edo abusiboak diren kontuak eta edukiak instantziako administratzaileak eten ditzake."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Ekoizleen konpromisoak"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Profesional bakoitzak bere leihoaren informazioaren zehaztasuna bermatzen du (ekoizpenak, prezioak, eskuragarritasuna, ordutegiak, jasotze-puntuak) eta dagozkion betebeharrak betetzea (bere jardueraren arauketa, zerga, higienea). Demo ustiategiek 🧪 DEMO etiketa bat dute eta demo-datuen garbiketetan ezaba daitezke."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Eskariak"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "Produktuen benetako eskuragarritasuna uzten araberakoa da: ekoizleak kantitateak balidatu aurretik doitu ditzake, eta eskari bat aldatu edo ezeztatu daiteke portalan ageri diren arauen arabera, balidatu arte."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Garapenean dagoen zerbitzua"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Instantzia hau eraikitzen ari den plataforma bat da (ikus"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "zerbitzua «hala nola dago» ematen da, etenik gabeko eskuragarritasunaren bermerik gabe; etenak egon daitezke mantentze eta bilakaerarako. Bilakaerak zerbitzuko erabiltzaileei iragartzen zaizkie."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Jabetza intelektuala"
+
+msgid "Le portail est une"
+msgstr "Portala hau da:"
+
+msgid "application libre"
+msgstr "aplikazio librea"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(GitHub biltegi publikoa). Ekoizleek argitaratutako edukiak (deskribapenak, bisualak, prezioak) haienak dira; portalaren datuen birsalmenta edo erauzketa masiboa debekatuta dago instantziako administratzailearen baimenik gabe."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Aplikagarri den zuzenbidea"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "Baldintza hauek frantziar zuzenbidearen mende daude. Auzia izanez gero, lehenik soluzio adiskidetsua bilatuko da instantziako administratzailearekin."
+
+msgid "Mentions légales"
+msgstr "Lege-oharrak"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Pribatutasun-politika — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Pribatutasun-politika"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Orri honek deskribatzen du zer datu biltzen dituen portak, zergatik eta nola gauzatu zure eskubideak. Osatzen du:"
+
+msgid "Responsable du traitement"
+msgstr "Tratamenduaren arduraduna"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "Tratamenduaren arduraduna portalaren instantzia honen ustiatzailea da (ikus"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Zure eskarietako datuak dagozkien ekoizle bakoitzaren erantzukizun partekatua dira."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Kontuetan biltzen diren datuak"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Zure kontua sortzean (bezeroa edo ekoizlea): izena, abizenak,"
+
+msgid "e-mail"
+msgstr "e-posta"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(konexio-identifikatzailea), telefonoa (hautazkoa),"
+
+msgid "photo de profil"
+msgstr "profileko argazkia"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(zuretzat ostatutako kanpo-esteka — Google Drive, hodeia, sarea — portak ez du bezeroek bidalitako irudirik ostatzen)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "Erabileran zehar: eskari eta saskien historia, gogokoak (jarraitutako ekoizleak). Konturik gabeko eskari baterako"
+
+msgid "sans compte"
+msgstr "konturik gabe"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr "eskaria unean sartutako izena, e-posta eta telefonoa soilik, entregatzeko eta jarraipena egiteko."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 «Google-rekin jarraitu» konexioa"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "«Google-rekin jarraitu» botoia erabiltzen baduzu, portak Google-tik jasotzen ditu zure"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "e-posta helbidea, zure izena eta zure Google profileko argazki publikoa"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr "soilik zure kontua sortzeko edo saioa hasteko. Informazio hau ez da saltzen, ezta lagatzen ere, ezta beste helburuetarako erabiltzen ere; portak ez du beste Google daturik eskatzen eta ez du API sentsiblerik erabiltzen. Edozein unetan ezaba dezakezu Google konexioa edo e-posta eta pasahitz bidezko konexiora itzul zaitezke."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Helburuak eta legezko oinarriak"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Datuek soilik balio dute: ekoizle ↔ bezero harremana, eskariak eta haien jasotzea kudeatzeko, eta eskari horiei lotutako komunikaziorako ( baieztapenak, saskia prest, eskatu dituzun newsletterrak). Legezko oinarriak: eskari-kontratua betetzea eta zerbitzuaren ustiapen teknikoarentzako interes legitimoa. Ez da daturik erabiltzen publizitate-helburuetarako edo profila egiteko."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Ostatua eta kontserbazioa"
+
+msgid "Les données sont hébergées par"
+msgstr "Datuak hemen ostatuta daude:"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Europar Batasuna). Entregatutako eta gero ezabatutako eskariak ez dira gordetzen zerbitzuaren beharretatik eta ekoizleen kontabilitate-betebeharretatik harago. Ekoizleen mesularitza-ezarpenak (SMTP, SMS pasabidea) zerbitzariaren aldean zifratuta daude eta ez dira irisgarriak instantziako administratzailearentzat."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookieak eta jarraitzaileak"
+
+msgid "Le portail utilise uniquement le"
+msgstr "Portalak soilik hau erabiltzen du:"
+
+msgid "cookie de session"
+msgstr "saio-cookiea"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django-rena (saioa mantentzea, saskia martxan) eta CSRF babes-cookiea. Ez dago publizitate-cookierik, ez hirugarrenen audientzia-neurketarik, ez nabigazio-datuen birsalmentarik."
+
+msgid "✅ Vos droits"
+msgstr "✅ Zure eskubideak"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "GDPRren arabera, sarbide, zuzenketa, ezabatze, muga, eramangarritasun eta aurkaritza eskubideak dituzu. Instantziako administratzailearen aurrean gauzatzen dira (ikus kontaktu-orria hemen:"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr "eta ekoizle bakoitzaren aurrean dagokion eskari-datuetarako. Zure informazioa zure «Nire profila» orritik ere alda edo ezaba dezakezu."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Nire datuak esportatu:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Nire kontua ezabatu (auto-zerbitzua)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Ezabatzen du zure kontua, profila, gogokoenak eta lehentasunak; zure iraganeko eskariak ekoizleetan geratzen dira,"
+
+msgid "anonymisées"
+msgstr "anonimizatuta"
+
+msgid "Action"
+msgstr "Ekintza"
+
+msgid "irréversible"
+msgstr "itzuliezina"
+
+msgid "tapez"
+msgstr "idatzi"
+
+msgid "SUPPRIMER"
+msgstr "EZABATU"
+
+msgid "pour confirmer."
+msgstr "berresteko."
+
+msgid "Supprimer définitivement"
+msgstr "Betirako ezabatu"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Gut gutuna &amp; logoa — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Gut gutuna &amp; logoa — «Kimua &amp; begizta»"
+
+msgid "Le logo du portail : un"
+msgstr "Portalaren logotipoa: hau da:"
+
+msgid "anneau ouvert"
+msgstr "eraztun ireki bat"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— zirkuitio laburraren begizta, ekoizlea eta kontsumitzailea elkartzen diren lekua —, handik ateratzen dena:"
+
+msgid "pousse lancée vers l'avant"
+msgstr "aurrea bota den kimu bat"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": produktu bizia, hazkuntza. Goian eskuinean dagoen irekidurak eta aurrera botatako hostoak ematen dute dinamika: zirkuitioa ez da bere baitan ixten, aurrera doa. Inoiz ikusi gabeko forma bat: ez birziklatze-gezirik, ez mapako pintxorik, ez hosto bakarra ere."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Deskargatzeko fitxategiak"
+
+msgid "Le SVG est le"
+msgstr "SVG da"
+
+msgid "fichier maître"
+msgstr "fitxategi nagusia"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": mugarik gabekoa, web-erako, paperrako eta inprimakietarako ideala. PNGak koloretako logotik (hondo zuria) eskatuta sortzen dira — 120×120koa Google baimen-pantailaren logorako egokia da."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG kolore osoak"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG beltza"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG grisa"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG lerro B&amp;Z"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG zuria ilunean"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (Google logoa)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Aldaerak"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Eraikuntza bakarra, hainbat bilgarri: bertsio bakoitza bestearen gainetik jar daiteke (geometria berbera). «256 kolore» bertsioa kolore osoen berdin-berdina da — paletak bi lautada besterik ez du, galerarik gabeko indexagarria."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Kolore osoak (nagusia)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 berde laukada — erreferentzia bertsioa"
+
+msgid "Niveau de gris"
+msgstr "Gris maila"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 gris, kontraste berdinak"
+
+msgid "Noir plein"
+msgstr "Beltz osoa"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "kolore bakarra, tamaina oso txikiak"
+
+msgid "Trait N&amp;B"
+msgstr "Lerro B&amp;Z"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "lautadarik gabe: grabatua, zigilua"
+
+msgid "Blanc sur fond sombre"
+msgstr "Zuria ilunaren gainean"
+
+msgid "mode nuit, textiles sombres"
+msgstr "gau modua, ehun ilunak"
+
+msgid "Blanc pur sur sombre"
+msgstr "Zuri hutsa ilunean"
+
+msgid "monochrome absolu"
+msgstr "monokromatiko absolutua"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Kolore-gutuna"
+
+msgid "Élément"
+msgstr "Elementua"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Kolore osoak (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Lauki kolorea (CMYK, gutxi gorabehera)"
+
+msgid "Boucle (anneau)"
+msgstr "Begizta (eraztuna)"
+
+msgid "Vert profond"
+msgstr "Berde sakona"
+
+msgid "Pousse &amp; feuille"
+msgstr "Kimu eta hostoa"
+
+msgid "Vert vif"
+msgstr "Berde bizia"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Ez dago degradaturik, ez itzalik, ez ingurarik: lautada bakoitza garbi bihurtzen da offset, ehungintzan edo grabatuan."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Erabilera-arauak"
+
+msgid "Marge de protection"
+msgstr "Babes-marjina"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": sinboloaren inguruan bere diametroaren %25eko hutsunea uztea."
+
+msgid "Versions autorisées"
+msgstr "Baimendutako bertsioak"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": kolore osoak, 256 kolore, lau kolore, grisa, lerro B&amp;Z, zuria ilunean, beti beltza."
+
+msgid "Interdits"
+msgstr "Debekatuak"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": degradatuak, itzalak, biraketa, deformazioa, begiztaren ebaki berria, elementuak gehitzea eraztunean."
+
+msgid "Taille minimale"
+msgstr "Gutxieneko tamaina"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px pantailan, 8&nbsp;mm inprimatuan; beherago, erabili beti-beltza bertsioa."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Google baimen-pantaila"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "OAuth baimen-pantailaren markarako (Google Cloud Console), erabili botoi hau:"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (Google logoa) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": koadro formako irudia, hondo zurian, Google-k eskatzen dituen 200×200&nbsp;px eta 1&nbsp;MB mugen barruan."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Lege-oharrak — Instantzia eta argitaratzailea"
+
+msgid "récolte"
+msgstr "uzta"
+
+msgid "Ma fiche"
+msgstr "Nire fitxa"
+
+msgid "carte"
+msgstr "txartela"
+
+msgid "🥕 Produits"
+msgstr "🥕 Produktuak"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Sortu, aldatu, <strong>edizio azkarra</strong> online"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Katalogo estandarra</strong> hasteko kopiatzeko ; kategoriak eta unitateak (kg, pieza, sorta…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Asteak aukeratutako erritmoaren arabera (egunero, astero…) : osaera eta argitalpena"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Salmentak"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Eskaerak &amp; saskiak — bistak <strong>🗓️ egutegia</strong> / <strong>📋 zerrenda</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Eskaera bat balioztatu / ezetsi, bezero batentzako <strong>zuzeneko eskaria</strong> sartu, saskien CSV esportazioa"
+
+msgid "👤 Mes clients"
+msgstr "👤 Nire bezeroak"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Bezeroen eta haien eskari jarraipena"
+
+msgid "📍 Modalités"
+msgstr "📍 Modalitateak"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Jasotze-puntuak eta ordutegiak: bertan edo geokokatutako lekuetan (eguna, ordua)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Argitalpenak"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Ezarpenak"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Taldea: ustiategiko kideak"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>Nire profila</strong> : kontaktu-datuak, argazkia, e-posta eta pasahitza"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Saski baten zikloa"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "BERRIA → BALIOZTATUA → PRESTAKETAN → PREST → ENTREGATUA (zurea) → JASOTA (bezeroak baieztatuta)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 Zure lanbidea portalan"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 Zure <strong>espezialitatea</strong> ageri da fitxa publikloan ; gogoratu zure <strong>kokapen eta &amp; ordutegiak</strong> deklaratzea sukaldaritza moduko mapan agertzeko"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Zure <strong>txartela</strong> eta zure <strong>ordutegiak</strong> ageri dira fitxa publikloan ; gogoratu zure puntuak geokokatzea sukaldaritza moduko mapan agertzeko"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Zure %(nom)s espazioa labur"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Zure lanbidera egokitutako laguntza: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "%(r)s-ren newsletterra, noizbehinkako iragarpenak — bezeroei e-posta bidalketa (SMTP propio konfiguragarria)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "%(r)s-ren newsletterra, noizbehinkako iragarpenak — bezeroei e-posta bidalketa espazioaren mesularitzaren bidez"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> zure lanbide, profil, mesularitza, ikusgarritasun eta argitalpen-erritmoaren arabera"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Zure <strong>%(c)s</strong> Argitalpenetan kudeatzen da"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 %(r)s-ra egokitutako hiztegia eta saskiak ; gogoratu zure <strong>merkatu-postuak 🎪</strong> eta <strong>dendak 🏪</strong> deklaratzea merkatu eta denden moduko mapan agertzeko"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 Portala labur"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Aurkitu"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modu: 🥬 tokiko ekoizleak · 🍽️ cateringak &amp; foodtruckak · 🎪 merkatuak &amp; dendak"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Iragazkiak (bio, permakultura…), departamendua / posta-kodea, mapa, eguraldia"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Fitxak"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Ekoizlearen fitxa: leihoa, aste honetako uztaroak, saskiak, ordutegiak, kontaktua"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Merkatu eta ekoizleen denden fitxak ; OSM / Google Maps ibilbide-estekak"
+
+msgid "🛒 Commander"
+msgstr "🛒 Eskatu"
+
+msgid "Sans compte"
+msgstr "Konturik gabe"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "zure e-posta nahikoa da eskatzeko"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Saski errepikakorren eskariak, entrega jasotze-puntuan edo bertan"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Localien gunea — doakoa"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "Nire eskariak: historia, kantitateak doitzea, ezeztatzea"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "Entregatutako saski bati «Jasota» baieztatu 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "Nire ekoizle gogokoenak ⭐ : jarraitutako uztaroak eta argitalpenak"
+
+msgid "Profil et préférences de contact"
+msgstr "Profila eta kontaktu-lehentasunak"
+
+msgid "✨ Confort"
+msgstr "✨ Erosotasuna"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Modu iluna 🌙, botoi flotatzaileak (scroll, saioa, bilaketa) — mugikorrerako ere pentsatua"
+
+msgid "Aide : le portail en bref"
+msgstr "Laguntza: portala labur"
+
+msgid "Aide du portail"
+msgstr "Portalaren laguntza"
+
+msgid "Fermer ✕"
+msgstr "Itxi ✕"

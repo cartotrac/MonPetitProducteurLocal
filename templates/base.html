@@ -288,7 +288,6 @@
           <a href="{% url 'portal:home' %}">{% trans "Accueil" %}</a>
           <a href="{% url 'portal:producer_search' %}">{% trans "Tous les producteurs" %}</a>
           <a href="{% url 'portal:producer_search' %}?visu=restauration">{% trans "Restauration &amp; Foodtrucks" %}</a>
-          <a href="{% url 'portal:producer_search' %}?visu=marches">{% trans "Marchés &amp; Boutiques" %}</a>
           <a href="{% url 'portal:producer_search' %}?visu=vins">{% trans "Vignerons &amp; Brasseurs" %}</a>
           {% if user.is_authenticated and not mode_pro %}
             <a href="{% url 'portal:my_orders' %}">{% trans "Mes commandes" %}</a>
@@ -297,6 +296,7 @@
           {% elif not user.is_authenticated %}
             <a href="{% url 'portal:register_client' %}">{% trans "Devenir Localien" %}</a>
           {% endif %}
+          <a href="{% url 'portal:producer_search' %}?visu=marches">{% trans "Marchés &amp; Boutiques" %}</a>
         </nav>
       </div>
 
@@ -360,11 +360,11 @@
     <a class="btn-session-dot btn-session-dot-verte" href="{% url 'login' %}" title="Se connecter" aria-label="Se connecter"><span class="pastille-session pastille-rouge" aria-hidden="true"></span></a>
   {% endif %}
 </div>
-<button class="btn-aide-flottant" type="button" id="btn-aide" title="Aide : le portail en bref" aria-label="Aide : le portail en bref">ℹ️</button>
-<dialog id="dialog-aide" class="dialog-aide" aria-label="Aide du portail">
+<button class="btn-aide-flottant" type="button" id="btn-aide" title="{% trans "Aide : le portail en bref" %}" aria-label="{% trans "Aide : le portail en bref" %}">ℹ️</button>
+<dialog id="dialog-aide" class="dialog-aide" aria-label="{% trans "Aide du portail" %}">
   {% if mode_pro %}{% include "portal/_fiche_aide_pro.html" %}{% else %}{% include "portal/_fiche_aide_public.html" %}{% endif %}
   <form method="dialog" class="dialog-demo-actions">
-    <button class="btn" type="submit">Fermer ✕</button>
+    <button class="btn" type="submit">{% trans "Fermer ✕" %}</button>
   </form>
 </dialog>
 <script>

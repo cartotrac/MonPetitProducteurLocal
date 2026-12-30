@@ -1,0 +1,1703 @@
+# MonPetitProducteurLocal — catalogue néerlandais (Nederlands) (domaine django).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Lokale producenten, markten, horeca &amp; foodtrucks — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "Vrij portal &amp; korte ketens van het platteland"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "Van het veld naar uw tafel, het beste van uw"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "lokale producenten &amp; ambachtslieden"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "MonPetitProducteurLocal brengt de groentetuinders, veehouders, kaasmakers, bijenhouders, foodtrucks, cateraars en restaurants van uw regio samen. Bestel de oogsten van de week, vind de avondstandplaatsen en ontdek alle lokale markten —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "rechtstreeks, zonder tussenschakel en zonder commissie"
+
+msgid "Trouver mes producteurs"
+msgstr "Mijn producenten vinden"
+
+msgid "Devenir Localien"
+msgstr "Localien worden"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Als Pro meedoen"
+
+msgid "Accès direct :"
+msgstr "Directe toegang:"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Producenten &amp; veehouders"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtrucks &amp; horeca"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Markten &amp; winkels"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Wijnboeren &amp; brouwers"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Horeca & Foodtrucks"
+
+msgid "All-in-1"
+msgstr "Alles-in-1"
+
+msgid "Recherche"
+msgstr "Zoeken"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Modus restaurants, cateraars &amp; foodtrucks"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Modus markten &amp; winkels van producenten — herkend aan de aangemelde punten en timeslots"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Modus wijnboeren &amp; microbrouwerijen — domeinen, proeflokalen en brouwerijen in de buurt"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Modus producenten, horeca, markten &amp; winkels op dezelfde kaart verenigd"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Modus bedrijven &amp; lokale producenten"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Horeca &amp; foodtrucks in de buurt"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Markten &amp; producentenwinkels"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Mijn wijnboeren en brouwers vinden"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "Het hele locavore-universum bij elkaar"
+
+msgid "Trouver mon producteur local"
+msgstr "Mijn lokale producent vinden"
+
+msgid "Marchés"
+msgstr "Markten"
+
+msgid "Boutiques de producteurs"
+msgstr "Producentenwinkels"
+
+msgid "Activités"
+msgstr "Activiteiten"
+
+msgid "Producteurs"
+msgstr "Producenten"
+
+msgid "Restauration"
+msgstr "Horeca"
+
+msgid "Marché, boutique…"
+msgstr "Markt, winkel…"
+
+msgid "Plat, carte, nom…"
+msgstr "Gerecht, kaart, naam…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Wijn, bier, cuvée, domein…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Product, bedrijf, gerecht, markt…"
+
+msgid "Produit, exploitation…"
+msgstr "Product, bedrijf…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "Waar? departement, regio of postcode…"
+
+msgid "Bio (AB)"
+msgstr "Bio (AB)"
+
+msgid "Permaculture"
+msgstr "Permacultuur"
+
+msgid "Agriculture paysanne"
+msgstr "Boerenlandbouw"
+
+msgid "Raisonnée"
+msgstr "Geïntegreerde teelt"
+
+msgid "Conventionnelle"
+msgstr "Conventioneel"
+
+msgid "Retirer les filtres"
+msgstr "Filters wissen"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Filters wissen en alle markten &amp; winkels zien"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Filters wissen en alle producenten zien"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Gevonden restaurants, cateraars &amp; foodtrucks"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Herkende markten &amp; winkels"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Gevonden wijnboeren/brouwers"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "Alle professionelen, markten &amp; winkels gevonden"
+
+msgid "Producteurs trouvés"
+msgstr "Gevonden producenten"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "Geen producent komt overeen met uw zoekopdracht."
+
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "Het vrije portal van korte ketens: producenten, ambachtslieden, markten en lokale horeca."
+
+msgid "Consommateurs"
+msgstr "Consumenten"
+
+msgid "Professionnels"
+msgstr "Professionals"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Gemeengoed &amp; Juridisch"
+
+msgid "Accueil"
+msgstr "Onthaal"
+
+msgid "Tous les producteurs"
+msgstr "Alle producenten"
+
+msgid "Mes commandes"
+msgstr "Mijn bestellingen"
+
+msgid "Mes producteurs favoris"
+msgstr "Mijn favoriete producenten"
+
+msgid "Mon profil"
+msgstr "Mijn profiel"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Juridische vermeldingen &amp; AVG"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Gebruiksvoorwaarden (AGV)"
+
+msgid "Confidentialité des données"
+msgstr "Gegevensbescherming"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Huisstijl &amp; logo's"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Broncode (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Vrije software, gedecentraliseerd, zonder commissie en privacyvriendelijk."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Taal van de interface kiezen"
+
+msgid "Ouvrir le menu"
+msgstr "Menu openen"
+
+msgid "Trouver"
+msgstr "Vinden"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Mijn lokale producenten vinden"
+
+msgid "Changer d'espace pro"
+msgstr "Van pro-ruimte wisselen"
+
+msgid "Espace client"
+msgstr "Klantenzone"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Maak uw Localien-account aan, het is gratis: bestel uw manden, bewaar uw favoriete producenten en volg uw bestellingen"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Localien worden: gratis klantaccount aanmaken"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Maak uw producentenruimte aan: bedrijf, winkel, cateraar of foodtruck"
+
+msgid "Créer mon espace pro"
+msgstr "Mijn pro-ruimte aanmaken"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Mijn pro-ruimte aanmaken: bedrijf, winkel, cateraar of foodtruck — uw account-identiteit wordt overgenomen"
+
+msgid "Espace Pro"
+msgstr "Pro-ruimte"
+
+msgid "Se connecter"
+msgstr "Inloggen"
+
+msgid "Se déconnecter"
+msgstr "Afmelden"
+
+msgid "Mes producteurs"
+msgstr "Mijn producenten"
+
+msgid "Navigation rapide dans la page"
+msgstr "Snelle navigatie op de pagina"
+
+msgid "Revenir au bandeau"
+msgstr "Terug naar de kopbalk"
+
+msgid "Aller au pied de page"
+msgstr "Naar de voettekst springen"
+
+msgid "Entrées Métiers"
+msgstr "Beroepsingangen"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "Alle lokale smaken op één plek"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Of u nu verse groenten zoekt die op het juiste moment geplukt zijn, een hartig gerecht in een restaurant, een foodtruck met zijn kaart en standplaatsen, of producentenwinkels en -markten:"
+
+msgid "Circuits courts"
+msgstr "Korte ketens"
+
+msgid "Petits producteurs locaux"
+msgstr "Kleine lokale producenten"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Seizoensgroenten en -fruit, scharrelvlees, gerijpte kaas, eieren, honing, conserven of lokale dranken."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "Oogsten en beschikbaarheid van de week"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Rechtstreeks bestellen, betaling zonder kosten"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Afhalen op de boerderij of bij een afhaalpunt"
+
+msgid "Explorer les producteurs"
+msgstr "Producenten verkennen"
+
+msgid "Fait maison"
+msgstr "Huisgemaakt"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Restaurants &amp; cateraars"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Boerentafels, geëngageerde bistro's en cateraars die producten uit de buurt waarderen."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Ingrediënten betrokken van onze lokale producenten"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Seizoensmenu's en cateraarformules"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Reviews en rechtstreekse contactgegevens van de chefs"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Ontdek de goede tafels"
+
+msgid "Itinérance"
+msgstr "Op verplaatsing"
+
+msgid "Foodtrucks"
+msgstr "Foodtrucks"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Pizza's uit de houtoven, burgers van het platteland, ambachtelijke braadspit en wereldkeukens."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Avondstandplaatsen, dag per dag gelokaliseerd"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Dagkaart &amp; snelle voorbestelling"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Snelle afhaling ter plaatse zonder wachtrij"
+
+msgid "Localiser les foodtrucks"
+msgstr "Foodtrucks lokaliseren"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Proeflokalen &amp; brouwerijen"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Oogstende domeinen, proeflokalen en microbrouwerijen uit de buurt."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Actuele cuvées en brouwers in de kijker"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Gelokaliseerde proeflokalen, markten en verkooppunten"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Rechtstreeks bestellen bij het domein of de brouwerij"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Wijnboeren &amp; brouwers ontdekken"
+
+msgid "Lieux de vente"
+msgstr "Verkooppunten"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Dorpsmarkten, overdekte hallen en producentenwinkels."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Gecentraliseerde openingsuren en aanwezigheidsdagen"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "Alle producenten van dezelfde markt verenigd"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Meerdere manden afgehaald bij één stop"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "Markten &amp; winkels bekijken"
+
+msgid "Fonctionnement"
+msgstr "Werking"
+
+msgid "Un portail pensé pour tous"
+msgstr "Een portal bedacht voor iedereen"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Eenvoudig, transparant en met respect voor ieders onafhankelijkheid."
+
+msgid "Pour les consommateurs"
+msgstr "Voor consumenten"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Particulieren, gezinnen en liefhebbers van gezond verstand"
+
+msgid "Localisez près de vous"
+msgstr "Lokaliseer dicht bij u"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Verken de interactieve kaart of typ uw postcode om de professionelen van uw leefomgeving te tonen."
+
+msgid "Commandez en direct"
+msgstr "Rechtstreeks bestellen"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Blader door de verse oogsten of de kaart en bestel met of zonder account in enkele klikken."
+
+msgid "Récupérez vos paniers"
+msgstr "Haal uw manden op"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Haal uw voorbereide en genummerde bestelling af op uw gebruikelijke markt of afleverpunt."
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "Voor producenten &amp; pro's"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Groentetuinders, veehouders, foodtrucks, restaurateurs"
+
+msgid "Votre vitrine personnalisée"
+msgstr "Uw gepersonaliseerde vitrine"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Maak uw pagina aan met uw producten, uw team, uw afhaalpunten en uw regelmatige timeslots."
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Vereenvoudigd verkoopbeheer"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Publiceer uw geschatte oogsten, bereid uw per dag genummerde manden voor en exporteer uw verkopen als CSV."
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Directe link &amp; onafhankelijkheid"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Communiceer met uw klanten via nieuwsbrief en sms met uw eigen mailbox, zonder commissie."
+
+msgid "Dynamique Locale"
+msgstr "Lokale dynamiek"
+
+msgid "Le portail en chiffres"
+msgstr "Het portal in cijfers"
+
+msgid "producteurs locaux"
+msgstr "lokale producenten"
+
+msgid "producteur local"
+msgstr "lokale producent"
+
+msgid "foodtrucks"
+msgstr "foodtrucks"
+
+msgid "foodtruck"
+msgstr "foodtruck"
+
+msgid "restaurants"
+msgstr "restaurants"
+
+msgid "restaurant"
+msgstr "restaurant"
+
+msgid "traiteurs"
+msgstr "cateraars"
+
+msgid "traiteur"
+msgstr "cateraar"
+
+msgid "marchés identifiés"
+msgstr "herkende markten"
+
+msgid "marché identifié"
+msgstr "herkende markt"
+
+msgid "boutiques paysannes"
+msgstr "boerenwinkels"
+
+msgid "boutique paysanne"
+msgstr "boerenwinkel"
+
+msgid "Pros inscrits"
+msgstr "Geregistreerde pro's"
+
+msgid "Clients inscrits"
+msgstr "Geregistreerde klanten"
+
+msgid "Visiteurs"
+msgstr "Bezoekers"
+
+msgid "stable"
+msgstr "stabiel"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "Een digitaal gemeengoed ten dienste van het grondgebied"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Ontworpen om de autonomie van producenten en de transparantie voor consumenten te bewaren."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Open &amp; vrije code"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "Digitaal gemeengoed onder AGPL-3.0, gedecentraliseerd en door elke gemeente of vereniging te repliceren."
+
+msgid "0% de commission"
+msgstr "0% commissie"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "Geen financiële tussenschakel: de producent bepaalt zijn prijs en ontvangt 100% van de waarde."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Soevereine gegevens &amp; AVG"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Gehost in Europa, zonder doorverkoop van gegevens, zonder reclame-tracker of profiling."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Dubbele licentie &amp; duurzaamheid"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "Vrije tak AGPL-3.0 om uw eigen instance te hosten; beheerde SaaS-aanbieding en commerciële licentie voor netwerken en gemeenten, en een komend premiumtarief om de weg van het gemeengoed te financieren."
+
+msgid "Un hub qui évolue ensemble."
+msgstr "Een hub die samen groeit."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "De hoofdinstance wordt beheerd en onderhouden door"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "de functies van het portal ontwikkelen zich samen (feedback, bijdragen, openbare roadmap) en elk grondgebied kan de tool repliceren —"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "bijdragen, openbare roadmap) en elk grondgebied kan de tool repliceren —"
+
+msgid "voir le modèle de double licence"
+msgstr "zie het dubbellicentiemodel"
+
+msgid "Transparence"
+msgstr "Transparantie"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "Een realistische en openbare roadmap"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "De hub evolueert in kleine stappen, gedreven door de terreinfoedback van producenten en gebruikers — niets wordt beloofd dat niet al in uitvoering is."
+
+msgid "V1 — En ligne"
+msgstr "V1 — Online"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Openbare vitrines, catalogus en weekoogsten"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Bestellingen en per leveringsdag genummerde manden"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "E-mailcommunicatie via de SMTP van de producent"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Boekhoudkundige export van geleverde manden"
+
+msgid "V2 — En chantier"
+msgstr "V2 — In uitvoering"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "Sms-melding van klaargelegde manden (gateway naar keuze van de producent)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Automatisch geocoderen van adressen en clustering van de kaart"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Aanpasbare vitrines en standaardcatalogus per beroep"
+
+msgid "V3 — Horizon"
+msgstr "V3 — Horizon"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Multi-producentenmand in één bestelling"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Gedeelde instances per departement / regio"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Beheerde premium SaaS-aanbieding en geautomatiseerde deployment"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "Volg de gedetailleerde vooruitgang en de openbare backlog op GitHub"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "Klaar om over te stappen op korte ketens?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "Vind vandaag nog de ambachtslieden en producenten bij u in de buurt of word gratis lid van het netwerk."
+
+msgid "Inscrire mon activité pro"
+msgstr "Mijn pro-activiteit inschrijven"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+msgid "Ventes"
+msgstr "Verkopen"
+
+msgid "Points &amp; créneaux"
+msgstr "Afhaalpunten &amp; timeslots"
+
+msgid "Mes clients"
+msgstr "Mijn klanten"
+
+msgid "Paramètres"
+msgstr "Instellingen"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Lid worden van het Pro-netwerk"
+
+msgid "Connexion à mon espace"
+msgstr "Aanmelden bij mijn ruimte"
+
+msgid "Récoltes"
+msgstr "Oogsten"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s professional</strong> houdt het netwerk draaiende op het terrein"
+msgstr[1] "<strong>%(n)s professionals</strong> houden het netwerk draaiende op het terrein"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Laatste dag: %(n)s professional"
+msgstr[1] "Laatste dag: %(n)s professionals"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Laatste dag: %(n)s ingeschrevene"
+msgstr[1] "Laatste dag: %(n)s ingeschrevenen"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Laatste dag: %(n)s bezoeker"
+msgstr[1] "Laatste dag: %(n)s bezoekers"
+
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Horeca &amp; Foodtrucks"
+
+msgid "Maraîcher·ère"
+msgstr "Groentetuinier·ster"
+
+msgid "Arboriculteur·rice"
+msgstr "Fruitkweker·ster"
+
+msgid "Éleveur·euse"
+msgstr "Veehouder·ster"
+
+msgid "Fromager·ère"
+msgstr "Kaasmaker·ster"
+
+msgid "Apiculteur·rice"
+msgstr "Bijenhouder·ster"
+
+msgid "Micro-brasseur·euse"
+msgstr "Microbrouwer·ster"
+
+msgid "Conserverie"
+msgstr "Conservering"
+
+msgid "Foodtruck"
+msgstr "Foodtruck"
+
+msgid "Traiteur·e"
+msgstr "Cateraar·ster"
+
+msgid "Restaurant"
+msgstr "Restaurant"
+
+msgid "Viticulteur·rice"
+msgstr "Wijnboer·ster"
+
+msgid "Autre production locale"
+msgstr "Andere lokale productie"
+
+msgid "Tout décocher"
+msgstr "Alles deselecteren"
+
+msgid "Appliquer"
+msgstr "Toepassen"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Selecteer minstens één item om de filter toe te passen!"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "Minstens één keuze moet aangevinkt blijven (beide samen tonen alles)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Meerdere keuzes mogelijk — minstens één activiteit moet aangevinkt blijven."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Meerdere keuzes mogelijk — minstens één productiewijze moet aangevinkt blijven."
+
+msgid "Modes de production"
+msgstr "Productiewijzen"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Zoomt de kaart in op een departement (naam of nummer), een regio of een postcode — de tegels volgen het bereik"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Alle actieve filters verwijderen"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "Deze resultaten in uw buurt zien?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "Straal van 30 km, er wordt geen enkele gegevens opgeslagen."
+
+msgid "Me localiser"
+msgstr "Mijn locatie bepalen"
+
+msgid "Utiliser mon adresse"
+msgstr "Mijn adres gebruiken"
+
+msgid "Non merci"
+msgstr "Nee bedankt"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "Geen markt of winkel herkend in deze resultaten: de producenten hebben nog geen marktkraam of gelokaliseerd verkooppunt aangemeld."
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "Geen gelokaliseerde producent in deze resultaten: de betrokken ruimtes hebben nog geen positie op de kaart ingevuld."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Resultaatpagina's (boven aan de lijst)"
+
+msgid "Pages de résultats"
+msgstr "Resultaatpagina's"
+
+msgid "Marché de producteurs"
+msgstr "Producentenmarkt"
+
+msgid "Boutique de producteurs"
+msgstr "Producentenwinkel"
+
+msgid "Marché"
+msgstr "Markt"
+
+msgid "Boutique"
+msgstr "Winkel"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s producent"
+msgstr[1] "%(n)s producenten"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Dagen &amp; openingsuren afgeleid:"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "Nog geen timeslot aangemeld."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "Herkend op basis van de invoer van %(n)s producent"
+msgstr[1] "Herkend op basis van de invoer van %(n)s producenten"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "Nog geen markt of producentenwinkel herkend: de producenten hebben nog geen marktkraam of gelokaliseerd verkooppunt aangemeld op hun fiche."
+
+msgid "Voir la fiche"
+msgstr "De fiche bekijken"
+
+msgid "Retirer des favoris"
+msgstr "Uit favorieten verwijderen"
+
+msgid "Ajouter aux favoris"
+msgstr "Aan favorieten toevoegen"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "%(nom)s uit favorieten verwijderen"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "%(nom)s aan favorieten toevoegen"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "De vitrine van %(nom)s bekijken"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Biologische landbouw (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "AB-logo — Biologische landbouw"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Boer"
+
+msgid "Conv."
+msgstr "Conv."
+
+msgid "Commander"
+msgstr "Bestellen"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Standplaatsen &amp; openingsuren"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Openingsuren winkels, markten, afhaalpunten"
+
+msgid "Itinéraire google maps"
+msgstr "Route google maps"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Openingsuren niet ingevuld — zie de fiche van de ruimte."
+
+msgid "vérifié"
+msgstr "geverifieerd"
+
+msgid "DÉMO"
+msgstr "DEMO"
+
+msgid "SIRET vérifié"
+msgstr "Geverifieerd SIRET-nummer"
+
+msgid "Vignettes par page :"
+msgstr "Tegels per pagina:"
+
+msgid "Page précédente"
+msgstr "Vorige pagina"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Alle actieve filters verwijderen (volledige combinatie)"
+
+msgid "Sandwichs & plats"
+msgstr "Broodjes &amp; gerechten"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza uit de houtoven"
+
+msgid "Burger gourmet"
+msgstr "Gourmetburger"
+
+msgid "Traiteur"
+msgstr "Cateraar"
+
+msgid "Rôtisseur"
+msgstr "Braadspit"
+
+msgid "Tacos & mexicain"
+msgstr "Taco's &amp; Mexicaans"
+
+msgid "Kebab & grec"
+msgstr "Kebab &amp; Grieks"
+
+msgid "Crêpes & galettes"
+msgstr "Pannenkoeken & galetten"
+
+msgid "Fish & chips — friture"
+msgstr "Fish &amp; chips — frituur"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns &amp; bao"
+
+msgid "Glaces & desserts"
+msgstr "Ijs &amp; desserts"
+
+msgid "Buffets & réceptions"
+msgstr "Buffetten &amp; recepties"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Cocktailhapjes &amp; verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Feestmalen &amp; banketten"
+
+msgid "Traiteur maritime"
+msgstr "Zeevoedselcateraar"
+
+msgid "Charcutier-traiteur"
+msgstr "Slager-cateraar"
+
+msgid "Cuisine du marché"
+msgstr "Marktkeuken"
+
+msgid "Bistronomie"
+msgstr "Bistrokeuken"
+
+msgid "Gastronomique"
+msgstr "Gastronomisch"
+
+msgid "Grillades & viandes"
+msgstr "Grill &amp; vlees"
+
+msgid "Poissons & fruits de mer"
+msgstr "Vis &amp; zeevruchten"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Keuken van het platteland"
+
+msgid "Végétal & végétarien"
+msgstr "Plantaardig &amp; vegetarisch"
+
+msgid "Viande bovine"
+msgstr "Rundvlees"
+
+msgid "Volailles & œufs"
+msgstr "Pluimvee &amp; eieren"
+
+msgid "Porc & charcuterie"
+msgstr "Varkensvlees &amp; charcuterie"
+
+msgid "Agneau & mouton"
+msgstr "Lams- & schapenvlees"
+
+msgid "Lapins"
+msgstr "Konijnen"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Viskweek &amp; aquacultuur"
+
+msgid "Héliciculture — escargots"
+msgstr "Slakkenkweek — escargots"
+
+msgid "Vins rouges"
+msgstr "Rode wijnen"
+
+msgid "Vins blancs"
+msgstr "Witte wijnen"
+
+msgid "Vins rosés"
+msgstr "Roséwijnen"
+
+msgid "Effervescents"
+msgstr "Mousserende wijnen"
+
+msgid "Raisins de table"
+msgstr "Tafeldruiven"
+
+msgid "Agriculture raisonnée"
+msgstr "Geïntegreerde teelt"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Juridische vermeldingen — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "de beheerder van de instance"
+
+msgid "admin de l'instance"
+msgstr "beheerder van de instance"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Juridische vermeldingen"
+
+msgid "Le portail en deux mots"
+msgstr "Het portal in twee woorden"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal brengt lokale professionelen samen — groentetuinders, fruitkwekers, veehouders, kaasmakers, bijenhouders, microbrouwers, conserveringsbedrijven, foodtrucks, cateraars, restaurants — en hun klanten."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Elke pro beheert zijn vitrine (producties, prijzen, leverpunten, timeslots), ontvangt en beheert zijn bestellingen en communiceert rechtstreeks met zijn klanten via e-mail of sms. Elke klant vindt pro's dicht bij zich, bestelt zijn manden en volgt zijn leveringen."
+
+msgid "L'application est"
+msgstr "De applicatie is"
+
+msgid "en cours de développement"
+msgstr "in ontwikkeling"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "deze demo-instance dient om de community op te bouwen en gebruikstersfeedback te verzamelen (zie „Uw feedback“ hieronder), om een tool te bouwen die zo dicht mogelijk bij de behoeften van elk beroep aansluit. De functies evolueren regelmatig: bedankt voor uw geduld — en uw opmerkingen."
+
+msgid "Instance et éditeur"
+msgstr "Instance en uitgever"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Deze instance van het portal wordt beheerd door"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", verantwoordelijk voor de inhoud en de animatie van de pro's en klanten die er worden vermeld."
+
+msgid "Hébergement"
+msgstr "Hosting"
+
+msgid "L'application est hébergée par"
+msgstr "De applicatie wordt gehost door"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infrastructuur gelegen in de Europese Unie), op een gedeelde server met PostgreSQL-databank."
+
+msgid "Responsabilité des contenus"
+msgstr "Verantwoordelijkheid voor inhoud"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "De informatie die op de vitrines wordt gepubliceerd — producties, prijzen, beschikbaarheden, leverpunten en -timeslots — wordt door elke pro ingevoerd: zij vallen onder zijn enige verantwoordelijkheid. De uitgever ziet toe op de goede werking van het platform maar garandeert niet de juistheid van de informatie van elke vitrine."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Persoonsgegevens (AVG)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "Het portal past de beginselen toe van Verordening (EU) 2016/679:"
+
+msgid "minimisation"
+msgstr "minimalisatie"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— alleen de strikt noodzakelijke elementen voor de match pro / klant worden geregistreerd (identiteit, contactgegevens, bestelgeschiedenis voor accounts; de bij een bestelling zonder account enkel de contactidentiteit op het moment van de bestelling);"
+
+msgid "finalité déterminée"
+msgstr "bepaald doel"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— deze gegevens dienen uitsluitend voor de verwerking van bestellingen en de communicatie pro ↔ klant (bevestigingen, aankondiging klaargelegde manden);"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "geen overdracht aan derden, geen doorverkoop"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", geen profiling, geen reclame."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Foto's en visuals worden door de pro's zelf gehost (externe links): het portal host geen enkel bestand dat door klanten wordt verzonden. De mailbox-instellingen (SMTP, sms-gateway) behoren toe aan elke pro-ruimte: de instance-beheerder heeft geen toegang tot deze geheimen."
+
+msgid "Vos droits"
+msgstr "Uw rechten"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(inzage, rectificatie, wissing, beperking, overdraagbaarheid, bezwaar) worden uitgeoefend bij de instance-beheerder en, voor bestelgegevens, bij de betrokken pro. Bestelde en geleverde bestellingen worden nadien gewist: de bewaring beperkt zich tot de dienstwerking en de boekhoudkundige verplichtingen van de pro's. Alle details vindt u in het"
+
+msgid "politique de confidentialité"
+msgstr "privacybeleid"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Uw feedback: bugs, meningen en suggesties"
+
+msgid "Le portail est conçu"
+msgstr "Het portal is"
+
+msgid "avec ses utilisateurs"
+msgstr "samen met zijn gebruikers"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "ontworpen — elke feedback — bug, blunder, idee — stuurt de roadmap. Niets is te klein: wat u een minuut kost, interesseert ons."
+
+msgid "Formulaire intégré"
+msgstr "Geïntegreerd formulier"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "het venster „Mijn mening geven“, bovenaan elke pagina, stelt automatisch onderwerpen voor aangepast aan uw profiel (bezoeker, klant, beheerder van een pro-ruimte) en, voor beheerders, aan uw activiteit:"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Mijn mening geven"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "Twee kanalen, naargelang het onderwerp"
+
+msgid "Sujet « portail »"
+msgstr "Onderwerp „portal“"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— bug, ergonomie, account aanmaken, ontbrekende informatie: schrijf naar de instance-beheerder,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Onderwerp „vitrine of bestelling“"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— prijs, openingsuren, timeslots, inhoud van een fiche: neem rechtstreeks contact op met de pro via de gegevens op zijn vitrine."
+
+msgid "Signaler un bug"
+msgstr "Bug melden"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Vermeld de betrokken pagina, uw browser, de stappen om het probleem te reproduceren en het verwachte resultaat: daar winnen we het meeste tijd mee."
+
+msgid "Votre avis, selon votre profil"
+msgstr "Uw mening, naargelang uw profiel"
+
+msgid "Pour tous"
+msgstr "Voor iedereen"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "de duidelijkheid van de doelen: begrijpt u in één oogopslag wat het portal biedt en voor wie?"
+
+msgid "Visiteurs et clients"
+msgstr "Bezoekers en klanten"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "de gemakkelijke toegang tot de informatie van lokale producenten — zoeken, kaart, vitrines;"
+
+msgid "la facilité de création de compte ;"
+msgstr "het gemak van account aanmaken;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "de ergonomie: bestellen, een bestelling volgen, favorieten beheren."
+
+msgid "Gérants d'espaces pro"
+msgstr "Beheerders van pro-ruimtes"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "zeg ons wat hapert, bedacht voor uw beroep:"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Groente- en fruitkwekers"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "weekoogsten, manden, schatting van hoeveelheden;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Veehouders, kaasmakers, bijenhouders, microbrouwers, conserveringsbedrijven"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "woordenschat en productlijsten afgestemd op uw productie;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "dagkaart, timeslots en plaatsen;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Cateraars en restaurants"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "buffetten, kaarten, uw keuken in de kijker zetten;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "…en voor alle beroepen: de inschrijving, het beheer van bestellingen en klanten, de communicatie (nieuwsbrief, aankondigingen, sms), de coherentie van de woordenschat met uw beroep, de ergonomie van dashboard en instellingen."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filosofie en governance"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "Het portal versterkt korte ketens en de onafhankelijkheid van kleine professionelen — het wil zich niet tussen hen en hun klanten plaatsen: elke professional blijft baas over zijn prijzen, zijn producten en zijn cliënteel, en de productie- en klantengegevens behoren hem toe."
+
+msgid "La conception est"
+msgstr "Het ontwerp is"
+
+msgid "contributive"
+msgstr "participatief"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "de terreinterugkoppeling van professionelen voedt de evolutiekeuzes, en elke instance blijft onder controle van zijn lokale beheerder."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Ontwikkelaars en bijdragers"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal is een"
+
+msgid "logiciel libre"
+msgstr "vrije software"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(dubbele licentie: vrije tak AGPL-3.0 voor zelfhosting en ethische SaaS-tak), bedacht als gemeengoed: elke gemeente, AMAP of vereniging kan zijn instance opzetten voor zijn grondgebied. De code is openbaar — klonen, documentatie lezen, een bug oplossen, een functie voorstellen: elke bijdrage, welk niveau ook, is welkom."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Zin om bij te dragen — code, design, tests, documentatie of terreintervaring? Neem contact op met de instance-beheerder,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "die u naar de lopende werven zal leiden, of open rechtstreeks een issue op de"
+
+msgid "dépôt GitHub"
+msgstr "GitHub-repository"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Raadpleeg ons contribute- en licentiebeleid in de bestanden"
+
+msgid "et"
+msgstr "en"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Ontwikkelaarsfeedback geven"
+
+msgid "📄 Documents associés"
+msgstr "📄 Bijbehorende documenten"
+
+msgid "Politique de confidentialité"
+msgstr "Privacybeleid"
+
+msgid "Conditions d'utilisation"
+msgstr "Gebruiksvoorwaarden"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Gebruiksvoorwaarden — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Gebruiksvoorwaarden"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Deze voorwaarden regelen de toegang tot en het gebruik van het portal. Ze vullen aan de"
+
+msgid "mentions légales"
+msgstr "juridische vermeldingen"
+
+msgid "et à la"
+msgstr "en de"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Doel van de dienst"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "Het portal brengt lokale producenten en hun klanten samen: openbare vitrines, productbestellingen, afhaalpunten en -timeslots. Het portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "is nooit partij bij de koopovereenkomst"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "de bestelling wordt rechtstreeks tussen klant en producent gesloten en afgehandeld, die alleen verantwoordelijk blijft voor zijn prijzen, zijn producten, hun kwaliteit en de leveringsmodaliteiten."
+
+msgid "👤 Comptes"
+msgstr "👤 Accounts"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "Het aanmaken van een account (e-mail en wachtwoord, of „Doorgaan met Google“) vereist exacte en actuele gegevens. U bent verantwoordelijk voor de vertrouwelijkheid van uw inloggegevens. Duidelijk frauduleuze of misbruikende accounts en inhoud kunnen door de instance-beheerder worden geblokkeerd."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Verplichtingen van de producenten"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Elke professional garandeert de juistheid van de gegevens op zijn vitrine (producties, prijzen, beschikbaarheden, openingsuren, afhaalpunten) en de naleving van de verplichtingen die voor hem gelden (regulering van zijn activiteit, fiscaliteit, hygiëne). Demo-bedrijven worden gemarkeerd met een 🧪 DEMO-badge en kunnen worden verwijderd bij het opschonen van de demogegevens."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Bestellingen"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "De werkelijke beschikbaarheid van de producten hangt af van de oogsten: de producent kan de hoeveelheden vóór de validatie aanpassen, en een bestelling blijft volgens de op het portal vermelde regels wijzigbaar of annuleerbaar tot de validatie."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Dienst in ontwikkeling"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Deze instance is een platform in aanbouw (zie"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "de dienst wordt „as is“ geleverd, zonder garantie van ononderbroken beschikbaarheid; er kunnen onderbrekingen plaatsvinden voor onderhoud en evolutie. Evoluties worden aan de gebruikers van de dienst aangekondigd."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Intellectuele eigendom"
+
+msgid "Le portail est une"
+msgstr "Het portal is een"
+
+msgid "application libre"
+msgstr "vrije applicatie"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(openbare GitHub-repository). De door producenten gepubliceerde inhoud (beschrijvingen, visuals, prijzen) behoort hen toe; doorverkoop of massale extractie van de gegevens van het portal is verboden zonder toestemming van de instance-beheerder."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Toepasselijk recht"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "Op deze voorwaarden is Frans recht van toepassing. Bij geschil wordt in de eerste plaats een minnelijke oplossing nagestreefd bij de instance-beheerder."
+
+msgid "Mentions légales"
+msgstr "Juridische vermeldingen"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Privacybeleid — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Privacybeleid"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Deze pagina beschrijft welke gegevens het portal verzamelt, waarom en hoe u uw rechten uitoefent. Ze vult aan de"
+
+msgid "Responsable du traitement"
+msgstr "Verantwoordelijke voor de verwerking"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "De verantwoordelijke voor de verwerking is de exploitant van deze instance van het portal (zie"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "De gegevens van uw bestellingen vallen onder de verantwoordelijkheid van elke betrokken producent."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Op accounts verzamelde gegevens"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Bij het aanmaken van uw account (klant of producent): voornaam, naam,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(inlognaam), telefoon (optioneel),"
+
+msgid "photo de profil"
+msgstr "profielfoto"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(externe link, door u gehost — Google Drive, cloud, netwerk — het portal host geen enkele door klanten verzonden afbeelding)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "In de loop van het gebruik: bestel- en mandengeschiedenis, favorieten (gevolgde producenten). Bij een bestelling"
+
+msgid "sans compte"
+msgstr "zonder account"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr "enkel de naam, e-mail en telefoon die op het moment van de bestelling worden ingegeven, om de afgifte en de opvolging mogelijk te maken."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Verbinding „Doorgaan met Google“"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Als u de knop „Doorgaan met Google“ gebruikt, ontvangt het portal van Google uw"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "e-mailadres, uw naam en de openbare foto van uw Google-profiel"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr "uitsluitend om uw account aan te maken of in te loggen. Deze informatie wordt niet verkocht, niet doorgegeven en niet voor andere doeleinden gebruikt; het portal vraagt geen andere Google-gegevens op en gebruikt geen gevoelige API's. U kunt de Google-verbinding op elk moment verwijderen of terugkeren naar inloggen met e-mail en wachtwoord."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Doeleinden en rechtsgronden"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "De gegevens dienen uitsluitend voor: de match tussen producent ↔ klant, de verwerking van bestellingen en hun afhaling, en de daarmee verbonden communicatie (bevestiging, klaargelegde mand, nieuwsbrieven die u heeft bestellt). Rechtsgronden: uitvoering van de bestelovereenkomst en gerechtvaardigd belang voor de technische exploitatie van de dienst. Geen gegevens worden gebruikt voor reclamedoeleinden of profiling."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Hosting en bewaring"
+
+msgid "Les données sont hébergées par"
+msgstr "De gegevens worden gehost door"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Europese Unie). Geleverde en nadien gewiste bestellingen worden niet langer bewaard dan de noden van de dienst en de boekhoudkundige verplichtingen van de producenten. De mailbox-instellingen van de producenten (SMTP, sms-gateway) zijn serverzijdig versleuteld en niet toegankelijk voor de instance-beheerder."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies en trackers"
+
+msgid "Le portail utilise uniquement le"
+msgstr "Het portal gebruikt uitsluitend de"
+
+msgid "cookie de session"
+msgstr "sessiecookie"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "van Django (behoud van de login, lopende mand) en de CSRF-beveiligingscookie. Geen reclamecookies, geen meting door derden, geen doorverkoop van surfgedrag."
+
+msgid "✅ Vos droits"
+msgstr "✅ Uw rechten"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "Overeenkomstig de AVG beschikt u over het recht op inzage, rectificatie, wissing, beperking, overdraagbaarheid en bezwaar. U oefent ze uit bij de instance-beheerder (zie contactpagina op de"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr "en bij elke producent voor de hem betreffende bestelgegevens. U kunt uw gegevens ook zelf wijzigen of verwijderen via uw pagina „Mijn profiel“."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Mijn gegevens exporteren:"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Mijn account verwijderen (zelfservice)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Wist uw account, uw profiel, uw favorieten en uw voorkeuren; uw bestellingen uit het verleden blijven bij de producenten,"
+
+msgid "anonymisées"
+msgstr "geanonimiseerd"
+
+msgid "Action"
+msgstr "Actie"
+
+msgid "irréversible"
+msgstr "onherroepelijk"
+
+msgid "tapez"
+msgstr "typ"
+
+msgid "SUPPRIMER"
+msgstr "VERWIJDEREN"
+
+msgid "pour confirmer."
+msgstr "om te bevestigen."
+
+msgid "Supprimer définitivement"
+msgstr "Definitief verwijderen"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Charter &amp; logo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Charter &amp; logo — „de Spruit &amp; de Lus“"
+
+msgid "Le logo du portail : un"
+msgstr "Het logo van het portal: een"
+
+msgid "anneau ouvert"
+msgstr "open ring"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— de lus van de korte keten, waar producent en consument elkaar ontmoeten —, waaruit een"
+
+msgid "pousse lancée vers l'avant"
+msgstr "vooruit geworpen spruit"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr "tevoorschijn komt: het levende product, de groei. De opening rechtsboven en het vooruit geworpen blad geven de dynamiek: de kring sluit zich niet in zichzelf, hij gaat vooruit. Een nooit geziene vorm: noch recyclagepijl, noch kaartpin, noch los blad."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Te downloaden bestanden"
+
+msgid "Le SVG est le"
+msgstr "De SVG is het"
+
+msgid "fichier maître"
+msgstr "masterbestand"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": onbeperkt schaalbaar, ideaal voor web, papier en drukwerk. De PNG's worden op aanvraag gegenereerd vanuit het kleurenlogo (witte achtergrond) — de 120×120 is geschikt voor het logo van het Google-consent scherm."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG volle kleuren"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG zwart"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG grijs"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG lijn z/w"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG wit op donker"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (Google-logo)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Afgeleiden"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "Eén constructie, meerdere omhulsels: elke versie is superponeerbaar op de andere (zelfde geometrie). De versie „256 kleuren“ is strikt identiek aan de volle kleuren — het palet telt slechts twee vlakken, zonder verlies indexeerbaar."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Volle kleuren (master)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 groene vlakken — referentieversie"
+
+msgid "Niveau de gris"
+msgstr "Grijsniveau"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 grijzen, zelfde contrasten"
+
+msgid "Noir plein"
+msgstr "Vol zwart"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "één enkele kleur, zeer kleine formaten"
+
+msgid "Trait N&amp;B"
+msgstr "Lijn z/w"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "geen vlak: gravure, stempel"
+
+msgid "Blanc sur fond sombre"
+msgstr "Wit op donkere achtergrond"
+
+msgid "mode nuit, textiles sombres"
+msgstr "nachtmodus, donkere textiel"
+
+msgid "Blanc pur sur sombre"
+msgstr "Zuiver wit op donker"
+
+msgid "monochrome absolu"
+msgstr "absoluut monochroom"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Kleurencharter"
+
+msgid "Élément"
+msgstr "Element"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Volle kleuren (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Vierkleuren (CMYK, ca.)"
+
+msgid "Boucle (anneau)"
+msgstr "Lus (ring)"
+
+msgid "Vert profond"
+msgstr "Diepgroen"
+
+msgid "Pousse &amp; feuille"
+msgstr "Spruit &amp; blad"
+
+msgid "Vert vif"
+msgstr "Helder groen"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Geen degradé, geen schaduw, geen omtrek: elk vlak laat zich proper omzetten in offset, textiel of gravure."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Gebruiksregels"
+
+msgid "Marge de protection"
+msgstr "Beschermingsmarge"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": rond het symbool een vrije ruimte aanhouden gelijk aan 25&nbsp;% van zijn diameter."
+
+msgid "Versions autorisées"
+msgstr "Toegestane versies"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": volle kleuren, 256 kleuren, vierkleuren, grijs, lijn z/w, wit op donkere achtergrond, vol zwart."
+
+msgid "Interdits"
+msgstr "Verboden"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": degradés, schaduwen, rotatie, vervorming, nieuwe snede van de lus, toevoegen van elementen in de ring."
+
+msgid "Taille minimale"
+msgstr "Minimale grootte"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px op scherm, 8&nbsp;mm in druk; daaronder de vol-zwarte versie gebruiken."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Google-consentscherm"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Voor de branding van het OAuth-consentscherm (Google Cloud Console) de knop"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "„⬇️ PNG 120×120 (Google-logo)“"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr "gebruiken: vierkant beeld op witte achtergrond, binnen de door Google vereiste 200×200&nbsp;px en 1&nbsp;MB."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Juridische vermeldingen — Instance en uitgever"
+
+msgid "récolte"
+msgstr "oogst"
+
+msgid "Ma fiche"
+msgstr "Mijn fiche"
+
+msgid "carte"
+msgstr "kaart"
+
+msgid "🥕 Produits"
+msgstr "🥕 Producten"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Aanmaken, wijzigen, <strong>snelle bewerking</strong> online"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Standaardcatalogus</strong> om te kopiëren om te starten ; categorieën en eenheden (kg, stuk, bos…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Weken volgens het gekozen ritme (dagelijks, wekelijks…) : samenstelling en publicatie"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Verkopen"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Bestellingen &amp; manden — weergave <strong>🗓️ kalender</strong> / <strong>📋 lijst</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Bestelling valideren / weigeren, <strong>directe bestelling</strong> invoeren voor een klant, CSV-export van de manden"
+
+msgid "👤 Mes clients"
+msgstr "👤 Mijn klanten"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Opvolging van klanten en hun bestellingen"
+
+msgid "📍 Modalités"
+msgstr "📍 Modaliteiten"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Afhaalpunten en timeslots: ter plaatse of gelokaliseerde plaatsen (dag, uur)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Publicaties"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Instellingen"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Team: leden van het bedrijf"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>Mijn profiel</strong> : contactgegevens, foto, e-mail en wachtwoord"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Verloop van een mand"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NIEUW → GEVALIDEERD → IN VOORBEREIDING → KLAAR → GELEVERD (door u gemarkeerd) → ONTVANGEN (bevestigd door de klant)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 Uw beroep op het portal"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 Uw <strong>specialiteit</strong> verschijnt op de openbare fiche ; denk eraan uw <strong>standplaatsen &amp; openingsuren</strong> aan te melden om te verschijnen op de kaart van de horeca-modus"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Uw <strong>kaart</strong> en uw <strong>openingsuren</strong> verschijnen op de openbare fiche ; denk eraan uw punten te lokaliseren om te verschijnen op de kaart van de horeca-modus"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Uw ruimte %(nom)s in het kort"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Hulp bij uw beroep: %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "Nieuwsbrief van %(r)s, incidentele aankondigingen — e-mailverzending naar klanten (eigen configureerbare SMTP-mailbox)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "Nieuwsbrief van %(r)s, incidentele aankondigingen — e-mailverzending naar klanten via de mailbox van de ruimte"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> naargelang uw beroep, profiel, mailbox, zichtbaarheid, publicatieritme"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Uw <strong>%(c)s</strong> beheert u onder Publicaties"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Woordenschat en manden aangepast aan de %(r)s ; denk eraan uw <strong>marktkramen 🎪</strong> en <strong>winkels 🏪</strong> aan te melden om te verschijnen op de kaart van de modus markten &amp; winkels"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 Het portal in het kort"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Vinden"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 modi: 🥬 lokale producenten · 🍽️ cateraars &amp; foodtrucks · 🎪 markten &amp; winkels"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filters (bio, permacultuur…), departement / postcode, kaart, weer"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Fiches"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Producentenfiche: vitrine, oogsten van de week, manden, openingsuren, contact"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
+msgstr "Fiches van markten &amp; producentenwinkels ; route-links OSM / Google Maps"
+
+msgid "🛒 Commander"
+msgstr "🛒 Bestellen"
+
+msgid "Sans compte"
+msgstr "Zonder account"
+
+msgid "votre e-mail suffit pour commander"
+msgstr "uw e-mail volstaat om te bestellen"
+
+msgid "Commandes de paniers récurrents, livraison au point ou sur place"
+msgstr "Terugkerende mandbestellingen, levering op het afhaalpunt of ter plaatse"
+
+msgid "👤 Espace Localien — gratuit"
+msgstr "👤 Localien-zone — gratis"
+
+msgid "Mes commandes : historique, ajuster les quantités, annuler"
+msgstr "Mijn bestellingen: geschiedenis, hoeveelheden aanpassen, annuleren"
+
+msgid "Confirmer « Reçu » un panier livré 🧾"
+msgstr "„Ontvangen“ bevestigen voor een geleverde mand 🧾"
+
+msgid "Mes producteurs favoris ⭐ : récoltes et publications suivies"
+msgstr "Mijn favoriete producenten ⭐ : opgevolgde oogsten en publicaties"
+
+msgid "Profil et préférences de contact"
+msgstr "Profiel en contactvoorkeuren"
+
+msgid "✨ Confort"
+msgstr "✨ Comfort"
+
+msgid "Mode sombre 🌙, boutons flottants (scroll, session, recherche) — pensé aussi pour le mobile"
+msgstr "Donkere modus 🌙, zwevende knoppen (scroll, sessie, zoeken) — ook bedacht voor mobiel"
+
+msgid "Aide : le portail en bref"
+msgstr "Hulp: het portal in het kort"
+
+msgid "Aide du portail"
+msgstr "Portal-hulp"
+
+msgid "Fermer ✕"
+msgstr "Sluiten ✕"

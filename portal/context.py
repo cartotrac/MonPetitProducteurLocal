@@ -72,6 +72,8 @@ def _serie_communaute(champ, lignes):
 DRAPEAUX_LANGUES = {
     "fr": "🇫🇷", "en": "🇬🇧", "es": "🇪🇸", "it": "🇮🇹",
     "oc": "🏴", "ca": "🏴",
+    # pas d'emoji drapeau pour la Galice ni le Pays basque : drapeau noir générique
+    "gl": "🏴", "pt": "🇵🇹", "eu": "🏴", "de": "🇩🇪", "nl": "🇳🇱",
 }
 
 
