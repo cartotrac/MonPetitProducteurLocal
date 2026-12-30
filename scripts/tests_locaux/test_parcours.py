@@ -1070,6 +1070,19 @@ check("footer : barre du bas (langues + drapeau actif) fixée en permanence (pos
 check("footer : la barre du bas reste dans le HTML de la page d'accueil",
       'class="footer-bottom-bar"' in c.get("/").content.decode())
 
+
+# ------------- 33. contraste darkmode des badges (régression va r( --ocre) invalide)
+css_min = open(os.path.join(RACINE, "static", "css", "style.min.css"), encoding="utf-8").read()
+check("badge paysan : fond ocre valide dans style.min.css (plus de va r( --ocre) invalide)",
+      ".badge-paysan{background:var(--ocre)" in css_min and "va r(" not in css_min)
+css_src = open(os.path.join(RACINE, "static", "css", "style.css"), encoding="utf-8").read()
+check("badge paysan : source style.css avec var(--ocre) valide",
+      "var(--ocre)" in css_src and "va\\nr(" not in css_src)
+css_dark = open(os.path.join(RACINE, "static", "css", "append.min.css"), encoding="utf-8").read()
+check("darkmode : badges lisibles (texte clair sur fond sombre, paysan sombre sur ocre)",
+      "html.dark .badge{filter:saturate(0.9);color:#e2ead9}" in css_dark
+      and "html.dark .badge-paysan{color:#4e342e}" in css_dark)
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
