@@ -1,4 +1,4 @@
-# MonPetitProducteurLocal — interface anglaise (i18n phase 1).
+# MonPetitProducteurLocal — catalogue english (domaine django).
 # Copyright (C) 2026 CartOtraC
 # This file is distributed under the same license as the MonPetitProducteurLocal
 # software (AGPL-3.0).
@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MonPetitProducteurLocal\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 18:00+0100\n"
-"PO-Revision-Date: 2026-12-29 18:00+0100\n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
 "Last-Translator: CartOtraC\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
@@ -642,7 +642,6 @@ msgstr[1] "Latest day: %(n)s visitors"
 msgid "Restauration &amp; Foodtrucks"
 msgstr "Dining &amp; Foodtrucks"
 
-
 msgid "Maraîcher·ère"
 msgstr "Market gardener"
 
@@ -705,3 +704,238 @@ msgstr "Zoom the map to a department (name or number), a region or a postcode �
 
 msgid "Retirer tous les filtres actifs"
 msgstr "Remove all active filters"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "See these results around you?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "30 km radius, no data stored."
+
+msgid "Me localiser"
+msgstr "Locate me"
+
+msgid "Utiliser mon adresse"
+msgstr "Use my address"
+
+msgid "Non merci"
+msgstr "No thanks"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "No market or shop identified in these results: producers have not yet declared a market stand or a geolocated point of sale."
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "No geolocated producer in these results: the relevant spaces have not entered a position on the map."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Results pages (top of list)"
+
+msgid "Pages de résultats"
+msgstr "Results pages"
+
+msgid "Marché de producteurs"
+msgstr "Producers' market"
+
+msgid "Boutique de producteurs"
+msgstr "Producers' shop"
+
+msgid "Marché"
+msgstr "Market"
+
+msgid "Boutique"
+msgstr "Shop"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s producer"
+msgstr[1] "%(n)s producers"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Days &amp; deduced opening hours:"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "No slot declared yet."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "Identified from %(n)s producer's entries"
+msgstr[1] "Identified from %(n)s producers' entries"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "No producers' market or shop identified yet: producers have not yet declared a market stand or a geolocated point of sale on their page."
+
+msgid "Voir la fiche"
+msgstr "View the page"
+
+msgid "Retirer des favoris"
+msgstr "Remove from favourites"
+
+msgid "Ajouter aux favoris"
+msgstr "Add to favourites"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Remove %(nom)s from favourites"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Add %(nom)s to favourites"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "View %(nom)s's showcase"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Organic farming (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "AB logo — Organic farming"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Small-scale"
+
+msgid "Conv."
+msgstr "Conv."
+
+msgid "Commander"
+msgstr "Order"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Locations &amp; opening hours"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Shop, market and relay-point opening hours"
+
+msgid "Itinéraire google maps"
+msgstr "Google Maps directions"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Opening hours not provided — see the space's page."
+
+msgid "vérifié"
+msgstr "verified"
+
+msgid "DÉMO"
+msgstr "DEMO"
+
+msgid "SIRET vérifié"
+msgstr "Verified SIRET"
+
+msgid "Vignettes par page :"
+msgstr "Cards per page:"
+
+msgid "Page précédente"
+msgstr "Previous page"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Remove all active filters (full combination)"
+
+msgid "Sandwichs & plats"
+msgstr "Sandwiches & dishes"
+
+msgid "Pizza au feu de bois"
+msgstr "Wood-fired pizza"
+
+msgid "Burger gourmet"
+msgstr "Gourmet burger"
+
+msgid "Traiteur"
+msgstr "Caterer"
+
+msgid "Rôtisseur"
+msgstr "Rotisseur"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos & Mexican"
+
+msgid "Kebab & grec"
+msgstr "Kebab & Greek"
+
+msgid "Crêpes & galettes"
+msgstr "Crêpes & galettes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — deep-fried"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns & bao"
+
+msgid "Glaces & desserts"
+msgstr "Ice creams & desserts"
+
+msgid "Buffets & réceptions"
+msgstr "Buffets & receptions"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Cocktail pieces & verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Party meals & banquets"
+
+msgid "Traiteur maritime"
+msgstr "Seafood caterer"
+
+msgid "Charcutier-traiteur"
+msgstr "Charcuterie & catering"
+
+msgid "Cuisine du marché"
+msgstr "Market cuisine"
+
+msgid "Bistronomie"
+msgstr "Bistro"
+
+msgid "Gastronomique"
+msgstr "Gastronomic"
+
+msgid "Grillades & viandes"
+msgstr "Grills & meats"
+
+msgid "Poissons & fruits de mer"
+msgstr "Fish & seafood"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Local cuisine"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetarian & vegan"
+
+msgid "Viande bovine"
+msgstr "Beef"
+
+msgid "Volailles & œufs"
+msgstr "Poultry & eggs"
+
+msgid "Porc & charcuterie"
+msgstr "Pork & charcuterie"
+
+msgid "Agneau & mouton"
+msgstr "Lamb & mutton"
+
+msgid "Lapins"
+msgstr "Rabbits"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Fish farming & aquaculture"
+
+msgid "Héliciculture — escargots"
+msgstr "Snail farming"
+
+msgid "Vins rouges"
+msgstr "Red wines"
+
+msgid "Vins blancs"
+msgstr "White wines"
+
+msgid "Vins rosés"
+msgstr "Rosé wines"
+
+msgid "Effervescents"
+msgstr "Sparkling wines"
+
+msgid "Raisins de table"
+msgstr "Table grapes"
+
+msgid "Agriculture raisonnée"
+msgstr "Sustainable agriculture"
