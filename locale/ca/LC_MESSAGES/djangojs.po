@@ -84,3 +84,203 @@ msgstr "🏪 Botigues"
 
 msgid "Basculer : "
 msgstr "Canviar a: "
+
+msgid "Zoom in"
+msgstr "Ampliar"
+
+msgid "Zoom out"
+msgstr "Reduïr"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vista aèria)"
+
+msgid "Régions"
+msgstr "Regions"
+
+msgid "Départements"
+msgstr "Departaments"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponible a partir del zoom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Mercat"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Botiga"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DEMO"
+
+msgid "Retirer des favoris"
+msgstr "Treure dels favorits"
+
+msgid "Ajouter aux favoris"
+msgstr "Afegir als favorits"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Treure %(nom)s dels favorits"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Afegir %(nom)s als favorits"
+
+msgid "Me géolocaliser"
+msgstr "Localitza'm"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La geolocalització no és compatible amb aquest navegador."
+
+msgid "Vous êtes ici"
+msgstr "Ets aquí"
+
+msgid "Chez moi"
+msgstr "Casa meva"
+
+msgid "Centrer sur mon adresse"
+msgstr "Centra a la meva adreça"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 La meva explotació"
+
+msgid "Revoir tous les résultats"
+msgstr "Torna a veure tots els resultats"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Enquadra tots els resultats"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 La meva adreça"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Tu (geolocalitzat)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Municipi, adreça, departament…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Cerca un lloc: el mapa s'hi acosta"
+
+msgid "Sandwichs & plats"
+msgstr "Entrepans i plats"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza al foc de llenya"
+
+msgid "Burger gourmet"
+msgstr "Hamburguesa gourmet"
+
+msgid "Traiteur"
+msgstr "Traïdor"
+
+msgid "Rôtisseur"
+msgstr "Rostisseria"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos i mexicano"
+
+msgid "Kebab & grec"
+msgstr "Kebab i grec"
+
+msgid "Crêpes & galettes"
+msgstr "Creps i galetes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritura"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns i bao"
+
+msgid "Glaces & desserts"
+msgstr "Gelats i postres"
+
+msgid "Buffets & réceptions"
+msgstr "Bufets i recepcions"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Copes de cocktail i verrines"
+
+msgid "Repas de fête & banquets"
+msgstr "Dinars de festa i banquets"
+
+msgid "Traiteur maritime"
+msgstr "Traïdor marítim"
+
+msgid "Charcutier-traiteur"
+msgstr "Xarcuter-traïdor"
+
+msgid "Cuisine du marché"
+msgstr "Cuina de mercat"
+
+msgid "Bistronomie"
+msgstr "Bistronomia"
+
+msgid "Gastronomique"
+msgstr "Gastronòmica"
+
+msgid "Grillades & viandes"
+msgstr "Graellades i carns"
+
+msgid "Poissons & fruits de mer"
+msgstr "Peix i marisc"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Cuina de territori"
+
+msgid "Végétal & végétarien"
+msgstr "Vegetal i vegetariana"
+
+msgid "Viande bovine"
+msgstr "Carn de boví"
+
+msgid "Volailles & œufs"
+msgstr "Aus i ous"
+
+msgid "Porc & charcuterie"
+msgstr "Porc i embotits"
+
+msgid "Agneau & mouton"
+msgstr "Xai i ovella"
+
+msgid "Lapins"
+msgstr "Conills"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piscicultura i aquicultura"
+
+msgid "Héliciculture — escargots"
+msgstr "Helicicultura — cargols"
+
+msgid "Vins rouges"
+msgstr "Vins negres"
+
+msgid "Vins blancs"
+msgstr "Vins blancs"
+
+msgid "Vins rosés"
+msgstr "Vins rosats"
+
+msgid "Effervescents"
+msgstr "Escumosos"
+
+msgid "Raisins de table"
+msgstr "Raïm de taula"
+
+msgid "Voir la fiche →"
+msgstr "Veure la fitxa →"
+
+msgid "Nos Produits →"
+msgstr "Els nostres productes →"
+
+msgid "Position non disponible."
+msgstr "Posició no disponible."
+
+msgid "📍 Vous"
+msgstr "📍 Tu"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s productor"
+msgstr[1] "%(n)s productors"

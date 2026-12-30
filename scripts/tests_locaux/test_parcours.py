@@ -1047,7 +1047,43 @@ check("i18n : /it/jsi18n/ sert le catalogue JS italien",
 check("i18n : recherche IT — filtre modes traduit en italien",
       "Modalità di produzione" in c.get("/it/recherche/").content.decode())
 
-# ------------- 33. commande directe mobile : tableau sans débordement de page
+
+# ------------- 32. i18n JS de la carte (zoom, 🎯🏠🌍) + sélecteur de langue fixe
+js_src = open(os.path.join(RACINE, "static", "js", "search-map.js"), encoding="utf-8").read()
+check("carte : contrôles (+/− 🎯🏠🌍) traduits via gettext dans search-map.js",
+      'zoomInTitle: traduire("Zoom in")' in js_src
+      and 'traduire("Me géolocaliser")' in js_src
+      and 'traduire("Chez moi")' in js_src
+      and 'traduire("Revoir tous les résultats")' in js_src
+      and 'traduire(e.est_favori ? "Retirer %(nom)s des favoris"' in js_src)
+js_oc = c.get("/oc/jsi18n/").content.decode()
+check("i18n : /oc/jsi18n/ — nouveaux libellés carte traduits (oc)",
+      "Me localizatz" in js_oc and "Agrandir" in js_oc and ("Sètz aquí" in js_oc or "S\\u00e8tz aqu\\u00ed" in js_oc))
+js_it = c.get("/it/jsi18n/").content.decode()
+check("i18n : /it/jsi18n/ — libellés carte italiens",
+      "Localizzami" in js_it and "Ingrandisci" in js_it)
+check("i18n : /en/jsi18n/ — « Locate me » présent",
+      "Locate me" in c.get("/en/jsi18n/").content.decode())
+css_src = open(os.path.join(RACINE, "static", "css", "append.min.css"), encoding="utf-8").read()
+check("footer : barre du bas (langues + drapeau actif) fixée en permanence (position:fixed)",
+      ".footer-bottom-bar{position:fixed" in css_src)
+check("footer : la barre du bas reste dans le HTML de la page d'accueil",
+      'class="footer-bottom-bar"' in c.get("/").content.decode())
+
+
+# ------------- 33. contraste darkmode des badges (régression va r( --ocre) invalide)
+css_min = open(os.path.join(RACINE, "static", "css", "style.min.css"), encoding="utf-8").read()
+check("badge paysan : fond ocre valide dans style.min.css (plus de va r( --ocre) invalide)",
+      ".badge-paysan{background:var(--ocre)" in css_min and "va r(" not in css_min)
+css_src = open(os.path.join(RACINE, "static", "css", "style.css"), encoding="utf-8").read()
+check("badge paysan : source style.css avec var(--ocre) valide",
+      "var(--ocre)" in css_src and "va\\nr(" not in css_src)
+css_dark = open(os.path.join(RACINE, "static", "css", "append.min.css"), encoding="utf-8").read()
+check("darkmode : badges lisibles (texte clair sur fond sombre, paysan sombre sur ocre)",
+      "html.dark .badge{filter:saturate(0.9);color:#e2ead9}" in css_dark
+      and "html.dark .badge-paysan{color:#4e342e}" in css_dark)
+
+# ------------- 34. commande directe mobile : tableau sans débordement de page
 order_direct_txt = open(os.path.join(RACINE, "templates", "portal", "pro",
                                     "order_direct.html"), encoding="utf-8").read()
 check("commande directe mobile : tableau dans une région défilable accessible",

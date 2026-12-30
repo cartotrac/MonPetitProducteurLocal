@@ -128,9 +128,7 @@ a { color: var(--accent-dark); }
          font-weight: 600; }
 .badge-ab { background: var(--accent-dark); color: #fff; }
 .badge-perma { background: #6a1b9a; color: #fff; }
-.badge-paysan { background: va
-r(
---ocre); color: #4e342e; }
+.badge-paysan { background: var(--ocre); color: #4e342e; }
 .badge-raisonne { background: #0277bd; color: #fff; }
 .badge-ok { background: #d4edda; color: #155724; }
 .badge-off { background: #ece9e2; color: #777; }

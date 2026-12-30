@@ -150,8 +150,9 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 - Avant : document 464 px à 390 px de viewport. Après : document 390 px ; conteneur 316 px, contenu 448 px, défilement local maximal 132 px et dernière colonne « 3,00 € » entièrement visible après défilement.
 - À 820 et 1280 px : aucun défilement horizontal, rendu desktop inchangé.
 - Soumission Chromium à 390 px avec « aucun » créneau : redirection réussie vers `/espace-paniers/1/` et panier n°1 affiché.
-- Trois régressions en section 33 : région accessible, CSS de confinement et POST de bout en bout avec créneau vide. Le test POST retournait 500 avant correction.
-- Suite complète : 194 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
+- Trois régressions en section 34 : région accessible, CSS de confinement et POST de bout en bout avec créneau vide. Le test POST retournait 500 avant correction.
+- Suite complète après réintégration de `dev` : 203 réussites, aucun échec ; `manage.py check` sans erreur ; CSS minifié régénéré avec `scripts/optimiser_css.py`.
+- Réintégration : les règles footer/drapeau présentes uniquement dans l’ancien fichier minifié sont reportées dans `append.css` avant régénération, sans perte du travail i18n.
 
 ### Reste à faire
 
