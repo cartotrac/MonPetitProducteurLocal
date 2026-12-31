@@ -496,3 +496,51 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Attendre le check « parcours » vert avant tout merge, puis valider le rendu
   sur préproduction. Le déploiement AlwaysData/WSGI reste une validation
   distincte.
+
+## Journal d’itération : V5.7, créole antillais et créole réunionnais
+
+### Périmètre du lot
+
+- Ajout des langues `gcf` (créole antillais, Guadeloupe/Martinique) et `rcf`
+  (créole réunionnais) aux 11 langues V5.6, soit 13 langues configurées.
+- Catalogues `django.po` et `djangojs.po` complets pour ces deux langues.
+- Drapeaux de Guadeloupe et de La Réunion, avec leurs crédits Wikimedia.
+- Le tahitien (`tah`) est exclu de ce lot : sa relecture linguistique n’est
+  pas suffisamment fiable pour être livrée avec les deux créoles.
+
+### Fichiers modifiés
+
+- `config/settings.py` : ajout des couples `gcf` et `rcf` aux `LANGUAGES`.
+- `portal/context.py` : émojis de repli et URL Wikimedia des deux drapeaux.
+- `templates/base.html` : crédits Germenfer (GCF, CC BY-SA 4.0) et Ch1902
+  (RCF, domaine public).
+- `locale/gcf/LC_MESSAGES/{django,djangojs}.po` et
+  `locale/rcf/LC_MESSAGES/{django,djangojs}.po` : catalogues régénérés et
+  corrigés ; les `.mo` restent locaux et ne sont pas versionnés.
+- `scripts/tests_locaux/test_parcours.py` : section 49 pour les catalogues,
+  les drapeaux, les libellés et le rendu des routes `/gcf/` et `/rcf/`.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` de `config/settings.py`, `portal/context.py` et du script de
+  tests.
+- Audit des quatre catalogues : 2291 lignes `msgid` pour `django` (2290
+  traductions plus l’en-tête) et 91 pour `djangojs` (90 traductions plus
+  l’en-tête), aucun identifiant manquant ou supplémentaire, aucun msgstr vide,
+  aucun doublon, aucune variable ou balise altérée.
+- Compilation locale avec `scripts/compacter_catalogues.py` : quatre catalogues
+  relus sans écart. Les `.mo` générés ne sont pas commités.
+- Revue linguistique ciblée des libellés de navigation et des textes juridiques,
+  suppression des répétitions automatiques pathologiques et harmonisation des
+  termes courants. Une relecture native complète reste recommandée avant une
+  diffusion large.
+- La suite Django complète reste à valider par le check « parcours » en CI,
+  Django n’étant pas disponible dans l’environnement local.
+
+### Reste à faire
+
+- Pousser uniquement les fichiers `.po` et les sources modifiés sur la branche
+  `revue/v57-creoles-gcf-rcf`, puis créer la PR vers `dev`.
+- Attendre le check « parcours » vert et redemander une validation explicite
+  avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation distincte.
