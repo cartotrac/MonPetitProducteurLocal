@@ -76,6 +76,13 @@ DRAPEAUX_LANGUES = {
     "gl": "🏴", "pt": "🇵🇹", "eu": "🏴", "de": "🇩🇪", "nl": "🇳🇱",
 }
 
+# GIF animés Wikimedia pour le badge de langue du bandeau (V5.3).
+# Les autres langues conservent l'emoji jusqu'à leur implémentation.
+DRAPEAUX_LANGUES_IMAGES = {
+    "fr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif",
+    "en": "https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif",
+}
+
 
 def selecteur_langues(request):
     """Boutons du sélecteur de langue (pied de page) : code, nom, drapeau,
@@ -340,4 +347,5 @@ def instance_contexte(request):
         "langue_par_defaut": settings.LANGUAGE_CODE,
         "selecteur_langues": selecteur_langues(request),
         "drapeau_actif": DRAPEAUX_LANGUES.get(request.LANGUAGE_CODE, "🏳️"),
+        "drapeau_actif_image": DRAPEAUX_LANGUES_IMAGES.get(request.LANGUAGE_CODE, ""),
     }

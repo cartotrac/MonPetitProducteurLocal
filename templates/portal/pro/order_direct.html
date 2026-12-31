@@ -1,58 +1,54 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load unites %}
-{% block title %}Saisir une commande — MonPetitProducteurLocal{% endblock %}
+{% block title %}{% trans "Saisir une commande — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
-<h1>📝 Saisir une commande</h1>
-<p class="muted">Commande passée hors portail (téléphone, marché…) : elle est
-   enregistrée comme validée et le panier numéroté est créé immédiatement.
-   Les prix de référence du catalogue s'appliquent ; le contenu reste
-   ajustable dans la préparation du panier.</p>
+<h1>{% trans "📝 Saisir une commande" %}</h1>
+<p class="muted">{% trans "Commande passée hors portail (téléphone, marché…) : elle est enregistrée comme validée et le panier numéroté est créé immédiatement. Les prix de référence du catalogue s'appliquent ; le contenu reste ajustable dans la préparation du panier." %}</p>
 
 {% if not points %}
-  <p class="flash warning">⚠️ Aucun point de livraison : le panier ne peut
-     pas être numéroté. Créez-en un d'abord dans
-     <a href="{% url 'portal:points_manage' %}">« Livraison »</a>.</p>
+  <p class="flash warning">⚠️ {% trans "Aucun point de livraison : le panier ne peut pas être numéroté. Créez-en un d'abord dans" %}
+     <a href="{% url 'portal:points_manage' %}">{% trans "« Livraison »" %}</a>.</p>
 {% endif %}
 
 <form method="post" class="form">
   {% csrf_token %}
   <div class="card param-card">
-    <h3>Client</h3>
+    <h3>{% trans "Client" %}</h3>
     <div class="form-row">
-      <label>Nom
+      <label>{% trans "Nom" %}
         <input type="text" name="nom_client" required autofocus
-               placeholder="Nom du client"></label>
-      <label>E-mail
+               placeholder="{% trans "Nom du client" %}"></label>
+      <label>{% trans "E-mail" %}
         <input type="email" name="email_client"
-               placeholder="email (si connu)"></label>
-      <label>Téléphone
+               placeholder="{% trans "email (si connu)" %}"></label>
+      <label>{% trans "Téléphone" %}
         <input type="tel" name="telephone_client"
-               placeholder="téléphone (si pas d'e-mail)"></label>
+               placeholder="{% trans "téléphone (si pas d'e-mail)" %}"></label>
     </div>
-    <p class="muted">E-mail OU téléphone requis. Si l'e-mail correspond à un
-       compte client, la commande est rattachée à son compte.</p>
+    <p class="muted">{% trans "E-mail OU téléphone requis. Si l'e-mail correspond à un compte client, la commande est rattachée à son compte." %}</p>
     <div class="form-row">
-      <label>Date de livraison
+      <label>{% trans "Date de livraison" %}
         <input type="date" name="date_livraison" value="{{ date_defaut }}" required></label>
       <label>{{ exploitant_courant.vocab.point_livraison }}
         {% if points %}
-          <span class="muted">(requis — le panier est numéroté par jour et par point)</span>
+          <span class="muted">({% trans "requis — le panier est numéroté par jour et par point" %})</span>
           <select name="point_livraison" required>
-            <option value="">— choisir un point —</option>
+            <option value="">{% trans "— choisir un point —" %}</option>
             {% for point in points %}
               <option value="{{ point.pk }}">{{ point.nom }} ({{ point.ville }})</option>
             {% endfor %}
           </select>
         {% else %}
           <select name="point_livraison" disabled>
-            <option value="">Aucun point — voir « Livraison »</option>
+            <option value="">{% trans "Aucun point — voir « Livraison »" %}</option>
           </select>
         {% endif %}
       </label>
       {% if creneaux %}
-      <label>Créneau
+      <label>{% trans "Créneau" %}
         <select name="creneau">
-          <option value="">— aucun —</option>
+          <option value="">{% trans "— aucun —" %}</option>
           {% for creneau in creneaux %}
             <option value="{{ creneau.pk }}">{{ creneau }}
               {% if creneau.point_livraison %}— {{ creneau.point_livraison.nom }}{% endif %}</option>
@@ -60,36 +56,33 @@
         </select></label>
       {% endif %}
     </div>
-    <label>Note
-      <input type="text" name="note" placeholder="Précisions du client"></label>
+    <label>{% trans "Note" %}
+      <input type="text" name="note" placeholder="{% trans "Précisions du client" %}"></label>
   </div>
 
-  <h2>{{ exploitant_courant.vocab.articles|capfirst }} commandés</h2>
+  <h2>{{ exploitant_courant.vocab.articles|capfirst }} {% trans "commandés" %}</h2>
   {% if mode == 'recolte' and semaine %}
-    <p class="muted">Quantités estimées de la {{ exploitant.vocab.recolte }}
-       de la semaine du {{ semaine.lundi|date:"d/m/Y" }} : la colonne
-       « Reste » est l'estimation moins ce qui est déjà commandé. Vous
-       pouvez saisir plus : le panier reste ajustable à la préparation.</p>
+    <p class="muted">{% blocktrans with semaine_lundi=semaine.lundi|date:"d/m/Y" recolte=exploitant.vocab.recolte %}Quantités estimées de la {{ recolte }} de la semaine du {{ semaine_lundi }} : la colonne « Reste » est l'estimation moins ce qui est déjà commandé. Vous pouvez saisir plus : le panier reste ajustable à la préparation.{% endblocktrans %}</p>
   {% endif %}
   {% for cat, liste in paires %}
     <section class="harvest-cat">
       <h3>{{ cat.nom|default:"Autres produits" }}</h3>
       <div class="table-scroll" tabindex="0" role="region"
-           aria-label="Produits commandés — {{ cat.nom|default:'Autres produits' }}">
+           aria-label="{% blocktrans with nom=cat.nom|default:'Autres produits' %}Produits commandés — {{ nom }}{% endblocktrans %}">
         <table class="table">
-          <thead><tr><th>Produit</th><th>Quantité</th>{% if mode == 'recolte' %}<th>Estimé</th><th>Reste (estimé)</th>{% endif %}<th>Prix de référence</th></tr></thead>
+          <thead><tr><th>{% trans "Produit" %}</th><th>{% trans "Quantité" %}</th>{% if mode == 'recolte' %}<th>{% trans "Estimé" %}</th><th>{% trans "Reste (estimé)" %}</th>{% endif %}<th>{% trans "Prix de référence" %}</th></tr></thead>
           <tbody>
           {% for produit in liste %}
             <tr>
               <td>{% if produit.emoji %}{{ produit.emoji }} {% endif %}{{ produit.nom }} <span class="muted">({{ produit.unite_courte }})</span>
-                {% if produit.prix is None %}<span class="badge badge-off">prix à définir</span>{% endif %}</td>
+                {% if produit.prix is None %}<span class="badge badge-off">{% trans "prix à définir" %}</span>{% endif %}</td>
               <td><input type="number" name="qty_{{ produit.pk }}" min="0"
                          step="{% if produit.unite_vente == 'KG' %}0.01{% else %}1{% endif %}"
                          placeholder="0"></td>
               {% if mode == 'recolte' %}
                 {% with dispo=restes|get_item:produit.pk %}
                 <td class="muted">{% if dispo %}~ {{ dispo.0|qte }} {{ dispo.0|unite:produit }}{% else %}—{% endif %}</td>
-                <td>{% if dispo and dispo.1 > 0 %}<strong>~ {{ dispo.1|qte }} {{ dispo.1|unite:produit }}</strong>{% elif dispo %}<span class="muted">complet</span>{% else %}—{% endif %}</td>
+                <td>{% if dispo and dispo.1 > 0 %}<strong>~ {{ dispo.1|qte }} {{ dispo.1|unite:produit }}</strong>{% elif dispo %}<span class="muted">{% trans "complet" %}</span>{% else %}—{% endif %}</td>
                 {% endwith %}
               {% endif %}
               <td>{% if produit.prix %}{{ produit.prix }} €{% else %}—{% endif %}</td>
@@ -100,12 +93,12 @@
       </div>
     </section>
   {% empty %}
-    <p class="muted">Votre catalogue est vide.</p>
+    <p class="muted">{% trans "Votre catalogue est vide." %}</p>
   {% endfor %}
 
   <div class="save-bar">
-    <button class="btn btn-lg" type="submit">💾 Enregistrer la commande</button>
-    <a class="btn btn-outline" href="{% url 'portal:panier_list' %}">Annuler</a>
+    <button class="btn btn-lg" type="submit">💾 {% trans "Enregistrer la commande" %}</button>
+    <a class="btn btn-outline" href="{% url 'portal:panier_list' %}">{% trans "Annuler" %}</a>
   </div>
 </form>
 {% endblock %}

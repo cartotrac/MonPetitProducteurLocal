@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% block title %}{{ title }} — MonPetitMaraicher{% endblock %}
+{% load i18n %}
+{% block title %}{{ title }} {% trans "— MonPetitMaraicher" %}{% endblock %}
 {% block content %}
 <h1>{{ title }}</h1>
 <form method="post" enctype="multipart/form-data" class="form">
   {% csrf_token %}
   {% if form.errors %}
-    <div class="flash warning">⚠️ Merci de corriger les champs indiqués ci-dessous.</div>
+    <div class="flash warning">⚠️ {% trans "Merci de corriger les champs indiqués ci-dessous." %}</div>
   {% endif %}
   {{ form.as_p }}
   <div class="save-bar">
-    <button class="btn btn-lg" type="submit">💾 Enregistrer</button>
-    <a class="btn btn-outline" href="{% url 'portal:product_list' %}">Annuler</a>
+    <button class="btn btn-lg" type="submit">💾 {% trans "Enregistrer" %}</button>
+    <a class="btn btn-outline" href="{% url 'portal:product_list' %}">{% trans "Annuler" %}</a>
   </div>
 </form>
-<p class="muted">💡 Le prix saisi est un <strong>prix de référence</strong> :
-   vous l'ajusterez chaque semaine dans votre récolte si nécessaire.</p>
+<p class="muted">💡 {% trans "Le prix saisi est un" %} <strong>{% trans "prix de référence" %}</strong> :
+   {% trans "vous l'ajusterez chaque semaine dans votre récolte si nécessaire." %}</p>
 {% endblock %}

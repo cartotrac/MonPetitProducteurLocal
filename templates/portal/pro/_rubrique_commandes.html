@@ -1,22 +1,21 @@
-{% load unites %}{% load l10n %}
-<h1>📥 Commandes reçues</h1>
+{% load i18n %}{% load unites %}{% load l10n %}
+<h1>{% trans "📥 Commandes reçues" %}</h1>
 <div class="quick-actions">
-  <a class="btn {% if not filtre_statut %}btn-active{% endif %}" href="{% url 'portal:order_list' %}">Toutes</a>
-  <a class="btn btn-filtre-atrier {% if filtre_statut == 'NOUVELLE' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'NOUVELLE' %}">À traiter</a>
-  <a class="btn" href="{% url 'portal:panier_list' %}">🧺 Validées → Paniers &amp; livraisons</a>
-  <a class="btn btn-filtre-refus {% if filtre_statut == 'REFUSEE' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'REFUSEE' %}">Refusées</a>
-  <a class="btn btn-filtre-annule {% if filtre_statut == 'ANNULEE' and filtre_annulation == 'CLIENT' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'ANNULEE' %}?annulation=CLIENT">❌ Annulées client</a>
-  <a class="btn btn-filtre-annule {% if filtre_statut == 'ANNULEE' and filtre_annulation == 'PRODUCTEUR' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'ANNULEE' %}?annulation=PRODUCTEUR">🚫 Annulées par moi</a>
-  <a class="btn btn-outline {% if vue == 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}?vue=calendrier">🗓️ Calendrier</a>
-  <a class="btn btn-outline {% if vue != 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}">📋 Liste</a>
+  <a class="btn {% if not filtre_statut %}btn-active{% endif %}" href="{% url 'portal:order_list' %}">{% trans "Toutes" %}</a>
+  <a class="btn btn-filtre-atrier {% if filtre_statut == 'NOUVELLE' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'NOUVELLE' %}">{% trans "À traiter" %}</a>
+  <a class="btn" href="{% url 'portal:panier_list' %}">{% trans "🧺 Validées → Paniers &amp; livraisons" %}</a>
+  <a class="btn btn-filtre-refus {% if filtre_statut == 'REFUSEE' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'REFUSEE' %}">{% trans "Refusées" %}</a>
+  <a class="btn btn-filtre-annule {% if filtre_statut == 'ANNULEE' and filtre_annulation == 'CLIENT' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'ANNULEE' %}?annulation=CLIENT">{% trans "❌ Annulées client" %}</a>
+  <a class="btn btn-filtre-annule {% if filtre_statut == 'ANNULEE' and filtre_annulation == 'PRODUCTEUR' %}btn-active{% endif %}" href="{% url 'portal:order_list_filtered' 'ANNULEE' %}?annulation=PRODUCTEUR">{% trans "🚫 Annulées par moi" %}</a>
+  <a class="btn btn-outline {% if vue == 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}?vue=calendrier">{% trans "🗓️ Calendrier" %}</a>
+  <a class="btn btn-outline {% if vue != 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}">{% trans "📋 Liste" %}</a>
 </div>
 {% if vue == 'calendrier' %}
-  <p class="muted">Vos commandes de la semaine en 7 cases : naviguez de
-     semaine en semaine, chaque case liste les commandes du jour.</p>
+  <p class="muted">{% trans "Vos commandes de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les commandes du jour." %}</p>
   <div class="cal-nav quick-actions">
-    <a class="btn btn-outline" href="{{ request.path }}?sem={{ sem_prec|unlocalize }}&amp;vue=calendrier">⬅️ Semaine précédente</a>
-    <strong>du {{ semaine_debut|date:"d/m/Y" }} au {{ semaine_fin|date:"d/m/Y" }}</strong>
-    <a class="btn btn-outline" href="{{ request.path }}?sem={{ sem_suiv|unlocalize }}&amp;vue=calendrier">Semaine suivante ➡️</a>
+    <a class="btn btn-outline" href="{{ request.path }}?sem={{ sem_prec|unlocalize }}&amp;vue=calendrier">{% trans "⬅️ Semaine précédente" %}</a>
+    <strong>{% trans "du" %} {{ semaine_debut|date:"d/m/Y" }} {% trans "au" %} {{ semaine_fin|date:"d/m/Y" }}</strong>
+    <a class="btn btn-outline" href="{{ request.path }}?sem={{ sem_suiv|unlocalize }}&amp;vue=calendrier">{% trans "Semaine suivante ➡️" %}</a>
   </div>
   <div class="cal-semaine">
     {% for jour in jours_cal %}
@@ -35,11 +34,7 @@
     {% endfor %}
   </div>
 {% else %}
-<p class="muted">Les commandes à traiter, refusées et annulées sont regroupées
-   par jour de livraison — l'en-tête de chaque jour les compte
-   <strong>par statut</strong> (code couleur). Produits rangés par catégorie.
-   Une fois validée, une commande devient un panier : son suivi se poursuit
-   dans la rubrique <strong>🧺 Paniers &amp; livraisons</strong>.</p>
+<p class="muted">{% trans "Les commandes à traiter, refusées et annulées sont regroupées par jour de livraison — l'en-tête de chaque jour les compte par statut (code couleur). Produits rangés par catégorie. Une fois validée, une commande devient un panier : son suivi se poursuit dans la rubrique" %} <strong>{% trans "🧺 Paniers &amp; livraisons" %}</strong>.</p>
 
 {% regroup commandes by date_livraison as jours %}
 {% for jour in jours %}
@@ -52,38 +47,37 @@
     <div class="card order-card statut-{{ commande.statut }}">
       <div class="order-head">
         {% if commande.photo_client %}
-          <img class="avatar avatar-small" src="{{ commande.photo_client }}" alt="Photo du client">
+          <img class="avatar avatar-small" src="{{ commande.photo_client }}" alt="{% trans "Photo du client" %}">
         {% endif %}
-        <strong>#Commande {{ commande.pk }} — Pour : {% if commande.client %}{{ commande.client.get_full_name|default:commande.client.username }}{% else %}{{ commande.nom_client }}{% endif %}</strong>
+        <strong>#{% trans "Commande" %} {{ commande.pk }} — {% trans "Pour :" %} {% if commande.client %}{{ commande.client.get_full_name|default:commande.client.username }}{% else %}{{ commande.nom_client }}{% endif %}</strong>
         <span class="badge badge-{{ commande.statut }}">{{ commande.libelle_statut }}</span>
         — 💰 {{ commande.total }} €
       </div>
-      <p>📅 Livraison {{ commande.date_livraison|date:"l d F Y" }}
-         {% if commande.panier_suivi and commande.panier_suivi.creneau %}à {{ commande.panier_suivi.creneau.heure_debut|time:"H:i" }}–{{ commande.panier_suivi.creneau.heure_fin|time:"H:i" }}{% endif %}
-         — Emplacement : {% if commande.point_livraison %}{{ commande.point_livraison.nom }}{% else %}à définir à la validation{% endif %}
-         {% if commande.panier_suivi and commande.panier_suivi.statut == 'LIVRE' %}{% with pt=commande.panier_suivi.point_affiche %}{% if pt.latitude %}— <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ pt.latitude|unlocalize|floatformat:'6' }},{{ pt.longitude|unlocalize|floatformat:'6' }}" target="_blank" rel="noopener" title="Itinéraire google maps">🧭 Itinéraire</a>{% endif %}{% endwith %}{% endif %}</p>
+      <p>📅 {% trans "Livraison" %} {{ commande.date_livraison|date:"l d F Y" }}
+         {% if commande.panier_suivi and commande.panier_suivi.creneau %}{% trans "à" %} {{ commande.panier_suivi.creneau.heure_debut|time:"H:i" }}–{{ commande.panier_suivi.creneau.heure_fin|time:"H:i" }}{% endif %}
+         — {% trans "Emplacement :" %} {% if commande.point_livraison %}{{ commande.point_livraison.nom }}{% else %}{% trans "à définir à la validation" %}{% endif %}
+         {% if commande.panier_suivi and commande.panier_suivi.statut == 'LIVRE' %}{% with pt=commande.panier_suivi.point_affiche %}{% if pt.latitude %}— <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ pt.latitude|unlocalize|floatformat:'6' }},{{ pt.longitude|unlocalize|floatformat:'6' }}" target="_blank" rel="noopener" title="{% trans "Itinéraire google maps" %}">🧭 {% trans "Itinéraire" %}</a>{% endif %}{% endwith %}{% endif %}</p>
       <p class="muted">✉️ {{ commande.email_client }}{% if commande.telephone_client %} · 📞 {{ commande.telephone_client }}{% endif %}{% if commande.tel_client %} · 📞 {{ commande.tel_client }}{% endif %}
-         {% if commande.canal_pref %} · 💬 contact préféré : {{ commande.canal_pref }}{% endif %}</p>
+         {% if commande.canal_pref %} · 💬 {% trans "contact préféré :" %} {{ commande.canal_pref }}{% endif %}</p>
       {% if commande.statut == 'NOUVELLE' %}
         <form method="post" action="{% url 'portal:order_validate' commande.pk %}" class="ajust-form">
           {% csrf_token %}
-          <p class="muted">Quantités ajustables en place, à côté de chaque
-             produit (0 = retirer la ligne) :</p>
+          <p class="muted">{% trans "Quantités ajustables en place, à côté de chaque produit (0 = retirer la ligne) :" %}</p>
           {% for nom_cat, lignes in commande.groupes_lignes %}
             <p class="cat-lignes">{{ nom_cat }}</p>
             <ul>
               {% for ligne in lignes %}
                 <li class="ligne-ajustable{% with d=commande.dispos|get_item:ligne.pk %}{% if d.depasse %} ligne-exces{% endif %}{% endwith %}">
                   {% if ligne.produit.emoji %}{{ ligne.produit.emoji }} {% endif %}<strong>{{ ligne.produit.nom }}</strong>
-                  — demandé : {{ ligne.quantite|qte }} {{ ligne.quantite|unite:ligne.produit }}
+                  — {% trans "demandé :" %} {{ ligne.quantite|qte }} {{ ligne.quantite|unite:ligne.produit }}
                   <input type="number" step="{% if ligne.produit.unite_vente == 'KG' %}0.01{% else %}1{% endif %}" min="0" size="5"
                          name="qty_{{ ligne.pk }}" value="{{ ligne.quantite|unlocalize }}"
-                         title="Quantité à retenir (0 = retirer la ligne)"
-                         aria-label="Quantité retenue pour {{ ligne.produit.nom }}">
+                         title="{% trans "Quantité à retenir (0 = retirer la ligne)" %}"
+                         aria-label="{% trans "Quantité retenue pour" %} {{ ligne.produit.nom }}">
                   ({{ ligne.prix_unitaire }} €/u)
                   {% with d=commande.dispos|get_item:ligne.pk %}
-                    {% if d %}<span class="muted">— dispo estimée : {{ d.dispo|qte }} {{ d.dispo|unite:ligne.produit }}</span>
-                    {% if d.depasse %}<span class="badge badge-exces">⚠️ sur-commandé cette semaine</span>{% endif %}
+                    {% if d %}<span class="muted">— {% trans "dispo estimée :" %} {{ d.dispo|qte }} {{ d.dispo|unite:ligne.produit }}</span>
+                    {% if d.depasse %}<span class="badge badge-exces">⚠️ {% trans "sur-commandé cette semaine" %}</span>{% endif %}
                     {% endif %}
                   {% endwith %}
                 </li>
@@ -91,35 +85,33 @@
             </ul>
           {% endfor %}
           {% if commande.point_livraison %}
-            <p class="muted">📍 Point de livraison : <strong>{{ commande.point_livraison.nom }}</strong></p>
+            <p class="muted">📍 {% trans "Point de livraison :" %} <strong>{{ commande.point_livraison.nom }}</strong></p>
           {% elif points %}
-            <label>Point de livraison (requis pour valider — le panier est
-              numéroté par jour et par point) :
+            <label>{% trans "Point de livraison (requis pour valider — le panier est numéroté par jour et par point) :" %}
               <select name="point_livraison" required>
-                <option value="">— choisir un point —</option>
+                <option value="">{% trans "— choisir un point —" %}</option>
                 {% for point in points %}
                   <option value="{{ point.pk }}">{{ point.nom }} ({{ point.ville }})</option>
                 {% endfor %}
               </select></label>
           {% else %}
-            <p class="flash warning">⚠️ Aucun point de livraison : créez-en un
-              dans « Livraison » avant de valider cette commande.</p>
+            <p class="flash warning">⚠️ {% trans "Aucun point de livraison : créez-en un dans « Livraison » avant de valider cette commande." %}</p>
           {% endif %}
-          <label>Commentaire (visible par le client) :
+          <label>{% trans "Commentaire (visible par le client) :" %}
             <textarea name="note" rows="2"></textarea>
           </label>
-          <button class="btn" name="action" value="validate" type="submit">✅ Valider</button>
+          <button class="btn" name="action" value="validate" type="submit">✅ {% trans "Valider" %}</button>
           <details class="refus-bloc">
-            <summary class="btn btn-outline">❌ Refuser…</summary>
+            <summary class="btn btn-outline">❌ {% trans "Refuser…" %}</summary>
             <div class="refus-motifs">
-              <p class="muted">Indiquez le motif du refus (visible par le client) :</p>
-              <label><input type="radio" name="motif_refus" value="Récolte insuffisante cette semaine pour cette commande."> Récolte insuffisante cette semaine</label>
-              <label><input type="radio" name="motif_refus" value="Produit(s) indisponible(s) à la date demandée."> Produit(s) indisponible(s) à cette date</label>
-              <label><input type="radio" name="motif_refus" value="Créneau ou point de livraison complet pour ce jour-là."> Créneau / point de livraison complet</label>
-              <label><input type="radio" name="motif_refus" value="Commande reçue trop tard pour la livraison demandée."> Commande reçue trop tard</label>
-              <label><input type="radio" name="motif_refus" value="__libre__" checked> Autre (motif personnel) :
-                <input type="text" name="motif_refus_libre" placeholder="Ex. gros événement à la ferme ce jour-là…"></label>
-              <button class="btn btn-filtre-refus" name="action" value="refuse" type="submit">❌ Confirmer le refus</button>
+              <p class="muted">{% trans "Indiquez le motif du refus (visible par le client) :" %}</p>
+              <label><input type="radio" name="motif_refus" value="Récolte insuffisante cette semaine pour cette commande."> {% trans "Récolte insuffisante cette semaine" %}</label>
+              <label><input type="radio" name="motif_refus" value="Produit(s) indisponible(s) à la date demandée."> {% trans "Produit(s) indisponible(s) à cette date" %}</label>
+              <label><input type="radio" name="motif_refus" value="Créneau ou point de livraison complet pour ce jour-là."> {% trans "Créneau / point de livraison complet" %}</label>
+              <label><input type="radio" name="motif_refus" value="Commande reçue trop tard pour la livraison demandée."> {% trans "Commande reçue trop tard" %}</label>
+              <label><input type="radio" name="motif_refus" value="__libre__" checked> {% trans "Autre (motif personnel) :" %}
+                <input type="text" name="motif_refus_libre" placeholder="{% trans "Ex. gros événement à la ferme ce jour-là…" %}"></label>
+              <button class="btn btn-filtre-refus" name="action" value="refuse" type="submit">❌ {% trans "Confirmer le refus" %}</button>
             </div>
           </details>
         </form>
@@ -131,8 +123,8 @@
               <li>{% if ligne.produit.emoji %}{{ ligne.produit.emoji }} {% endif %}{{ ligne.produit.nom }} × {{ ligne.quantite|qte }} {{ ligne.quantite|unite:ligne.produit }} ({{ ligne.prix_unitaire }} €/u)
                 {% if commande.ajustements %}
                   {% with aj=commande.ajustements|get_item:ligne.produit_id %}
-                    {% if aj == '' %}<span class="badge badge-off">retiré à la validation</span>
-                    {% elif aj != ligne.quantite %}<span class="badge badge-ok">ajusté : {{ aj|qte }} {{ aj|unite:ligne.produit }}</span>
+                    {% if aj == '' %}<span class="badge badge-off">{% trans "retiré à la validation" %}</span>
+                    {% elif aj != ligne.quantite %}<span class="badge badge-ok">{% trans "ajusté :" %} {{ aj|qte }} {{ aj|unite:ligne.produit }}</span>
                     {% endif %}
                   {% endwith %}
                 {% endif %}
@@ -142,10 +134,10 @@
         {% endfor %}
       {% endif %}
       {% if commande.statut == 'REFUSEE' and commande.motif_refus %}
-        <p class="flash warning">❌ Refusée — motif : {{ commande.motif_refus }}</p>
+        <p class="flash warning">❌ {% trans "Refusée — motif :" %} {{ commande.motif_refus }}</p>
       {% endif %}
       {% if commande.statut == 'ANNULEE' and commande.motif_annul %}
-        <p class="flash warning">{{ commande.libelle_statut }} — motif : {{ commande.motif_annul }}</p>
+        <p class="flash warning">{{ commande.libelle_statut }} — {% trans "motif :" %} {{ commande.motif_annul }}</p>
       {% endif %}
       {% if commande.note %}<p class="muted">💬 {{ commande.note }}</p>{% endif %}
     </div>
@@ -153,8 +145,7 @@
   </details>
 {% empty %}
   <p class="card etat-vide"><span class="etat-vide-emoji">📥</span>
-     Aucune commande pour l'instant{% if filtre_statut %} avec ce filtre{% endif %}.
-     Dès qu'un client commande sur votre vitrine, elle apparaît ici.
-     <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}">📝 Saisir une commande au marché</a></p>
+     {% trans "Aucune commande pour l'instant" %}{% if filtre_statut %} {% trans "avec ce filtre" %}{% endif %}. {% trans "Dès qu'un client commande sur votre vitrine, elle apparaît ici." %}
+     <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}">{% trans "📝 Saisir une commande au marché" %}</a></p>
 {% endfor %}
 {% endif %}

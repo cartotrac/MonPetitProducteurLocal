@@ -1,39 +1,38 @@
-{% load unites %}{% load l10n %}
-<h1>🧺 Paniers</h1>
+{% load i18n %}{% load unites %}{% load l10n %}
+<h1>{% trans "🧺 Paniers" %}</h1>
 
 <div class="quick-actions">
-  <a class="btn btn-sm {% if not filtre_statut and not filtre_point %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}">Tous</a>
-  <a class="btn btn-sm btn-filtre-prepa {% if filtre_statut == 'PREPARATION' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=PREPARATION">🟠 En préparation</a>
-  <a class="btn btn-sm btn-filtre-pret {% if filtre_statut == 'PRET' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=PRET">🟢 Prêts</a>
-  <a class="btn btn-sm btn-filtre-livre {% if filtre_statut == 'LIVRE' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=LIVRE">🟡 Livrés</a>
-  <a class="btn btn-sm btn-filtre-recu {% if filtre_statut == 'RECU' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=RECU">🟢 Retirés</a>
-  <a class="btn btn-sm btn-filtre-annule {% if filtre_statut == 'ANNULE' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=ANNULE">⚪ Annulés</a>
+  <a class="btn btn-sm {% if not filtre_statut and not filtre_point %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}">{% trans "Tous" %}</a>
+  <a class="btn btn-sm btn-filtre-prepa {% if filtre_statut == 'PREPARATION' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=PREPARATION">🟠 {% trans "En préparation" %}</a>
+  <a class="btn btn-sm btn-filtre-pret {% if filtre_statut == 'PRET' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=PRET">🟢 {% trans "Prêts" %}</a>
+  <a class="btn btn-sm btn-filtre-livre {% if filtre_statut == 'LIVRE' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=LIVRE">🟡 {% trans "Livrés" %}</a>
+  <a class="btn btn-sm btn-filtre-recu {% if filtre_statut == 'RECU' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=RECU">🟢 {% trans "Retirés" %}</a>
+  <a class="btn btn-sm btn-filtre-annule {% if filtre_statut == 'ANNULE' %}btn-active{% endif %}" href="{% url 'portal:panier_list' %}?statut=ANNULE">⚪ {% trans "Annulés" %}</a>
   {% if points %}
   <form method="get" action="{% url 'portal:panier_list' %}" class="inline filtre-point">
     {% if filtre_statut %}<input type="hidden" name="statut" value="{{ filtre_statut }}">{% endif %}
-    <label class="muted">📍 Point :
+    <label class="muted">{% trans "📍 Point :" %}
       <select name="point" onchange="this.form.submit()">
-        <option value="">Tous les points</option>
+        <option value="">{% trans "Tous les points" %}</option>
         {% for point in points %}
           <option value="{{ point.pk }}" {% if filtre_point == point.pk|stringformat:"s" %}selected{% endif %}>{{ point.nom }} ({{ point.ville }})</option>
         {% endfor %}
       </select></label>
-    <button class="btn btn-sm btn-outline" type="submit">Filtrer</button>
+    <button class="btn btn-sm btn-outline" type="submit">{% trans "Filtrer" %}</button>
   </form>
   {% endif %}
-  <a class="btn btn-sm" href="{% url 'portal:order_direct' %}">📝 Saisir une commande directe</a>
-  <a class="btn btn-sm btn-outline" href="{% url 'portal:panier_export' %}">⬇️ Export CSV (détail)</a>
-  <a class="btn btn-sm btn-outline" href="{% url 'portal:panier_export' %}?mode=production">⬇️ Export production</a>
-  <a class="btn btn-sm btn-outline {% if vue == 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}vue=calendrier">🗓️ Calendrier</a>
-  <a class="btn btn-sm btn-outline {% if vue != 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}{% if filtre_statut or filtre_point %}?{% if filtre_statut %}statut={{ filtre_statut }}{% endif %}{% if filtre_statut and filtre_point %}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}{% endif %}{% endif %}">📋 Liste</a>
+  <a class="btn btn-sm" href="{% url 'portal:order_direct' %}">📝 {% trans "Saisir une commande directe" %}</a>
+  <a class="btn btn-sm btn-outline" href="{% url 'portal:panier_export' %}">⬇️ {% trans "Export CSV (détail)" %}</a>
+  <a class="btn btn-sm btn-outline" href="{% url 'portal:panier_export' %}?mode=production">⬇️ {% trans "Export production" %}</a>
+  <a class="btn btn-sm btn-outline {% if vue == 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}vue=calendrier">🗓️ {% trans "Calendrier" %}</a>
+  <a class="btn btn-sm btn-outline {% if vue != 'calendrier' %}btn-active{% endif %}" href="{{ request.path }}{% if filtre_statut or filtre_point %}?{% if filtre_statut %}statut={{ filtre_statut }}{% endif %}{% if filtre_statut and filtre_point %}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}{% endif %}{% endif %}">📋 {% trans "Liste" %}</a>
 </div>
 {% if vue == 'calendrier' %}
-  <p class="muted">Vos paniers de la semaine en 7 cases : naviguez de
-     semaine en semaine, chaque case liste les paniers du jour.</p>
+  <p class="muted">{% trans "Vos paniers de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les paniers du jour." %}</p>
   <div class="cal-nav quick-actions">
-    <a class="btn btn-outline" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}sem={{ sem_prec|unlocalize }}&amp;vue=calendrier">⬅️ Semaine précédente</a>
-    <strong>du {{ semaine_debut|date:"d/m/Y" }} au {{ semaine_fin|date:"d/m/Y" }}</strong>
-    <a class="btn btn-outline" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}sem={{ sem_suiv|unlocalize }}&amp;vue=calendrier">Semaine suivante ➡️</a>
+    <a class="btn btn-outline" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}sem={{ sem_prec|unlocalize }}&amp;vue=calendrier">⬅️ {% trans "Semaine précédente" %}</a>
+    <strong>{% trans "du" %} {{ semaine_debut|date:"d/m/Y" }} {% trans "au" %} {{ semaine_fin|date:"d/m/Y" }}</strong>
+    <a class="btn btn-outline" href="{{ request.path }}?{% if filtre_statut %}statut={{ filtre_statut }}&amp;{% endif %}{% if filtre_point %}point={{ filtre_point }}&amp;{% endif %}sem={{ sem_suiv|unlocalize }}&amp;vue=calendrier">{% trans "Semaine suivante" %} ➡️</a>
   </div>
   <div class="cal-semaine">
     {% for jour in jours_cal %}
@@ -41,7 +40,7 @@
         <h3>{{ jour.date|date:"l d/m" }}</h3>
         {% for panier in jour.commandes %}
           <div class="cal-evt statut-{{ panier.statut }}">
-            <strong>🧺 n°{{ panier.numero }} — {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}</strong>
+            <strong>🧺 {% trans "n°" %}{{ panier.numero }} — {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}</strong>
             <span class="badge badge-{{ panier.statut }}">{{ panier.get_statut_display }}</span>
             <p class="muted">💰 {{ panier.total }} €</p>
           </div>
@@ -52,11 +51,7 @@
     {% endfor %}
   </div>
 {% else %}
-<p class="muted">Les paniers sont regroupés par jour de livraison, du plus
-   récent au plus ancien — l'en-tête de chaque jour compte les paniers
-   <strong>par statut</strong> (code couleur : orange en préparation,
-   vert prêt, jaune livré, vert foncé reçu). Produits rangés par
-   catégorie. Le dernier jour est déplié.</p>
+<p class="muted">{% trans "Les paniers sont regroupés par jour de livraison, du plus récent au plus ancien — l'en-tête de chaque jour compte les paniers par statut (code couleur : orange en préparation, vert prêt, jaune livré, vert foncé reçu). Produits rangés par catégorie. Le dernier jour est déplié." %}</p>
 
 {% regroup paniers by date_livraison as jours %}
 {% for jour in jours %}
@@ -69,38 +64,37 @@
       <div class="card order-card statut-{{ panier.statut }}">
         <div class="order-head">
           {% if panier.photo_client %}
-            <img class="avatar avatar-small" src="{{ panier.photo_client }}" alt="Photo du client">
+            <img class="avatar avatar-small" src="{{ panier.photo_client }}" alt="{% trans "Photo du client" %}">
           {% endif %}
-          <strong>Panier n°{{ panier.numero }} — Pour : {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}</strong>
+          <strong>{% trans "Panier n°" %}{{ panier.numero }} — {% trans "Pour :" %} {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}</strong>
           <span class="badge badge-{{ panier.statut }}">{{ panier.get_statut_display }}</span>
           — 💰 {{ panier.total }} €
         </div>
-        <p>📅 Livraison {{ panier.date_livraison|date:"l d F Y" }}
-           {% if panier.creneau %}à {{ panier.creneau.heure_debut|time:"H:i" }}–{{ panier.creneau.heure_fin|time:"H:i" }}{% endif %}
-           — Emplacement : {% if panier.point_livraison %}{{ panier.point_affiche.nom }}{% else %}—{% endif %}
-           {% if panier.statut == 'LIVRE' %}{% with pt=panier.point_affiche %}{% if pt.latitude %}— <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ pt.latitude|unlocalize|floatformat:'6' }},{{ pt.longitude|unlocalize|floatformat:'6' }}" target="_blank" rel="noopener" title="Itinéraire google maps">🧭 Itinéraire</a>{% endif %}{% endwith %}{% endif %}
-           — {{ panier.lignes.count }} article{{ panier.lignes.count|pluralize }}</p>
+        <p>📅 {% trans "Livraison" %} {{ panier.date_livraison|date:"l d F Y" }}
+           {% if panier.creneau %}{% trans "à" %} {{ panier.creneau.heure_debut|time:"H:i" }}–{{ panier.creneau.heure_fin|time:"H:i" }}{% endif %}
+           — {% trans "Emplacement :" %} {% if panier.point_livraison %}{{ panier.point_affiche.nom }}{% else %}—{% endif %}
+           {% if panier.statut == 'LIVRE' %}{% with pt=panier.point_affiche %}{% if pt.latitude %}— <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ pt.latitude|unlocalize|floatformat:'6' }},{{ pt.longitude|unlocalize|floatformat:'6' }}" target="_blank" rel="noopener" title="{% trans "Itinéraire google maps" %}">🧭 {% trans "Itinéraire" %}</a>{% endif %}{% endwith %}{% endif %}
+           — {{ panier.lignes.count }} {% trans "article" %}{{ panier.lignes.count|pluralize }}</p>
         <p class="muted">✉️ {{ panier.email_client }}{% if panier.telephone_client %} · 📞 {{ panier.telephone_client }}{% endif %}{% if panier.tel_client %} · 📞 {{ panier.tel_client }}{% endif %}
-           {% if panier.client %}· 💻 client avec compte{% else %}· sans compte{% endif %}</p>
+           {% if panier.client %}· 💻 {% trans "client avec compte" %}{% else %}· {% trans "sans compte" %}{% endif %}</p>
         {% for nom_cat, lignes in panier.groupes_lignes %}
           <p class="cat-lignes">{{ nom_cat }}</p>
           <ul>
             {% for ligne in lignes %}
               <li{% with d=panier.dispos|get_item:ligne.pk %}{% if d.depasse %} class="ligne-exces"{% endif %}{% endwith %}>{% if ligne.produit.emoji %}{{ ligne.produit.emoji }} {% endif %}{{ ligne.produit.nom }} × {{ ligne.quantite|qte }} {{ ligne.quantite|unite:ligne.produit }}
                 {% with d=panier.dispos|get_item:ligne.pk %}
-                  {% if d %}<span class="muted">— dispo estimée : {{ d.dispo|qte }} {{ d.dispo|unite:ligne.produit }}</span>{% endif %}
+                  {% if d %}<span class="muted">— {% trans "dispo estimée :" %} {{ d.dispo|qte }} {{ d.dispo|unite:ligne.produit }}</span>{% endif %}
                 {% endwith %}</li>
             {% endfor %}
           </ul>
         {% endfor %}
-        <a class="btn btn-sm" href="{% url 'portal:panier_detail' panier.pk %}">Préparer / modifier</a>
+        <a class="btn btn-sm" href="{% url 'portal:panier_detail' panier.pk %}">{% trans "Préparer / modifier" %}</a>
       </div>
     {% endfor %}
   </details>
 {% empty %}
   <p class="card etat-vide"><span class="etat-vide-emoji">🧺</span>
-     Aucun panier pour l'instant. Validez une commande (ou saisissez-en
-     une directement) et le panier numéroté sera créé automatiquement.
-     <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}">📝 Saisir une commande directe</a></p>
+     {% trans "Aucun panier pour l'instant. Validez une commande (ou saisissez-en une directement) et le panier numéroté sera créé automatiquement." %}
+     <a class="btn btn-outline btn-sm" href="{% url 'portal:order_direct' %}">📝 {% trans "Saisir une commande directe" %}</a></p>
 {% endfor %}
 {% endif %}

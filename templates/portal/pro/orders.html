@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load unites %}{% load l10n %}
-{% block title %}Commandes reçues — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Commandes reçues — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
 {% include "portal/pro/_rubrique_commandes.html" %}
 {% endblock %}

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load unites %}
-{% block title %}Paniers — MonPetitProducteurLocal{% endblock %}
+{% block title %}{% trans "Paniers — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
 {% include "portal/pro/_rubrique_paniers.html" %}
 {% endblock %}

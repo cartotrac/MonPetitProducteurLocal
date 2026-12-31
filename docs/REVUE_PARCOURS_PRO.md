@@ -307,3 +307,47 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 
 - Valider le rendu anglais sur préproduction, puis étendre la traduction
   aux autres pages pros et aux autres langues.
+
+## Journal d’itération — V5.3, gabarits pro et badge de langue FR/EN
+
+### Périmètre validé
+
+- Troisième passe de traduction anglaise de l’espace pro : les 25 gabarits
+  pros restants, leurs fragments inclus et les messages JavaScript associés.
+- Badge de langue courante dans le bandeau, avec un GIF animé Wikimedia
+  ondulé en fond pour le français et l’anglais.
+- Sélecteur de langue du pied de page conservé ; les autres langues gardent
+  leur emoji jusqu’à leur implémentation.
+
+### Fichiers modifiés
+
+- `templates/portal/pro/` et `templates/portal/_form_profil.html` :
+  `{% load i18n %}`, `{% trans %}` et `{% blocktrans with %}` pour les
+  fragments fixes et les variables.
+- `templates/base.html` : badge `.langue-courante`, ancre
+  `id="selecteur-langue"` et crédits des auteurs/licences des GIF.
+- `portal/context.py` : URL des GIF FR/EN et variable `drapeau_actif_image`.
+- `static/css/append.css` et `static/css/append.min.css` : styles du badge,
+  du code de langue et des crédits.
+- `locale/en/LC_MESSAGES/django.po` : 758 nouvelles entrées V5.3, sans
+  doublons, puis les libellés du pied de page.
+- `scripts/tests_locaux/test_parcours.py` : section 45 (gabarits, badge
+  FR/EN, crédits, page Clients anglaise et repli emoji pour l’italien).
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- Audit statique des balises Django et des variables des 25 gabarits.
+- `py_compile` de `portal/context.py` et du script de tests.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 1651 entrées,
+  contrôle `.mo` OK ; le `.mo` local n’est pas destiné à être commité.
+- Minification CSS via `scripts/optimiser_css.py` ; les classes du badge et
+  des crédits sont présentes dans `append.min.css`.
+- La CI « parcours » reste à valider sur la PR V5.3.
+
+### Reste à faire
+
+- Valider le rendu anglais sur préproduction, puis merger après CI verte.
+- V5.4 : traduire les libellés Python encore dynamiques dans
+  `portal/forms.py`, `portal/models.py` et `portal/views.py`, puis implémenter
+  les autres langues.

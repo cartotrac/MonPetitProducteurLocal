@@ -1,28 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Catalogues — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Catalogues — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
-<h1>📚 Mes catalogues</h1>
-<p class="muted">Chaque onglet est un <strong>catalogue préréglage</strong> :
-   une liste de catégories et de {{ exploitant.vocab.articles }} —
-   saisonnière ou fixe, importée des <a href="{% url 'portal:catalogue_standard' %}">listes de
-   référence</a> ou créée ici, avec médias externes par produit et par
-   catégorie. <strong>Un seul catalogue est actif (✅)</strong> : c'est
-   lui qui alimente vos <strong>publications saisonnières</strong> et vos
-   <strong>publications vitrines</strong>, déjà pré-structurées par
-   catégorie et illustrées par les médias héros. Créez, dupliquez,
-   activez, archivez : rien ne se perd. Page réservée au gérant de
-   l'espace (ou au support).</p>
-<nav class="quick-actions catalogue-onglets" aria-label="Mes catalogues (✅ = actif, celui des publications)">
+<h1>{% trans "📚 Mes catalogues" %}</h1>
+<p class="muted">{% trans "Chaque onglet est un" %} <strong>{% trans "catalogue préréglage" %}</strong> :
+   {% trans "une liste de catégories et de" %} {{ exploitant.vocab.articles }} —
+   {% trans "saisonnière ou fixe, importée des" %} <a href="{% url 'portal:catalogue_standard' %}">{% trans "listes de référence" %}</a> {% trans "ou créée ici, avec médias externes par produit et par catégorie." %} <strong>{% trans "Un seul catalogue est actif (✅)" %}</strong> :
+   {% trans "c'est lui qui alimente vos" %} <strong>{% trans "publications saisonnières" %}</strong> {% trans "et vos" %} <strong>{% trans "publications vitrines" %}</strong>, {% trans "déjà pré-structurées par catégorie et illustrées par les médias héros." %} {% trans "Créez, dupliquez, activez, archivez : rien ne se perd." %} {% trans "Page réservée au gérant de l'espace (ou au support)." %}</p>
+<nav class="quick-actions catalogue-onglets" aria-label="{% trans "Mes catalogues (✅ = actif, celui des publications)" %}">
   {% for c in catalogues %}
     <a class="btn {% if c.pk == catalogue.pk %}catalogue-onglet-courant{% else %}btn-outline{% endif %} btn-sm catalogue-onglet"
        href="{% url 'portal:product_list' %}?cat={{ c.pk }}"
-       title="{% if c.pk == catalogue_actif.pk %}Catalogue actif : celui qui alimente les publications{% else %}Cliquer pour éditer ce catalogue (brouillon éditable){% endif %}">
+       title="{% if c.pk == catalogue_actif.pk %}{% trans "Catalogue actif : celui qui alimente les publications" %}{% else %}{% trans "Cliquer pour éditer ce catalogue (brouillon éditable)" %}{% endif %}">
       {{ c.nom }}{% if c.pk == catalogue_actif.pk %} ✅{% endif %}</a>
   {% endfor %}
 </nav>
-<p class="raccourcis-astuce">⌨️ Raccourcis clavier : <kbd>N</kbd> nouveau
-   {{ exploitant.vocab.article }} · <kbd>S</kbd> tout enregistrer ·
-   <kbd>?</kbd> aide</p>
+<p class="raccourcis-astuce">{% trans "⌨️ Raccourcis clavier :" %} <kbd>N</kbd> {% trans "nouveau" %} {{ exploitant.vocab.article }} · <kbd>S</kbd> {% trans "tout enregistrer" %} · <kbd>?</kbd> {% trans "aide" %}</p>
 
 <form method="post" action="{% url 'portal:product_quick_edit' %}" id="form-produits">
     {% csrf_token %}
@@ -31,231 +24,213 @@
     <input type="hidden" name="ordre" value="" id="ordre-serialise">
 
     <div class="card gestion-catalogues-bloc">
-      <h2>🗂 Catalogue « {{ catalogue.nom }} »
-        {% if catalogue.pk == catalogue_actif.pk %}<span class="badge badge-VALIDEE">✅ actif — alimente les publications</span>
-        {% else %}<span class="badge">brouillon éditable — ⚡ pour le publier</span>{% endif %}
+      <h2>{% trans "🗂 Catalogue «" %} {{ catalogue.nom }} {% trans "»" %}
+        {% if catalogue.pk == catalogue_actif.pk %}<span class="badge badge-VALIDEE">{% trans "✅ actif — alimente les publications" %}</span>
+        {% else %}<span class="badge">{% trans "brouillon éditable — ⚡ pour le publier" %}</span>{% endif %}
       </h2>
       <div class="gestion-catalogue-liste">
         <div class="gestion-catalogue-ligne{% if catalogue.pk == catalogue_actif.pk %} actif{% endif %}">
-          <input class="gestion-catalogue-nom" type="text" name="nom_catalogue_{{ catalogue.pk }}" value="{{ catalogue.nom }}" maxlength="120" title="Nom du catalogue">
-          <button type="submit" name="action" value="catalogue_renommer:{{ catalogue.pk }}" class="btn btn-sm" title="Enregistrer ce nom">✏️ Renommer</button>
+          <input class="gestion-catalogue-nom" type="text" name="nom_catalogue_{{ catalogue.pk }}" value="{{ catalogue.nom }}" maxlength="120" title="{% trans "Nom du catalogue" %}">
+          <button type="submit" name="action" value="catalogue_renommer:{{ catalogue.pk }}" class="btn btn-sm" title="{% trans "Enregistrer ce nom" %}">{% trans "✏️ Renommer" %}</button>
           {% if catalogue.pk != catalogue_actif.pk %}
-            <button type="submit" name="action" value="catalogue_activer:{{ catalogue.pk }}" class="btn btn-sm" title="Faire de « {{ catalogue.nom }} » le catalogue actif (celui des publications)">⚡ Activer</button>
+            <button type="submit" name="action" value="catalogue_activer:{{ catalogue.pk }}" class="btn btn-sm" title="{% trans "Faire de «" %} {{ catalogue.nom }} {% trans "» le catalogue actif (celui des publications)" %}">{% trans "⚡ Activer" %}</button>
           {% endif %}
-          <input class="gestion-catalogue-nom gestion-catalogue-duplicata" type="text" name="nom_duplicata" maxlength="120" placeholder="Nom du duplicata (obligatoire)">
-          <button type="submit" name="action" value="catalogue_dupliquer:{{ catalogue.pk }}" class="btn btn-sm" title="Copier catégories, produits et médias dans un nouveau catalogue">📑 Dupliquer</button>
+          <input class="gestion-catalogue-nom gestion-catalogue-duplicata" type="text" name="nom_duplicata" maxlength="120" placeholder="{% trans "Nom du duplicata (obligatoire)" %}">
+          <button type="submit" name="action" value="catalogue_dupliquer:{{ catalogue.pk }}" class="btn btn-sm" title="{% trans "Copier catégories, produits et médias dans un nouveau catalogue" %}">{% trans "📑 Dupliquer" %}</button>
           <button type="submit" name="action" value="catalogue_archiver:{{ catalogue.pk }}"
-                  onclick="if(!confirm('Archiver « {{ catalogue.nom }} » ? Rien n'est supprimé : il reste réactivable ci-dessous.'))event.preventDefault();"
-                  class="btn btn-sm btn-outline" title="Ranger ce catalogue (réactivable)">📥 Archiver</button>
+                  onclick="if(!confirm('{% trans "Archiver «" %} {{ catalogue.nom }} {% trans "» ? Rien n'est supprimé : il reste réactivable ci-dessous." %}'))event.preventDefault();"
+                  class="btn btn-sm btn-outline" title="{% trans "Ranger ce catalogue (réactivable)" %}">{% trans "📥 Archiver" %}</button>
           {% if catalogue.pk != catalogue_actif.pk %}
             <button type="submit" name="action" value="catalogue_supprimer:{{ catalogue.pk }}"
-                    onclick="if(!confirm('Supprimer DÉFINITIVEMENT « {{ catalogue.nom }} » avec ses catégories et produits ? Cette action est irréversible.'))event.preventDefault();"
-                    class="btn btn-sm btn-danger" title="Supprimer définitivement ce préréglage et son contenu (les produits déjà commandés sont conservés hors catalogue : l'historique reste intact)">🗑 Supprimer</button>
+                    onclick="if(!confirm('{% trans "Supprimer DÉFINITIVEMENT «" %} {{ catalogue.nom }} {% trans "» avec ses catégories et produits ? Cette action est irréversible." %}'))event.preventDefault();"
+                    class="btn btn-sm btn-danger" title="{% trans "Supprimer définitivement ce préréglage et son contenu (les produits déjà commandés sont conservés hors catalogue : l'historique reste intact)" %}">{% trans "🗑 Supprimer" %}</button>
           {% endif %}
         </div>
       </div>
       {% if catalogues_archives %}
       <details class="gestion-archives">
-        <summary>📥 Archivés ({{ catalogues_archives|length }}) — cliquez pour les afficher</summary>
+        <summary>{% trans "📥 Archivés (" %} {{ catalogues_archives|length }} ) — {% trans "cliquez pour les afficher" %}</summary>
         <div class="gestion-catalogue-liste">
           {% for c in catalogues_archives %}
             <div class="gestion-catalogue-ligne archive">
               <span class="muted">{{ c.nom }}</span>
-              <button type="submit" name="action" value="catalogue_activer:{{ c.pk }}" class="btn btn-sm" title="Réactiver ce catalogue et en faire le catalogue actif">♻️ Réactiver</button>
+              <button type="submit" name="action" value="catalogue_activer:{{ c.pk }}" class="btn btn-sm" title="{% trans "Réactiver ce catalogue et en faire le catalogue actif" %}">{% trans "♻️ Réactiver" %}</button>
               <button type="submit" name="action" value="catalogue_supprimer:{{ c.pk }}"
-                      onclick="if(!confirm('Supprimer DÉFINITIVEMENT « {{ c.nom }} » avec ses catégories et produits ? Cette action est irréversible.'))event.preventDefault();"
-                      class="btn btn-sm btn-danger" title="Supprimer définitivement ce catalogue archivé" aria-label="Supprimer ce catalogue archivé">🗑</button>
+                      onclick="if(!confirm('{% trans "Supprimer DÉFINITIVEMENT «" %} {{ c.nom }} {% trans "» avec ses catégories et produits ? Cette action est irréversible." %}'))event.preventDefault();"
+                      class="btn btn-sm btn-danger" title="{% trans "Supprimer définitivement ce catalogue archivé" %}" aria-label="{% trans "Supprimer ce catalogue archivé" %}">🗑</button>
             </div>
           {% endfor %}
         </div>
       </details>
       {% endif %}
       <div class="form-row">
-        <label>Nouveau catalogue
-          <input type="text" name="nouveau_catalogue" maxlength="120" placeholder="Ex : Carte d'été 2027, Produits fixes, Marché d'hiver…"></label>
-        <button type="submit" name="action" value="catalogue_creer" class="btn">➕ Créer</button>
+        <label>{% trans "Nouveau catalogue" %}
+          <input type="text" name="nouveau_catalogue" maxlength="120" placeholder="{% trans "Ex : Carte d'été 2027, Produits fixes, Marché d'hiver…" %}"></label>
+        <button type="submit" name="action" value="catalogue_creer" class="btn">{% trans "➕ Créer" %}</button>
       </div>
-      <p class="muted">Astuce : chaque catalogue est un <strong>préréglage</strong>
-         — un catalogue par saison ou par usage. Dupliquez la liste de
-         l'été pour préparer celle de l'automne, renommez, puis ⚡
-         activez celui qui alimente vos publications. Le badge ✅
-         marque le catalogue actif dans les onglets ; 📥 archiver
-         range sans rien supprimer, 🗑 supprime définitivement le
-         préréglage (les produits déjà commandés sont conservés hors
-         catalogue : l'historique des commandes reste intact).</p>
+      <p class="muted">{% trans "Astuce : chaque catalogue est un" %} <strong>{% trans "préréglage" %}</strong>
+         — {% trans "un catalogue par saison ou par usage." %} {% trans "Dupliquez la liste de l'été pour préparer celle de l'automne, renommez, puis ⚡ activez celui qui alimente vos publications." %} {% trans "Le badge ✅ marque le catalogue actif dans les onglets ;" %} 📥 {% trans "archiver range sans rien supprimer," %} 🗑 {% trans "supprime définitivement le préréglage (les produits déjà commandés sont conservés hors catalogue : l'historique des commandes reste intact)." %}</p>
       <p class="retour-edition">
-        <a class="btn btn-outline btn-sm" href="{% url 'portal:catalogue_standard' %}">📚 Importer des produits types</a>
+        <a class="btn btn-outline btn-sm" href="{% url 'portal:catalogue_standard' %}">{% trans "📚 Importer des produits types" %}</a>
       </p>
     </div>
 
     <div class="card gestion-ajout" id="ajout-catalogue">
-      <h3>➕ Ajouter au catalogue « {{ catalogue.nom }} »</h3>
+      <h3>{% trans "➕ Ajouter au catalogue «" %} {{ catalogue.nom }} {% trans "»" %}</h3>
       <div class="form-row">
-        <label>{{ exploitant.vocab.article|capfirst }} <input type="text" name="nouveau_nom" placeholder="Ex : Radis rose"></label>
-        <label>Emoji <input type="text" name="nouveau_emoji" maxlength="8" placeholder="🥕" size="2" class="emoji-choix"
-               title="Facultatif : cliquez pour choisir, affiché dans les publications et la vitrine, un emoji est deviné sinon"></label>
-        <label>Unité
+        <label>{{ exploitant.vocab.article|capfirst }} <input type="text" name="nouveau_nom" placeholder="{% trans "Ex : Radis rose" %}"></label>
+        <label>{% trans "Emoji" %} <input type="text" name="nouveau_emoji" maxlength="8" placeholder="🥕" size="2" class="emoji-choix"
+               title="{% trans "Facultatif : cliquez pour choisir, affiché dans les publications et la vitrine, un emoji est deviné sinon" %}"></label>
+        <label>{% trans "Unité" %}
           <select name="nouveau_unite">
             {% for code, libelle in unite_choices %}
               <option value="{{ code }}">{{ libelle }}</option>
             {% endfor %}
-            <option value="__autre__">Autre…</option>
+            <option value="__autre__">{% trans "Autre…" %}</option>
           </select>
-          <input class="gestion-unite-autre" type="text" name="nouveau_unite_autre" maxlength="16" placeholder="ex : pot 500 g" hidden></label>
-        <label>Prix (€) <input type="text" name="nouveau_prix" size="7" inputmode="decimal" placeholder="ex : 2,50"></label>
-        <label>Catégorie
+          <input class="gestion-unite-autre" type="text" name="nouveau_unite_autre" maxlength="16" placeholder="{% trans "ex : pot 500 g" %}" hidden></label>
+        <label>{% trans "Prix (€)" %} <input type="text" name="nouveau_prix" size="7" inputmode="decimal" placeholder="{% trans "ex : 2,50" %}"></label>
+        <label>{% trans "Catégorie" %}
           <select name="nouvelle_categorie">
-            <option value="">— sans catégorie —</option>
+            <option value="">{% trans "— sans catégorie —" %}</option>
             {% for c in categories %}
               <option value="{{ c.pk }}">{{ c.nom }}</option>
             {% endfor %}
           </select></label>
-        <label>… ou nouvelle catégorie <input type="text" name="nom_nouvelle_categorie" placeholder="Ex : Fruits"></label>
-        <button type="submit" name="action" value="produit_ajouter" class="btn">➕ Créer l'{{ exploitant.vocab.article }}</button>
+        <label>{% trans "… ou nouvelle catégorie" %} <input type="text" name="nom_nouvelle_categorie" placeholder="{% trans "Ex : Fruits" %}"></label>
+        <button type="submit" name="action" value="produit_ajouter" class="btn">{% trans "➕ Créer l'" %}{{ exploitant.vocab.article }}</button>
       </div>
       <div class="form-row">
-        <label>Nouvelle catégorie seule <input type="text" name="nouvelle_categorie_seule" placeholder="Ex : Légumes d'hiver"></label>
-        <button type="submit" name="action" value="categorie_ajouter" class="btn btn-outline btn-sm">🏷 Créer la catégorie</button>
-        <span class="muted">Une fois créée, glissez-y des {{ exploitant.vocab.articles }} et ajoutez ses médias dans son en-tête.</span>
+        <label>{% trans "Nouvelle catégorie seule" %} <input type="text" name="nouvelle_categorie_seule" placeholder="{% trans "Ex : Légumes d'hiver" %}"></label>
+        <button type="submit" name="action" value="categorie_ajouter" class="btn btn-outline btn-sm">{% trans "🏷 Créer la catégorie" %}</button>
+        <span class="muted">{% trans "Une fois créée, glissez-y des" %} {{ exploitant.vocab.articles }} {% trans "et ajoutez ses médias dans son en-tête." %}</span>
       </div>
     </div>
 
     {% if not paires %}
       <p class="card etat-vide"><span class="etat-vide-emoji">📚</span>
-         Ce catalogue est vide pour l'instant. Ajoutez un premier
-         {{ exploitant.vocab.article }} ci-dessous, ou partez d'une liste
-         toute prête : les {{ exploitant.vocab.articles }} types de votre
-         métier sont importés en un clic, puis libres d'être modifiés.
-         <a class="btn btn-sm" href="#ajout-catalogue">➕ Ajouter un {{ exploitant.vocab.article }}</a>
-         <a class="btn btn-outline btn-sm" href="{% url 'portal:catalogue_standard' %}">📦 Importer des {{ exploitant.vocab.articles }} types</a></p>
+         {% trans "Ce catalogue est vide pour l'instant. Ajoutez un premier" %} {{ exploitant.vocab.article }} {% trans "ci-dessous, ou partez d'une liste toute prête : les" %} {{ exploitant.vocab.articles }} {% trans "types de votre métier sont importés en un clic, puis libres d'être modifiés." %}
+         <a class="btn btn-sm" href="#ajout-catalogue">{% trans "➕ Ajouter un" %} {{ exploitant.vocab.article }}</a>
+         <a class="btn btn-outline btn-sm" href="{% url 'portal:catalogue_standard' %}">{% trans "📦 Importer des" %} {{ exploitant.vocab.articles }} {% trans "types" %}</a></p>
     {% endif %}
-
-    <div id="bloc-produits" class="gestion-catalogue">
-      {% for cat, liste in paires %}
-        <section class="gestion-cat card" data-cat="{% if cat.pk %}{{ cat.pk }}{% else %}sans{% endif %}">
-          <header class="gestion-cat-tete">
-            {% if cat.pk %}
-              <span class="gestion-poignee" aria-hidden="true" title="Glissez pour réordonner les catégories (à la souris)">⠿</span>
-            <input class="gestion-cat-nom" type="text" name="nom_cat_{{ cat.pk }}" value="{{ cat.nom }}" maxlength="80" title="Libellé de la catégorie — enregistré par le 💾 Tout enregistrer en bas de page">
-              <button type="submit" name="mouvement" value="categorie:{{ cat.pk }}:haut" class="btn btn-sm" title="Catégorie vers le haut" aria-label="Monter la catégorie">▲</button>
-              <button type="submit" name="mouvement" value="categorie:{{ cat.pk }}:bas" class="btn btn-sm" title="Catégorie vers le bas" aria-label="Descendre la catégorie">▼</button>
-              <button type="submit" name="action" value="categorie_supprimer:{{ cat.pk }}"
-                      onclick="if(!confirm('Supprimer la catégorie « {{ cat.nom }} » ? Les produits deviennent « sans catégorie » (aucun produit supprimé).'))event.preventDefault();"
-                      class="btn btn-sm btn-danger" title="Supprimer la catégorie (les produits sont conservés)" aria-label="Supprimer la catégorie">🗑</button>
-              <details class="gestion-cat-medias">
-                <summary title="Un ou plusieurs médias pour personnaliser la catégorie">🖼 Médias{% if cat.medias %} ({{ cat.medias|length }}){% endif %}</summary>
-                <div class="cat-medias-liste" data-cat="{{ cat.pk }}">
-                  {% for m in cat.medias %}
-                    <div class="cat-media-ligne">
-                      <img src="{{ m }}" alt="Média de la catégorie {{ cat.nom }}" loading="lazy">
-                      <input type="url" name="medias_cat_{{ cat.pk }}" value="{{ m }}" title="Lien de ce média (drive, cloud…)">
-                      <button type="button" class="btn btn-sm btn-outline cat-media-retirer" title="Retirer ce média" aria-label="Retirer ce média">✖</button>
-                    </div>
-                  {% endfor %}
+</form>
+<div id="bloc-produits" class="gestion-catalogue">
+  {% for cat, liste in paires %}
+    <section class="gestion-cat card" data-cat="{% if cat.pk %}{{ cat.pk }}{% else %}sans{% endif %}">
+      <header class="gestion-cat-tete">
+        {% if cat.pk %}
+          <span class="gestion-poignee" aria-hidden="true" title="{% trans "Glissez pour réordonner les catégories (à la souris)" %}">⠿</span>
+          <input class="gestion-cat-nom" type="text" name="nom_cat_{{ cat.pk }}" value="{{ cat.nom }}" maxlength="80" title="{% trans "Libellé de la catégorie — enregistré par le 💾 Tout enregistrer en bas de page" %}">
+          <button type="submit" name="mouvement" value="categorie:{{ cat.pk }}:haut" class="btn btn-sm" title="{% trans "Catégorie vers le haut" %}" aria-label="{% trans "Monter la catégorie" %}">▲</button>
+          <button type="submit" name="mouvement" value="categorie:{{ cat.pk }}:bas" class="btn btn-sm" title="{% trans "Catégorie vers le bas" %}" aria-label="{% trans "Descendre la catégorie" %}">▼</button>
+          <button type="submit" name="action" value="categorie_supprimer:{{ cat.pk }}"
+                  onclick="if(!confirm('{% blocktrans with nom=cat.nom %}Supprimer la catégorie « {{ nom }} » ? Les produits deviennent « sans catégorie » (aucun produit supprimé).{% endblocktrans %}'))event.preventDefault();"
+                  class="btn btn-sm btn-danger" title="{% trans "Supprimer la catégorie (les produits sont conservés)" %}" aria-label="{% trans "Supprimer la catégorie" %}">🗑</button>
+          <details class="gestion-cat-medias">
+            <summary title="{% trans "Un ou plusieurs médias pour personnaliser la catégorie" %}">🖼 {% trans "Médias" %}{% if cat.medias %} ({{ cat.medias|length }}){% endif %}</summary>
+            <div class="cat-medias-liste" data-cat="{{ cat.pk }}">
+              {% for m in cat.medias %}
+                <div class="cat-media-ligne">
+                  <img src="{{ m }}" alt="{% blocktrans with nom=cat.nom %}Média de la catégorie {{ nom }}{% endblocktrans %}" loading="lazy">
+                  <input type="url" name="medias_cat_{{ cat.pk }}" value="{{ m }}" title="{% trans "Lien de ce média (drive, cloud…)" %}">
+                  <button type="button" class="btn btn-sm btn-outline cat-media-retirer" title="{% trans "Retirer ce média" %}" aria-label="{% trans "Retirer ce média" %}">✖</button>
                 </div>
-                <div class="cat-media-ajout">
-                  <input type="url" class="cat-media-url" placeholder="Coller un lien (Drive, cloud, photo en ligne…)">
-                  <button type="button" class="btn btn-sm btn-outline btn-lien-drive" aria-label="Coller un lien de partage Google Drive" title="Coller un lien de PARTAGE Google Drive : converti en lien d'affichage direct">🅶</button>
-                  <button type="button" class="btn btn-sm cat-media-ajouter" title="Ajouter ce lien à la catégorie">➕ Ajouter le média</button>
-                </div>
-                <p class="muted cat-medias-aide">Ajoutez ou retirez des lignes, puis
-                   enregistrez avec le 💾 <strong>Tout enregistrer</strong> en bas de
-                   page (commun aux produits, catégories et médias).</p>
-              </details>
-            {% else %}
-              <h3 class="gestion-cat-titre">Sans catégorie</h3>
-            {% endif %}
-            <span class="badge">{{ liste|length }} {{ exploitant.vocab.article }}{{ liste|length|pluralize }}</span>
-          </header>
-          <div class="gestion-liste">
-            {% for produit in liste %}
-              <div class="gestion-produit" data-pk="{{ produit.pk }}">
-                <span class="gestion-poignee" aria-hidden="true" title="Glissez pour réordonner ou changer de catégorie (à la souris)">⠿</span>
-                <span class="gestion-visuel">
-                  {% if produit.image_externe %}<img src="{{ produit.image_externe }}" alt="Média de {{ produit.nom }}">
-                  {% elif produit.illustration %}<img src="{{ produit.illustration.url }}" alt="Illustration de {{ produit.nom }}">
-                  {% else %}<span class="gestion-visuel-emoji">{{ produit.emoji|default:"🥕" }}</span>{% endif %}
-                </span>
-                <span class="gestion-origine" role="img" title="{% if produit.origine_standard %}Importé depuis la liste des produits types : {{ produit.origine_standard.get_activite_display }}{% else %}Article créé par vous{% endif %}">{% if produit.origine_standard %}📦{% else %}✍️{% endif %}</span>
-                <label class="gestion-champ"><span>Emoji</span>
-                  <input type="text" name="emoji_{{ produit.pk }}" value="{{ produit.emoji }}" maxlength="8" size="2" placeholder="🥕" class="emoji-choix"
-                         title="Emoji de l'article (facultatif) : cliquez pour choisir, affiché dans les publications et la vitrine — enregistré par le 💾 Tout enregistrer"></label>
-                <label class="gestion-champ"><span>Nom</span>
-                  <input type="text" name="nom_{{ produit.pk }}" value="{{ produit.nom }}" maxlength="150"></label>
-                <label class="gestion-champ"><span>Unité</span>
-                  <select name="unite_{{ produit.pk }}">
-                    {% for code, libelle in unite_choices %}
-                      <option value="{{ code }}"{% if produit.unite_vente == code %} selected{% endif %}>{{ libelle }}</option>
-                    {% endfor %}
-                    {% if produit.unite_vente == "KG" or produit.unite_vente == "PC" or produit.unite_vente == "BO" or produit.unite_vente == "BQ" %}{% else %}
-                      <option value="{{ produit.unite_vente }}" selected>{{ produit.unite_vente }}</option>
-                    {% endif %}
-                    <option value="__autre__">Autre…</option>
-                  </select>
-                  <input class="gestion-unite-autre" type="text" name="unite_autre_{{ produit.pk }}" maxlength="16" placeholder="ex : pot 500 g"{% if produit.unite_vente == "KG" or produit.unite_vente == "PC" or produit.unite_vente == "BO" or produit.unite_vente == "BQ" %} hidden{% endif %}>
-                </label>
-                <label class="gestion-champ"><span>Prix €</span>
-                  <input type="text" name="prix_{{ produit.pk }}" value="{% if produit.prix %}{{ produit.prix }}{% endif %}" size="6" inputmode="decimal"></label>
-                <label class="gestion-champ gestion-champ-large"><span>Descriptif</span>
-                  <textarea name="desc_{{ produit.pk }}" rows="3" maxlength="500" class="gestion-desc" placeholder="Descriptif court pour la vitrine">{{ produit.description }}</textarea></label>
-                <label class="gestion-champ gestion-champ-large"><span>Média</span>
-                  <span class="gestion-media-champ">
-                  <input type="url" name="media_{{ produit.pk }}" value="{{ produit.image_externe }}" placeholder="Lien photo externe (drive, cloud…)">
-                  <button type="button" class="btn btn-sm btn-outline btn-lien-drive" aria-label="Coller un lien de partage Google Drive" title="Coller un lien de PARTAGE Google Drive : converti automatiquement en lien d'affichage direct">🅶</button>
-                  </span></label>
-                <span class="gestion-actions">
-                  <a class="btn btn-sm btn-outline" href="{% url 'portal:product_edit' produit.pk %}" title="Édition détaillée : photo, descriptif complet" aria-label="Éditer en détail">📝</a>
-                  <select name="categorie_cible_{{ produit.pk }}" class="gestion-cat-select" title="Changer de catégorie (sans glisser-déposer)">
-                    <option value=""{% if produit.categorie is None %} selected{% endif %}>— sans catégorie —</option>
-                    {% for c in categories %}
-                      <option value="{{ c.pk }}"{% if produit.categorie_id == c.pk %} selected{% endif %}>{{ c.nom }}</option>
-                    {% endfor %}
-                  </select>
-                  <button type="submit" name="appliquer_categorie" value="{{ produit.pk }}" class="btn btn-sm" title="Déplacer dans la catégorie choisie" aria-label="Déplacer dans la catégorie">⇄</button>
-                  <button type="submit" name="mouvement" value="produit:{{ produit.pk }}:haut" class="btn btn-sm" title="Vers le haut" aria-label="Monter">▲</button>
-                  <button type="submit" name="mouvement" value="produit:{{ produit.pk }}:bas" class="btn btn-sm" title="Vers le bas" aria-label="Descendre">▼</button>
-                  <input type="checkbox" name="supprimer" value="{{ produit.pk }}" title="Cocher pour retirer du catalogue">
-                  <button type="submit" name="action" value="produit_retirer:{{ produit.pk }}"
-                          onclick="if(!confirm('Retirer « {{ produit.nom }} » du catalogue ? Les commandes passées sont conservées.'))event.preventDefault();"
-                          class="btn btn-sm btn-danger" title="Retirer ce produit du catalogue" aria-label="Retirer du catalogue">🗑</button>
-                </span>
-              </div>
-            {% endfor %}
+              {% endfor %}
+            </div>
+            <div class="cat-media-ajout">
+              <input type="url" class="cat-media-url" placeholder="{% trans "Coller un lien (Drive, cloud, photo en ligne…)" %}">
+              <button type="button" class="btn btn-sm btn-outline btn-lien-drive" aria-label="{% trans "Coller un lien de partage Google Drive" %}" title="{% trans "Coller un lien de PARTAGE Google Drive : converti en lien d'affichage direct" %}">🅶</button>
+              <button type="button" class="btn btn-sm cat-media-ajouter" title="{% trans "Ajouter ce lien à la catégorie" %}">➕ {% trans "Ajouter le média" %}</button>
+            </div>
+            <p class="muted cat-medias-aide">{% trans "Ajoutez ou retirez des lignes, puis enregistrez avec le 💾" %}
+              <strong>{% trans "Tout enregistrer" %}</strong> {% trans "en bas de page (commun aux produits, catégories et médias)." %}</p>
+          </details>
+        {% else %}
+          <h3 class="gestion-cat-titre">{% trans "Sans catégorie" %}</h3>
+        {% endif %}
+        <span class="badge">{{ liste|length }} {{ exploitant.vocab.article }}{{ liste|length|pluralize }}</span>
+      </header>
+      <div class="gestion-liste">
+        {% for produit in liste %}
+          <div class="gestion-produit" data-pk="{{ produit.pk }}">
+            <span class="gestion-poignee" aria-hidden="true" title="{% trans "Glissez pour réordonner ou changer de catégorie (à la souris)" %}">⠿</span>
+            <span class="gestion-visuel">
+              {% if produit.image_externe %}<img src="{{ produit.image_externe }}" alt="{% blocktrans with nom=produit.nom %}Média de {{ nom }}{% endblocktrans %}">
+              {% elif produit.illustration %}<img src="{{ produit.illustration.url }}" alt="{% blocktrans with nom=produit.nom %}Illustration de {{ nom }}{% endblocktrans %}">
+              {% else %}<span class="gestion-visuel-emoji">{{ produit.emoji|default:"🥕" }}</span>{% endif %}
+            </span>
+            <span class="gestion-origine" role="img" title="{% if produit.origine_standard %}{% blocktrans with get_activite_display=produit.origine_standard.get_activite_display %}Importé depuis la liste des produits types : {{ get_activite_display }}{% endblocktrans %}{% else %}{% trans "Article créé par vous" %}{% endif %}">{% if produit.origine_standard %}📦{% else %}✍️{% endif %}</span>
+            <label class="gestion-champ"><span>{% trans "Emoji" %}</span>
+              <input type="text" name="emoji_{{ produit.pk }}" value="{{ produit.emoji }}" maxlength="8" size="2" placeholder="🥕" class="emoji-choix"
+                     title="{% trans "Emoji de l'article (facultatif) : cliquez pour choisir, affiché dans les publications et la vitrine — enregistré par le 💾 Tout enregistrer" %}"></label>
+            <label class="gestion-champ"><span>{% trans "Nom" %}</span>
+              <input type="text" name="nom_{{ produit.pk }}" value="{{ produit.nom }}" maxlength="150"></label>
+            <label class="gestion-champ"><span>{% trans "Unité" %}</span>
+              <select name="unite_{{ produit.pk }}">
+                {% for code, libelle in unite_choices %}
+                  <option value="{{ code }}"{% if produit.unite_vente == code %} selected{% endif %}>{{ libelle }}</option>
+                {% endfor %}
+                {% if produit.unite_vente == "KG" or produit.unite_vente == "PC" or produit.unite_vente == "BO" or produit.unite_vente == "BQ" %}{% else %}
+                  <option value="{{ produit.unite_vente }}" selected>{{ produit.unite_vente }}</option>
+                {% endif %}
+                <option value="__autre__">{% trans "Autre…" %}</option>
+              </select>
+              <input class="gestion-unite-autre" type="text" name="unite_autre_{{ produit.pk }}" maxlength="16" placeholder="{% trans "ex : pot 500 g" %}"{% if produit.unite_vente == "KG" or produit.unite_vente == "PC" or produit.unite_vente == "BO" or produit.unite_vente == "BQ" %} hidden{% endif %}>
+            </label>
+            <label class="gestion-champ"><span>{% trans "Prix €" %}</span>
+              <input type="text" name="prix_{{ produit.pk }}" value="{% if produit.prix %}{{ produit.prix }}{% endif %}" size="6" inputmode="decimal"></label>
+            <label class="gestion-champ gestion-champ-large"><span>{% trans "Descriptif" %}</span>
+              <textarea name="desc_{{ produit.pk }}" rows="3" maxlength="500" class="gestion-desc" placeholder="{% trans "Descriptif court pour la vitrine" %}">{{ produit.description }}</textarea></label>
+            <label class="gestion-champ gestion-champ-large"><span>{% trans "Média" %}</span>
+              <span class="gestion-media-champ">
+              <input type="url" name="media_{{ produit.pk }}" value="{{ produit.image_externe }}" placeholder="{% trans "Lien photo externe (drive, cloud…)" %}">
+              <button type="button" class="btn btn-sm btn-outline btn-lien-drive" aria-label="{% trans "Coller un lien de partage Google Drive" %}" title="{% trans "Coller un lien de PARTAGE Google Drive : converti automatiquement en lien d'affichage direct" %}">🅶</button>
+              </span></label>
+            <span class="gestion-actions">
+              <a class="btn btn-sm btn-outline" href="{% url 'portal:product_edit' produit.pk %}" title="{% trans "Édition détaillée : photo, descriptif complet" %}" aria-label="{% trans "Éditer en détail" %}">📝</a>
+              <select name="categorie_cible_{{ produit.pk }}" class="gestion-cat-select" title="{% trans "Changer de catégorie (sans glisser-déposer)" %}">
+                <option value=""{% if produit.categorie is None %} selected{% endif %}>— {% trans "sans catégorie" %} —</option>
+                {% for c in categories %}
+                  <option value="{{ c.pk }}"{% if produit.categorie_id == c.pk %} selected{% endif %}>{{ c.nom }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" name="appliquer_categorie" value="{{ produit.pk }}" class="btn btn-sm" title="{% trans "Déplacer dans la catégorie choisie" %}" aria-label="{% trans "Déplacer dans la catégorie" %}">⇄</button>
+              <button type="submit" name="mouvement" value="produit:{{ produit.pk }}:haut" class="btn btn-sm" title="{% trans "Vers le haut" %}" aria-label="{% trans "Monter" %}">▲</button>
+              <button type="submit" name="mouvement" value="produit:{{ produit.pk }}:bas" class="btn btn-sm" title="{% trans "Vers le bas" %}" aria-label="{% trans "Descendre" %}">▼</button>
+              <input type="checkbox" name="supprimer" value="{{ produit.pk }}" title="{% trans "Cocher pour retirer du catalogue" %}">
+              <button type="submit" name="action" value="produit_retirer:{{ produit.pk }}"
+                      onclick="if(!confirm('{% blocktrans with nom=produit.nom %}Retirer « {{ nom }} » du catalogue ? Les commandes passées sont conservées.{% endblocktrans %}'))event.preventDefault();"
+                      class="btn btn-sm btn-danger" title="{% trans "Retirer ce produit du catalogue" %}" aria-label="{% trans "Retirer du catalogue" %}">🗑</button>
+            </span>
           </div>
-        </section>
-      {% endfor %}
-      {% if not sans_present %}
-        <section class="gestion-cat card gestion-cat-sans" data-cat="sans">
-          <header class="gestion-cat-tete"><h3 class="gestion-cat-titre">Sans catégorie</h3></header>
-          <div class="gestion-liste"></div>
-        </section>
-      {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+  {% if not sans_present %}
+    <section class="gestion-cat card gestion-cat-sans" data-cat="sans">
+      <header class="gestion-cat-tete"><h3 class="gestion-cat-titre">{% trans "Sans catégorie" %}</h3></header>
+      <div class="gestion-liste"></div>
+    </section>
+  {% endif %}
 
-      <p class="save-bar gestion-save">
-        <button class="btn btn-enregistrer" type="submit" name="enregistrer" value="1" title="Enregistre en une fois : produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché">💾 Tout enregistrer</button>
-        <span id="gestion-indice-modifs" class="badge badge-encours" hidden>✏️ Modifications non enregistrées</span>
-        <button type="submit" name="action" value="produits_retirer"
-                onclick="if(!confirm('Retirer du catalogue les produits cochés ? Les commandes passées sont conservées.'))event.preventDefault();"
-                class="btn btn-outline btn-sm">🗑 Retirer les produits cochés</button>
-        <span id="gestion-indice-ordre" class="badge badge-encours" hidden>Ordre modifié — cliquez sur 💾 Enregistrer</span>
-      </p>
-      <p class="muted">Un seul bouton 💾 <strong>Tout enregistrer</strong> :
-         produits (libellés, unités, prix, descriptifs, médias), catégories
-         (libellés, médias) et l'ordre affiché, en une fois. Tout champ
-         modifié passe en surbrillance orange et le badge « ✏️ Modifications
-         non enregistrées » apparaît jusqu'à la sauvegarde. Glisser-déposer :
-         saisissez la poignée ⠿ d'un produit pour le déplacer (au sein d'une
-         catégorie ou vers une autre), ou celle d'une catégorie pour
-         réordonner. « Autre… » ouvre une unité personnalisée. Prix ou
-         descriptif vide = effacé.</p>
-    </div>
-  </form>
+  <p class="save-bar gestion-save">
+    <button class="btn btn-enregistrer" type="submit" name="enregistrer" value="1" title="{% trans "Enregistre en une fois : produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché" %}">💾 {% trans "Tout enregistrer" %}</button>
+    <span id="gestion-indice-modifs" class="badge badge-encours" hidden>✏️ {% trans "Modifications non enregistrées" %}</span>
+    <button type="submit" name="action" value="produits_retirer"
+            onclick="if(!confirm('{% trans "Retirer du catalogue les produits cochés ? Les commandes passées sont conservées." %}'))event.preventDefault();"
+            class="btn btn-outline btn-sm">🗑 {% trans "Retirer les produits cochés" %}</button>
+    <span id="gestion-indice-ordre" class="badge badge-encours" hidden>{% trans "Ordre modifié — cliquez sur 💾 Enregistrer" %}</span>
+  </p>
+  <p class="muted">{% trans "Un seul bouton 💾" %}
+    <strong>{% trans "Tout enregistrer" %}</strong> :
+    {% trans "produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché, en une fois. Tout champ modifié passe en surbrillance orange et le badge « ✏️ Modifications non enregistrées » apparaît jusqu'à la sauvegarde. Glisser-déposer : saisissez la poignée ⠿ d'un produit pour le déplacer (au sein d'une catégorie ou vers une autre), ou celle d'une catégorie pour réordonner. « Autre… » ouvre une unité personnalisée. Prix ou descriptif vide = effacé." %}</p>
+</div>
+</form>
 <script>
-/* Catalogues : glisser-déposer des produits ET des catégories.
-   Le drag n'est activé qu'au mousedown sur la poignée ⠿ (la
-   sélection de texte dans les champs reste naturelle). L'ordre
-   sérialisé est envoyé avec le bouton 💾 Enregistrer, en même temps
-   que les modifications de champs. */
+/* {% trans "Catalogues : glisser-déposer des produits ET des catégories." %}
+   {% trans "Le drag n'est activé qu'au mousedown sur la poignée ⠿ (la sélection de texte dans les champs reste naturelle)." %}
+   {% trans "L'ordre sérialisé est envoyé avec le bouton 💾 Enregistrer, en même temps que les modifications de champs." %} */
 (function () {
   var bloc = document.getElementById("bloc-produits");
   if (!bloc) { return; }
@@ -357,11 +332,9 @@
 })();
 </script>
 <script>
-/* Suivi des modifications : tout champ édité dans le bloc produits
-   (libellés, unités, prix, descriptifs, médias de produits ou de
-   catégories) passe en surbrillance et le badge « ✏️ Modifications
-   non enregistrées » apparaît dans la barre 💾 jusqu'à la
-   sauvegarde — plus d'incertitude sur ce qui est appliqué. */
+/* {% trans "Suivi des modifications : tout champ édité dans le bloc produits" %}
+   {% trans "(libellés, unités, prix, descriptifs, médias de produits ou de catégories)" %}
+   {% trans "passe en surbrillance et le badge « ✏️ Modifications non enregistrées » apparaît dans la barre 💾 jusqu'à la sauvegarde — plus d'incertitude sur ce qui est appliqué." %} */
 (function () {
   var zone = document.getElementById("bloc-produits");
   var indice = document.getElementById("gestion-indice-modifs");
@@ -380,10 +353,9 @@
 })();
 </script>
 <script>
-/* Médias de catégorie : ajout et retrait UN PAR UN (un champ url
-   par média) — plus de saisie multiligne. « ➕ Ajouter le média »
-   ajoute une ligne avec vignette, « ✖ » la retire ; 💾 enregistre
-   l'ensemble. Les liens vides sont ignorés côté serveur. */
+/* {% trans "Médias de catégorie : ajout et retrait UN PAR UN (un champ url par média) — plus de saisie multiligne." %} « ➕ {% trans "Ajouter le média" %} »
+   {% trans "ajoute une ligne avec vignette," %} « ✖ » {% trans "la retire" %} ; 💾 {% trans "enregistre" %}
+   {% trans "l'ensemble. Les liens vides sont ignorés côté serveur." %} */
 (function () {
   document.addEventListener("click", function (e) {
     var retire = e.target.closest(".cat-media-retirer");
@@ -401,7 +373,7 @@
     var url = (saisie.value || "").trim();
     if (!url) {
       saisie.focus();
-      saisie.placeholder = "Collez d'abord le lien du média ici";
+      saisie.placeholder = "{% trans "Collez d'abord le lien du média ici" %}";
       return;
     }
     var ligne = document.createElement("div");
@@ -414,30 +386,30 @@
     champ.type = "url";
     champ.name = "medias_cat_" + liste.dataset.cat;
     champ.value = url;
-    champ.title = "Lien de ce média (drive, cloud…)";
+    champ.title = "{% trans "Lien de ce média (drive, cloud…)" %}";
     var boutonRetire = document.createElement("button");
     boutonRetire.type = "button";
     boutonRetire.className = "btn btn-sm btn-outline cat-media-retirer";
-    boutonRetire.title = "Retirer ce média";
+    boutonRetire.title = "{% trans "Retirer ce média" %}";
     boutonRetire.textContent = "✖";
     ligne.appendChild(img);
     ligne.appendChild(champ);
     ligne.appendChild(boutonRetire);
     liste.appendChild(ligne);
     saisie.value = "";
-    saisie.placeholder = "Coller un lien (Drive, cloud, photo en ligne…)";
+    saisie.placeholder = "{% trans "Coller un lien (Drive, cloud, photo en ligne…)" %}";
     var ind = document.getElementById("gestion-indice-modifs");
     if (ind) { ind.hidden = false; }
   });
 })();
 </script>
 <script>
-/* Boutons 🅶 « lien Drive » : un lien de PARTAGE Google Drive
-   (…/file/d/ID/view?usp=sharing) ne s'affiche pas dans une balise
-   <img>. Le bouton ouvre une fenêtre « collez le lien de partage »,
-   le convertit en lien d'affichage direct (uc?export=view&id=ID)
-   et remplit le champ média voisin ; un lien Drive collé à la main
-   dans un champ média est aussi converti automatiquement. */
+/* {% trans "Boutons 🅶 « lien Drive » : un lien de PARTAGE Google Drive" %}
+   {% trans "(…/file/d/ID/view?usp=sharing) ne s'affiche pas dans une balise <img>." %}
+   {% trans "Le bouton ouvre une fenêtre « collez le lien de partage »," %}
+   {% trans "le convertit en lien d'affichage direct (uc?export=view&id=ID)" %}
+   {% trans "et remplit le champ média voisin ; un lien Drive collé à la main" %}
+   {% trans "dans un champ média est aussi converti automatiquement." %} */
 (function () {
   function lienDirect(url) {
     url = (url || "").trim();
@@ -467,12 +439,10 @@
     if (!btn) { return; }
     e.preventDefault();
     var brut = window.prompt(
-        "Collez le lien de PARTAGE Google Drive de l'image " +
-        "(dans Drive : clic droit sur l'image > Partager > Copier le lien) :");
+        "{% trans "Collez le lien de PARTAGE Google Drive de l'image (dans Drive : clic droit sur l'image > Partager > Copier le lien) :" %}");
     var direct = lienDirect(brut || "");
     if (!direct) {
-      if (brut) { window.alert("Lien Drive non reconnu : utilisez " +
-                  "« Partager > Copier le lien » dans Google Drive."); }
+      if (brut) { window.alert("{% trans "Lien Drive non reconnu : utilisez « Partager > Copier le lien » dans Google Drive." %}"); }
       return;
     }
     var conteneur = btn.closest("label.gestion-champ") ||
@@ -487,9 +457,7 @@
 })();
 </script>
 <script>
-/* Raccourcis clavier de la page Catalogues : N crée un nouvel
-   article (focus dans le champ du bloc ➕), S enregistre tout le
-   formulaire, « ? » ouvre l'aide. Inactifs pendant la saisie. */
+/* {% trans "Raccourcis clavier de la page Catalogues : N crée un nouvel article (focus dans le champ du bloc ➕), S enregistre tout le formulaire, « ? » ouvre l'aide. Inactifs pendant la saisie." %} */
 (function () {
   function saisie(cible) {
     if (!cible) { return false; }
@@ -502,11 +470,11 @@
     if (p) { p.remove(); return; }
     p = document.createElement("div");
     p.className = "aide-raccourcis";
-    p.innerHTML = "<span class='fermer'>✕</span>Raccourcis de la page" +
+    p.innerHTML = "<span class='fermer'>✕</span>{% trans "Raccourcis de la page" %}" +
       "<ul>" +
-      "<li><kbd>N</kbd> nouveau {{ exploitant.vocab.article }}</li>" +
-      "<li><kbd>S</kbd> tout enregistrer</li>" +
-      "<li><kbd>?</kbd> ouvrir / fermer cette aide</li>" +
+      "<li><kbd>N</kbd> {% trans "nouveau" %} {{ exploitant.vocab.article }}</li>" +
+      "<li><kbd>S</kbd> {% trans "tout enregistrer" %}</li>" +
+      "<li><kbd>?</kbd> {% trans "ouvrir / fermer cette aide" %}</li>" +
       "</ul>";
     document.body.appendChild(p);
     p.addEventListener("click", function () { p.remove(); });
@@ -534,21 +502,21 @@
 })();
 </script>
 <script>
-/* Palette d'émojis v2 : familles filtrables, saisie libre conservée. */
+/* {% trans "Palette d'émojis v2 : familles filtrables, saisie libre conservée." %} */
 (function () {
   "use strict";
   if (window.__mpplPaletteEmojiV2) { return; }
   window.__mpplPaletteEmojiV2 = true;
   var FAMILLES = [
-    ["Légumes", "🥕 🌽 🥔 🍠 🧄 🧅 🫑 🌶️ 🥦 🥬 🍆 🍅 🥒 🫒 🥗 🫘 🍄 🫚"],
-    ["Fruits", "🍎 🍐 🍊 🍋 🍌 🍇 🍓 🫐 🍑 🍒 🥝 🍍 🥭 🍉 🍈 🥑"],
-    ["Crèmerie", "🥛 🧈 🧀 🍦 🥧 🍮 🥣 🍶"],
-    ["Boulangerie & douceurs", "🥐 🥖 🥨 🥯 🍞 🧇 🥞 🥪 🍩 🍪 🧁 🎂 🍫 🍬 🍭"],
-    ["Viandes & poissons", "🥩 🍗 🍖 🥓 🐟 🦐 🦞 🦀 🦑 🐙 🥚"],
-    ["Boissons", "🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧃 ☕ 🍵 🥤 🫖 🧋 🍯"],
-    ["Restauration", "🍕 🍔 🌮 🌯 🥙 🍜 🍛 🍣 🥟 🍤 🍚 🍲 🫕 🥘 🍝 🧆 🫓 🍟 🌭"],
-    ["Ferme & élevage", "🐔 🐓 🐄 🐂 🐖 🐑 🐐 🐝 🦆 🐇 🦃"],
-    ["Divers", "⭐ ✨ ❤️ 🔥 🎁 🏷️ 🧺 🪣 📍 🚚 🏠"]
+    [{% trans "Légumes" %}, "🥕 🌽 🥔 🍠 🧄 🧅 🫑 🌶️ 🥦 🥬 🍆 🍅 🥒 🫒 🥗 🫘 🍄 🫚"],
+    [{% trans "Fruits" %}, "🍎 🍐 🍊 🍋 🍌 🍇 🍓 🫐 🍑 🍒 🥝 🍍 🥭 🍉 🍈 🥑"],
+    [{% trans "Crèmerie" %}, "🥛 🧈 🧀 🍦 🥧 🍮 🥣 🍶"],
+    [{% trans "Boulangerie & douceurs" %}, "🥐 🥖 🥨 🥯 🍞 🧇 🥞 🥪 🍩 🍪 🧁 🎂 🍫 🍬 🍭"],
+    [{% trans "Viandes & poissons" %}, "🥩 🍗 🍖 🥓 🐟 🦐 🦞 🦀 🦑 🐙 🥚"],
+    [{% trans "Boissons" %}, "🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧃 ☕ 🍵 🥤 🫖 🧋 🍯"],
+    [{% trans "Restauration" %}, "🍕 🍔 🌮 🌯 🥙 🍜 🍛 🍣 🥟 🍤 🍚 🍲 🫕 🥘 🍝 🧆 🫓 🍟 🌭"],
+    [{% trans "Ferme & élevage" %}, "🐔 🐓 🐄 🐂 🐖 🐑 🐐 🐝 🦆 🐇 🦃"],
+    [{% trans "Divers" %}, "⭐ ✨ ❤️ 🔥 🎁 🏷️ 🧺 🪣 📍 🚚 🏠"]
   ];
   var panneau = null, champ = null, famille = -1;
   function fermer() {
@@ -585,7 +553,7 @@
     panneau.className = "emoji2-panneau";
     var fra = document.createElement("div"); fra.className = "emoji2-fratrie";
     var t = document.createElement("button");
-    t.type = "button"; t.className = "emoji2-famille tous"; t.textContent = "Tous";
+    t.type = "button"; t.className = "emoji2-famille tous"; t.textContent = {% trans "Tous" %};
     t.addEventListener("click", function () { famille = -1; marquerActif(null); dessiner(); });
     fra.appendChild(t);
     FAMILLES.forEach(function (f, i) {
@@ -602,7 +570,7 @@
     var g = document.createElement("div"); g.className = "emoji2-grille";
     panneau.appendChild(g);
     var hint = document.createElement("div"); hint.className = "emoji2-aide";
-    hint.textContent = "Filtrez par famille, ou tapez librement votre émoji dans le champ.";
+    hint.textContent = {% trans "Filtrez par famille, ou tapez librement votre émoji dans le champ." %};
     panneau.appendChild(hint);
     document.body.appendChild(panneau);
     var r = champ.getBoundingClientRect();
