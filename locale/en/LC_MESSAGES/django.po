@@ -1701,3 +1701,504 @@ msgstr "Portal help"
 
 msgid "Fermer ✕"
 msgstr "Close ✕"
+
+msgid "Bienvenue"
+msgstr "Welcome"
+
+msgid "🧪 ESPACE DE DÉMONSTRATION"
+msgstr "🧪 DEMO SPACE"
+
+msgid "est un espace fictif."
+msgstr "is a demo space."
+
+msgid "Tout ce que vous y faites (publications, commandes, paniers) sert à découvrir le portail : les données sont réinitialisables par le gestionnaire et rien n'est destiné à de vrais clients."
+msgstr "Everything you do here (publications, orders, baskets) helps you discover the portal: the data can be reset by the manager and is not intended for real customers."
+
+msgid "Les visiteurs voient ce même badge sur votre vitrine."
+msgstr "Visitors see this same badge on your storefront."
+
+msgid "🚀 Bienvenue dans votre espace"
+msgstr "🚀 Welcome to your space"
+
+msgid "étape"
+msgstr "step"
+
+msgid "avant que tout soit prêt"
+msgstr "before everything is ready"
+
+msgid "Complétez votre fiche (SIRET, logo, description)"
+msgstr "Complete your profile (SIRET, logo, description)"
+
+msgid "compléter maintenant"
+msgstr "complete now"
+
+msgid "Créez votre catalogue d'"
+msgstr "Create your catalogue of "
+
+msgid "articles"
+msgstr "items"
+
+msgid "c'est par ici"
+msgstr "it's this way"
+
+msgid "Publiez votre première publication (elle apparaît sur votre vitrine)"
+msgstr "Publish your first publication (it appears on your storefront)"
+
+msgid "publier maintenant"
+msgstr "publish now"
+
+msgid "Indiquez où vous livrez / remettez les commandes"
+msgstr "Tell us where you deliver / hand over orders"
+
+msgid "définir un point"
+msgstr "set a point"
+
+msgid "Dernière publication publiée il y a"
+msgstr "Last publication published"
+
+msgid "jours"
+msgstr "days ago"
+
+msgid "la fréquence réglée de l'espace"
+msgstr "the space's set frequency"
+
+msgid "laisse penser qu'une nouvelle est attendue."
+msgstr "suggests a new one is expected."
+
+msgid "Publier maintenant"
+msgstr "Publish now"
+
+msgid "📍 Points & créneaux"
+msgstr "📍 Points & time slots"
+
+msgid "⭐ Mes favoris"
+msgstr "⭐ My favourites"
+
+msgid "Gagnez du temps : touches rapides"
+msgstr "Save time: shortcut keys"
+
+msgid "publier"
+msgstr "publish"
+
+msgid "clients"
+msgstr "customers"
+
+msgid "catalogues"
+msgstr "catalogues"
+
+msgid "points"
+msgstr "points"
+
+msgid "vitrine"
+msgstr "storefront"
+
+msgid "appuyez sur"
+msgstr "press"
+
+msgid "pour l'aide"
+msgstr "for help"
+
+msgid "📚 Catalogue"
+msgstr "📚 Catalogue"
+
+msgid "📝 Commande directe"
+msgstr "📝 Direct order"
+
+msgid "⏳ Commandes à valider"
+msgstr "⏳ Orders to validate"
+
+msgid "cliquez pour replier/déplier"
+msgstr "click to collapse/expand"
+
+msgid "Commande"
+msgstr "Order"
+
+msgid "à traiter"
+msgstr "to process"
+
+msgid "pour le"
+msgstr "for"
+
+msgid "Traiter"
+msgstr "Process"
+
+msgid "Aucune commande en attente : tout est traité ! Les nouvelles commandes des clients apparaîtront ici."
+msgstr "No orders waiting: everything is processed! New customer orders will appear here."
+
+msgid "📝 Saisir une commande au marché"
+msgstr "📝 Enter a market order"
+
+msgid "en cours"
+msgstr "in progress"
+
+msgid "en préparation ou à livrer"
+msgstr "being prepared or to be delivered"
+
+msgid "gérer les ventes"
+msgstr "manage sales"
+
+msgid "✏️ Gérer"
+msgstr "✏️ Manage"
+
+msgid "Vos"
+msgstr "Your"
+
+msgid "personnalisés — importés des listes de référence ou créés par vos soins, avec leurs catégories — alimentent les publications saisonnières et la boutique fixe."
+msgstr "customised — imported from reference lists or created by you, with their categories — feed seasonal publications and the fixed shop."
+
+msgid "Gérer le catalogue"
+msgstr "Manage the catalogue"
+
+msgid "Importer des produits types"
+msgstr "Import standard products"
+
+msgid "ligne de publication — cliquez pour replier/déplier"
+msgstr "publication timeline — click to collapse/expand"
+
+msgid "Fréquence de publication"
+msgstr "Publication frequency"
+
+msgid "Hebdomadaire"
+msgstr "Weekly"
+
+msgid "Tous les quinze jours"
+msgstr "Every two weeks"
+
+msgid "Mensuelle"
+msgstr "Monthly"
+
+msgid "Quinzaines"
+msgstr "Fortnights"
+
+msgid "début semaines impaires"
+msgstr "start odd weeks"
+
+msgid "début semaines paires"
+msgstr "start even weeks"
+
+msgid "Périodes précédentes"
+msgstr "Previous periods"
+
+msgid "Périodes suivantes"
+msgstr "Next periods"
+
+msgid "publiée"
+msgstr "published"
+
+msgid "brouillon"
+msgstr "draft"
+
+msgid "➕ créer"
+msgstr "➕ create"
+
+msgid "Cliquez sur une période pour l'éditer ci-dessous, ou"
+msgstr "Click on a period to edit it below, or"
+
+msgid "voir toutes les"
+msgstr "see all"
+
+msgid "du"
+msgstr "from"
+
+msgid "Nouvelle"
+msgstr "New"
+
+msgid "période du"
+msgstr "period from"
+
+msgid "Refermer"
+msgstr "Close"
+
+msgid "Les valeurs marquées « reprise » viennent de la publication"
+msgstr "Values marked ‘reused’ come from the publication"
+
+msgid "modifiez uniquement ce qui change."
+msgstr "change only what has changed."
+
+msgid "produits fixes"
+msgstr "fixed products"
+
+msgid "version"
+msgstr "version"
+
+msgid "ligne"
+msgstr "line"
+
+msgid "affichées en vitrine"
+msgstr "displayed in the storefront"
+
+msgid "Aucune version publiée : la vitrine affiche uniquement vos publications saisonnières pour l'instant."
+msgstr "No published version: the storefront only shows your seasonal publications for now."
+
+msgid "fixes (produits permanents, plats, menus) : composez des versions successives — brouillon, publication, archivage et republication — la vitrine affiche la version publiée"
+msgstr "fixed (permanent products, dishes, menus): create successive versions — draft, publication, archiving and republishing — the storefront displays the published version"
+
+msgid "en plus"
+msgstr "in addition"
+
+msgid "de la saisonnière."
+msgstr "to the seasonal one."
+
+msgid "Gérer les versions"
+msgstr "Manage versions"
+
+msgid "gérer les points et créneaux"
+msgstr "manage points and time slots"
+
+msgid "Aucun"
+msgstr "No"
+
+msgid "créez-en un (marché, exploitation, dépôt) pour que les clients choisissent où récupérer leurs"
+msgstr "create one (market, farm, depot) so customers can choose where to collect their"
+
+msgid "➕ En ajouter"
+msgstr "➕ Add one"
+
+msgid "👁 Ma vitrine en direct"
+msgstr "👁 My live storefront"
+
+msgid "Ouvrir la page publique ↗"
+msgstr "Open the public page ↗"
+
+msgid "Aperçu de la vitrine publique"
+msgstr "Public storefront preview"
+
+msgid "Publier la période"
+msgstr "Publish the period"
+
+msgid "Gérer les catalogues"
+msgstr "Manage catalogues"
+
+msgid "Points & créneaux"
+msgstr "Points & time slots"
+
+msgid "Voir ma vitrine"
+msgstr "View my storefront"
+
+msgid "⌨️ Raccourcis"
+msgstr "⌨️ Shortcuts"
+
+msgid "afficher / masquer cette aide"
+msgstr "show / hide this help"
+
+msgid "cartes"
+msgstr "menus"
+
+msgid "Cartes"
+msgstr "Menus"
+
+msgid "➕ Nouvelle carte"
+msgstr "➕ New menu"
+
+msgid "carte de la semaine"
+msgstr "weekly menu"
+
+msgid "plat"
+msgstr "dish"
+
+msgid "plats"
+msgstr "dishes"
+
+msgid "commande"
+msgstr "order"
+
+msgid "Commandes"
+msgstr "Orders"
+
+msgid "commandes"
+msgstr "orders"
+
+msgid "cuvée"
+msgstr "wine"
+
+msgid "cuvées"
+msgstr "wines"
+
+msgid "Cuvées"
+msgstr "Wines"
+
+msgid "➕ Nouvelle cuvée"
+msgstr "➕ New wine"
+
+msgid "cuvée du moment"
+msgstr "featured wine"
+
+msgid "produit"
+msgstr "product"
+
+msgid "produits"
+msgstr "products"
+
+msgid "récoltes"
+msgstr "harvests"
+
+msgid "➕ Nouvelle récolte"
+msgstr "➕ New harvest"
+
+msgid "récolte de la semaine"
+msgstr "weekly harvest"
+
+msgid "panier"
+msgstr "basket"
+
+msgid "Paniers"
+msgstr "Baskets"
+
+msgid "paniers"
+msgstr "baskets"
+
+msgid "boutique"
+msgstr "shop"
+
+msgid "boutiques"
+msgstr "shops"
+
+msgid "Boutiques"
+msgstr "Shops"
+
+msgid "➕ Nouvelle boutique"
+msgstr "➕ New shop"
+
+msgid "boutique de la semaine"
+msgstr "weekly shop"
+
+msgid "article"
+msgstr "item"
+
+msgid "point de vente"
+msgstr "point of sale"
+
+msgid "Points de vente"
+msgstr "Points of sale"
+
+msgid "Point de vente / retrait"
+msgstr "Point of sale / pickup"
+
+msgid "horaire d'ouverture"
+msgstr "opening time"
+
+msgid "horaires d'ouverture"
+msgstr "opening hours"
+
+msgid "points de vente"
+msgstr "points of sale"
+
+msgid "point de livraison"
+msgstr "delivery point"
+
+msgid "Points de livraison"
+msgstr "Delivery points"
+
+msgid "Point de livraison / retrait"
+msgstr "Delivery point / pickup"
+
+msgid "créneau de livraison"
+msgstr "delivery time slot"
+
+msgid "créneaux de livraison"
+msgstr "delivery time slots"
+
+msgid "points de livraison"
+msgstr "delivery points"
+
+msgid "de la semaine"
+msgstr "this week"
+
+msgid "de la quinzaine"
+msgstr "this fortnight"
+
+msgid "du mois"
+msgstr "this month"
+
+msgid "Publications {rythme}"
+msgstr "Posts {rythme}"
+
+msgid "Nos récoltes {rythme}"
+msgstr "Our harvests {rythme}"
+
+msgid "Récolte {rythme}"
+msgstr "Harvest {rythme}"
+
+msgid "Nos produits {rythme}"
+msgstr "Our products {rythme}"
+
+msgid "Mes produits {rythme}"
+msgstr "My products {rythme}"
+
+msgid "Nos plats {rythme}"
+msgstr "Our dishes {rythme}"
+
+msgid "Mes plats {rythme}"
+msgstr "My dishes {rythme}"
+
+msgid "Nos cuvées {rythme}"
+msgstr "Our wines {rythme}"
+
+msgid "Mes cuvées {rythme}"
+msgstr "My wines {rythme}"
+
+msgid "Nos productions {rythme}"
+msgstr "Our produce {rythme}"
+
+msgid "Mes productions {rythme}"
+msgstr "My produce {rythme}"
+
+msgid "Notre carte"
+msgstr "Our menu"
+
+msgid "Ma carte"
+msgstr "My menu"
+
+msgid "Nos menus"
+msgstr "Our menus"
+
+msgid "Mes menus"
+msgstr "My menus"
+
+msgid "Notre boutique"
+msgstr "Our shop"
+
+msgid "Ma boutique"
+msgstr "My shop"
+
+msgid "Quinzaine (sem. n°{num})"
+msgstr "Fortnight (week {num})"
+
+msgid "Sem. n°{num}"
+msgstr "Week {num}"
+
+msgid "janvier"
+msgstr "January"
+
+msgid "février"
+msgstr "February"
+
+msgid "mars"
+msgstr "March"
+
+msgid "avril"
+msgstr "April"
+
+msgid "mai"
+msgstr "May"
+
+msgid "juin"
+msgstr "June"
+
+msgid "juillet"
+msgstr "July"
+
+msgid "août"
+msgstr "August"
+
+msgid "septembre"
+msgstr "September"
+
+msgid "octobre"
+msgstr "October"
+
+msgid "novembre"
+msgstr "November"
+
+msgid "décembre"
+msgstr "December"

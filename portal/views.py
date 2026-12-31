@@ -1736,11 +1736,13 @@ def _calendrier_recoltes(exploitant, ancre=None):
                if i + 1 < len(debuts)
                else lundi + datetime.timedelta(days=duree - 1))
         if freq == Exploitant.FrequencePublication.MENSUEL:
-            libelle = (MOIS_FR[lundi.month - 1] + " " + str(lundi.year))
+            libelle = (gettext(MOIS_FR[lundi.month - 1]) + " " + str(lundi.year))
         elif freq == Exploitant.FrequencePublication.QUINZAINE:
-            libelle = "Quinzaine (sem. n°" + str(lundi.isocalendar()[1]) + ")"
+            libelle = gettext("Quinzaine (sem. n°{num})").format(
+                num=lundi.isocalendar()[1])
         else:
-            libelle = "Sem. n°" + str(lundi.isocalendar()[1])
+            libelle = gettext("Sem. n°{num}").format(
+                num=lundi.isocalendar()[1])
         calendrier.append({
             "lundi": lundi,
             "fin": fin,
