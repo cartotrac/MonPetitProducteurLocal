@@ -439,7 +439,7 @@
     if (!btn) { return; }
     e.preventDefault();
     var brut = window.prompt(
-        "{% trans "Collez le lien de PARTAGE Google Drive de l\'image (dans Drive : clic droit sur l\'image > Partager > Copier le lien) :" %}");
+        "{% trans "Collez le lien de PARTAGE Google Drive de l'image (dans Drive : clic droit sur l'image > Partager > Copier le lien) :" %}");
     var direct = lienDirect(brut || "");
     if (!direct) {
       if (brut) { window.alert("{% trans "Lien Drive non reconnu : utilisez « Partager > Copier le lien » dans Google Drive." %}"); }

@@ -1339,11 +1339,10 @@ check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css
 # ------------- 42. points : pluriel « créneaux » + darkmode des badges (V4.9)
 points42 = open(os.path.join(RACINE, "templates", "portal", "pro",
                              "points.html"), encoding="utf-8").read()
-check("points : pluralise « créneaux » avec x dans les stats et les badges (V4.9)",
-      'créneau{{ nb_creneaux|pluralize:"x" }}' in points42
-      and 'créneau{{ point.nb_creneaux|pluralize:"x" }}' in points42
-      and 'créneau{{ nb_creneaux|pluralize }}' not in points42
-      and 'créneau{{ point.nb_creneaux|pluralize }}' not in points42)
+check("points : pluriel blocktrans « créneau/créneaux » dans les stats et les badges",
+      '{% blocktrans count nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and '{% blocktrans count point.nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and 'pluralize:"x"' not in points42)
 # Rendu réel : deux créneaux sur le point principal de la ferme.
 pt_pluriel = PointLivraison.objects.get(
     exploitant__slug="ferme", nom="Point principal")
@@ -1356,6 +1355,11 @@ html42 = r42.content.decode()
 check("points : « 2 créneaux » au lieu de « 2 créneaus » (V4.9)",
       r42.status_code == 200 and "2 créneaux" in html42
       and "2 créneaus" not in html42, r42.status_code)
+r42en = c39p.get("/en/points-livraison/")
+html42en = r42en.content.decode()
+check("points : pluriel anglais « 2 time slots »",
+      r42en.status_code == 200 and "2 time slots" in html42en
+      and "time slotx" not in html42en, r42en.status_code)
 append42 = open(os.path.join(RACINE, "static", "css", "append.css"),
                 encoding="utf-8").read()
 check("darkmode : les badges à fond clair ont un fond sombre et un texte clair (V4.9)",

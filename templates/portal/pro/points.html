@@ -10,7 +10,7 @@
 <div class="points-stats">
   <div class="stat-points"><strong>{{ nb_points }}</strong><span>{% trans "point" %}{{ nb_points|pluralize }}</span></div>
   <div class="stat-points"><strong>{{ nb_localises }}/{{ nb_points }}</strong><span>{% trans "localisés sur la carte" %}</span></div>
-  <div class="stat-points"><strong>{{ nb_creneaux }}</strong><span>{% trans "créneau" %}{{ nb_creneaux|pluralize:"x" }}</span></div>
+  <div class="stat-points"><strong>{{ nb_creneaux }}</strong><span>{% blocktrans count nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}</span></div>
   <div class="stat-points"><strong>{{ jours_couverts }}/7</strong><span>{% trans "jours couverts" %}</span></div>
   {% if capacite_hebdo %}<div class="stat-points"><strong>{{ capacite_hebdo }}</strong><span>{% trans "paniers de capacité / semaine" %}</span></div>{% endif %}
 </div>
@@ -147,7 +147,7 @@
           <a class="badge badge-encours lien-localiser" href="#carte" data-point="{{ point.pk }}" title="{% trans "Activer le mode édition et placer ce point sur la carte" %}">📍 {% trans "non localisé — le placer sur la carte" %}</a>
         {% endif %}
         {% if point.nb_creneaux %}
-          <span class="badge badge-stats">🗓 {{ point.nb_creneaux }} {% trans "créneau" %}{{ point.nb_creneaux|pluralize:"x" }}{% if point.capacite_totale %} · {% trans "capacité" %} {{ point.capacite_totale }}/{% trans "sem." %}{% endif %}</span>
+          <span class="badge badge-stats">🗓 {{ point.nb_creneaux }} {% blocktrans count point.nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}{% if point.capacite_totale %} · {% trans "capacité" %} {{ point.capacite_totale }}/{% trans "sem." %}{% endif %}</span>
         {% else %}
           <span class="badge badge-encours">🗓 {% trans "aucun créneau" %}</span>
         {% endif %}

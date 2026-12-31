@@ -3042,7 +3042,7 @@ msgstr "Paste a Google Drive share link"
 msgid "Collez d'abord le lien du média ici"
 msgstr "Paste the media link here first"
 
-msgid "Collez le lien de PARTAGE Google Drive de l\\'image (dans Drive : clic droit sur l\\'image > Partager > Copier le lien) :"
+msgid "Collez le lien de PARTAGE Google Drive de l'image (dans Drive : clic droit sur l'image > Partager > Copier le lien) :"
 msgstr "Paste the Google Drive SHARE link of the image (in Drive: right-click on the image > Share > Copy link):"
 
 msgid "Colonnes « nom ; email ; téléphone », l'en-tête est optionnel — formats acceptés : CSV (point-virgule ou virgule), XLSX (Excel) et ODS (LibreOffice), première feuille lue. Un client dont l'e-mail correspond à un compte Localien est rattaché automatiquement (badge « compte ») ; les lignes sans nom ni contact et les doublons sont ignorés."
@@ -4366,7 +4366,9 @@ msgid "contact préféré :"
 msgstr "preferred contact:"
 
 msgid "créneau"
-msgstr "time slot"
+msgid_plural "créneaux"
+msgstr[0] "time slot"
+msgstr[1] "time slots"
 
 msgid "créneaux au clic sur un marqueur."
 msgstr "time slots on marker click."
