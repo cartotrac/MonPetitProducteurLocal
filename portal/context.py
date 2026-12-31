@@ -166,8 +166,10 @@ def instance_contexte(request):
                 "Gérant·e / propriétaire"
                 if actif.user_id == request.user.id
                 else "Compte rattaché")
-            salutation["activite"] = actif.get_activite_display()
-            salutation["specialite"] = (actif.get_specialite_display()
+            # gettext_lazy renvoie une promesse : la matérialiser en str
+            # avant tout usage Python ou concaténation (V5.4).
+            salutation["activite"] = str(actif.get_activite_display())
+            salutation["specialite"] = (str(actif.get_specialite_display())
                                         if actif.specialite else "")
         # Badge Ambassadeur : les 10 premiers espaces pro réels de
         # chaque activité (🏆 grand format pour les 3 premiers, 🏅
@@ -187,9 +189,9 @@ def instance_contexte(request):
                 # spécialité vivent dans le badge, plus dans le
                 # titre du bloc (« Pro n°1 - 🏆 Restaurant :
                 # Pizzeria ! »).
-                detail = actif.get_activite_display()
+                detail = str(actif.get_activite_display())
                 if actif.specialite:
-                    detail += " : " + actif.get_specialite_display()
+                    detail += " : " + str(actif.get_specialite_display())
                 if rang <= 3:
                     ambassadeur = {"icone": "🏆", "rang": rang,
                                    "format": "grand",
