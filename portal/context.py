@@ -76,11 +76,22 @@ DRAPEAUX_LANGUES = {
     "gl": "🏴", "pt": "🇵🇹", "eu": "🏴", "de": "🇩🇪", "nl": "🇳🇱",
 }
 
-# GIF animés Wikimedia pour le badge de langue du bandeau (V5.3).
-# Les autres langues conservent l'emoji jusqu'à leur implémentation.
+# Drapeaux Wikimedia pour le badge de langue du bandeau et le sélecteur.
+# Les GIF animés du série « Animated-Flag » sont conservés pour les pays ;
+# les drapeaux régionaux sont des SVG. L'emoji reste le repli si l'image
+# manque. Crédits et licences : voir le pied de page de templates/base.html.
 DRAPEAUX_LANGUES_IMAGES = {
     "fr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif",
     "en": "https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif",
+    "es": "https://upload.wikimedia.org/wikipedia/commons/d/da/Animated-Flag-Spain.gif",
+    "oc": "https://upload.wikimedia.org/wikipedia/commons/4/45/Flag_of_Occitania.svg",
+    "ca": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Catalonia.svg",
+    "it": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif",
+    "gl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Flag_of_Galicia.svg",
+    "pt": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Animated-Flag-Portugal.gif",
+    "eu": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Flag_of_the_Basque_Country.svg",
+    "de": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Animated-Flag-Germany.gif",
+    "nl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Animated-Flag-Netherlands.gif",
 }
 
 
@@ -100,6 +111,7 @@ def selecteur_langues(request):
         boutons.append({
             "code": code, "nom": nom,
             "drapeau": DRAPEAUX_LANGUES.get(code, "🏳️"),
+            "image": DRAPEAUX_LANGUES_IMAGES.get(code, ""),
             "actif": code == courant, "next": next_url,
         })
     return boutons

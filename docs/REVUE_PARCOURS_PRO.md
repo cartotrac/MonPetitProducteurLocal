@@ -445,3 +445,54 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   de la PR V5.5 depuis `dev`.
 - Attendre le check « parcours » vert avant tout merge, puis implémenter les
   autres langues.
+
+## Journal d’itération : V5.6, drapeaux et catalogues des 11 langues
+
+### Périmètre du lot
+
+- Drapeaux du badge de langue et du sélecteur pour les 11 langues configurées :
+  FR, EN, ES, OC, CA, IT, GL, PT, EU, DE et NL.
+- Complément des catalogues `django.po` des 9 langues autres que FR/EN :
+  1732 entrées ajoutées par langue, dont le libellé « Drapeaux : ».
+- Chaque catalogue `django.po` passe ainsi à 2291 entrées ; les catalogues
+  `djangojs.po` restent inchangés (91 entrées).
+- Crédits et licences des GIF/SVG Wikimedia ajoutés au pied de page.
+
+### Fichiers modifiés
+
+- `portal/context.py` : URL des drapeaux pour les 11 langues et image transmise
+  à chaque bouton du sélecteur.
+- `templates/base.html` : badge avec image pour toutes les langues, icônes dans
+  le sélecteur et crédits complets.
+- `static/css/append.css` et `static/css/append.min.css` : styles des icônes.
+- `locale/en/LC_MESSAGES/django.po` : ajout de « Drapeaux : » / "Flags:".
+- `locale/{es,oc,ca,it,gl,pt,eu,de,nl}/LC_MESSAGES/django.po` : catalogues
+  complétés ; quelques placeholders et libellés existants corrigés.
+- `scripts/tests_locaux/test_parcours.py` : section 48 pour les drapeaux,
+  les catalogues et le rendu des 9 nouvelles langues.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` de `portal/context.py` et du script de tests.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 20 catalogues
+  relus sans écart (10 langues × `django`/`djangojs`) ; 2291 entrées `django`
+  et 91 entrées `djangojs` par langue.
+- Couverture : aucun msgid manquant ni msgstr vide dans les 9 catalogues
+  complétés ; placeholders et balises contrôlés sans écart.
+- Revue linguistique ciblée de la navigation et du pied de page : corrections
+  des libellés `Trouver`, `Accueil`, `🧾 Ventes`, des placeholders `%d`, de
+  `traiteur` en catalan et de l’acronyme RGPD en galicien.
+- Audit du gabarit : 110 appels `trans`, 78 msgids uniques, aucun msgid
+  manquant, balises `if`, `for` et `block` équilibrées.
+- Classes `.btn-langue-icone` et `.drapeau-actif-image` présentes dans le CSS
+  minifié. Les `.mo` locaux ne sont pas commités.
+- La suite Django complète reste à valider par le check « parcours » en CI.
+
+### Reste à faire
+
+- Validation explicite de CartOtraC avant création de la branche, du push et
+  de la PR V5.6 depuis `dev`.
+- Attendre le check « parcours » vert avant tout merge, puis valider le rendu
+  sur préproduction. Le déploiement AlwaysData/WSGI reste une validation
+  distincte.

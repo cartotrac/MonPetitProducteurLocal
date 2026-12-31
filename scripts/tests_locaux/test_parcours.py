@@ -1001,7 +1001,7 @@ check("i18n : /ca/ répond 200 avec le hero catalan",
       "Trobar els meus productors" in html_ca, c.get("/ca/").status_code)
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur de langue du footer = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
-      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>", ">GL</button>", ">PT</button>", ">EU</button>", ">DE</button>", ">NL</button>")))
+      all(b in html_fr_home for b in ('name="language" value="FR"', 'name="language" value="EN"', 'name="language" value="ES"', 'name="language" value="OC"', 'name="language" value="CA"', 'name="language" value="IT"', 'name="language" value="GL"', 'name="language" value="PT"', 'name="language" value="EU"', 'name="language" value="DE"', 'name="language" value="NL"')))
 check("i18n : sélecteur FR — next de ES = /es/ (préfixe calculé)",
       'name="next" value="/es/"' in html_fr_home)
 html_en_home = c.get("/en/").content.decode()
@@ -1033,16 +1033,18 @@ check("i18n : /it/ répond 200 avec le hero italien",
       c.get("/it/").status_code)
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
-      all(b in html_fr_home for b in (">FR</button>", ">EN</button>", ">ES</button>", ">OC</button>", ">CA</button>", ">IT</button>", ">GL</button>", ">PT</button>", ">EU</button>", ">DE</button>", ">NL</button>")))
-check("i18n : sélecteur FR — next de IT = /it/ et icône drapeau actif 🇫🇷 à côté du sélecteur",
+      all(b in html_fr_home for b in ('name="language" value="FR"', 'name="language" value="EN"', 'name="language" value="ES"', 'name="language" value="OC"', 'name="language" value="CA"', 'name="language" value="IT"', 'name="language" value="GL"', 'name="language" value="PT"', 'name="language" value="EU"', 'name="language" value="DE"', 'name="language" value="NL"')))
+check("i18n : sélecteur FR — next de IT = /it/ et image du drapeau actif FR",
       'name="next" value="/it/"' in html_fr_home
-      and '<span class="drapeau-actif" aria-hidden="true">🇫🇷</span>' in html_fr_home
-      and 'class="drapeau"' not in html_fr_home)
+      and '<img class="drapeau-actif-image" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif"'
+      in html_fr_home
+      and '<span class="drapeau-actif"' not in html_fr_home)
 html_it_home = c.get("/it/").content.decode()
-check("i18n : page /it/ — icône drapeau actif 🇮🇹, next FR = / (jamais de préfixe /fr/), boutons en code seul",
-      '<span class="drapeau-actif" aria-hidden="true">🇮🇹</span>' in html_it_home
+check("i18n : page /it/ — image du drapeau actif IT, next FR = /, boutons avec icône et code",
+      '<img class="drapeau-actif-image" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif"'
+      in html_it_home
       and 'name="next" value="/"' in html_it_home and "/fr/" not in html_it_home
-      and 'class="drapeau"' not in html_it_home)
+      and '<span class="drapeau-actif"' not in html_it_home)
 check("i18n : /it/jsi18n/ sert le catalogue JS italien",
       "Ortolano" in c.get("/it/jsi18n/").content.decode())
 check("i18n : recherche IT — filtre modes traduit en italien",
@@ -1505,7 +1507,7 @@ check("i18n pro V5.3 : GIF Wikimedia FR/EN et styles du badge",
       and "Union_Jack.gif" in css45
       and ".langue-courante" in css45)
 check("i18n pro V5.3 : attribution des drapeaux animés",
-      "Drapeaux animés :" in base45 and "Dave Johnston" in base45
+      "Drapeaux :" in base45 and "Dave Johnston" in base45
       and "George Dingwall" in base45 and "CC BY 3.0" in base45)
 
 noms45 = [
@@ -1549,9 +1551,11 @@ check("i18n pro V5.3 : page Clients EN rendue depuis le gabarit traduit",
       r45clients.status_code)
 r45it = c.get("/it/")
 html45it = r45it.content.decode()
-check("i18n pro V5.3 : les autres langues conservent leur emoji",
-      r45it.status_code == 200 and "langue-courante" not in html45it
-      and '<span class="drapeau-actif" aria-hidden="true">🇮🇹</span>'
+check("i18n pro V5.6 : badge et drapeau pour l’italien",
+      r45it.status_code == 200
+      and 'class="langue-courante langue-it"' in html45it
+      and '<img class="drapeau-actif-image" '
+      'src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif"'
       in html45it, r45it.status_code)
 
 
@@ -1684,6 +1688,84 @@ check("i18n nav pro V5.5 : libellés FR inchangés",
       and 'burger.setAttribute("aria-label", "Fermer le menu");' in html47fr
       and 'data-libelle="Management"' not in html47fr,
       r47fr.status_code)
+
+
+# ------------- 48. drapeaux et catalogues des 11 langues (V5.6)
+contexte48 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+base48 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+css48min = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                encoding="utf-8").read()
+images48 = {
+    "fr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif",
+    "en": "https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif",
+    "es": "https://upload.wikimedia.org/wikipedia/commons/d/da/Animated-Flag-Spain.gif",
+    "oc": "https://upload.wikimedia.org/wikipedia/commons/4/45/Flag_of_Occitania.svg",
+    "ca": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Catalonia.svg",
+    "it": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif",
+    "gl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Flag_of_Galicia.svg",
+    "pt": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Animated-Flag-Portugal.gif",
+    "eu": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Flag_of_the_Basque_Country.svg",
+    "de": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Animated-Flag-Germany.gif",
+    "nl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Animated-Flag-Netherlands.gif",
+}
+check("i18n V5.6 : les 11 drapeaux sont configurés",
+      all(urlle in contexte48 for urlle in images48.values())
+      and '"image": DRAPEAUX_LANGUES_IMAGES.get(code, "")' in contexte48)
+check("i18n V5.6 : badge et sélecteur affichent les images",
+      "background-image: url('{{ drapeau_actif_image }}');" in base48
+      and 'class="btn-langue-icone"' in base48
+      and 'class="drapeau-actif-image"' in base48)
+check("i18n V5.6 : crédits de tous les drapeaux",
+      all(nom in base48 for nom in [
+          "Dave Johnston", "George Dingwall", "Motoroil", "Nimlar",
+          "Pedro A. Gracia Fajardo", "Daniele Schirmo",
+      ])
+      and "CC BY 3.0" in base48 and "CC BY-SA 2.5" in base48
+      and "Drapeaux :" in base48)
+check("i18n V5.6 : styles CSS minifiés",
+      ".btn-langue-icone" in css48min
+      and ".drapeau-actif-image" in css48min)
+
+catalogues48 = {
+    "es": "Bienvenido", "oc": "Benlèu", "ca": "Benvingut",
+    "it": "Benvenuto", "gl": "Benvido", "pt": "Bem-vindo",
+    "eu": "Ongi etorri", "de": "Willkommen", "nl": "Welkom",
+}
+libelles48 = {
+    "es": {"Accueil": "Inicio"},
+    "oc": {"🧾 Ventes": "🧾 Vendas"},
+    "ca": {"Trouver": "Trobar", "traiteur": "càtering"},
+    "it": {"Trouver": "Trova"},
+    "gl": {"Accueil": "Inicio",
+           "Mentions légales &amp; RGPD": "Menciós legais &amp; RGPD"},
+    "pt": {"Accueil": "Início"},
+    "de": {"Accueil": "Startseite"},
+    "nl": {"Accueil": "Startpagina"},
+}
+for langue48, bienvenue48 in catalogues48.items():
+    po48 = open(os.path.join(RACINE, "locale", langue48, "LC_MESSAGES",
+                             "django.po"), encoding="utf-8").read()
+    check(f"i18n V5.6 : catalogue {langue48} complet",
+          len(re.findall(r"(?m)^msgid ", po48)) == 2291
+          and f'msgid "Bienvenue"\nmsgstr "{bienvenue48}"' in po48
+          and 'msgid "Drapeaux :"' in po48)
+    for msgid48, msgstr48 in libelles48.get(langue48, {}).items():
+        check(f"i18n V5.6 : libellé {langue48} — {msgid48}",
+              f'msgid "{msgid48}"\nmsgstr "{msgstr48}"' in po48)
+    if langue48 in {"eu", "nl"}:
+        check(f"i18n V5.6 : placeholder %d {langue48}",
+              '#{%d}' not in po48 and '#%d' in po48)
+    reponse48 = c.get(f"/{langue48}/")
+    html48 = reponse48.content.decode()
+    check(f"i18n V5.6 : badge et sélecteur {langue48}",
+          reponse48.status_code == 200
+          and f'class="langue-courante langue-{langue48}"' in html48
+          and f'class="drapeau-actif-image" src="{images48[langue48]}"'
+          in html48
+          and html48.count('class="btn-langue-icone"') >= 11,
+          reponse48.status_code)
 
 
 # ---------------------------------------------------------------- bilan

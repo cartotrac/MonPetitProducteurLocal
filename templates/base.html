@@ -125,6 +125,7 @@
     </div>
     {% if drapeau_actif_image %}
     <a class="langue-courante langue-{{ request.LANGUAGE_CODE }}" href="#selecteur-langue"
+       style="background-image: url('{{ drapeau_actif_image }}');"
        title="{% trans "Choisir la langue de l'interface" %}"
        aria-label="{% trans "Choisir la langue de l'interface" %}">
       <span class="langue-courante-code">{{ request.LANGUAGE_CODE|upper }}</span>
@@ -340,22 +341,33 @@
       <p class="muted">🌱 MonPetitProducteurLocal — {% trans "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée." %}</p>
       {# i18n : sélecteur de langue — boucle sur settings.LANGUAGES (fr à la racine, les autres préfixées /xx/). Chaque bouton POSTe set_language avec SON « next » calculé depuis chemin_sans_prefixe (context processor) : basculer NAVIGUE vers l'URL de la langue choisie, le seul cookie ne suffit pas (prefix_default_language=False). #}
       <div class="form-langue" id="selecteur-langue" title="{% trans "Choisir la langue de l'interface" %}">
+        {% if drapeau_actif_image %}
+        <img class="drapeau-actif-image" src="{{ drapeau_actif_image }}" alt="" width="20" height="14">
+        {% else %}
         <span class="drapeau-actif" aria-hidden="true">{{ drapeau_actif }}</span>
+        {% endif %}
         {% for l in selecteur_langues %}
         <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
           {% csrf_token %}
           <input type="hidden" name="language" value="{{ l.code }}">
           <input type="hidden" name="next" value="{{ l.next }}">
-          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}">{{ l.code|upper }}</button>
+          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}">
+            {% if l.image %}<img class="btn-langue-icone" src="{{ l.image }}" alt="" width="18" height="12">{% else %}<span aria-hidden="true">{{ l.drapeau }}</span>{% endif %}
+            {{ l.code|upper }}
+          </button>
         </form>
         {% endfor %}
       </div>
       <small class="drapeau-attribution">
-        {% trans "Drapeaux animés :" %}
-        <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-France.gif" target="_blank" rel="noopener">Dave Johnston</a>
-        ({% trans "usage libre" %}) ·
-        <a href="https://commons.wikimedia.org/wiki/File:Union_Jack.gif" target="_blank" rel="noopener">George Dingwall</a>,
-        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>
+        {% trans "Drapeaux :" %}
+        <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-France.gif" target="_blank" rel="noopener">Dave Johnston</a> (FR, ES, IT, PT, DE, NL) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Union_Jack.gif" target="_blank" rel="noopener">George Dingwall</a> (EN,
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Catalonia.svg" target="_blank" rel="noopener">Motoroil</a> (CA, domaine public) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Occitania.svg" target="_blank" rel="noopener">Nimlar</a> (OC, domaine public) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg" target="_blank" rel="noopener">Pedro A. Gracia Fajardo</a> (GL, domaine public) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg" target="_blank" rel="noopener">Daniele Schirmo</a> (EU,
+        <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>)
       </small>
     </div>
   </div>

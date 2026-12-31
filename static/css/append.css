@@ -7425,6 +7425,7 @@ html.dark .badge-ab-logo { background: #1a2314; border-color: #4a5640; }
   vertical-align: middle;
 }
 .btn-langue {
+  display: inline-flex; align-items: center; gap: 0.3rem;
   padding: 0.15rem 0.55rem; border-radius: 999px;
   border: 1px solid var(--border, #cccccc);
   background: transparent; color: var(--text, #333333);
@@ -7446,6 +7447,13 @@ html.dark .btn-langue.actif { background: #33422a; border-color: #6f8a5a; }
        langue), chacun porte l'URL de sa langue dans « next ».
        ============================================================ */
 .form-langue-item { display: inline-flex; }
+.btn-langue-icone {
+  width: 18px; height: 12px; object-fit: cover; border-radius: 2px;
+}
+.drapeau-actif-image {
+  width: 20px; height: 14px; object-fit: cover;
+  margin-right: 0.45rem; vertical-align: middle;
+}
 .drapeau-actif {
   font-size: 1.05rem;
   margin-right: 0.45rem;
