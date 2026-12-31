@@ -294,65 +294,65 @@ class Exploitant(models.Model):
                              self.Activite.TRAITEUR,
                              self.Activite.RESTAURANT):
             publication = {
-                "recolte": "carte", "recoltes": "cartes",
-                "recoltes_titre": "Cartes",
+                "recolte": gettext("carte"), "recoltes": gettext("cartes"),
+                "recoltes_titre": gettext("Cartes"),
                 "recoltes_emoji": "📜",
-                "nouvelle_recolte": "➕ Nouvelle carte",
-                "recolte_hebdo": "carte de la semaine",
-                "article": "plat", "articles": "plats",
-                "panier": "commande", "paniers_titre": "Commandes",
-                "paniers_min": "commandes",
+                "nouvelle_recolte": gettext("➕ Nouvelle carte"),
+                "recolte_hebdo": gettext("carte de la semaine"),
+                "article": gettext("plat"), "articles": gettext("plats"),
+                "panier": gettext("commande"), "paniers_titre": gettext("Commandes"),
+                "paniers_min": gettext("commandes"),
             }
         elif self.activite == self.Activite.VITICULTEUR:
             publication = {
-                "recolte": "cuvée", "recoltes": "cuvées",
-                "recoltes_titre": "Cuvées",
+                "recolte": gettext("cuvée"), "recoltes": gettext("cuvées"),
+                "recoltes_titre": gettext("Cuvées"),
                 "recoltes_emoji": "🍷",
-                "nouvelle_recolte": "➕ Nouvelle cuvée",
-                "recolte_hebdo": "cuvée du moment",
-                "article": "produit", "articles": "produits",
-                "panier": "commande", "paniers_titre": "Commandes",
-                "paniers_min": "commandes",
+                "nouvelle_recolte": gettext("➕ Nouvelle cuvée"),
+                "recolte_hebdo": gettext("cuvée du moment"),
+                "article": gettext("produit"), "articles": gettext("produits"),
+                "panier": gettext("commande"), "paniers_titre": gettext("Commandes"),
+                "paniers_min": gettext("commandes"),
             }
         elif self.activite in (self.Activite.MARAICHER,
                                self.Activite.ARBORICULTEUR):
             publication = {
-                "recolte": "récolte", "recoltes": "récoltes",
-                "recoltes_titre": "Récoltes",
+                "recolte": gettext("récolte"), "recoltes": gettext("récoltes"),
+                "recoltes_titre": gettext("Récoltes"),
                 "recoltes_emoji": "🧺",
-                "nouvelle_recolte": "➕ Nouvelle récolte",
-                "recolte_hebdo": "récolte de la semaine",
-                "article": "produit", "articles": "produits",
-                "panier": "panier", "paniers_titre": "Paniers",
-                "paniers_min": "paniers",
+                "nouvelle_recolte": gettext("➕ Nouvelle récolte"),
+                "recolte_hebdo": gettext("récolte de la semaine"),
+                "article": gettext("produit"), "articles": gettext("produits"),
+                "panier": gettext("panier"), "paniers_titre": gettext("Paniers"),
+                "paniers_min": gettext("paniers"),
             }
         else:
             publication = {
-                "recolte": "boutique", "recoltes": "boutiques",
-                "recoltes_titre": "Boutiques",
+                "recolte": gettext("boutique"), "recoltes": gettext("boutiques"),
+                "recoltes_titre": gettext("Boutiques"),
                 "recoltes_emoji": "🛍️",
-                "nouvelle_recolte": "➕ Nouvelle boutique",
-                "recolte_hebdo": "boutique de la semaine",
-                "article": "article", "articles": "articles",
-                "panier": "panier", "paniers_titre": "Paniers",
-                "paniers_min": "paniers",
+                "nouvelle_recolte": gettext("➕ Nouvelle boutique"),
+                "recolte_hebdo": gettext("boutique de la semaine"),
+                "article": gettext("article"), "articles": gettext("articles"),
+                "panier": gettext("panier"), "paniers_titre": gettext("Paniers"),
+                "paniers_min": gettext("paniers"),
             }
         if self.en_mode_boutique:
             lieux = {
-                "point": "point de vente", "points": "Points de vente",
-                "point_livraison": "Point de vente / retrait",
-                "creneau": "horaire d'ouverture",
-                "creneaux": "horaires d'ouverture",
-                "points_min": "points de vente",
+                "point": gettext("point de vente"), "points": gettext("Points de vente"),
+                "point_livraison": gettext("Point de vente / retrait"),
+                "creneau": gettext("horaire d'ouverture"),
+                "creneaux": gettext("horaires d'ouverture"),
+                "points_min": gettext("points de vente"),
             }
         else:
             lieux = {
-                "point": "point de livraison",
-                "points": "Points de livraison",
-                "point_livraison": "Point de livraison / retrait",
-                "creneau": "créneau de livraison",
-                "creneaux": "créneaux de livraison",
-                "points_min": "points de livraison",
+                "point": gettext("point de livraison"),
+                "points": gettext("Points de livraison"),
+                "point_livraison": gettext("Point de livraison / retrait"),
+                "creneau": gettext("créneau de livraison"),
+                "creneaux": gettext("créneaux de livraison"),
+                "points_min": gettext("points de livraison"),
             }
         return {**publication, **lieux}
 
@@ -459,15 +459,21 @@ class Exploitant(models.Model):
         quinzaine », « …du mois »."""
         freq = self.frequence_publication or self.FREQUENCES_DEFAUT.get(
             self.activite, self.FrequencePublication.HEBDO)
-        return {"HEBDO": "de la semaine",
-                "QUINZAINE": "de la quinzaine",
-                "MENSUEL": "du mois"}.get(freq, "de la semaine")
+        return {"HEBDO": gettext("de la semaine"),
+                "QUINZAINE": gettext("de la quinzaine"),
+                "MENSUEL": gettext("du mois")}.get(freq, gettext("de la semaine"))
+
+    @property
+    def libelle_frequence_publication(self):
+        """Libellé traduit de la fréquence de publication."""
+        return gettext(self.get_frequence_publication_display())
 
     @property
     def titre_publications(self):
         """Rubrique du dashboard pro, accordée au rythme choisi :
         « Publications de la semaine / de la quinzaine / du mois »."""
-        return f"Publications {self.libelle_rythme}"
+        return gettext("Publications {rythme}").format(
+            rythme=self.libelle_rythme)
 
     @property
     def titre_semaine(self):
@@ -479,24 +485,24 @@ class Exploitant(models.Model):
         rythme = self.libelle_rythme
         if self.activite in (self.Activite.MARAICHER,
                              self.Activite.ARBORICULTEUR):
-            return f"Nos récoltes {rythme}" if nous \
-                else f"Récolte {rythme}"
+            return (gettext("Nos récoltes {rythme}").format(rythme=rythme)
+                    if nous else gettext("Récolte {rythme}").format(rythme=rythme))
         if self.activite == self.Activite.FOODTRUCK:
-            return f"Nos produits {rythme}" if nous \
-                else f"Mes produits {rythme}"
+            return (gettext("Nos produits {rythme}").format(rythme=rythme)
+                    if nous else gettext("Mes produits {rythme}").format(rythme=rythme))
         if self.activite == self.Activite.TRAITEUR:
-            return f"Nos plats {rythme}" if nous \
-                else f"Mes plats {rythme}"
+            return (gettext("Nos plats {rythme}").format(rythme=rythme)
+                    if nous else gettext("Mes plats {rythme}").format(rythme=rythme))
         if self.activite == self.Activite.VITICULTEUR:
-            return f"Nos cuvées {rythme}" if nous \
-                else f"Mes cuvées {rythme}"
+            return (gettext("Nos cuvées {rythme}").format(rythme=rythme)
+                    if nous else gettext("Mes cuvées {rythme}").format(rythme=rythme))
         if self.activite in (self.Activite.APICULTEUR,
                              self.Activite.MICRO_BRASSEUR,
                              self.Activite.CONSERVERIE):
-            return f"Nos productions {rythme}" if nous \
-                else f"Mes productions {rythme}"
-        return f"Nos produits {rythme}" if nous \
-            else f"Mes produits {rythme}"
+            return (gettext("Nos productions {rythme}").format(rythme=rythme)
+                    if nous else gettext("Mes productions {rythme}").format(rythme=rythme))
+        return (gettext("Nos produits {rythme}").format(rythme=rythme)
+                if nous else gettext("Mes produits {rythme}").format(rythme=rythme))
 
     @property
     def titres_avoir(self):
@@ -538,10 +544,10 @@ class Exploitant(models.Model):
         nous = self.membres.filter(user__is_superuser=False).exists()
         if self.activite in (self.Activite.FOODTRUCK,
                              self.Activite.RESTAURANT):
-            return "Notre carte" if nous else "Ma carte"
+            return gettext("Notre carte") if nous else gettext("Ma carte")
         if self.activite == self.Activite.TRAITEUR:
-            return "Nos menus" if nous else "Mes menus"
-        return "Notre boutique" if nous else "Ma boutique"
+            return gettext("Nos menus") if nous else gettext("Mes menus")
+        return gettext("Notre boutique") if nous else gettext("Ma boutique")
 
     @property
     def titre_points_vitrine(self):
