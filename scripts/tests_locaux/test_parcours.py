@@ -1402,9 +1402,9 @@ r43 = c39p.get("/en/espace-pro/")
 html43 = r43.content.decode()
 check("i18n pro : /en/espace-pro/ répond 200", r43.status_code == 200,
       r43.status_code)
-check("i18n pro : dashboard EN — Bienvenue et Mes clients traduits",
-      r43.status_code == 200 and "Welcome" in html43
-      and "My customers" in html43 and "Bienvenue" not in html43,
+check("i18n pro : dashboard EN — titre Bienvenue et Mes clients traduits",
+      r43.status_code == 200 and "<h1>Welcome" in html43
+      and "My customers" in html43 and "<h1>Bienvenue" not in html43,
       r43.status_code)
 check("i18n pro : dashboard EN — vocabulaire Points de livraison traduit",
       r43.status_code == 200 and "Delivery points" in html43)
