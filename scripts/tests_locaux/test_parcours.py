@@ -849,8 +849,8 @@ check("i18n : FR par défaut intact",
       "Trouver mes producteurs" in c.get("/").content.decode())
 check("i18n : sélecteur FR/EN présent (pied de page)",
       "i18n/setlang/" in html_en
-      and 'name="language" value="FR"' in html_en
-      and 'name="language" value="EN"' in html_en)
+      and 'name="language" value="fr"' in html_en
+      and 'name="language" value="en"' in html_en)
 check("i18n : bascule EN pointe vers l'URL anglaise",
       'value="/en/"' in c.get("/").content.decode())
 check("i18n : bascule FR pointe vers l'URL française (depuis /en/)",
@@ -1002,7 +1002,7 @@ check("i18n : /ca/ répond 200 avec le hero catalan",
       "Trobar els meus productors" in html_ca, c.get("/ca/").status_code)
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur de langue du footer = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
-      all(b in html_fr_home for b in ('name="language" value="FR"', 'name="language" value="EN"', 'name="language" value="ES"', 'name="language" value="OC"', 'name="language" value="CA"', 'name="language" value="IT"', 'name="language" value="GL"', 'name="language" value="PT"', 'name="language" value="EU"', 'name="language" value="DE"', 'name="language" value="NL"')))
+      all(b in html_fr_home for b in ('name="language" value="fr"', 'name="language" value="en"', 'name="language" value="es"', 'name="language" value="oc"', 'name="language" value="ca"', 'name="language" value="it"', 'name="language" value="gl"', 'name="language" value="pt"', 'name="language" value="eu"', 'name="language" value="de"', 'name="language" value="nl"')))
 check("i18n : sélecteur FR — next de ES = /es/ (préfixe calculé)",
       'name="next" value="/es/"' in html_fr_home)
 html_en_home = c.get("/en/").content.decode()
@@ -1034,7 +1034,7 @@ check("i18n : /it/ répond 200 avec le hero italien",
       c.get("/it/").status_code)
 html_fr_home = c.get("/").content.decode()
 check("i18n : sélecteur = 11 langues (FR EN ES OC CA IT GL PT EU DE NL)",
-      all(b in html_fr_home for b in ('name="language" value="FR"', 'name="language" value="EN"', 'name="language" value="ES"', 'name="language" value="OC"', 'name="language" value="CA"', 'name="language" value="IT"', 'name="language" value="GL"', 'name="language" value="PT"', 'name="language" value="EU"', 'name="language" value="DE"', 'name="language" value="NL"')))
+      all(b in html_fr_home for b in ('name="language" value="fr"', 'name="language" value="en"', 'name="language" value="es"', 'name="language" value="oc"', 'name="language" value="ca"', 'name="language" value="it"', 'name="language" value="gl"', 'name="language" value="pt"', 'name="language" value="eu"', 'name="language" value="de"', 'name="language" value="nl"')))
 check("i18n : sélecteur FR — next de IT = /it/ et image du drapeau actif FR",
       'name="next" value="/it/"' in html_fr_home
       and '<img class="drapeau-actif-image" src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif"'
