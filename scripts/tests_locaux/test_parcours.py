@@ -849,7 +849,8 @@ check("i18n : FR par défaut intact",
       "Trouver mes producteurs" in c.get("/").content.decode())
 check("i18n : sélecteur FR/EN présent (pied de page)",
       "i18n/setlang/" in html_en
-      and ">FR<" in html_en and ">EN<" in html_en)
+      and 'name="language" value="FR"' in html_en
+      and 'name="language" value="EN"' in html_en)
 check("i18n : bascule EN pointe vers l'URL anglaise",
       'value="/en/"' in c.get("/").content.decode())
 check("i18n : bascule FR pointe vers l'URL française (depuis /en/)",
