@@ -30,7 +30,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 
 from .geocodage import geocoder_adresse
 from .forms import (AnnonceForm, BulletinForm, InscriptionClientForm,
@@ -99,9 +99,9 @@ def choix_espace(request):
     if request.method == "POST":
         if request.POST.get("action") == "pro":
             return redirect("portal:register_producer")
-        messages.success(request, "Bienvenue ! Votre compte client est "
+        messages.success(request, gettext("Bienvenue ! Votre compte client est "
                                   "prêt : commandez vos producteurs "
-                                  "locaux.")
+                                  "locaux."))
         return redirect("portal:my_orders")
     return render(request, "portal/choix_espace.html")
 
@@ -123,8 +123,8 @@ def choix_espace_pro(request):
             return redirect("portal:register_producer")
         if request.POST.get("action") == "client":
             request.session.pop("mppl_espace_actif", None)
-            messages.success(request, "Vous continuez en Localien : "
-                             "vos commandes sont passées à votre nom.")
+            messages.success(request, gettext("Vous continuez en Localien : "
+                             "vos commandes sont passées à votre nom."))
             return redirect("portal:my_orders")
         try:
             pk = int(request.POST.get("espace", "0"))
@@ -134,14 +134,14 @@ def choix_espace_pro(request):
             if ex.pk == pk:
                 request.session["mppl_espace_actif"] = pk
                 return redirect("portal:dashboard")
-        messages.error(request, "Espace introuvable : choisissez dans "
-                       "la liste.")
+        messages.error(request, gettext("Espace introuvable : choisissez dans "
+                       "la liste."))
         return redirect("portal:choix_espace_pro")
     return render(request, "portal/choix_espace_pro.html", {
         "espaces": [{
             "exploitant": ex,
-            "role_libelle": ("Gérant·e / propriétaire"
-                             if role == "GERANT" else "Compte rattaché"),
+            "role_libelle": (gettext("Gérant·e / propriétaire")
+                             if role == "GERANT" else gettext("Compte rattaché")),
         } for ex, role in espaces],
         "salutation_nom": nom_affiche(request.user),
     })
@@ -161,9 +161,9 @@ def bascule_espace(request):
             if exploitant.pk == int(brut):
                 request.session["mppl_espace_actif"] = exploitant.pk
                 messages.success(
-                    request, "Espace actif : " + exploitant.nom_espace + ".")
+                    request, gettext('Espace actif : {0}.').format(exploitant.nom_espace))
                 return redirect("portal:dashboard")
-        messages.error(request, "Espace introuvable.")
+        messages.error(request, gettext("Espace introuvable."))
         return redirect("portal:choix_espace_pro")
     if request.POST.get("action") == "pro":
         espaces = espaces_pro(request.user)
@@ -176,8 +176,8 @@ def bascule_espace(request):
     # Retour en grand public : plus d'espace sélectionné, bandeau et
     # menus côté client, commandes au nom propre (alias).
     request.session.pop("mppl_espace_actif", None)
-    messages.success(request, "Retour en grand public : vos commandes "
-                     "sont passées à votre nom (alias).")
+    messages.success(request, gettext("Retour en grand public : vos commandes "
+                     "sont passées à votre nom (alias)."))
     return redirect("portal:producer_search")
 
 
@@ -298,7 +298,7 @@ def export_donnees(request):
         try:
             import openpyxl
         except ImportError:
-            raise Http404("Export XLSX indisponible : openpyxl absent.")
+            raise Http404(gettext("Export XLSX indisponible : openpyxl absent."))
         classeur = openpyxl.Workbook()
         classeur.remove(classeur.active)
         for titre, entetes, lignes in sections:
@@ -322,7 +322,7 @@ def export_donnees(request):
         from odf.table import Table, TableRow, TableCell
         from odf.text import P
     except ImportError:
-        raise Http404("Export ODS indisponible : odfpy absent.")
+        raise Http404(gettext("Export ODS indisponible : odfpy absent."))
     document = OpenDocumentSpreadsheet()
     for titre, entetes, lignes in sections:
         feuille = Table(name=titre[:31])
@@ -353,16 +353,16 @@ def supprimer_compte(request):
     Un compte qui gère un espace pro ne peut pas s'effacer ainsi :
     l'exploitation doit rester joignable pour ses clients."""
     if espaces_pro(request.user):
-        messages.error(request, "Votre compte gère un espace pro : "
+        messages.error(request, gettext("Votre compte gère un espace pro : "
                        "contactez l'admin de l'instance pour sa "
                        "suppression (les clients de l'espace doivent "
-                       "rester informés).")
+                       "rester informés)."))
         return redirect("portal:profil_client")
     if request.method != "POST":
         return redirect("portal:confidentialite")
     if request.POST.get("confirmation", "").strip().upper() != "SUPPRIMER":
-        messages.error(request, "Tapez SUPPRIMER dans le champ de "
-                       "confirmation pour valider.")
+        messages.error(request, gettext("Tapez SUPPRIMER dans le champ de "
+                       "confirmation pour valider."))
         return redirect("portal:confidentialite")
     u = request.user
     with transaction.atomic():
@@ -377,9 +377,9 @@ def supprimer_compte(request):
         Favori.objects.filter(user=u).delete()
         User.objects.filter(pk=u.pk).delete()
     logout(request)
-    messages.success(request, "Votre compte est supprimé. Vos commandes "
+    messages.success(request, gettext("Votre compte est supprimé. Vos commandes "
                      "passées sont conservées chez les producteurs, "
-                     "anonymisées. À bientôt !")
+                     "anonymisées. À bientôt !"))
     return redirect("portal:home")
 
 
@@ -952,7 +952,7 @@ def producer_search(request):
         "par_page_choices": (10, 25, 50, 100),
         "filtres_get": filtres_get,
         "carte_data": carte_data,
-        "activites": [(code, gettext(libelle))
+        "activites": [(code, str(libelle))
                      for code, libelle in activite_cases],
         "visu": visu,
         "demo": demo,
@@ -1046,7 +1046,7 @@ def marche_detail(request, slug):
             return render(request, "portal/marche_detail.html",
                           {"marche": marche,
                            "favoris_slugs": favoris_slugs})
-    raise Http404("Marché ou boutique de producteurs inconnu.")
+    raise Http404(gettext("Marché ou boutique de producteurs inconnu."))
 
 
 def _libelle_periode_publication(exploitant, lundi_pub):
@@ -1059,9 +1059,9 @@ def _libelle_periode_publication(exploitant, lundi_pub):
     if freq in ("QUINZAINE", "MENSUEL"):
         jours = 13 if freq == "QUINZAINE" else 29
         fin = lundi_pub + datetime.timedelta(days=jours)
-        return ("du " + lundi_pub.strftime("%d/%m")
-                + " au " + fin.strftime("%d/%m"))
-    return "semaine du " + lundi_pub.strftime("%d/%m/%Y")
+        return gettext('du {0} au {1}').format(
+            lundi_pub.strftime('%d/%m'), fin.strftime('%d/%m'))
+    return gettext('semaine du {0}').format(lundi_pub.strftime('%d/%m/%Y'))
 
 
 def _distance_m(lat1, lon1, lat2, lon2):
@@ -1073,10 +1073,6 @@ def _distance_m(lat1, lon1, lat2, lon2):
          + math.cos(rl1) * math.cos(rl2)
          * math.sin(math.radians(lon2 - lon1) / 2) ** 2)
     return 2 * 6371000 * math.asin(math.sqrt(a))
-
-
-JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi",
-            "samedi", "dimanche"]
 
 
 def _titre_nous_trouver(exploitant, creneaux):
@@ -1096,32 +1092,32 @@ def _titre_nous_trouver(exploitant, creneaux):
             if delta == 0 and c.point_livraison_id is not None:
                 if (c.heure_debut
                         and c.heure_debut >= datetime.time(17, 0)):
-                    return "ce soir"
-                return "aujourd'hui"
+                    return gettext("ce soir")
+                return gettext("aujourd'hui")
             if delta == 1 and c.point_livraison_id is not None:
-                return "demain"
+                return gettext("demain")
             if c.point_livraison_id is not None:
-                return "ce " + JOURS_FR[c.jour]
+                return gettext("ce {jour}").format(jour=_jour_nom(c.jour))
     types = set(exploitant.points_livraison
                 .values_list("type_point", flat=True))
     if exploitant.activite == Exploitant.Activite.RESTAURANT:
-        return "au restaurant"
+        return gettext("au restaurant")
     if exploitant.activite == Exploitant.Activite.VITICULTEUR:
         # Viticulteur : le caveau prime, les marchés complètent.
         if "BOUTIQUE" in types and "MARCHE" in types:
-            return "au caveau et sur les marchés"
+            return gettext("au caveau et sur les marchés")
         if "BOUTIQUE" in types:
-            return "au caveau"
+            return gettext("au caveau")
         if "MARCHE" in types:
-            return "sur les marchés"
-        return "au domaine"
+            return gettext("sur les marchés")
+        return gettext("au domaine")
     if "MARCHE" in types and "BOUTIQUE" in types:
-        return "en boutique et sur les marchés"
+        return gettext("en boutique et sur les marchés")
     if "MARCHE" in types:
-        return "sur les marchés"
+        return gettext("sur les marchés")
     if "BOUTIQUE" in types:
-        return "en boutique"
-    return "sur l'exploitation"
+        return gettext("en boutique")
+    return gettext("sur l'exploitation")
 
 
 def producer_detail(request, slug):
@@ -1156,7 +1152,7 @@ def producer_detail(request, slug):
     groupes, courant = [], None
     for ligne in lignes:
         nom_cat = (ligne.produit.categorie.nom
-                   if ligne.produit.categorie else "Autres produits")
+                   if ligne.produit.categorie else gettext("Autres produits"))
         if not groupes or groupes[-1][0] != nom_cat:
             groupes.append((nom_cat, []))
         groupes[-1][1].append(ligne)
@@ -1183,8 +1179,8 @@ def producer_detail(request, slug):
     # rattachés (associés, salariés, stagiaires) — et disparaît si
     # l'espace n'en a aucun. Le compte SUPPORT (superuser rattaché)
     # n'apparaît jamais.
-    gerant = _membre(exploitant.user, "Gérant")
-    equipe = [_membre(m.user, m.get_role_public_display())
+    gerant = _membre(exploitant.user, gettext("Gérant"))
+    equipe = [_membre(m.user, str(m.get_role_public_display()))
               for m in exploitant.membres.select_related("user")
               if not m.user.is_superuser]
     # Dispo restante par produit (colonne de saisie directe sur la
@@ -1306,14 +1302,12 @@ def favoris_toggle(request, slug):
                                    exploitant=exploitant).first()
     if favori:
         favori.delete()
-        messages.info(request, f"{exploitant.nom_espace} retiré de vos "
-                       "favoris.")
+        messages.info(request, gettext('{0} retiré de vos favoris.').format(exploitant.nom_espace))
     else:
         Favori.objects.create(user=request.user, exploitant=exploitant,
                               nature=nature)
         libelle = dict(Favori.Nature.choices).get(nature, "")
-        messages.success(request, f"{exploitant.nom_espace} ajouté à vos "
-                         f"favoris ⭐ ({libelle.lower()})")
+        messages.success(request, gettext('{0} ajouté à vos favoris ⭐ ({1})').format(exploitant.nom_espace, str(libelle).lower()))
     # Depuis une vignette (recherche, favoris), revenir à la page
     # d'origine au lieu de la vitrine de l'espace.
     suite = request.POST.get("next", "")
@@ -1331,7 +1325,7 @@ def _horaire_vignette(c):
     pour les clients des paniers livrés : rien ne transite sur les
     pages publiques."""
     entree = {
-        "txt": (f"{c.get_jour_display()} "
+        "txt": (f"{str(c.get_jour_display())} "
                 f"{c.heure_debut.strftime('%H:%M')}–"
                 f"{c.heure_fin.strftime('%H:%M')}"),
         "point": "",
@@ -1434,11 +1428,11 @@ def register_exploitant(request):
             if form.is_valid():
                 form.save(request.user)
                 messages.success(
-                    request, "Bienvenue ! Votre espace producteur est "
+                    request, gettext("Bienvenue ! Votre espace producteur est "
                     "prêt. Complétez votre fiche (SIRET, logo, "
                     "description, points de livraison) depuis la page "
                     "⚙️ Paramètres, puis importez vos produits depuis le "
-                    "catalogue de votre activité.")
+                    "catalogue de votre activité."))
                 return redirect("portal:dashboard")
         else:
             form = InscriptionFermeSeuleForm()
@@ -1451,10 +1445,10 @@ def register_exploitant(request):
             login(request, user)
             _envoyer_verification_courriel(request, user)
             messages.success(
-                request, "Bienvenue ! Votre espace producteur est prêt. "
+                request, gettext("Bienvenue ! Votre espace producteur est prêt. "
                 "Complétez votre fiche (SIRET, logo, description, points de "
                 "livraison) depuis la page ⚙️ Paramètres, puis importez vos "
-                "produits depuis le catalogue de votre activité.")
+                "produits depuis le catalogue de votre activité."))
             return redirect("portal:dashboard")
     else:
         form = InscriptionExploitantForm()
@@ -1491,11 +1485,11 @@ def register_client(request):
             login(request, user)
             if _envoyer_verification_courriel(request, user):
                 messages.info(
-                    request, "📬 Un e-mail de vérification vous attend : "
+                    request, gettext("📬 Un e-mail de vérification vous attend : "
                     "un clic sur le lien confirme votre adresse (utile "
                     "pour la récupération de mot de passe et pour la "
-                    "connexion Google).")
-            messages.success(request, "Compte client créé. À vous de commander !")
+                    "connexion Google)."))
+            messages.success(request, gettext("Compte client créé. À vous de commander !"))
             return redirect("portal:apres_connexion")
     else:
         form = InscriptionClientForm()
@@ -1510,12 +1504,12 @@ def renvoyer_verification_courriel(request):
     if request.method == "POST" and _envoyer_verification_courriel(
             request, request.user):
         messages.success(
-            request, "📬 E-mail de vérification renvoyé : regardez "
-            "votre boîte de réception (et vos spams).")
+            request, gettext("📬 E-mail de vérification renvoyé : regardez "
+            "votre boîte de réception (et vos spams)."))
     elif request.method == "POST":
         messages.error(
-            request, "Envoi impossible pour le moment : réessayez "
-            "plus tard.")
+            request, gettext("Envoi impossible pour le moment : réessayez "
+            "plus tard."))
     suivant = request.POST.get("suivant") or ""
     # Redirection interne uniquement : jamais de renvoi vers un site
     # externe, même si la valeur vient du client.
@@ -1545,8 +1539,8 @@ def proprietaire_requis(fonction):
                 or (exploitant_courant.user_id != request.user.id
                     and not request.user.is_superuser)):
             messages.error(
-                request, "Action réservée au gestionnaire principal de "
-                "l'exploitation (fiche espace, SIRET, équipe, catalogue).")
+                request, gettext("Action réservée au gestionnaire principal de "
+                "l'exploitation (fiche espace, SIRET, équipe, catalogue)."))
             return redirect("portal:dashboard")
         return fonction(request, *args, **kwargs)
     return wrapper
@@ -1554,13 +1548,13 @@ def proprietaire_requis(fonction):
 
 # ---------------------------------------------------------------- espace pro
 
-JOURS_NOMS = {1: "lundi", 2: "mardi", 3: "mercredi", 4: "jeudi",
-              5: "vendredi", 6: "samedi", 7: "dimanche"}
+JOURS_NOMS = {1: gettext_lazy("lundi"), 2: gettext_lazy("mardi"), 3: gettext_lazy("mercredi"), 4: gettext_lazy("jeudi"),
+              5: gettext_lazy("vendredi"), 6: gettext_lazy("samedi"), 7: gettext_lazy("dimanche")}
 
 
 def _jour_nom(jour):
     """Nom du jour traduit (lundi -> Monday en anglais)."""
-    return gettext(JOURS_NOMS[jour])
+    return str(JOURS_NOMS[jour])
 
 
 def _heure_courte(t):
@@ -1634,7 +1628,7 @@ def _phrases_point(point, creneaux):
         partie = f"{texte} {plages_txt}"
         freqs = set(groupe["freqs"])
         if freqs and freqs != {CreneauLivraison.Frequence.HEBDO}:
-            libelles = [gettext(dict(CreneauLivraison.Frequence.choices)[fr]).lower()
+            libelles = [str(dict(CreneauLivraison.Frequence.choices)[fr]).lower()
                         for fr in freqs]
             partie += " (" + ", ".join(libelles) + ")"
         parties.append(partie)
@@ -1674,9 +1668,9 @@ def _phrases_livraison(exploitant):
 
 
 # Libellés de mois en français pour la ligne de publication mensuelle.
-MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin",
-           "juillet", "août", "septembre", "octobre", "novembre",
-           "décembre"]
+MOIS_FR = [gettext_lazy("janvier"), gettext_lazy("février"), gettext_lazy("mars"), gettext_lazy("avril"), gettext_lazy("mai"), gettext_lazy("juin"),
+           gettext_lazy("juillet"), gettext_lazy("août"), gettext_lazy("septembre"), gettext_lazy("octobre"), gettext_lazy("novembre"),
+           gettext_lazy("décembre")]
 
 
 def _calendrier_recoltes(exploitant, ancre=None):
@@ -1750,7 +1744,7 @@ def _calendrier_recoltes(exploitant, ancre=None):
                if i + 1 < len(debuts)
                else lundi + datetime.timedelta(days=duree - 1))
         if freq == Exploitant.FrequencePublication.MENSUEL:
-            libelle = (gettext(MOIS_FR[lundi.month - 1]) + " " + str(lundi.year))
+            libelle = (str(MOIS_FR[lundi.month - 1]) + " " + str(lundi.year))
         elif freq == Exploitant.FrequencePublication.QUINZAINE:
             libelle = gettext("Quinzaine (sem. n°{num})").format(
                 num=lundi.isocalendar()[1])
@@ -1786,7 +1780,7 @@ def _groupes_publication(groupes, ordre):
         nb_choisis = sum(1 for r in rows if r.get("choisi"))
         paires.append({
             "categorie": cat,
-            "nom": cat.nom if cat else "Sans catégorie",
+            "nom": cat.nom if cat else gettext("Sans catégorie"),
             "emoji": next((r["produit"].emoji for r in rows
                            if r["produit"].emoji), ""),
             "medias": list(cat.medias) if cat else [],
@@ -1861,9 +1855,9 @@ def frequence_publication(request):
                     request.POST.get("quinzaine_paire"))
             exploitant.save(update_fields=["frequence_publication",
                                            "quinzaine_paire"])
-            messages.success(request, "Fréquence de publication mise à jour.")
+            messages.success(request, gettext("Fréquence de publication mise à jour."))
         else:
-            messages.error(request, "Fréquence inconnue.")
+            messages.error(request, gettext("Fréquence inconnue."))
     # Revenir à la rubrique 🗓️ de la ligne de publication, pas en
     # haut de page.
     return redirect(reverse("portal:dashboard") + "#recoltes")
@@ -2093,13 +2087,13 @@ def produit_modifier(request, pk):
             _enregistrer_image_externe(produit,
                                         request.POST.get("image_externe", ""))
             produit.save()
-            messages.success(request, "Produit mis à jour.")
+            messages.success(request, gettext("Produit mis à jour."))
             return redirect("portal:product_list")
     else:
         form = ProduitForm(instance=produit,
                            exploitant=exploitant_actif(request))
     return render(request, "portal/pro/product_form.html",
-                  {"form": form, "titre": "Modifier le produit"})
+                  {"form": form, "titre": gettext("Modifier le produit")})
 
 
 @login_required
@@ -2197,52 +2191,47 @@ def produit_edition_rapide(request):
         if nature_action == "catalogue_creer":
             nom = request.POST.get("nouveau_catalogue", "").strip()
             if not nom:
-                messages.error(request, "Nom de catalogue vide.")
+                messages.error(request, gettext("Nom de catalogue vide."))
                 return redirect(destination)
             if Catalogue.objects.filter(exploitant=exploitant,
                                         nom__iexact=nom).exists():
-                messages.error(request, f"Un catalogue nommé « {nom} » "
-                               "existe déjà : choisissez un autre nom.")
+                messages.error(request, gettext('Un catalogue nommé « {0} » existe déjà : choisissez un autre nom.').format(nom))
                 return redirect(destination)
             position = (Catalogue.objects.filter(exploitant=exploitant)
                         .aggregate(m=Max("position"))["m"] or 0)
             catalogue_nouveau = Catalogue.objects.create(
                 exploitant=exploitant, nom=nom[:120],
                 position=position + 1)
-            messages.success(request, f"Catalogue « {catalogue_nouveau.nom} » "
-                             "créé (inactif) : vous l'éditez ; ⚡ pour en "
-                             "faire le catalogue des publications.")
+            messages.success(request, gettext("Catalogue « {0} » créé (inactif) : vous l'éditez ; ⚡ pour en faire le catalogue des publications.").format(catalogue_nouveau.nom))
             return redirect(_destination(catalogue_nouveau.pk))
         if nature_action == "catalogue_renommer":
             cible = _cible_catalogue()
             if cible is None:
-                messages.error(request, "Catalogue introuvable.")
+                messages.error(request, gettext("Catalogue introuvable."))
                 return redirect(destination)
             nom = (request.POST.get(f"nom_catalogue_{cible.pk}", "")
                    or "").strip()
             if nom:
                 cible.nom = nom[:120]
                 cible.save()
-                messages.success(request, f"Catalogue renommé "
-                                 f"« {cible.nom} ».")
+                messages.success(request, gettext('Catalogue renommé « {0} ».').format(cible.nom))
             else:
-                messages.error(request, "Nom de catalogue vide.")
+                messages.error(request, gettext("Nom de catalogue vide."))
             return redirect(_destination(cible.pk))
         if nature_action == "catalogue_dupliquer":
             cible = _cible_catalogue()
             if cible is None:
-                messages.error(request, "Catalogue introuvable.")
+                messages.error(request, gettext("Catalogue introuvable."))
                 return redirect(destination)
             nom = request.POST.get("nom_duplicata", "").strip()
             if not nom:
-                messages.error(request, "Indiquez un nom pour le "
+                messages.error(request, gettext("Indiquez un nom pour le "
                                "duplicata (champ prévu à côté du "
-                               "bouton).")
+                               "bouton)."))
                 return redirect(_destination(cible.pk))
             if Catalogue.objects.filter(exploitant=exploitant,
                                         nom__iexact=nom).exists():
-                messages.error(request, f"Un catalogue nommé « {nom} » "
-                               "existe déjà : choisissez un autre nom.")
+                messages.error(request, gettext('Un catalogue nommé « {0} » existe déjà : choisissez un autre nom.').format(nom))
                 return redirect(_destination(cible.pk))
             position = (Catalogue.objects.filter(exploitant=exploitant)
                         .aggregate(m=Max("position"))["m"] or 0)
@@ -2276,37 +2265,32 @@ def produit_edition_rapide(request):
                     _enregistrer_image_externe(produit, p.image_externe)
                     produit.save()
                     nb += 1
-            messages.success(request, f"Catalogue « {cible.nom} » "
-                             f"dupliqué en « {copie.nom} » ({nb} "
-                             "produit(s), catégories et médias "
-                             "compris) — il est inactif : ⚡ pour "
-                             "l'activer.")
+            messages.success(request, gettext("Catalogue « {0} » dupliqué en « {1} » ({2} produit(s), catégories et médias compris) — il est inactif : ⚡ pour l'activer.").format(cible.nom, copie.nom, nb))
             return redirect(_destination(copie.pk))
         if nature_action == "catalogue_activer":
             cible = _cible_catalogue()
             if cible is None:
-                messages.error(request, "Catalogue introuvable.")
+                messages.error(request, gettext("Catalogue introuvable."))
                 return redirect(destination)
             (Catalogue.objects.filter(exploitant=exploitant)
              .update(actif=False))
             cible.actif = True
             cible.archive = False
             cible.save()
-            messages.success(request, f"Catalogue actif : « {cible.nom} » — "
-                             "il alimente maintenant vos publications.")
+            messages.success(request, gettext('Catalogue actif : « {0} » — il alimente maintenant vos publications.').format(cible.nom))
             return redirect(_destination(cible.pk))
         if nature_action == "catalogue_archiver":
             cible = _cible_catalogue()
             if cible is None:
-                messages.error(request, "Catalogue introuvable.")
+                messages.error(request, gettext("Catalogue introuvable."))
                 return redirect(destination)
             if (Catalogue.objects
                     .filter(exploitant=exploitant, archive=False)
                     .count() <= 1):
-                messages.error(request, "Impossible d'archiver votre "
+                messages.error(request, gettext("Impossible d'archiver votre "
                                "seul catalogue : créez-en un autre (ou "
                                "dupliquez celui-ci) d'abord, puis "
-                               "archivez celui-ci.")
+                               "archivez celui-ci."))
                 return redirect(_destination(cible.pk))
             cible.archive = True
             cible.actif = False
@@ -2317,19 +2301,17 @@ def produit_edition_rapide(request):
             if suivant is not None:
                 suivant.actif = True
                 suivant.save()
-            messages.info(request, f"Catalogue « {cible.nom} » archivé "
-                          "(réactivable à tout moment, rien n'est "
-                          "supprimé).")
+            messages.info(request, gettext("Catalogue « {0} » archivé (réactivable à tout moment, rien n'est supprimé).").format(cible.nom))
             return redirect(_destination(
                 suivant.pk if suivant is not None else None))
         if nature_action == "catalogue_supprimer":
             cible = _cible_catalogue()
             if cible is None:
-                messages.error(request, "Catalogue introuvable.")
+                messages.error(request, gettext("Catalogue introuvable."))
                 return redirect(destination)
             if cible.actif and not cible.archive:
-                messages.error(request, "Activez un autre catalogue "
-                               "avant de supprimer celui-ci.")
+                messages.error(request, gettext("Activez un autre catalogue "
+                               "avant de supprimer celui-ci."))
                 return redirect(_destination(cible.pk))
             nom = cible.nom
             nb = 0
@@ -2348,12 +2330,9 @@ def produit_edition_rapide(request):
                         p.save()
                         conserves += 1
                 cible.delete()
-            message = (f"Catalogue « {nom} » supprimé définitivement "
-                       f"({nb} produit(s), catégories comprises).")
+            message = (gettext('Catalogue « {0} » supprimé définitivement ({1} produit(s), catégories comprises).').format(nom, nb))
             if conserves:
-                message += (f" {conserves} produit(s) déjà commandés "
-                            "conservé(s) hors catalogue pour "
-                            "l'historique.")
+                message += (gettext(" {0} produit(s) déjà commandés conservé(s) hors catalogue pour l'historique.").format(conserves))
             messages.info(request, message)
             if not retour_produits:
                 return redirect("portal:dashboard")
@@ -2361,7 +2340,7 @@ def produit_edition_rapide(request):
         if nature_action == "categorie_medias":
             cat = _cible_categorie()
             if cat is None:
-                messages.error(request, "Catégorie introuvable.")
+                messages.error(request, gettext("Catégorie introuvable."))
                 return redirect(destination)
             medias = [u.strip() for u in
                       request.POST.getlist(f"medias_cat_{cat.pk}")
@@ -2373,50 +2352,47 @@ def produit_edition_rapide(request):
                 attributs.pop("medias", None)
             cat.attributs = attributs
             cat.save()
-            messages.success(request, f"Médias de « {cat.nom} » "
-                             "enregistrés.")
+            messages.success(request, gettext('Médias de « {0} » enregistrés.').format(cat.nom))
             return redirect(destination)
 
         if nature_action == "categorie_renommer":
             cat = _cible_categorie()
             if cat is None:
-                messages.error(request, "Catégorie introuvable.")
+                messages.error(request, gettext("Catégorie introuvable."))
                 return redirect(destination)
             nom = request.POST.get(f"nom_cat_{cat.pk}", "").strip()
             if nom:
                 cat.nom = nom[:80]
                 cat.save()
-                messages.success(request, f"Catégorie renommée « {cat.nom} ».")
+                messages.success(request, gettext('Catégorie renommée « {0} ».').format(cat.nom))
             else:
-                messages.error(request, "Nom de catégorie vide.")
+                messages.error(request, gettext("Nom de catégorie vide."))
             return redirect(destination)
         if nature_action == "categorie_supprimer":
             cat = _cible_categorie()
             if cat is None:
-                messages.error(request, "Catégorie introuvable.")
+                messages.error(request, gettext("Catégorie introuvable."))
                 return redirect(destination)
             nb = cat.produits.count()
             Produit.objects.filter(categorie=cat).update(categorie=None,
                                                          position=0)
             cat.delete()
-            message = f"Catégorie « {cat.nom} » supprimée"
+            message = gettext('Catégorie « {0} » supprimée').format(cat.nom)
             if nb:
-                message += (f" — {nb} produit(s) désormais sans catégorie "
-                            "(reclassez-les dans la colonne Catégorie).")
+                message += (gettext(' — {0} produit(s) désormais sans catégorie (reclassez-les dans la colonne Catégorie).').format(nb))
             messages.info(request, message + ".")
             return redirect(destination)
         if nature_action == "categorie_ajouter":
             nom = request.POST.get("nouvelle_categorie_seule",
                                    "").strip()
             if not nom:
-                messages.error(request, "Nom de catégorie vide.")
+                messages.error(request, gettext("Nom de catégorie vide."))
                 return redirect(destination)
             categorie = (Categorie.objects.filter(
                 exploitant=exploitant, catalogue=catalogue,
                 nom__iexact=nom).first())
             if categorie:
-                messages.info(request, f"La catégorie « {categorie.nom} » "
-                              "existe déjà.")
+                messages.info(request, gettext('La catégorie « {0} » existe déjà.').format(categorie.nom))
                 return redirect(destination)
             position = (Categorie.objects.filter(
                 exploitant=exploitant, catalogue=catalogue)
@@ -2424,7 +2400,7 @@ def produit_edition_rapide(request):
             categorie = Categorie.objects.create(
                 exploitant=exploitant, nom=nom[:80], position=position + 1,
                 catalogue=catalogue)
-            messages.success(request, f"Catégorie « {categorie.nom} » créée.")
+            messages.success(request, gettext('Catégorie « {0} » créée.').format(categorie.nom))
             return redirect(destination)
         if nature_action == "produit_retirer":
             try:
@@ -2435,13 +2411,11 @@ def produit_edition_rapide(request):
                                               exploitant=exploitant).first()
                        if pk else None)
             if produit is None:
-                messages.error(request, "Produit introuvable.")
+                messages.error(request, gettext("Produit introuvable."))
             else:
                 produit.actif = False
                 produit.save()
-                messages.info(request, f"« {produit.nom} » retiré du "
-                              "catalogue (l'historique des commandes "
-                              "passées est conservé).")
+                messages.info(request, gettext("« {0} » retiré du catalogue (l'historique des commandes passées est conservé).").format(produit.nom))
             return redirect(destination)
         if nature_action == "produits_retirer":
             pks = request.POST.getlist("supprimer")
@@ -2449,12 +2423,10 @@ def produit_edition_rapide(request):
                                                exploitant=exploitant)
             nb = concernes.update(actif=False)
             if nb:
-                messages.info(request, f"{nb} produit(s) retiré(s) du "
-                              "catalogue (l'historique des commandes est "
-                              "conservé).")
+                messages.info(request, gettext("{0} produit(s) retiré(s) du catalogue (l'historique des commandes est conservé).").format(nb))
             else:
-                messages.error(request, "Cochez d'abord les produits à "
-                               "retirer.")
+                messages.error(request, gettext("Cochez d'abord les produits à "
+                               "retirer."))
             return redirect(destination)
 
         # ▲▼ : déplacement d'un produit ou d'une catégorie
@@ -2464,7 +2436,7 @@ def produit_edition_rapide(request):
                 nature, pk, sens = mouvement.split(":")
                 pk = int(pk)
             except ValueError:
-                messages.error(request, "Requête de reclassement invalide.")
+                messages.error(request, gettext("Requête de reclassement invalide."))
                 return redirect(destination)
             if nature == "categorie":
                 cat = get_object_or_404(Categorie, pk=pk,
@@ -2477,7 +2449,7 @@ def produit_edition_rapide(request):
                     cat.position, autre.position = autre.position, cat.position
                     autre.save()
                     cat.save()
-                    messages.success(request, "Catégorie déplacée.")
+                    messages.success(request, gettext("Catégorie déplacée."))
             else:
                 produit = get_object_or_404(Produit, pk=pk,
                                            exploitant=exploitant)
@@ -2489,7 +2461,7 @@ def produit_edition_rapide(request):
                     voisin.save()
                     produit.save()
                     messages.success(
-                        request, f"« {produit.nom} » déplacé.")
+                        request, gettext('« {0} » déplacé.').format(produit.nom))
             return redirect(destination)
 
         # Changement de catégorie d'un produit
@@ -2502,8 +2474,7 @@ def produit_edition_rapide(request):
                 produit.categorie = None
                 produit.position = 0
                 produit.save()
-                messages.info(request, f"« {produit.nom} » placé hors "
-                               "catégorie.")
+                messages.info(request, gettext('« {0} » placé hors catégorie.').format(produit.nom))
             else:
                 cat = get_object_or_404(Categorie, pk=cat_pk,
                                         exploitant=exploitant,
@@ -2513,8 +2484,7 @@ def produit_edition_rapide(request):
                 produit.position = (max((p.position for p in dernier),
                                         default=0) + 1)
                 produit.save()
-                messages.success(request, f"« {produit.nom} » déplacé dans "
-                                 f"« {cat.nom} ».")
+                messages.success(request, gettext('« {0} » déplacé dans « {1} ».').format(produit.nom, cat.nom))
             return redirect(destination)
 
         # ➕ Ajout d'un produit (avec catégorie nouvelle ou existante)
@@ -2531,14 +2501,14 @@ def produit_edition_rapide(request):
             erreurs = []
             prix = None
             if not nom:
-                erreurs.append("Nom du produit requis.")
+                erreurs.append(gettext("Nom du produit requis."))
             if not _unite_valide(unite):
-                erreurs.append("Unité inconnue.")
+                erreurs.append(gettext("Unité inconnue."))
             if brut_prix:
                 try:
                     prix = Decimal(brut_prix)
                 except InvalidOperation:
-                    erreurs.append("Prix invalide.")
+                    erreurs.append(gettext("Prix invalide."))
             categorie = None
             if nouvelle_cat:
                 categorie = (Categorie.objects.filter(
@@ -2571,8 +2541,7 @@ def produit_edition_rapide(request):
                     perso=True,
                     emoji=(nouveau_emoji
                            or emoji_pour_nom(nom[:150])))
-                messages.success(request, f"Produit « {produit.nom} » "
-                                 "ajouté.")
+                messages.success(request, gettext('Produit « {0} » ajouté.').format(produit.nom))
             return redirect(destination)
 
         # Sauvegarde unifiée 💾 : les CATÉGORIES (libellés, médias)
@@ -2602,8 +2571,7 @@ def produit_edition_rapide(request):
                     cat.save()
                     nb_cats += 1
             if nb_cats:
-                messages.success(request, f"{nb_cats} catégorie(s) "
-                                 "mise(s) à jour (libellés, médias).")
+                messages.success(request, gettext('{0} catégorie(s) mise(s) à jour (libellés, médias).').format(nb_cats))
 
         # 🖱 Glisser-déposer : ordre complet sérialisé par la page
         # (« cat_pk:p1,p2,… | sans:p3 ») : catégories ET produits
@@ -2629,7 +2597,7 @@ def produit_edition_rapide(request):
                 if categorie is not None:
                     Categorie.objects.filter(pk=categorie.pk).update(
                         position=index + 1)
-            messages.success(request, "Ordre du catalogue enregistré.")
+            messages.success(request, gettext("Ordre du catalogue enregistré."))
 
         # Enregistrement en masse : libellé, unité, prix, média
         erreurs, modifies = [], 0
@@ -2647,17 +2615,17 @@ def produit_edition_rapide(request):
             emoji_cible = (produit.emoji if brut_emoji is None
                            else brut_emoji.strip()[:8])
             if not nom:
-                erreurs.append(f"« {produit.nom} » : nom vide, non modifié.")
+                erreurs.append(gettext('« {0} » : nom vide, non modifié.').format(produit.nom))
                 continue
             if not _unite_valide(unite):
-                erreurs.append(f"« {nom} » : unité inconnue, non modifié.")
+                erreurs.append(gettext('« {0} » : unité inconnue, non modifié.').format(nom))
                 continue
             prix_cible = None
             if brut_prix:
                 try:
                     prix_cible = Decimal(brut_prix)
                 except InvalidOperation:
-                    erreurs.append(f"« {nom} » : prix invalide, non modifié.")
+                    erreurs.append(gettext('« {0} » : prix invalide, non modifié.').format(nom))
                     continue
             media_cible = produit.image_externe
             if f"media_{produit.pk}" in request.POST:
@@ -2679,9 +2647,9 @@ def produit_edition_rapide(request):
         if erreurs:
             messages.error(request, " ".join(erreurs))
         if modifies:
-            messages.success(request, f"{modifies} produit(s) mis à jour.")
+            messages.success(request, gettext('{0} produit(s) mis à jour.').format(modifies))
         elif not erreurs:
-            messages.info(request, "Aucune modification à enregistrer.")
+            messages.info(request, gettext("Aucune modification à enregistrer."))
     return redirect(destination)
 
 
@@ -2746,8 +2714,8 @@ def catalogue_organiser(request):
             actif=True)}
         deplaces = [par_pk[x] for x in pks if x in par_pk]
         if not deplaces:
-            messages.error(request, "Articles introuvables : "
-                                    "rafraîchissez la page.")
+            messages.error(request, gettext("Articles introuvables : "
+                                    "rafraîchissez la page."))
         else:
             deplaces_ids = {p.pk for p in deplaces}
             autres = (Produit.objects.filter(
@@ -2764,11 +2732,9 @@ def catalogue_organiser(request):
                         prod.position = j
                         prod.save(update_fields=["position"])
             rubetiquette = (cible.nom if cible
-                            else "sans rubrique")
+                            else gettext("sans rubrique"))
             messages.success(
-                request, str(len(deplaces)) + " article(s) classé(s) "
-                "dans « " + rubetiquette + " » (catalogue mis à jour, "
-                "affichage suivi partout).")
+                request, gettext('{0} article(s) classé(s) dans « {1} » (catalogue mis à jour, affichage suivi partout).').format(str(len(deplaces)), rubetiquette))
         return redirect(suivant)
 
     if action == "cats_ordonner":
@@ -2791,8 +2757,8 @@ def catalogue_organiser(request):
             .exclude(pk__in={c.pk for c in classees})
             .order_by("position", "id"))
         if not classees:
-            messages.error(request, "Rubriques introuvables : "
-                                    "rafraîchissez la page.")
+            messages.error(request, gettext("Rubriques introuvables : "
+                                    "rafraîchissez la page."))
         else:
             with transaction.atomic():
                 for i, cat_ in enumerate(classees, 1):
@@ -2804,8 +2770,8 @@ def catalogue_organiser(request):
                         cat_.position = j
                         cat_.save(update_fields=["position"])
             messages.success(
-                request, "Rubriques réordonnées : l'ordre est suivi "
-                "partout (catalogue, publications, vitrine).")
+                request, gettext("Rubriques réordonnées : l'ordre est suivi "
+                "partout (catalogue, publications, vitrine)."))
         return redirect(suivant)
 
     if action == "cat_renommer":
@@ -2817,18 +2783,16 @@ def catalogue_organiser(request):
         nom = (request.POST.get("nom") or "").strip()
         if cat_ is None:
             return JsonResponse({"statut": "erreur",
-                                 "erreur": "Rubrique introuvable : "
-                                           "rafraîchissez la page."})
+                                 "erreur": gettext("Rubrique introuvable : "
+                                           "rafraîchissez la page.")})
         if not nom:
             return JsonResponse({"statut": "erreur",
-                                 "erreur": "Nom vide : renommage annulé."})
+                                 "erreur": gettext("Nom vide : renommage annulé.")})
         if Categorie.objects.filter(
                 exploitant=exploitant, catalogue=catalogue,
                 nom__iexact=nom).exclude(pk=cat_.pk).exists():
             return JsonResponse({"statut": "erreur",
-                                 "erreur": "Une rubrique « " + nom
-                                           + " » existe déjà dans ce "
-                                           "catalogue."})
+                                 "erreur": gettext('Une rubrique « {0} » existe déjà dans ce catalogue.').format(nom)})
         cat_.nom = nom[:80]
         cat_.save(update_fields=["nom"])
         return JsonResponse({"statut": "ok", "nom": cat_.nom})
@@ -2841,7 +2805,7 @@ def catalogue_organiser(request):
         np_nom = (request.POST.get("np_nom", "") or "").strip()
         if not np_nom:
             return JsonResponse({"statut": "erreur",
-                                 "erreur": "Nom vide : article non créé."})
+                                 "erreur": gettext("Nom vide : article non créé.")})
         np_unite = (request.POST.get("np_unite", "") or "").strip()
         if np_unite == "__perso":
             np_unite = (request.POST.get("np_unite_nom", "")
@@ -2849,9 +2813,9 @@ def catalogue_organiser(request):
         if not (np_unite in Produit.Unite.values
                 or (np_unite and len(np_unite) <= 16)):
             return JsonResponse({"statut": "erreur",
-                                 "erreur": "Unité inconnue : choisissez "
+                                 "erreur": gettext("Unité inconnue : choisissez "
                                            "dans la liste ou saisissez un "
-                                           "libellé personnalisé."})
+                                           "libellé personnalisé.")})
         np_prix = None
         np_brut = (request.POST.get("np_prix", "") or "").strip().replace(",", ".")
         if np_brut:
@@ -2859,7 +2823,7 @@ def catalogue_organiser(request):
                 np_prix = Decimal(np_brut)
             except InvalidOperation:
                 return JsonResponse({"statut": "erreur",
-                                     "erreur": "Prix invalide."})
+                                     "erreur": gettext("Prix invalide.")})
         np_qty = None
         np_qty_brut = (request.POST.get("np_qty", "")
                        or "").strip().replace(",", ".")
@@ -2868,7 +2832,7 @@ def catalogue_organiser(request):
                 np_qty = Decimal(np_qty_brut)
             except InvalidOperation:
                 return JsonResponse({"statut": "erreur",
-                                     "erreur": "Quantité invalide."})
+                                     "erreur": gettext("Quantité invalide.")})
         np_cat = None
         brut_cat = (request.POST.get("np_cat_pk", "") or "").strip()
         if brut_cat.isdigit():
@@ -2914,7 +2878,7 @@ def catalogue_organiser(request):
             "produit": produit.pk,
             "row": ligne_html,
             "categorie": ({"pk": np_cat.pk, "nom": np_cat.nom}
-                          if np_cat else {"pk": None, "nom": "Sans catégorie"}),
+                          if np_cat else {"pk": None, "nom": gettext("Sans catégorie")}),
             "emoji_categorie": (np_cat.produits.filter(actif=True)
                                 .exclude(emoji="").values_list(
                                     "emoji", flat=True).first()
@@ -2925,8 +2889,8 @@ def catalogue_organiser(request):
                .filter(pk=pk, exploitant=exploitant, catalogue=catalogue,
                        actif=True).first())
     if produit is None:
-        messages.error(request, "Article introuvable : rafraîchissez "
-                                "la page.")
+        messages.error(request, gettext("Article introuvable : rafraîchissez "
+                                "la page."))
         return redirect(suivant)
 
     def ordre(cat):
@@ -2976,21 +2940,18 @@ def catalogue_organiser(request):
                 pk=request.POST.get("rubrique_pk"), exploitant=exploitant,
                 catalogue=catalogue).first())
         if cible is None:
-            messages.error(request, "Rubrique inconnue : indiquez une "
+            messages.error(request, gettext("Rubrique inconnue : indiquez une "
                                     "rubrique existante ou un nouveau "
-                                    "nom.")
+                                    "nom."))
         elif cible.pk == produit.categorie_id:
-            messages.info(request, "« " + produit.nom + " » est déjà "
-                                  "dans la rubrique « " + cible.nom
-                                  + " ».")
+            messages.info(request, gettext('« {0} » est déjà dans la rubrique « {1} ».').format(produit.nom, cible.nom))
         else:
             dernier = (ordre(cible)[-1].position if ordre(cible) else 0)
             produit.categorie = cible
             produit.position = dernier + 1
             produit.save(update_fields=["categorie", "position"])
             messages.success(
-                request, "« " + produit.nom + " » déplacé vers la "
-                "rubrique « " + cible.nom + " ».")
+                request, gettext('« {0} » déplacé vers la rubrique « {1} ».').format(produit.nom, cible.nom))
     return redirect(suivant)
 
 
@@ -3012,20 +2973,15 @@ def harvest_list(request):
         if action == "publier":
             semaine.publiee = True
             semaine.save()
-            messages.success(request, "Récolte du "
-                             + semaine.lundi.strftime("%d/%m/%Y")
-                             + " publiée : visible sur la vitrine.")
+            messages.success(request, gettext('Récolte du {0} publiée : visible sur la vitrine.').format(semaine.lundi.strftime('%d/%m/%Y')))
         elif action == "depublier":
             semaine.publiee = False
             semaine.save()
-            messages.info(request, "Récolte du "
-                          + semaine.lundi.strftime("%d/%m/%Y")
-                          + " masquée de la vitrine.")
+            messages.info(request, gettext('Récolte du {0} masquée de la vitrine.').format(semaine.lundi.strftime('%d/%m/%Y')))
         elif action == "supprimer":
             lundi_sup = semaine.lundi
             semaine.delete()
-            messages.info(request, "Récolte du "
-                          + lundi_sup.strftime("%d/%m/%Y") + " supprimée.")
+            messages.info(request, gettext('Récolte du {0} supprimée.').format(lundi_sup.strftime('%d/%m/%Y')))
         elif action == "dupliquer":
             # 📑 Duplication (récurrences, cartes de fête annuelles) :
             # copie sur la prochaine période LIBRE après le lundi
@@ -3045,10 +3001,7 @@ def harvest_list(request):
                         quantite_estimee=l.quantite_estimee,
                         prix_unitaire=l.prix_unitaire)
             messages.success(
-                request, "📑 Brouillon créé pour le "
-                + cible.strftime("%d/%m/%Y") + " à partir de la "
-                "publication du " + semaine.lundi.strftime("%d/%m/%Y")
-                + " : relisez-le puis publiez quand c'est prêt.")
+                request, gettext("📑 Brouillon créé pour le {0} à partir de la publication du {1} : relisez-le puis publiez quand c'est prêt.").format(cible.strftime('%d/%m/%Y'), semaine.lundi.strftime('%d/%m/%Y')))
             return redirect("portal:harvest_manage", copie.pk)
         return redirect("portal:harvest_list")
 
@@ -3112,9 +3065,7 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
                      .exclude(pk=semaine.pk).first())
             if autre:
                 messages.error(
-                    request, "Une récolte existe déjà pour la semaine du "
-                    + lundi_saisi.strftime("%d/%m/%Y")
-                    + " : elle a été ouverte à la place.")
+                    request, gettext('Une récolte existe déjà pour la semaine du {0} : elle a été ouverte à la place.').format(lundi_saisi.strftime('%d/%m/%Y')))
                 return redirect("portal:harvest_manage", autre.pk)
             semaine.lundi = lundi_saisi
             semaine.save()
@@ -3139,8 +3090,8 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
             erreurs_np = []
             np_unite = (request.POST.get("np_unite", "") or "").strip()
             if not _unite_valide(np_unite):
-                erreurs_np.append("Unité inconnue : choisissez dans la "
-                                  "liste.")
+                erreurs_np.append(gettext("Unité inconnue : choisissez dans la "
+                                  "liste."))
             np_emoji = (request.POST.get("np_emoji", "") or "").strip()
             np_prix = None
             np_brut = (request.POST.get("np_prix", "")
@@ -3149,7 +3100,7 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
                 try:
                     np_prix = Decimal(np_brut)
                 except InvalidOperation:
-                    erreurs_np.append("Prix invalide.")
+                    erreurs_np.append(gettext("Prix invalide."))
             np_cat = None
             np_cat_nom = (request.POST.get("np_cat_nom", "") or "").strip()
             if np_cat_nom:
@@ -3190,16 +3141,12 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
                         recolte=semaine, produit=produit_direct,
                         defaults={"quantite_estimee": np_qty,
                                   "prix_unitaire": np_prix})
-                    detail = (" et à la publication (relu dans la "
-                              "liste de sa rubrique)")
+                    detail = (gettext(" et à la publication (relu dans la "
+                              "liste de sa rubrique)"))
                 else:
-                    detail = (" ; il vous attend ci-dessous parmi les "
-                              "produits disponibles à la rubrique « "
-                              + (np_cat.nom if np_cat else "Sans catégorie")
-                              + " »)")
+                    detail = (gettext(' ; il vous attend ci-dessous parmi les produits disponibles à la rubrique « {0} »)').format(( np_cat.nom if np_cat else gettext('Sans catégorie') )))
                 messages.success(
-                    request, "✨ « " + produit_direct.nom + " » ajouté au "
-                    "catalogue actif" + detail + ".")
+                    request, gettext('✨ « {0} » ajouté au catalogue actif{1}.').format(produit_direct.nom, detail))
         for produit in exploitant.produits.filter(
                 actif=True, catalogue=catalogue):
             qty = request.POST.get(f"qty_{produit.pk}", "").strip()
@@ -3242,23 +3189,20 @@ def harvest_manage(request, semaine_id=None, nouvelle=False):
         nb_lignes = semaine.lignes.count()
         if nb_lignes == 0 and semaine.publiee:
             messages.warning(
-                request, "Publication publiée SANS article : elle "
+                request, gettext("Publication publiée SANS article : elle "
                 "apparaît vide sur la vitrine (rubrique « publiée · "
-                "0 » du dashboard).")
+                "0 » du dashboard)."))
         if nb_lignes:
-            messages.success(
-                request, "Récolte du "
-                + semaine.lundi.strftime("%d/%m/%Y")
-                + " enregistrée : " + str(nb_lignes) + " article"
-                + ("s retenus" if nb_lignes > 1 else " retenu")
-                + ".")
+            if nb_lignes > 1:
+                message = gettext('Récolte du {0} enregistrée : {1} articles retenus.').format(
+                    semaine.lundi.strftime('%d/%m/%Y'), str(nb_lignes))
+            else:
+                message = gettext('Récolte du {0} enregistrée : {1} article retenu.').format(
+                    semaine.lundi.strftime('%d/%m/%Y'), str(nb_lignes))
+            messages.success(request, message)
         else:
             messages.success(
-                request, "Récolte du "
-                + semaine.lundi.strftime("%d/%m/%Y")
-                + " enregistrée — AUCUN article retenu (les valeurs "
-                  "« reprise » affichées ne sont pas encore "
-                  "enregistrées).")
+                request, gettext('Récolte du {0} enregistrée — AUCUN article retenu (les valeurs « reprise » affichées ne sont pas encore enregistrées).').format(semaine.lundi.strftime('%d/%m/%Y')))
         if request.POST.get("retour") == "dashboard":
             return redirect(reverse("portal:dashboard")
                             + "?publication=" + str(semaine.pk))
@@ -3352,7 +3296,7 @@ def _groupes_lignes(lignes):
     groupes = []
     for ligne in lignes:
         nom = (ligne.produit.categorie.nom
-               if ligne.produit.categorie else "Sans catégorie")
+               if ligne.produit.categorie else gettext("Sans catégorie"))
         if not groupes or groupes[-1][0] != nom:
             groupes.append((nom, []))
         groupes[-1][1].append(ligne)
@@ -3381,7 +3325,7 @@ def _badges_par_jour(objets, champ_statut, statuts):
         par_statut = comptes.setdefault(getattr(objet, "date_livraison"), {})
         par_statut[statut] = par_statut.get(statut, 0) + 1
     libelles = dict(statuts)
-    return {jour: [(statut, par[statut], libelles[statut])
+    return {jour: [(statut, par[statut], str(libelles[statut]))
                   for statut, _libelle in statuts if statut in par]
             for jour, par in comptes.items()}
 
@@ -3394,9 +3338,7 @@ def _notifier_sans_echec(request, panier, type_msg):
     try:
         return notifier_client(request, panier, type_msg)
     except Exception as err:
-        messages.info(request, "ℹ️ Notification client non envoyée ("
-                      + str(err) + "). L'action, elle, est bien "
-                      "enregistrée — rien n'est perdu.")
+        messages.info(request, gettext("ℹ️ Notification client non envoyée ({0}). L'action, elle, est bien enregistrée — rien n'est perdu.").format(str(err)))
         return False
 
 
@@ -3458,7 +3400,7 @@ def _contexte_commandes(exploitant, statut=None, annulation=""):
     if annulation in (Commande.AnnulationPar.CLIENT,
                       Commande.AnnulationPar.PRODUCTEUR):
         commandes = commandes.filter(annulee_par=annulation)
-    canaux = {p.client_id: p.get_canal_display()
+    canaux = {p.client_id: str(p.get_canal_display())
               for p in PreferenceContact.objects.filter(exploitant=exploitant)}
     commandes = list(commandes.prefetch_related(
         "lignes__produit__categorie", "lignes__produit__origine_standard"))
@@ -3504,13 +3446,12 @@ def _quantite_ajustee(brut, quantite_commandee, produit):
         try:
             qty = Decimal(brut)
         except InvalidOperation:
-            return None, f"« {produit.nom} » : quantité invalide."
+            return None, gettext('« {0} » : quantité invalide.').format(produit.nom)
     if qty <= 0:
         return None, None  # ligne retirée volontairement
     if (produit.unite_vente in UNITES_ENTIERES
             and qty != qty.to_integral_value()):
-        return None, (f"« {produit.nom} » se vend à la pièce : "
-                      "quantité entière requise.")
+        return None, (gettext('« {0} » se vend à la pièce : quantité entière requise.').format(produit.nom))
     return qty, None
 
 
@@ -3573,24 +3514,24 @@ def order_direct_create(request):
 
         erreurs = []
         if not nom_client:
-            erreurs.append("Nom du client requis.")
+            erreurs.append(gettext("Nom du client requis."))
         if not email_client and not telephone_client:
-            erreurs.append("E-mail ou téléphone requis (identité contact).")
+            erreurs.append(gettext("E-mail ou téléphone requis (identité contact)."))
         if (date_livraison is None
                 or date_livraison < timezone.localdate()):
-            erreurs.append("Date de livraison invalide "
-                           "(aujourd'hui ou plus tard).")
+            erreurs.append(gettext("Date de livraison invalide "
+                           "(aujourd'hui ou plus tard)."))
         # Un point de livraison est obligatoire pour numéroter le panier :
         # soit celui choisi, soit — s'il n'en existe aucun — un message
         # invitant à en créer un d'abord (menu « Livraison »).
         if point is None:
             if points:
-                erreurs.append("Point de livraison requis : "
-                               "choisissez un point pour cette commande.")
+                erreurs.append(gettext("Point de livraison requis : "
+                               "choisissez un point pour cette commande."))
             else:
-                erreurs.append("Aucun point de livraison : créez-en un "
+                erreurs.append(gettext("Aucun point de livraison : créez-en un "
                                "d'abord dans « Livraison » "
-                               "(Points & créneaux).")
+                               "(Points & créneaux)."))
 
         lignes, total = [], Decimal("0")
         for produit in produits:
@@ -3600,23 +3541,21 @@ def order_direct_create(request):
             try:
                 qty = Decimal(brut)
             except InvalidOperation:
-                erreurs.append(f"« {produit.nom} » : quantité invalide.")
+                erreurs.append(gettext('« {0} » : quantité invalide.').format(produit.nom))
                 continue
             if qty <= 0:
                 continue
             if (produit.unite_vente in UNITES_ENTIERES
                     and qty != qty.to_integral_value()):
-                erreurs.append(f"« {produit.nom} » se vend à la pièce : "
-                               "quantité entière requise.")
+                erreurs.append(gettext('« {0} » se vend à la pièce : quantité entière requise.').format(produit.nom))
                 continue
             if produit.prix is None:
-                erreurs.append(f"« {produit.nom} » : aucun prix de "
-                               "référence dans le catalogue.")
+                erreurs.append(gettext('« {0} » : aucun prix de référence dans le catalogue.').format(produit.nom))
                 continue
             lignes.append((produit, qty, produit.prix))
             total += qty * produit.prix
         if not lignes:
-            erreurs.append("Aucun produit commandé.")
+            erreurs.append(gettext("Aucun produit commandé."))
 
         if erreurs:
             messages.error(request, " ".join(erreurs))
@@ -3655,9 +3594,7 @@ def order_direct_create(request):
                     LignePanier.objects.create(
                         panier=panier, produit=produit,
                         quantite=qty, prix_unitaire=prix)
-            messages.success(request, "Commande de " + nom_client
-                             + " enregistrée → panier n°"
-                             + str(panier.numero) + " créé.")
+            messages.success(request, gettext('Commande de {0} enregistrée → panier n°{1} créé.').format(nom_client, str(panier.numero)))
             _notifier_sans_echec(request, panier, "CONFIRMATION_COMMANDE")
             return redirect("portal:panier_detail", panier.pk)
 
@@ -3698,13 +3635,13 @@ def order_validate(request, commande_id):
                     pk=request.POST.get("point_livraison")).first()
             if point is None and exploitant.points_livraison.exists():
                 messages.error(
-                    request, "Un point de livraison est requis pour "
-                    "valider : choisissez-en un puis validez à nouveau.")
+                    request, gettext("Un point de livraison est requis pour "
+                    "valider : choisissez-en un puis validez à nouveau."))
                 return redirect("portal:order_list")
             if point is None:
                 messages.error(
-                    request, "Aucun point de livraison : créez-en un "
-                    "d'abord dans « Livraison » (Points & créneaux).")
+                    request, gettext("Aucun point de livraison : créez-en un "
+                    "d'abord dans « Livraison » (Points & créneaux)."))
                 return redirect("portal:order_list")
             ajustees, erreurs, total = [], [], Decimal("0")
             for ligne in commande.lignes.select_related("produit"):
@@ -3723,8 +3660,8 @@ def order_validate(request, commande_id):
                 return redirect("portal:order_list")
             if not ajustees:
                 messages.error(
-                    request, "Impossible de valider : toutes les lignes "
-                    "auraient été retirées.")
+                    request, gettext("Impossible de valider : toutes les lignes "
+                    "auraient été retirées."))
                 return redirect("portal:order_list")
             with transaction.atomic():
                 commande.statut = Commande.Statut.VALIDEE
@@ -3752,9 +3689,7 @@ def order_validate(request, commande_id):
                         quantite=qty,
                         prix_unitaire=ligne.prix_unitaire)
             messages.success(
-                request, f"Commande #{commande.pk} validée → "
-                f"panier n°{panier.numero} créé pour "
-                f"{panier.nom_client}.")
+                request, gettext('Commande #{0} validée → panier n°{1} créé pour {2}.').format(commande.pk, panier.numero, panier.nom_client))
             _notifier_sans_echec(request, panier, "CONFIRMATION_COMMANDE")
         elif action == "refuse":
             # Motif de refus proposé à l'exploitant (phrase au choix ou
@@ -3768,13 +3703,13 @@ def order_validate(request, commande_id):
                 motif = libre
             if not motif:
                 messages.error(
-                    request, "Indiquez un motif de refus (phrase proposée "
-                    "ou motif libre) : il est visible par le client.")
+                    request, gettext("Indiquez un motif de refus (phrase proposée "
+                    "ou motif libre) : il est visible par le client."))
                 return redirect("portal:order_list")
             commande.statut = Commande.Statut.REFUSEE
             commande.motif_refus = motif
             commande.save()
-            messages.info(request, f"Commande #{commande.pk} refusée.")
+            messages.info(request, gettext('Commande #{0} refusée.').format(commande.pk))
     return redirect("portal:order_list")
 
 
@@ -3876,8 +3811,8 @@ def panier_export_csv(request):
     tampon = io.StringIO()
     writer = csv.writer(tampon, delimiter=";")
     if mode == "production":
-        writer.writerow(["Produit", "Unite", "Quantite livree",
-                         "Total (EUR)", "Nb paniers"])
+        writer.writerow([gettext("Produit"), gettext("Unite"), gettext("Quantite livree"),
+                         gettext("Total (EUR)"), gettext("Nb paniers")])
         agg = {}
         for panier in paniers:
             if panier.statut not in (Panier.Statut.LIVRE,
@@ -3899,17 +3834,18 @@ def panier_export_csv(request):
                 str(e["total"]).replace(".", ","),
                 len(e["paniers"])])
     else:
-        writer.writerow(["Panier", "Date", "Statut", "Client", "E-mail",
-                         "Telephone", "Point de livraison",
-                         "Produit", "Unite", "Quantite livree",
-                         "Prix unitaire (EUR)", "Total ligne (EUR)",
-                         "Total panier (EUR)"])
+        writer.writerow([gettext("Panier"), gettext("Date"), gettext("Statut"),
+                         gettext("Client"), gettext("E-mail"),
+                         gettext("Telephone"), gettext("Point de livraison"),
+                         gettext("Produit"), gettext("Unite"), gettext("Quantite livree"),
+                         gettext("Prix unitaire (EUR)"), gettext("Total ligne (EUR)"),
+                         gettext("Total panier (EUR)")])
         for panier in paniers:
             lignes = list(panier.lignes.all())
             if not lignes:
-                writer.writerow([f"n°{panier.numero}",
+                writer.writerow([gettext('n°{0}').format(panier.numero),
                                  panier.date_livraison.strftime("%d/%m/%Y"),
-                                 panier.get_statut_display(),
+                                 str(panier.get_statut_display()),
                                  panier.nom_client, panier.email_client,
                                  panier.telephone_client,
                                  panier.point_livraison.nom
@@ -3918,9 +3854,9 @@ def panier_export_csv(request):
                                  str(panier.total).replace(".", ",")])
             for ligne in lignes:
                 writer.writerow([
-                    f"n°{panier.numero}",
+                    gettext('n°{0}').format(panier.numero),
                     panier.date_livraison.strftime("%d/%m/%Y"),
-                    panier.get_statut_display(),
+                    str(panier.get_statut_display()),
                     panier.nom_client, panier.email_client,
                     panier.telephone_client,
                     panier.point_livraison.nom
@@ -3958,10 +3894,10 @@ def panier_detail(request, panier_id):
         if action == "lignes":
             if verrouille:
                 messages.warning(
-                    request, "🔒 Panier n°%d livré : le contenu livré est "
+                    request, gettext("🔒 Panier n°%d livré : le contenu livré est "
                     "verrouillé (lecture seule). Repassez le statut à "
                     "« Prêt » ou « En préparation » pour le modifier."
-                    % panier.numero)
+                    ) % panier.numero)
                 return redirect("portal:panier_detail", panier.pk)
             ajustes, erreurs, total = {}, [], Decimal("0")
             for ligne in panier.lignes.select_related("produit"):
@@ -3972,15 +3908,14 @@ def panier_detail(request, panier_id):
                 try:
                     qty = Decimal(brut)
                 except InvalidOperation:
-                    erreurs.append(f"« {ligne.produit.nom} » : quantité invalide.")
+                    erreurs.append(gettext('« {0} » : quantité invalide.').format(ligne.produit.nom))
                     continue
                 if qty <= 0:
                     ajustes[ligne.pk] = None
                     continue
                 if (ligne.produit.unite_vente in UNITES_ENTIERES
                         and qty != qty.to_integral_value()):
-                    erreurs.append(f"« {ligne.produit.nom} » se vend à la "
-                                   "pièce : quantité entière requise.")
+                    erreurs.append(gettext('« {0} » se vend à la pièce : quantité entière requise.').format(ligne.produit.nom))
                     continue
                 ajustes[ligne.pk] = qty
             pid = request.POST.get("produit_ajout", "").strip()
@@ -3996,8 +3931,7 @@ def panier_detail(request, panier_id):
                 if produit and qadd > 0:
                     if (produit.unite_vente in UNITES_ENTIERES
                             and qadd != qadd.to_integral_value()):
-                        erreurs.append(f"« {produit.nom} » se vend à la "
-                                       "pièce : quantité entière requise.")
+                        erreurs.append(gettext('« {0} » se vend à la pièce : quantité entière requise.').format(produit.nom))
                     else:
                         ajout = (produit, qadd)
             if erreurs:
@@ -4023,8 +3957,7 @@ def panier_detail(request, panier_id):
                 panier.note = request.POST.get("note", "").strip()
                 panier.save()
             messages.success(
-                request, f"Panier n°{panier.numero} mis à jour "
-                f"({panier.total} €).")
+                request, gettext('Panier n°{0} mis à jour ({1} €).').format(panier.numero, panier.total))
 
         elif action == "statut":
             nouveau = request.POST.get("statut", "")
@@ -4032,8 +3965,7 @@ def panier_detail(request, panier_id):
                 panier.statut = nouveau
                 panier.save()
                 messages.success(
-                    request, f"Panier n°{panier.numero} : "
-                    f"{panier.get_statut_display()}.")
+                    request, gettext('Panier n°{0} : {1}.').format(panier.numero, str(panier.get_statut_display())))
                 if panier.statut == Panier.Statut.PRET:
                     _notifier_sans_echec(request, panier, "PANIER_PRET")
                 elif panier.statut in (Panier.Statut.LIVRE,
@@ -4043,8 +3975,8 @@ def panier_detail(request, panier_id):
         elif action == "annuler":
             if panier.statut != Panier.Statut.PREPARATION:
                 messages.error(
-                    request, "Seul un panier en préparation peut être "
-                    "annulé.")
+                    request, gettext("Seul un panier en préparation peut être "
+                    "annulé."))
             else:
                 panier.statut = Panier.Statut.ANNULE
                 panier.motif_annulation = (request.POST.get(
@@ -4056,14 +3988,10 @@ def panier_detail(request, panier_id):
                         Commande.AnnulationPar.PRODUCTEUR)
                     panier.commande.save()
                     messages.info(
-                        request, f"Panier n°{panier.numero} annulé : la "
-                        "commande repasse « Annulée » — le client peut la "
-                        "recommander depuis « Mes commandes » (quantités, "
-                        "date et point de livraison repris).")
+                        request, gettext('Panier n°{0} annulé : la commande repasse « Annulée » — le client peut la recommander depuis « Mes commandes » (quantités, date et point de livraison repris).').format(panier.numero))
                 else:
                     messages.info(
-                        request, f"Panier n°{panier.numero} annulé "
-                        "(commande saisie directement, sans compte client).")
+                        request, gettext('Panier n°{0} annulé (commande saisie directement, sans compte client).').format(panier.numero))
                 _notifier_sans_echec(request, panier, "PANIER_ANNULE")
 
         return redirect("portal:panier_detail", panier.pk)
@@ -4177,7 +4105,7 @@ def clients_suivi(request):
     rows = []
     for e in registre.values():
         pref = canaux.get(e["client_id"]) if e["client_id"] else None
-        e["canal"] = pref.get_canal_display() if pref else "E-mail"
+        e["canal"] = str(pref.get_canal_display()) if pref else "E-mail"
         rows.append(e)
     rows.sort(key=lambda e: (-e["total"], e["nom"].lower()))
     if q:
@@ -4293,20 +4221,20 @@ def clients_import_csv(request):
         return redirect("portal:clients_suivi")
     fichier = request.FILES.get("fichier")
     if not fichier:
-        messages.error(request, "Aucun fichier reçu : choisissez un "
+        messages.error(request, gettext("Aucun fichier reçu : choisissez un "
                        "fichier CSV, XLSX ou ODS (le modèle est "
-                       "téléchargeable).")
+                       "téléchargeable)."))
         return redirect("portal:clients_suivi")
     try:
         lignes = [l for l in _lignes_tableau(fichier)
                   if any((c or "").strip() for c in l)]
     except Exception:
-        messages.error(request, "Fichier illisible : formats acceptés "
+        messages.error(request, gettext("Fichier illisible : formats acceptés "
                        "— CSV, XLSX et ODS (le modèle est "
-                       "téléchargeable).")
+                       "téléchargeable)."))
         return redirect("portal:clients_suivi")
     if not lignes:
-        messages.error(request, "Le fichier est vide.")
+        messages.error(request, gettext("Le fichier est vide."))
         return redirect("portal:clients_suivi")
     # Ligne d'en-tête optionnelle (nom ; email ; téléphone)
     if lignes[0] and lignes[0][0].strip().lower() in ("nom", "client",
@@ -4328,7 +4256,7 @@ def clients_import_csv(request):
             try:
                 validate_email(email)
             except ValidationError:
-                invalides.append(f"ligne {num}")
+                invalides.append(gettext('ligne {0}').format(num))
                 continue
         cle = (email or nom).lower()
         if cle in existants:
@@ -4345,11 +4273,9 @@ def clients_import_csv(request):
         crees += 1
         if compte is not None:
             rattaches += 1
-    message = (f"📥 Import terminé : {crees} client(s) ajouté(s), "
-               f"{rattaches} rattaché(s) à un compte Localien, "
-               f"{doublons} déjà connu(s), {ignores} ignoré(s).")
+    message = (gettext('📥 Import terminé : {0} client(s) ajouté(s), {1} rattaché(s) à un compte Localien, {2} déjà connu(s), {3} ignoré(s).').format(crees, rattaches, doublons, ignores))
     if invalides:
-        message += " E-mails invalides : " + ", ".join(invalides) + "."
+        message += gettext(' E-mails invalides : {0}.').format(', '.join(invalides))
         messages.warning(request, message)
     else:
         messages.success(request, message)
@@ -4426,10 +4352,10 @@ def cartes_manage(request):
     libres (plat du jour, menu…)."""
     exploitant = exploitant_actif(request)
     if not exploitant.a_carte_boutique:
-        messages.info(request, "Les cartes / boutiques concernent les "
+        messages.info(request, gettext("Les cartes / boutiques concernent les "
                       "traiteurs, restaurants, foodtrucks et producteurs en mode "
                       "boutique (fromager, apiculteur, conserverie, "
-                      "micro-brasseur, éleveur).")
+                      "micro-brasseur, éleveur)."))
         return redirect("portal:dashboard")
 
     if request.method == "POST":
@@ -4445,11 +4371,9 @@ def cartes_manage(request):
                 nouvelle_carte = Carte.objects.create(
                     exploitant=exploitant, nom=nom)
                 carte_apres = nouvelle_carte.pk
-                messages.success(request, "Carte « " + nom + " » créée "
-                                 "en brouillon : ajoutez vos lignes, "
-                                 "puis publiez-la.")
+                messages.success(request, gettext('Carte « {0} » créée en brouillon : ajoutez vos lignes, puis publiez-la.').format(nom))
             else:
-                messages.error(request, "Donnez un nom à la carte.")
+                messages.error(request, gettext("Donnez un nom à la carte."))
         elif action == "dupliquer" and carte is not None:
             # 📑 Copie de la carte en BROUILLON (l'originale reste en
             # place) : toutes ses lignes sont reprises telles quelles,
@@ -4469,12 +4393,11 @@ def cartes_manage(request):
                            position=l.position)
                 for l in carte.lignes.all().order_by("section", "position", "id")
             ])
-            messages.success(request, "📑 Carte dupliquée en brouillon (« "
-                             + copie.nom + " ») : ajustez-la puis publiez-la.")
+            messages.success(request, gettext('📑 Carte dupliquée en brouillon (« {0} ») : ajustez-la puis publiez-la.').format(copie.nom))
             return redirect(reverse("portal:cartes_manage")
                              + "?carte=" + str(copie.pk))
         elif carte is None:
-            messages.error(request, "Carte introuvable.")
+            messages.error(request, gettext("Carte introuvable."))
         elif action == "renommer":
             # Le nom d'une carte publiée reste modifiable à tout moment
             # (il apparaît sur la vitrine) — même logique que le
@@ -4483,11 +4406,10 @@ def cartes_manage(request):
             if nom:
                 carte.nom = nom
                 carte.save(update_fields=["nom"])
-                messages.success(request, "Carte renommée en « "
-                                 + nom + " ».")
+                messages.success(request, gettext('Carte renommée en « {0} ».').format(nom))
             else:
-                messages.error(request, "Le nom de la carte ne peut "
-                               "pas être vide.")
+                messages.error(request, gettext("Le nom de la carte ne peut "
+                               "pas être vide."))
         elif action == "enregistrer" or action.startswith("ligne_"):
             # Édition en place : le 💾 ET les actions de ligne (▲ ▼ ✕)
             # appliquent d'abord tous les champs édités de la carte.
@@ -4497,18 +4419,13 @@ def cartes_manage(request):
             ligne = LigneCarte.objects.filter(pk=pk_ligne or 0,
                                               carte=carte).first()
             if morceaux[0] == "enregistrer":
-                messages.success(request, "Carte « " + carte.nom
-                                 + " » enregistrée : " + str(nb_modifs)
-                                 + " ligne(s) modifiée(s) — prix, stocks, "
-                                 "sections, descriptifs.")
+                messages.success(request, gettext('Carte « {0} » enregistrée : {1} ligne(s) modifiée(s) — prix, stocks, sections, descriptifs.').format(carte.nom, str(nb_modifs)))
             elif ligne is None:
-                messages.error(request, "Ligne introuvable sur la carte.")
+                messages.error(request, gettext("Ligne introuvable sur la carte."))
             elif morceaux[0] == "ligne_supprimer":
                 nom_ligne = ligne.nom
                 ligne.delete()
-                messages.info(request, "Ligne « " + nom_ligne
-                              + " » retirée de la carte (vos autres "
-                              "saisies ont été appliquées).")
+                messages.info(request, gettext('Ligne « {0} » retirée de la carte (vos autres saisies ont été appliquées).').format(nom_ligne))
             else:
                 voisines = list(carte.lignes.order_by("position", "id"))
                 i = voisines.index(ligne)
@@ -4520,14 +4437,11 @@ def cartes_manage(request):
                     l.save(update_fields=["position"])
         elif action == "activer":
             carte.activer()
-            messages.success(request, "Carte « " + carte.nom + " » "
-                             "publiée : elle s'affiche sur votre "
-                             "vitrine (la précédente est archivée).")
+            messages.success(request, gettext("Carte « {0} » publiée : elle s'affiche sur votre vitrine (la précédente est archivée).").format(carte.nom))
         elif action == "archiver":
             carte.statut = Carte.Statut.ARCHIVEE
             carte.save(update_fields=["statut", "maj_le"])
-            messages.info(request, "Carte « " + carte.nom + " » "
-                          "archivée — republiez-la quand vous voulez.")
+            messages.info(request, gettext('Carte « {0} » archivée — republiez-la quand vous voulez.').format(carte.nom))
         elif action == "dupliquer":
             copie = Carte.objects.create(exploitant=exploitant,
                                          nom=carte.nom + " (copie)")
@@ -4535,20 +4449,20 @@ def cartes_manage(request):
                 ligne.pk = None
                 ligne.carte_id = copie.pk
                 ligne.save()
-            messages.success(request, "Copie créée en brouillon : "
-                             "modifiez-la puis publiez-la.")
+            messages.success(request, gettext("Copie créée en brouillon : "
+                             "modifiez-la puis publiez-la."))
         elif action == "supprimer":
             nom = carte.nom
             carte.delete()
-            messages.info(request, "Carte « " + nom + " » supprimée.")
+            messages.info(request, gettext('Carte « {0} » supprimée.').format(nom))
         elif action == "ajouter_ligne":
             produit = Produit.objects.filter(
                 exploitant=exploitant,
                 pk=request.POST.get("produit_id") or 0).first()
             nom_libre = request.POST.get("nom_libre", "").strip()
             if not produit and not nom_libre:
-                messages.error(request, "Choisissez un produit du "
-                               "catalogue OU saisissez un nom libre.")
+                messages.error(request, gettext("Choisissez un produit du "
+                               "catalogue OU saisissez un nom libre."))
             else:
                 brut = request.POST.get("prix", "").strip().replace(",", ".")
                 prix = None
@@ -4580,8 +4494,7 @@ def cartes_manage(request):
                     stock=stock,
                     position=(carte.lignes.aggregate(
                         Max("position"))["position__max"] or 0) + 1)
-                messages.success(request, "Ligne ajoutée à la carte « "
-                                 + carte.nom + " ».")
+                messages.success(request, gettext('Ligne ajoutée à la carte « {0} ».').format(carte.nom))
         elif action == "importer_categorie":
             # Import sélectif : TOUTE une catégorie du catalogue actif
             # d'un coup — chaque ligne reprend le prix de référence,
@@ -4594,8 +4507,8 @@ def cartes_manage(request):
                            pk=request.POST.get("categorie_id") or 0)
                    .first())
             if cat is None:
-                messages.error(request, "Catégorie introuvable dans le "
-                               "catalogue actif.")
+                messages.error(request, gettext("Catégorie introuvable dans le "
+                               "catalogue actif."))
             else:
                 existants = set(carte.lignes.exclude(produit=None)
                                 .values_list("produit_id", flat=True))
@@ -4613,21 +4526,15 @@ def cartes_manage(request):
                         position=position)
                 if a_ajouter:
                     messages.success(
-                        request, f"{len(a_ajouter)} produit(s) de la "
-                        f"catégorie « {cat.nom} » importé(s) dans la "
-                        f"carte « {carte.nom} » : prix, unités et "
-                        "descriptifs repris du catalogue, ajustez-les "
-                        "librement ensuite.")
+                        request, gettext('{0} produit(s) de la catégorie « {1} » importé(s) dans la carte « {2} » : prix, unités et descriptifs repris du catalogue, ajustez-les librement ensuite.').format(len(a_ajouter), cat.nom, carte.nom))
                 else:
-                    messages.info(request, "Tous les produits de la "
-                                  "catégorie « " + cat.nom + " » sont "
-                                  "déjà sur la carte.")
+                    messages.info(request, gettext('Tous les produits de la catégorie « {0} » sont déjà sur la carte.').format(cat.nom))
         elif action == "supprimer_ligne":
             ligne = LigneCarte.objects.filter(
                 pk=request.POST.get("ligne_id") or 0, carte=carte).first()
             if ligne:
                 ligne.delete()
-                messages.info(request, "Ligne retirée de la carte.")
+                messages.info(request, gettext("Ligne retirée de la carte."))
         elif action in ("monter", "descendre"):
             ligne = LigneCarte.objects.filter(
                 pk=request.POST.get("ligne_id") or 0, carte=carte).first()
@@ -4644,25 +4551,21 @@ def cartes_manage(request):
             ligne = LigneCarte.objects.filter(
                 pk=request.POST.get("ligne_id") or 0, carte=carte).first()
             if ligne is None:
-                messages.error(request, "Ligne introuvable.")
+                messages.error(request, gettext("Ligne introuvable."))
             else:
                 brut = (request.POST.get("stock", "")
                         .strip().replace(",", "."))
                 if not brut:
                     ligne.stock = None
                     ligne.save(update_fields=["stock"])
-                    messages.info(request, "Stock retiré : « "
-                                  + ligne.nom + " » est vendu sans limite.")
+                    messages.info(request, gettext('Stock retiré : « {0} » est vendu sans limite.').format(ligne.nom))
                 else:
                     try:
                         ligne.stock = Decimal(brut)
                         ligne.save(update_fields=["stock"])
-                        messages.success(request, "Stock de « "
-                                         + ligne.nom + " » mis à jour : "
-                                         + brut + ".")
+                        messages.success(request, gettext('Stock de « {0} » mis à jour : {1}.').format(ligne.nom, brut))
                     except InvalidOperation:
-                        messages.error(request, "Stock invalide : "
-                                       + brut + ".")
+                        messages.error(request, gettext('Stock invalide : {0}.').format(brut))
         # Après chaque action, revenir sur l'ONGLET de la carte traitée
         # (pas en haut de la page) : la carte courante est conservée.
         if carte_apres:
@@ -4725,7 +4628,7 @@ def points_manage(request):
                     if exploitant.en_mode_boutique
                     else PointLivraison.Type.LIVRAISON)
             if not nom or not ville:
-                messages.error(request, "Nom et ville du point requis.")
+                messages.error(request, gettext("Nom et ville du point requis."))
             else:
                 position_auto = None
                 if latitude is None or longitude is None:
@@ -4745,10 +4648,7 @@ def points_manage(request):
                 libelle_type = dict(
                     PointLivraison.Type.choices).get(type_point, "")
                 messages.success(request,
-                                 f"{libelle_type} « {nom} » créé."
-                                 + (" Position géocodée automatiquement "
-                                    "depuis l'adresse." if position_auto
-                                    else ""))
+                                 gettext('{0} « {1} » créé.{2}').format(str(libelle_type), nom, ( gettext(" Position géocodée automatiquement depuis l'adresse.") if position_auto else '' )))
         elif action == "point_geo":
             # Position du point : géocodée (Nominatim) ou posée sur la
             # carte par le maraîcher — transmise au client au moment de
@@ -4772,8 +4672,7 @@ def points_manage(request):
                 point.code_postal = code_postal[:10]
             point.save()
             messages.success(request,
-                             f"Position de « {point.nom} » enregistrée."
-                             + (" Adresse mise à jour." if adresse else ""))
+                             gettext('Position de « {0} » enregistrée.{1}').format(point.nom, ( gettext(' Adresse mise à jour.') if adresse else '' )))
         elif action == "point_modifier":
             # Modifier un point existant (nom, adresse, position) SANS
             # toucher à l'historique : les paniers déjà livrés portent
@@ -4784,7 +4683,7 @@ def points_manage(request):
                                       exploitant=exploitant)
             nom = request.POST.get("nom", "").strip()
             if not nom:
-                messages.error(request, "Le nom du point est requis.")
+                messages.error(request, gettext("Le nom du point est requis."))
             else:
                 # Type modifiable après création (règle métier :
                 # « emplacement / arrêt foodtruck » réservé aux
@@ -4795,7 +4694,7 @@ def points_manage(request):
                 if (type_point and type_point != point.type_point
                         and type_point in [v for v, _ in types_points]):
                     point.type_point = type_point
-                    type_change = " Type mis à jour."
+                    type_change = gettext(" Type mis à jour.")
                 point.nom = nom[:150]
                 for champ, limite in (("adresse", 255),
                                       ("ville", 100),
@@ -4820,22 +4719,16 @@ def points_manage(request):
                         point.latitude, point.longitude = position_auto
                 point.save()
                 messages.success(request,
-                                 f"Point « {point.nom} » mis à jour "
-                                 "(les paniers déjà livrés conservent "
-                                 "les infos transmises aux clients)."
-                                 + type_change
-                                 + (" Position géocodée automatiquement "
-                                    "depuis l'adresse." if position_auto
-                                    else ""))
+                                 gettext('Point « {0} » mis à jour (les paniers déjà livrés conservent les infos transmises aux clients).{1}{2}').format(point.nom, type_change, ( gettext(" Position géocodée automatiquement depuis l'adresse.") if position_auto else '' )))
         elif action == "point_supprimer":
             point = get_object_or_404(PointLivraison,
                                      pk=request.POST.get("pk"),
                                      exploitant=exploitant)
             nb = point.creneaux.count()
             point.delete()
-            message = f"Point « {point.nom} » supprimé"
+            message = gettext('Point « {0} » supprimé').format(point.nom)
             if nb:
-                message += f" (et {nb} créneau(x) rattaché(s))"
+                message += gettext(' (et {0} créneau(x) rattaché(s))').format(nb)
             messages.info(request, message + ".")
         elif action == "creneau_ajouter":
             brut_point = request.POST.get("point", "").strip()
@@ -4851,8 +4744,8 @@ def points_manage(request):
                 heure_fin = datetime.time.fromisoformat(
                     request.POST.get("heure_fin", ""))
             except (TypeError, ValueError):
-                messages.error(request, "Créneau invalide "
-                               "(jours, horaires ou capacité).")
+                messages.error(request, gettext("Créneau invalide "
+                               "(jours, horaires ou capacité)."))
                 return redirect("portal:points_manage")
             # La capacité (nombre de paniers) n'a de sens que pour les
             # points de livraison : sur une boutique ou un marché, le
@@ -4863,16 +4756,16 @@ def points_manage(request):
                 capacite = 0
             frequence = request.POST.get("frequence", "")
             if not jours_choisis:
-                messages.error(request, "Cochez au moins un jour de la "
-                               "semaine pour ce créneau.")
+                messages.error(request, gettext("Cochez au moins un jour de la "
+                               "semaine pour ce créneau."))
             elif any(not (1 <= j <= 7) for j in jours_choisis):
-                messages.error(request, "Créneau invalide : jour entre "
-                               "lundi et dimanche.")
+                messages.error(request, gettext("Créneau invalide : jour entre "
+                               "lundi et dimanche."))
             elif heure_debut >= heure_fin:
-                messages.error(request, "Créneau invalide : la fin doit "
-                               "arriver après le début.")
+                messages.error(request, gettext("Créneau invalide : la fin doit "
+                               "arriver après le début."))
             elif frequence not in CreneauLivraison.Frequence.values:
-                messages.error(request, "Fréquence inconnue.")
+                messages.error(request, gettext("Fréquence inconnue."))
             else:
                 for jour in jours_choisis:
                     CreneauLivraison.objects.create(
@@ -4881,11 +4774,7 @@ def points_manage(request):
                         heure_fin=heure_fin, frequence=frequence,
                         capacite=capacite)
                 messages.success(
-                    request, "Créneau ajouté : "
-                    + ", ".join(dict(CreneauLivraison._meta
-                                     .get_field("jour").choices)[j]
-                                for j in jours_choisis)
-                    + f" {heure_debut}–{heure_fin}.")
+                    request, gettext('Créneau ajouté : {0} {1}–{2}.').format(', '.join((str(dict(CreneauLivraison._meta.get_field('jour').choices)[j]) for j in jours_choisis)), heure_debut, heure_fin))
         elif action == "creneau_modifier":
             creneau = get_object_or_404(CreneauLivraison,
                                         pk=request.POST.get("pk"),
@@ -4899,17 +4788,17 @@ def points_manage(request):
                 capacite = int(request.POST.get("capacite")
                                 or creneau.capacite)
             except (TypeError, ValueError):
-                messages.error(request, "Créneau invalide "
-                               "(jour, horaires ou capacité).")
+                messages.error(request, gettext("Créneau invalide "
+                               "(jour, horaires ou capacité)."))
                 return redirect("portal:points_manage")
             frequence = request.POST.get("frequence", "")
             if not (1 <= jour <= 7):
-                messages.error(request, "Jour inconnu.")
+                messages.error(request, gettext("Jour inconnu."))
             elif heure_debut >= heure_fin:
-                messages.error(request, "Créneau invalide : la fin doit "
-                               "arriver après le début.")
+                messages.error(request, gettext("Créneau invalide : la fin doit "
+                               "arriver après le début."))
             elif frequence not in CreneauLivraison.Frequence.values:
-                messages.error(request, "Fréquence inconnue.")
+                messages.error(request, gettext("Fréquence inconnue."))
             else:
                 creneau.jour = jour
                 creneau.heure_debut = heure_debut
@@ -4921,15 +4810,13 @@ def points_manage(request):
                         == PointLivraison.Type.LIVRAISON):
                     creneau.capacite = capacite
                 creneau.save()
-                messages.success(request, "Créneau mis à jour : "
-                                 + creneau.get_jour_display()
-                                 + f" {heure_debut}–{heure_fin}.")
+                messages.success(request, gettext('Créneau mis à jour : {0} {1}–{2}.').format(str(creneau.get_jour_display()), heure_debut, heure_fin))
         elif action == "creneau_supprimer":
             creneau = get_object_or_404(CreneauLivraison,
                                         pk=request.POST.get("pk"),
                                         exploitant=exploitant)
             creneau.delete()
-            messages.info(request, "Créneau supprimé.")
+            messages.info(request, gettext("Créneau supprimé."))
         return redirect("portal:points_manage")
 
     points = (exploitant.points_livraison
@@ -4981,7 +4868,7 @@ def points_manage(request):
     def _puce(c, occ):
         return {
             "creneau": c, "occ": occ,
-            "freq_libelle": c.get_frequence_display().lower(),
+            "freq_libelle": str(c.get_frequence_display()).lower(),
             "date_str": occ.strftime("%d/%m") if occ else ""}
 
     planning, planning_prochain = [], []
@@ -5055,15 +4942,15 @@ def points_manage(request):
         "points_geo": [{
             "pk": p.pk, "nom": p.nom,
             "type": p.type_point,
-            "type_libelle": p.get_type_point_display(),
+            "type_libelle": str(p.get_type_point_display()),
             "adresse": p.adresse, "code_postal": p.code_postal,
             "ville": p.ville, "note": (p.note or "")[:200],
             "latitude": p.latitude, "longitude": p.longitude,
             "creneaux": [
-                c.get_jour_display() + " "
+                str(c.get_jour_display()) + " "
                 + f"{c.heure_debut:%H:%M}–{c.heure_fin:%H:%M}"
                 + ("" if c.frequence == CreneauLivraison.Frequence.HEBDO
-                   else " (" + c.get_frequence_display().lower() + ")")
+                   else " (" + str(c.get_frequence_display()).lower() + ")")
                 for c in p.creneaux.all()],
         } for p in points_liste
             if p.latitude is not None and p.longitude is not None],
@@ -5154,10 +5041,9 @@ def catalogue_copier(request):
                 emoji=std.emoji or emoji_pour_nom(std.nom))
             copies += 1
         if copies:
-            messages.success(request, f"{copies} produit(s) copié(s) dans "
-                             "votre catalogue — complétez les prix si besoin.")
+            messages.success(request, gettext('{0} produit(s) copié(s) dans votre catalogue — complétez les prix si besoin.').format(copies))
         else:
-            messages.info(request, "Aucun nouveau produit copié.")
+            messages.info(request, gettext("Aucun nouveau produit copié."))
         activite = request.POST.get("activite", "") or ""
         if activite in Exploitant.Activite.values:
             return redirect(f"{reverse('portal:catalogue_standard')}"
@@ -5238,7 +5124,10 @@ def _offres_carte_active(exploitant):
     return offres
 
 
-JOURS_COURTS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."]
+JOURS_COURTS = [gettext_lazy("lun."), gettext_lazy("mar."),
+                gettext_lazy("mer."), gettext_lazy("jeu."),
+                gettext_lazy("ven."), gettext_lazy("sam."),
+                gettext_lazy("dim.")]
 
 
 def _position_dynamique_foodtruck(exploitant):
@@ -5263,8 +5152,7 @@ def _position_dynamique_foodtruck(exploitant):
                 and c.heure_debut <= heure <= c.heure_fin):
             p = c.point_livraison
             return (p.latitude, p.longitude,
-                    "Maintenant : " + p.nom + " (" + p.ville
-                    + ") jusqu'à " + c.heure_fin.strftime("%H:%M"))
+                    gettext("Maintenant : {0} ({1}) jusqu'à {2}").format(p.nom, p.ville, c.heure_fin.strftime('%H:%M')))
     futurs = []
     for c in creneaux:
         if c.frequence != CreneauLivraison.Frequence.HEBDO:
@@ -5282,10 +5170,7 @@ def _position_dynamique_foodtruck(exploitant):
         debut, date_c, c = min(futurs, key=lambda x: x[0])
         p = c.point_livraison
         return (p.latitude, p.longitude,
-                "Prochain arrêt : " + JOURS_COURTS[date_c.weekday()]
-                + " " + date_c.strftime("%d/%m") + " "
-                + c.heure_debut.strftime("%H:%M")
-                + " — " + p.nom + " (" + p.ville + ")")
+                gettext('Prochain arrêt : {0} {1} {2} — {3} ({4})').format(str(JOURS_COURTS[date_c.weekday()]), date_c.strftime('%d/%m'), c.heure_debut.strftime('%H:%M'), p.nom, p.ville))
     return None
 
 
@@ -5421,10 +5306,10 @@ def order_create(request, slug):
     exploitant = get_object_or_404(Exploitant, slug=slug, visible=True)
     if (exploitant_actif(request) is not None
             and exploitant_actif(request).pk == exploitant.pk):
-        messages.info(request, "Vous êtes le producteur de cet espace : "
+        messages.info(request, gettext("Vous êtes le producteur de cet espace : "
                      "utilisez « Saisir une commande » dans votre espace "
                      "pro pour enregistrer une commande (la vôtre par "
-                     "exemple).")
+                     "exemple)."))
         return redirect("portal:producer_detail", slug=slug)
     today = timezone.localdate()
     lundi = today - datetime.timedelta(days=today.weekday())
@@ -5486,8 +5371,7 @@ def order_create(request, slug):
             if (produit.unite_vente in UNITES_ENTIERES
                     and qty != qty.to_integral_value()):
                 messages.error(
-                    request, f"« {produit.nom} » se vend à la pièce : "
-                    "merci de commander un nombre entier.")
+                    request, gettext('« {0} » se vend à la pièce : merci de commander un nombre entier.').format(produit.nom))
                 return _afficher(_soumis(request, offres))
             # Récolte publiée : au-delà de la dispo restante, la ligne
             # passe en orange côté client ; la commande reste possible
@@ -5498,8 +5382,8 @@ def order_create(request, slug):
         point = exploitant.points_livraison.filter(
             pk=request.POST.get("point_livraison")).first()
         if point is None and exploitant.points_livraison.exists():
-            messages.error(request, "Merci de choisir un point de "
-                           "livraison pour votre commande.")
+            messages.error(request, gettext("Merci de choisir un point de "
+                           "livraison pour votre commande."))
             return _afficher(_soumis(request, offres))
         try:
             date_livraison = datetime.date.fromisoformat(
@@ -5509,7 +5393,7 @@ def order_create(request, slug):
         if (not lignes_souhaitees or date_livraison is None
                 or date_livraison < today):
             messages.error(request,
-                           "Commande invalide : vérifiez les quantités et la date.")
+                           gettext("Commande invalide : vérifiez les quantités et la date."))
             return _afficher(_soumis(request, offres))
         if request.user.is_authenticated:
             client = request.user
@@ -5537,13 +5421,13 @@ def order_create(request, slug):
             # Sans compte, le téléphone est le canal de contact du
             # producteur : obligatoire et au format français (fixe/mobile).
             if not nom_client:
-                messages.error(request, "Merci d'indiquer votre nom.")
+                messages.error(request, gettext("Merci d'indiquer votre nom."))
                 return _afficher(_soumis(request, offres))
             if not _tel_valide(telephone_client):
                 messages.error(
-                    request, "Merci d'indiquer un numéro de téléphone "
+                    request, gettext("Merci d'indiquer un numéro de téléphone "
                     "valide (ex : 06 12 34 56 78) : c'est le moyen de "
-                    "contact du producteur pour valider votre commande.")
+                    "contact du producteur pour valider votre commande."))
                 return _afficher(_soumis(request, offres))
         with transaction.atomic():
             commande = Commande.objects.create(
@@ -5560,13 +5444,12 @@ def order_create(request, slug):
         _envoyer_confirmation_commande(commande, request)
         if client:
             messages.success(
-                request, "Commande envoyée ! Le producteur va la valider, "
-                "vous la retrouverez dans « Mes commandes ».")
+                request, gettext("Commande envoyée ! Le producteur va la valider, "
+                "vous la retrouverez dans « Mes commandes »."))
             return redirect("portal:my_orders")
         contact = email_client or telephone_client
         messages.success(
-            request, "Commande envoyée ! Le producteur vous recontactera "
-            f"via {contact} pour valider votre commande.")
+            request, gettext('Commande envoyée ! Le producteur vous recontactera via {0} pour valider votre commande.').format(contact))
         return redirect("portal:producer_detail", slug=slug)
 
     return _afficher()
@@ -5738,7 +5621,7 @@ def my_orders(request):
             for row in lignes_panier:
                 cat = (row["ligne"].produit.categorie.nom
                        if row["ligne"].produit.categorie
-                       else "Sans catégorie")
+                       else gettext("Sans catégorie"))
                 par_cat.setdefault(cat, []).append(row)
             ordre = [nom for nom, _ in panier.groupes_lignes]
             panier.groupes_contenu = [(nom, par_cat.get(nom, []))
@@ -5752,8 +5635,8 @@ def my_orders(request):
     # En-têtes de jour : comptage par statut (« à traiter » plutôt que
     # « nouvelle » côté client) — même habillage que l'espace pro.
     statuts_client = [
-        (code, "à traiter" if code == Commande.Statut.NOUVELLE
-         else libelle.lower())
+        (code, gettext("à traiter") if code == Commande.Statut.NOUVELLE
+         else str(libelle).lower())
         for code, libelle in Commande.Statut.choices]
     # Deux rubriques : commandes et paniers EN COURS (à traiter,
     # en préparation ou prêts) vs HISTORIQUE (livrés, retirés,
@@ -5769,15 +5652,15 @@ def my_orders(request):
                                             Panier.Statut.PRET)))
         (en_cours if active else historique).append(resultat)
     sections = [
-        {"titre": "🔄 Commandes et paniers en cours",
+        {"titre": gettext("🔄 Commandes et paniers en cours"),
          "resultats": en_cours,
-         "vide": "Aucune commande en cours : trouvez un producteur "
-                 "et passez votre première commande !"},
-        {"titre": "🗄️ Historique des commandes et paniers",
+         "vide": gettext("Aucune commande en cours : trouvez un producteur "
+                 "et passez votre première commande !")},
+        {"titre": gettext("🗄️ Historique des commandes et paniers"),
          "resultats": historique,
-         "vide": "Pas encore d'historique : vos commandes livrées, "
+         "vide": gettext("Pas encore d'historique : vos commandes livrées, "
                  "paniers retirés et commandes clôturées "
-                 "apparaîtront ici."},
+                 "apparaîtront ici.")},
     ]
     return render(request, "portal/my_orders.html", {
         "mode": "liste", "filtre": filtre,
@@ -5797,7 +5680,7 @@ def order_cancel(request, commande_id):
         commande.annulee_par = Commande.AnnulationPar.CLIENT
         commande.motif_annulation = request.POST.get("motif", "").strip()
         commande.save()
-        messages.info(request, f"Commande #{commande.pk} annulée.")
+        messages.info(request, gettext('Commande #{0} annulée.').format(commande.pk))
     return redirect("portal:my_orders")
 
 
@@ -5817,8 +5700,7 @@ def panier_recu(request, panier_id):
         panier.statut = Panier.Statut.RECU
         panier.save()
         messages.success(
-            request, f"Panier n°{panier.numero} marqué comme reçu — "
-            f"merci, et bon appétit ! 🧺")
+            request, gettext('Panier n°{0} marqué comme reçu — merci, et bon appétit ! 🧺').format(panier.numero))
     return redirect("portal:my_orders")
 
 
@@ -5833,9 +5715,9 @@ def order_ajuster(request, commande_id):
                                   client=request.user)
     if commande.statut != Commande.Statut.NOUVELLE:
         messages.error(
-            request, "Cette commande a déjà été traitée par le "
+            request, gettext("Cette commande a déjà été traitée par le "
             "producteur : elle n'est plus modifiable. Utilisez "
-            "« 🔁 Recommander » si besoin.")
+            "« 🔁 Recommander » si besoin."))
         return redirect("portal:my_orders")
     marges = _marges_ajustement(commande)
     if request.method == "POST":
@@ -5850,23 +5732,19 @@ def order_ajuster(request, commande_id):
                     qty = Decimal(brut)
                 except InvalidOperation:
                     erreurs.append(
-                        f"« {ligne.produit.nom} » : quantité invalide.")
+                        gettext('« {0} » : quantité invalide.').format(ligne.produit.nom))
                     continue
                 if qty < 0:
                     qty = Decimal("0")
                 if (ligne.produit.unite_vente in UNITES_ENTIERES
                         and qty != qty.to_integral_value()):
                     erreurs.append(
-                        f"« {ligne.produit.nom} » se vend à la pièce : "
-                        "nombre entier attendu.")
+                        gettext('« {0} » se vend à la pièce : nombre entier attendu.').format(ligne.produit.nom))
                     continue
                 marge = marges.get(ligne.pk)
                 if marge is not None and qty > marge:
                     erreurs.append(
-                        f"« {ligne.produit.nom} » : disponibilité "
-                        f"limitée à {marge} "
-                        f"{ligne.produit.unite_courte} pour cette "
-                        "semaine (votre commande incluse).")
+                        gettext('« {0} » : disponibilité limitée à {1} {2} pour cette semaine (votre commande incluse).').format(ligne.produit.nom, marge, ligne.produit.unite_courte))
                     continue
             if qty > 0:
                 ajustees.append((ligne, qty))
@@ -5876,8 +5754,8 @@ def order_ajuster(request, commande_id):
             return redirect("portal:my_orders")
         if not ajustees:
             messages.error(
-                request, "Impossible : toutes les lignes seraient "
-                "supprimées (utilisez plutôt « Annuler »).")
+                request, gettext("Impossible : toutes les lignes seraient "
+                "supprimées (utilisez plutôt « Annuler »)."))
             return redirect("portal:my_orders")
         with transaction.atomic():
             conservees = {ligne.pk: qty for ligne, qty in ajustees}
@@ -5890,8 +5768,7 @@ def order_ajuster(request, commande_id):
             commande.total = total
             commande.save()
         messages.success(request,
-                         f"Commande #{commande.pk} mise à jour : le "
-                         "producteur validera les quantités finales.")
+                         gettext('Commande #{0} mise à jour : le producteur validera les quantités finales.').format(commande.pk))
         return redirect("portal:my_orders")
     return redirect("portal:my_orders")
 
@@ -5932,19 +5809,19 @@ def _enregistrer_infos_perso(request, redirect_vers, **redirect_kwargs):
             hors_structure).update(**maj)
         Panier.objects.filter(client=user).exclude(
             hors_structure).update(**maj)
-        messages.success(request, "Vos informations personnelles ont été "
-                         "mises à jour (commandes et paniers inclus).")
+        messages.success(request, gettext("Vos informations personnelles ont été "
+                         "mises à jour (commandes et paniers inclus)."))
         return redirect(redirect_vers, **redirect_kwargs)
     return form
 
 
 def _libelles_mot_de_passe(form):
     """Libellés français du formulaire de changement de mot de passe."""
-    form.fields["old_password"].label = "Mot de passe actuel"
-    form.fields["new_password1"].label = "Nouveau mot de passe"
+    form.fields["old_password"].label = gettext("Mot de passe actuel")
+    form.fields["new_password1"].label = gettext("Nouveau mot de passe")
     form.fields["new_password1"].help_text = (
-        "Au moins 8 caractères. Évitez les mots de passe trop courants.")
-    form.fields["new_password2"].label = "Nouveau mot de passe (retapez-le)"
+        gettext("Au moins 8 caractères. Évitez les mots de passe trop courants."))
+    form.fields["new_password2"].label = gettext("Nouveau mot de passe (retapez-le)")
     return form
 
 
@@ -5971,14 +5848,14 @@ def _enregistrer_mot_de_passe(request, redirect_vers, **redirect_kwargs):
         try:
             validate_email(email)
         except ValidationError:
-            messages.error(request, "E-mail non enregistré : adresse "
-                           "invalide.")
+            messages.error(request, gettext("E-mail non enregistré : adresse "
+                           "invalide."))
             return form
         if User.objects.exclude(pk=request.user.pk).filter(
                 Q(email__iexact=email)
                 | Q(username__iexact=email)).exists():
-            messages.error(request, "E-mail non enregistré : un autre "
-                           "compte utilise déjà cette adresse.")
+            messages.error(request, gettext("E-mail non enregistré : un autre "
+                           "compte utilise déjà cette adresse."))
             return form
     username = (request.POST.get("username") or "").strip()
     username_change = bool(username) and username != request.user.username
@@ -5986,14 +5863,14 @@ def _enregistrer_mot_de_passe(request, redirect_vers, **redirect_kwargs):
         try:
             UnicodeUsernameValidator()(username)
         except ValidationError:
-            messages.error(request, "Identifiant non enregistré : "
-                           "lettres, chiffres et @/./+/-/_ uniquement.")
+            messages.error(request, gettext("Identifiant non enregistré : "
+                           "lettres, chiffres et @/./+/-/_ uniquement."))
             return form
         if User.objects.exclude(pk=request.user.pk).filter(
                 username__iexact=username).exists():
-            messages.error(request, "Identifiant non enregistré : cet "
+            messages.error(request, gettext("Identifiant non enregistré : cet "
                            "identifiant est déjà utilisé par un autre "
-                           "compte.")
+                           "compte."))
             return form
     if form.is_valid():
         if email_change or username_change:
@@ -6011,9 +5888,7 @@ def _enregistrer_mot_de_passe(request, redirect_vers, **redirect_kwargs):
         form.save()
         update_session_auth_hash(request, form.user)
         messages.success(
-            request, "Votre mot de passe a été modifié."
-            + (" E-mail mis à jour." if email_change else "")
-            + (" Identifiant mis à jour." if username_change else ""))
+            request, gettext('Votre mot de passe a été modifié.{0}{1}').format(( gettext(' E-mail mis à jour.') if email_change else '' ), ( gettext(' Identifiant mis à jour.') if username_change else '' )))
         return redirect(redirect_vers, **redirect_kwargs)
     return form
 
@@ -6046,14 +5921,14 @@ def identifiant_dispo(request):
     except ValidationError:
         return JsonResponse({
             "disponible": False,
-            "message": "Lettres, chiffres et @/./+/-/_ uniquement."})
+            "message": gettext("Lettres, chiffres et @/./+/-/_ uniquement.")})
     pris = (User.objects.exclude(pk=request.user.pk)
             .filter(username__iexact=valeur).exists())
     return JsonResponse({
         "disponible": not pris,
-        "message": ("Identifiant disponible." if not pris else
-                    "Cet identifiant est déjà utilisé par un autre "
-                    "compte.")})
+        "message": (gettext("Identifiant disponible.") if not pris else
+                    gettext("Cet identifiant est déjà utilisé par un autre "
+                    "compte."))})
 
 
 @login_required
@@ -6110,20 +5985,17 @@ def equipe_manage(request):
         if action == "ajouter":
             cle = request.POST.get("membre", "").strip()
             if not cle:
-                messages.error(request, "Renseignez l'e-mail ou "
-                               "l'identifiant du compte à rattacher.")
+                messages.error(request, gettext("Renseignez l'e-mail ou "
+                               "l'identifiant du compte à rattacher."))
             else:
                 user = (User.objects.filter(email__iexact=cle).first()
                         or User.objects.filter(
                             username__iexact=cle).first())
                 if user is None:
-                    messages.error(request, f"Aucun compte « {cle} » : la "
-                                   "personne doit d'abord créer un compte "
-                                   "sur le portail.")
+                    messages.error(request, gettext("Aucun compte « {0} » : la personne doit d'abord créer un compte sur le portail.").format(cle))
                 elif MembreExploitation.objects.filter(
                         user=user, exploitant=exploitant).exists():
-                    messages.error(request, f"« {cle} » est déjà membre "
-                                   "de cette exploitation.")
+                    messages.error(request, gettext('« {0} » est déjà membre de cette exploitation.').format(cle))
                 else:
                     role = request.POST.get("role_public", "").strip()
                     if role not in MembreExploitation.RolePublic.values:
@@ -6134,8 +6006,7 @@ def equipe_manage(request):
                         telephone=request.POST.get(
                             "telephone", "").strip())
                     messages.success(
-                        request, f"{user.get_full_name() or user.username} "
-                        "rattaché(e) à l'exploitation.")
+                        request, gettext("{0} rattaché(e) à l'exploitation.").format(user.get_full_name() or user.username))
         elif action == "retirer":
             # Le compte gérant (propriétaire) n'est pas dans la liste
             # des membres : impossible à retirer — tous les autres
@@ -6146,8 +6017,7 @@ def equipe_manage(request):
                 nom = (membre.user.get_full_name()
                        or membre.user.username)
                 membre.delete()
-                messages.info(request, f"{nom} n'est plus membre de "
-                               "l'exploitation.")
+                messages.info(request, gettext("{0} n'est plus membre de l'exploitation.").format(nom))
         elif action == "role":
             # Changement du rôle public (associé, collaborateur,
             # salarié, stagiaire) affiché sur la vitrine.
@@ -6157,9 +6027,9 @@ def equipe_manage(request):
             if membre and role in MembreExploitation.RolePublic.values:
                 membre.role_public = role
                 membre.save(update_fields=["role_public"])
-                messages.success(request, "Rôle public mis à jour.")
+                messages.success(request, gettext("Rôle public mis à jour."))
             else:
-                messages.error(request, "Membre ou rôle inconnu.")
+                messages.error(request, gettext("Membre ou rôle inconnu."))
         elif action == "support":
             # 🛟 Rattachement du support : l'admin de l'instance
             # rejoint l'équipe avec les mêmes droits que le gérant
@@ -6173,23 +6043,20 @@ def equipe_manage(request):
             if admin is None and len(admins) == 1:
                 admin = admins[0]
             if admin is None:
-                messages.error(request, "Choisissez le compte support "
-                               "à rattacher.")
+                messages.error(request, gettext("Choisissez le compte support "
+                               "à rattacher."))
             elif admin.id == exploitant.user_id:
-                messages.error(request, "Le support est déjà le "
-                               "gérant de cette exploitation.")
+                messages.error(request, gettext("Le support est déjà le "
+                               "gérant de cette exploitation."))
             elif MembreExploitation.objects.filter(
                     user=admin, exploitant=exploitant).exists():
-                messages.info(request, "Le support est déjà rattaché "
-                              "à cette exploitation.")
+                messages.info(request, gettext("Le support est déjà rattaché "
+                              "à cette exploitation."))
             else:
                 MembreExploitation.objects.create(
                     user=admin, exploitant=exploitant)
                 messages.success(
-                    request, "🛟 " + (admin.get_full_name()
-                                     or admin.username)
-                    + " rattaché(e) au support : mêmes droits que le "
-                    "gérant, retirable à tout moment dans l'équipe.")
+                    request, gettext("🛟 {0} rattaché(e) au support : mêmes droits que le gérant, retirable à tout moment dans l'équipe.").format(admin.get_full_name() or admin.username))
         return redirect("portal:equipe_manage")
     admins_instance = [
         u for u in _admins_instance()
@@ -6301,12 +6168,12 @@ def param_rubrique(request, rubrique):
                 vitrine.save()
                 if exploitant.siret and not exploitant.siret_valide:
                     messages.warning(
-                        request, "Fiche enregistrée, mais le numéro SIRET "
+                        request, gettext("Fiche enregistrée, mais le numéro SIRET "
                         "n'est pas valide (14 chiffres attendus) : votre "
-                        "vitrine affichera « Producteur particulier ».")
+                        "vitrine affichera « Producteur particulier »."))
                 else:
                     messages.success(request,
-                                     "Votre fiche a été mise à jour.")
+                                     gettext("Votre fiche a été mise à jour."))
                 return redirect("portal:param_rubrique", rubrique="espace")
 
         elif section == "profil" and rubrique == "profil":
@@ -6337,8 +6204,8 @@ def param_rubrique(request, rubrique):
                     "photo_externe"]
                 profil_gerant.save()
                 messages.success(
-                    request, "Profil du gérant mis à jour — la vitrine "
-                    "affiche ces informations immédiatement.")
+                    request, gettext("Profil du gérant mis à jour — la vitrine "
+                    "affiche ces informations immédiatement."))
                 return redirect("portal:param_rubrique", rubrique="gerant")
 
         elif section == "messagerie" and rubrique == "messagerie":
@@ -6351,53 +6218,45 @@ def param_rubrique(request, rubrique):
                     form_messagerie.cleaned_data.items() if valeur}
                 vitrine.save()
                 messages.success(
-                    request, "Paramètres de messagerie enregistrés."
+                    request, gettext("Paramètres de messagerie enregistrés.")
                     if vitrine.messagerie.get("email_host")
-                    else "Paramètres de messagerie effacés.")
+                    else gettext("Paramètres de messagerie effacés."))
                 return redirect("portal:param_rubrique",
                                 rubrique="messagerie")
 
         elif section == "test_email" and rubrique == "messagerie":
             destinataire = request.user.email
             if not destinataire:
-                messages.error(request, "Votre compte n'a pas d'adresse "
+                messages.error(request, gettext("Votre compte n'a pas d'adresse "
                                "e-mail : renseignez-la d'abord dans « Mon "
-                               "profil », puis revenez tester ici.")
+                               "profil », puis revenez tester ici."))
             else:
                 connexion = _connexion_email(vitrine)
                 expediteur = ((vitrine.messagerie or {}).get("email_from")
                               or settings.DEFAULT_FROM_EMAIL)
                 try:
                     django.core.mail.EmailMessage(
-                        "[Test] Votre messagerie — "
-                        + exploitant.nom_espace,
-                        "Ceci est un e-mail de test envoyé depuis la page "
+                        gettext('[Test] Votre messagerie — {0}').format(
+                            exploitant.nom_espace),
+                        gettext("Ceci est un e-mail de test envoyé depuis la page "
                         "Messagerie. Si vous le lisez, votre configuration "
                         "SMTP fonctionne : newsletters et annonces "
-                        "partiront au nom de votre espace.",
+                        "partiront au nom de votre espace."),
                         expediteur, [destinataire],
                         connection=connexion).send()
-                    messages.success(request, "✉️ E-mail de test envoyé à "
-                                     + destinataire + " : vérifiez votre "
-                                     "boîte de réception (et les "
-                                     "indésirables).")
+                    messages.success(request, gettext('✉️ E-mail de test envoyé à {0} : vérifiez votre boîte de réception (et les indésirables).').format(destinataire))
                 except Exception as err:
-                    messages.error(request, "❌ Échec de l'envoi de test : "
-                                   + str(err))
+                    messages.error(request, gettext("❌ Échec de l'envoi de test : {0}").format(str(err)))
             return redirect("portal:param_rubrique", rubrique="messagerie")
 
         elif section == "test_sms" and rubrique == "messagerie":
             ok, info = envoyer_sms(
                 exploitant,
-                "Test SMS " + exploitant.nom_espace
-                + " : votre passerelle SMS fonctionne.")
+                gettext('Test SMS {0} : votre passerelle SMS fonctionne.').format(exploitant.nom_espace))
             if ok:
-                messages.success(request, "📱 SMS de test envoyé (" + info
-                                 + ") : il part vers VOTRE numéro Free "
-                                 "Mobile configuré dans l'admin.")
+                messages.success(request, gettext("📱 SMS de test envoyé ({0}) : il part vers VOTRE numéro Free Mobile configuré dans l'admin.").format(info))
             else:
-                messages.error(request, "❌ SMS de test non envoyé (" + info
-                               + ").")
+                messages.error(request, gettext('❌ SMS de test non envoyé ({0}).').format(info))
             return redirect("portal:param_rubrique", rubrique="messagerie")
 
         if form_motdepasse is None:
@@ -6481,41 +6340,31 @@ def _envoyer_confirmation_commande(commande, request):
     vitrine = ParametresVitrine.objects.filter(
         exploitant=exploitant).first()
     lignes = "\n".join(
-        f"  - {l.produit.nom} × {l.quantite} "
-        f"({l.prix_unitaire} €/u)"
+        gettext('  - {0} × {1} ({2} €/u)').format(l.produit.nom, l.quantite, l.prix_unitaire)
         for l in commande.lignes.select_related("produit"))
-    corps = (f"Bonjour {commande.nom_client},\n\n"
-             f"Votre commande pour {exploitant.nom_espace} est bien "
-             f"enregistrée (n° {commande.pk}).\n"
-             f"Le producteur va la valider et vous recontactera en "
-             f"cas de besoin.\n\n"
-             f"Récapitulatif :\n{lignes}\n\n"
-             f"Total : {commande.total} €\n")
+    corps = (gettext('Bonjour {0},\n\nVotre commande pour {1} est bien enregistrée (n° {2}).\nLe producteur va la valider et vous recontactera en cas de besoin.\n\nRécapitulatif :\n{3}\n\nTotal : {4} €\n').format(commande.nom_client, exploitant.nom_espace, commande.pk, lignes, commande.total))
     if commande.date_livraison:
-        corps += (f"Livraison souhaitée le : "
-                  f"{commande.date_livraison:%d/%m/%Y}\n")
+        corps += (gettext('Livraison souhaitée le : {0:%d/%m/%Y}\n').format(commande.date_livraison))
     point = commande.point_livraison
     if point:
         adresse_point = ", ".join(
             m for m in (point.adresse,
                         f"{point.code_postal} {point.ville}".strip())
             if m)
-        corps += (f"Point de retrait : {point.nom}"
-                  + (f" — {adresse_point}" if adresse_point else "")
-                  + "\n")
+        corps += (gettext('Point de retrait : {0}{1}\n').format(point.nom, ( gettext(' — {0}').format(adresse_point) if adresse_point else '' )))
     if commande.note:
-        corps += f"Votre note : {commande.note}\n"
-    corps += (f"\nMerci de votre confiance !\n{exploitant.nom_espace}")
+        corps += gettext('Votre note : {0}\n').format(commande.note)
+    corps += (gettext('\nMerci de votre confiance !\n{0}').format(exploitant.nom_espace))
     expediteur = (((vitrine.messagerie if vitrine else None) or {})
                   .get("email_from")) or settings.DEFAULT_FROM_EMAIL
     connexion = _connexion_email(vitrine) if vitrine else None
     try:
         django.core.mail.EmailMessage(
-            f"[{exploitant.nom_espace}] Votre commande est enregistrée",
+            gettext('[{0}] Votre commande est enregistrée').format(exploitant.nom_espace),
             corps, expediteur, [commande.email_client],
             connection=connexion).send()
-        messages.info(request, "✉️ Un e-mail de confirmation vous a "
-                      "été envoyé.")
+        messages.info(request, gettext("✉️ Un e-mail de confirmation vous a "
+                      "été envoyé."))
     except Exception as err:
         logger.warning(
             "Confirmation de commande n° %s non envoyée à %s : %s",
@@ -6569,8 +6418,7 @@ def pub_rubrique(request, rubrique):
                 bulletin = form_b.save(commit=False)
                 bulletin.exploitant = exploitant
                 bulletin.save()
-                messages.success(request, "Newsletter « "
-                                 + bulletin.objet + " » créée.")
+                messages.success(request, gettext('Newsletter « {0} » créée.').format(bulletin.objet))
                 return redirect("portal:pub_rubrique",
                                 rubrique="newsletter")
         elif action == "annonce" and rubrique == "annonces":
@@ -6579,8 +6427,7 @@ def pub_rubrique(request, rubrique):
                 annonce = form_a.save(commit=False)
                 annonce.exploitant = exploitant
                 annonce.save()
-                messages.success(request, "Annonce « " + annonce.objet
-                                 + " » créée.")
+                messages.success(request, gettext('Annonce « {0} » créée.').format(annonce.objet))
                 return redirect("portal:pub_rubrique", rubrique="annonces")
         elif action == "diffuser":
             modele = (Bulletin
@@ -6591,8 +6438,8 @@ def pub_rubrique(request, rubrique):
                 pk=request.POST.get("publication_id"),
                 envoye_le__isnull=True).first()
             if publication is None:
-                messages.error(request, "Publication introuvable ou déjà "
-                               "diffusée.")
+                messages.error(request, gettext("Publication introuvable ou déjà "
+                               "diffusée."))
             else:
                 vitrine, _cree = ParametresVitrine.objects.get_or_create(
                     exploitant=exploitant)
@@ -6615,10 +6462,9 @@ def pub_rubrique(request, rubrique):
                         echecs.append(email)
                 publication.envoye_le = timezone.now()
                 publication.save()
-                message = (f"Diffusion terminée : {envoyes} envoi(s) vers "
-                           "les clients ayant un e-mail.")
+                message = (gettext('Diffusion terminée : {0} envoi(s) vers les clients ayant un e-mail.').format(envoyes))
                 if echecs:
-                    message += f" Échecs : {', '.join(echecs)}."
+                    message += gettext(' Échecs : {0}.').format(', '.join(echecs))
                 messages.success(request, message)
         elif action == "supprimer":
             for modele in (Bulletin, Annonce):
@@ -6627,7 +6473,7 @@ def pub_rubrique(request, rubrique):
                     pk=request.POST.get("publication_id")).first()
                 if objet:
                     objet.delete()
-                    messages.info(request, "Publication supprimée.")
+                    messages.info(request, gettext("Publication supprimée."))
                     break
         return redirect("portal:pub_rubrique", rubrique=rubrique)
 
@@ -6690,9 +6536,9 @@ def retour_create(request):
     if form.is_valid():
         if not form.cleaned_data.get("piege"):
             form.save()
-        messages.success(request, "✅ Merci ! Votre retour est "
+        messages.success(request, gettext("✅ Merci ! Votre retour est "
                           "enregistré — il oriente directement la "
-                          "feuille de route.")
+                          "feuille de route."))
         return redirect(suivant)
     # Erreur : les valeurs saisies reprennent le temps d'un
     # ré-affichage (transitoire en session), la fenêtre se rouvre.
@@ -6700,8 +6546,8 @@ def retour_create(request):
         champ: request.POST.get(champ, "")
         for champ in ("profil", "activite", "axe", "message",
                       "email", "page")}
-    messages.warning(request, "Votre retour n'a pas pu être "
+    messages.warning(request, gettext("Votre retour n'a pas pu être "
                      "enregistré : vérifiez la fenêtre « Donner mon "
-                     "avis ».")
+                     "avis »."))
     separateur = "&" if "?" in suivant else "?"
     return redirect(suivant + separateur + "avis=1")

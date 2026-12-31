@@ -1,7 +1,7 @@
 from django.contrib.auth.models import User
 from django.db import models, transaction
 from django.urls import reverse
-from django.utils.translation import gettext
+from django.utils.translation import gettext, gettext_lazy
 
 
 def logo_chemin(instance, filename):
@@ -26,11 +26,11 @@ class Exploitant(models.Model):
     """
 
     class ModeProduction(models.TextChoices):
-        AB = "AB", "Agriculture Biologique (AB)"
-        PERMA = "PERMA", "Permaculture"
-        PAYSAN = "PAYSAN", "Agriculture paysanne"
-        RAISONNE = "RAISONNE", "Agriculture raisonnée"
-        CONV = "CONV", "Conventionnelle"
+        AB = "AB", gettext_lazy("Agriculture Biologique (AB)")
+        PERMA = "PERMA", gettext_lazy("Permaculture")
+        PAYSAN = "PAYSAN", gettext_lazy("Agriculture paysanne")
+        RAISONNE = "RAISONNE", gettext_lazy("Agriculture raisonnée")
+        CONV = "CONV", gettext_lazy("Conventionnelle")
 
     class Activite(models.TextChoices):
         """Segmentation des producteurs locaux : les pros existants sont
@@ -38,18 +38,18 @@ class Exploitant(models.Model):
         arboriculture…) arriveront, avec leurs propres listes de
         produits. La recherche publique filtre par activité et les
         vignettes l'affichent."""
-        MARAICHER = "MARAICHER", "Maraîcher·ère"
-        ARBORICULTEUR = "ARBORICULTEUR", "Arboriculteur·rice"
-        ELEVEUR = "ELEVEUR", "Éleveur·euse"
-        FROMAGER = "FROMAGER", "Fromager·ère"
-        APICULTEUR = "APICULTEUR", "Apiculteur·rice"
-        MICRO_BRASSEUR = "MICRO_BRASSEUR", "Micro-brasseur·euse"
-        CONSERVERIE = "CONSERVERIE", "Conserverie"
-        FOODTRUCK = "FOODTRUCK", "Foodtruck"
-        TRAITEUR = "TRAITEUR", "Traiteur·e"
-        RESTAURANT = "RESTAURANT", "Restaurant"
-        VITICULTEUR = "VITICULTEUR", "Viticulteur·rice"
-        AUTRE = "AUTRE", "Autre production locale"
+        MARAICHER = "MARAICHER", gettext_lazy("Maraîcher·ère")
+        ARBORICULTEUR = "ARBORICULTEUR", gettext_lazy("Arboriculteur·rice")
+        ELEVEUR = "ELEVEUR", gettext_lazy("Éleveur·euse")
+        FROMAGER = "FROMAGER", gettext_lazy("Fromager·ère")
+        APICULTEUR = "APICULTEUR", gettext_lazy("Apiculteur·rice")
+        MICRO_BRASSEUR = "MICRO_BRASSEUR", gettext_lazy("Micro-brasseur·euse")
+        CONSERVERIE = "CONSERVERIE", gettext_lazy("Conserverie")
+        FOODTRUCK = "FOODTRUCK", gettext_lazy("Foodtruck")
+        TRAITEUR = "TRAITEUR", gettext_lazy("Traiteur·e")
+        RESTAURANT = "RESTAURANT", gettext_lazy("Restaurant")
+        VITICULTEUR = "VITICULTEUR", gettext_lazy("Viticulteur·rice")
+        AUTRE = "AUTRE", gettext_lazy("Autre production locale")
 
     class Specialite(models.TextChoices):
         """Type précis au sein d'une activité — LISTE CONDITIONNELLE :
@@ -57,46 +57,46 @@ class Exploitant(models.Model):
         correspondance ci-dessous) ; le champ n'est éditable que pour
         ces métiers, sinon valeur vide (null)."""
         # 🚚 Foodtrucks
-        SANDWICHS = "SANDWICHS", "Sandwichs & plats"
-        PIZZA = "PIZZA", "Pizza au feu de bois"
-        BURGER = "BURGER", "Burger gourmet"
-        TRAITEUR = "TRAITEUR", "Traiteur"
-        ROTISSEUR = "ROTISSEUR", "Rôtisseur"
-        TACOS = "TACOS", "Tacos & mexicain"
-        KEBAB = "KEBAB", "Kebab & grec"
-        GALETTE = "GALETTE", "Crêpes & galettes"
-        POISSON = "POISSON", "Fish & chips — friture"
-        ASIATIQUE = "ASIATIQUE", "Wok, buns & bao"
-        GLACIER = "GLACIER", "Glaces & desserts"
+        SANDWICHS = "SANDWICHS", gettext_lazy("Sandwichs & plats")
+        PIZZA = "PIZZA", gettext_lazy("Pizza au feu de bois")
+        BURGER = "BURGER", gettext_lazy("Burger gourmet")
+        TRAITEUR = "TRAITEUR", gettext_lazy("Traiteur")
+        ROTISSEUR = "ROTISSEUR", gettext_lazy("Rôtisseur")
+        TACOS = "TACOS", gettext_lazy("Tacos & mexicain")
+        KEBAB = "KEBAB", gettext_lazy("Kebab & grec")
+        GALETTE = "GALETTE", gettext_lazy("Crêpes & galettes")
+        POISSON = "POISSON", gettext_lazy("Fish & chips — friture")
+        ASIATIQUE = "ASIATIQUE", gettext_lazy("Wok, buns & bao")
+        GLACIER = "GLACIER", gettext_lazy("Glaces & desserts")
         # 🥗 Traiteurs
-        BUFFET = "BUFFET", "Buffets & réceptions"
-        COCKTAIL = "COCKTAIL", "Pièces cocktail & verrines"
-        FETES = "FETES", "Repas de fête & banquets"
-        MARITIME = "MARITIME", "Traiteur maritime"
-        CHARCUTIER = "CHARCUTIER", "Charcutier-traiteur"
+        BUFFET = "BUFFET", gettext_lazy("Buffets & réceptions")
+        COCKTAIL = "COCKTAIL", gettext_lazy("Pièces cocktail & verrines")
+        FETES = "FETES", gettext_lazy("Repas de fête & banquets")
+        MARITIME = "MARITIME", gettext_lazy("Traiteur maritime")
+        CHARCUTIER = "CHARCUTIER", gettext_lazy("Charcutier-traiteur")
         # 🍽️ Restaurants
-        MARCHE = "MARCHE", "Cuisine du marché"
-        BISTRO = "BISTRO", "Bistronomie"
-        GASTRO = "GASTRO", "Gastronomique"
-        GRILL = "GRILL", "Grillades & viandes"
-        MER = "MER", "Poissons & fruits de mer"
-        PIZZERIA = "PIZZERIA", "Pizzeria"
-        TERROIR = "TERROIR", "Cuisine de terroir"
-        VEGETAL = "VEGETAL", "Végétal & végétarien"
+        MARCHE = "MARCHE", gettext_lazy("Cuisine du marché")
+        BISTRO = "BISTRO", gettext_lazy("Bistronomie")
+        GASTRO = "GASTRO", gettext_lazy("Gastronomique")
+        GRILL = "GRILL", gettext_lazy("Grillades & viandes")
+        MER = "MER", gettext_lazy("Poissons & fruits de mer")
+        PIZZERIA = "PIZZERIA", gettext_lazy("Pizzeria")
+        TERROIR = "TERROIR", gettext_lazy("Cuisine de terroir")
+        VEGETAL = "VEGETAL", gettext_lazy("Végétal & végétarien")
         # 🐄 Éleveurs
-        BOVINE = "BOVINE", "Viande bovine"
-        VOLAILLE = "VOLAILLE", "Volailles & œufs"
-        PORCINE = "PORCINE", "Porc & charcuterie"
-        OVINE = "OVINE", "Agneau & mouton"
-        LAPIN = "LAPIN", "Lapins"
-        AQUACULTURE = "AQUACULTURE", "Pisciculture & aquaculture"
-        ESCARGOT = "ESCARGOT", "Héliciculture — escargots"
+        BOVINE = "BOVINE", gettext_lazy("Viande bovine")
+        VOLAILLE = "VOLAILLE", gettext_lazy("Volailles & œufs")
+        PORCINE = "PORCINE", gettext_lazy("Porc & charcuterie")
+        OVINE = "OVINE", gettext_lazy("Agneau & mouton")
+        LAPIN = "LAPIN", gettext_lazy("Lapins")
+        AQUACULTURE = "AQUACULTURE", gettext_lazy("Pisciculture & aquaculture")
+        ESCARGOT = "ESCARGOT", gettext_lazy("Héliciculture — escargots")
         # 🍇 Viticulteurs
-        ROUGE = "ROUGE", "Vins rouges"
-        BLANC = "BLANC", "Vins blancs"
-        ROSE = "ROSE", "Vins rosés"
-        EFFERVESCENT = "EFFERVESCENT", "Effervescents"
-        RAISINS = "RAISINS", "Raisins de table"
+        ROUGE = "ROUGE", gettext_lazy("Vins rouges")
+        BLANC = "BLANC", gettext_lazy("Vins blancs")
+        ROSE = "ROSE", gettext_lazy("Vins rosés")
+        EFFERVESCENT = "EFFERVESCENT", gettext_lazy("Effervescents")
+        RAISINS = "RAISINS", gettext_lazy("Raisins de table")
 
     SPECIALITE_EMOJIS = {
         "SANDWICHS": "🥪", "PIZZA": "🍕", "BURGER": "🍔",
@@ -141,13 +141,13 @@ class Exploitant(models.Model):
     ACTIVITES_AVEC_SPECIALITE = frozenset(SPECIALITES_PAR_ACTIVITE)
 
     class FrequencePublication(models.TextChoices):
-        HEBDO = "HEBDO", "Hebdomadaire"
-        QUINZAINE = "QUINZAINE", "Tous les quinze jours"
-        MENSUEL = "MENSUEL", "Mensuelle"
+        HEBDO = "HEBDO", gettext_lazy("Hebdomadaire")
+        QUINZAINE = "QUINZAINE", gettext_lazy("Tous les quinze jours")
+        MENSUEL = "MENSUEL", gettext_lazy("Mensuelle")
 
     class ModeFonctionnement(models.TextChoices):
-        RECOLTE = "RECOLTE", "Récoltes hebdomadaires (paniers)"
-        BOUTIQUE = "BOUTIQUE", "Boutique / stock à date"
+        RECOLTE = "RECOLTE", gettext_lazy("Récoltes hebdomadaires (paniers)")
+        BOUTIQUE = "BOUTIQUE", gettext_lazy("Boutique / stock à date")
 
     # Visuel de chaque activité (vignettes, badges, popups de carte)
     ACTIVITE_EMOJIS = {"MARAICHER": "🥬", "ARBORICULTEUR": "🍎",
@@ -160,46 +160,46 @@ class Exploitant(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE,
                                 related_name="exploitant")
-    nom_espace = models.CharField("Nom de l'espace pro", max_length=150)
-    slug = models.SlugField("Adresse publique", max_length=160,
+    nom_espace = models.CharField(gettext_lazy("Nom de l'espace pro"), max_length=150)
+    slug = models.SlugField(gettext_lazy("Adresse publique"), max_length=160,
                             unique=True, blank=True)
-    siret = models.CharField("SIRET", max_length=14, blank=True)
+    siret = models.CharField(gettext_lazy("SIRET"), max_length=14, blank=True)
     mode_production = models.CharField(
-        "Mode de production", max_length=10,
+        gettext_lazy("Mode de production"), max_length=10,
         choices=ModeProduction.choices, default=ModeProduction.CONV)
     activite = models.CharField(
-        "Activité", max_length=15, choices=Activite.choices,
+        gettext_lazy("Activité"), max_length=15, choices=Activite.choices,
         default=Activite.MARAICHER,
-        help_text="Les pros déjà enregistrés sont typés maraîcher ; "
+        help_text=gettext_lazy("Les pros déjà enregistrés sont typés maraîcher ; "
                   "d'autres activités (élevage, fromagerie, arboriculture…) "
-                  "arriveront avec leurs listes de produits dédiées.")
+                  "arriveront avec leurs listes de produits dédiées."))
     specialite = models.CharField(
-        "Spécialité", max_length=12, choices=Specialite.choices,
+        gettext_lazy("Spécialité"), max_length=12, choices=Specialite.choices,
         blank=True, default="",
-        help_text="Affine l'activité, listes propres à chaque métier : "
+        help_text=gettext_lazy("Affine l'activité, listes propres à chaque métier : "
                   "foodtrucks (pizza, burger, tacos…), traiteurs "
                   "(buffets, pièces cocktail…), restaurants (cuisine "
                   "du marché, bistronomie…), éleveurs (bovine, "
                   "volailles…) et viticulteurs (rouges, blancs, "
                   "effervescents…). OPTIONNELLE pour tous, vide pour "
-                  "les autres activités.")
-    logo = models.ImageField("Logo miniature", upload_to=logo_chemin,
+                  "les autres activités."))
+    logo = models.ImageField(gettext_lazy("Logo miniature"), upload_to=logo_chemin,
                              blank=True, null=True)
-    description = models.TextField("Présentation de l'exploitation", blank=True)
-    adresse = models.CharField("Adresse", max_length=255, blank=True)
-    ville = models.CharField("Ville", max_length=100, blank=True)
-    code_postal = models.CharField("Code postal", max_length=10, blank=True)
-    departement = models.CharField("Département", max_length=3,
+    description = models.TextField(gettext_lazy("Présentation de l'exploitation"), blank=True)
+    adresse = models.CharField(gettext_lazy("Adresse"), max_length=255, blank=True)
+    ville = models.CharField(gettext_lazy("Ville"), max_length=100, blank=True)
+    code_postal = models.CharField(gettext_lazy("Code postal"), max_length=10, blank=True)
+    departement = models.CharField(gettext_lazy("Département"), max_length=3,
                                    db_index=True, blank=True)
-    telephone = models.CharField("Téléphone", max_length=20, blank=True)
-    latitude = models.FloatField("Latitude", blank=True, null=True,
-                                 help_text="Position sur la carte (optionnel)")
-    longitude = models.FloatField("Longitude", blank=True, null=True,
-                                   help_text="Position sur la carte (optionnel)")
-    visible = models.BooleanField("Visible publiquement", default=True)
+    telephone = models.CharField(gettext_lazy("Téléphone"), max_length=20, blank=True)
+    latitude = models.FloatField(gettext_lazy("Latitude"), blank=True, null=True,
+                                 help_text=gettext_lazy("Position sur la carte (optionnel)"))
+    longitude = models.FloatField(gettext_lazy("Longitude"), blank=True, null=True,
+                                   help_text=gettext_lazy("Position sur la carte (optionnel)"))
+    visible = models.BooleanField(gettext_lazy("Visible publiquement"), default=True)
     # Espace fictif créé par la commande peupler_demo : les
     # vignettes, la fiche et la carte l'affichent clairement comme DÉMO.
-    est_demo = models.BooleanField("Espace de démonstration",
+    est_demo = models.BooleanField(gettext_lazy("Espace de démonstration"),
                                    default=False)
     # Mode de fonctionnement : les maraîchers et arboriculteurs publient
     # des récoltes hebdomadaires livrées en paniers ; les fromagers,
@@ -207,35 +207,35 @@ class Exploitant(models.Model):
     # stock renouvelé à date, des points de vente et des horaires
     # d'ouverture. Les libellés du portail s'adaptent.
     mode_fonctionnement = models.CharField(
-        "Mode de fonctionnement", max_length=10,
+        gettext_lazy("Mode de fonctionnement"), max_length=10,
         choices=ModeFonctionnement.choices,
         blank=True,
-        help_text=("Récoltes : la semaine se publie et se commande en "
+        help_text=(gettext_lazy("Récoltes : la semaine se publie et se commande en "
                    "paniers. Boutique : un stock de produits à date est "
-                   "vendu en direct aux points de vente."))
+                   "vendu en direct aux points de vente.")))
     # Cadence des publications saisonnières (ligne de publication du
     # dashboard) : hebdomadaire par défaut, quinzaine ou mensuelle.
     frequence_publication = models.CharField(
-        "Fréquence de publication", max_length=10,
+        gettext_lazy("Fréquence de publication"), max_length=10,
         choices=FrequencePublication.choices,
         default=FrequencePublication.HEBDO,
-        help_text=("Cadence des publications saisonnières diffusées aux "
+        help_text=(gettext_lazy("Cadence des publications saisonnières diffusées aux "
                    "clients : la ligne de publication du dashboard suit "
-                   "cette fréquence."))
+                   "cette fréquence.")))
     # Quinzaines : démarrage sur les semaines ISO PAIRES au choix du
     # gérant (impaires par défaut) — modifiable sans affecter les
     # publications existantes (chaque publication reste ancrée à son
     # lundi ; seule la grille de la ligne change).
     quinzaine_paire = models.BooleanField(
-        "Quinzaines en semaines paires", default=False,
-        help_text=("Quand la fréquence est « tous les quinze jours » : "
+        gettext_lazy("Quinzaines en semaines paires"), default=False,
+        help_text=(gettext_lazy("Quand la fréquence est « tous les quinze jours » : "
                    "les quinzaines démarrent sur les semaines ISO "
-                   "paires au lieu d'impaires."))
+                   "paires au lieu d'impaires.")))
     creee_le = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        verbose_name = "Espace pro"
-        verbose_name_plural = "Espaces pro"
+        verbose_name = gettext_lazy("Espace pro")
+        verbose_name_plural = gettext_lazy("Espaces pro")
         ordering = ["nom_espace"]
 
     def __str__(self):
@@ -254,14 +254,14 @@ class Exploitant(models.Model):
         """Libellé d'activité traduit dans la langue active au rendu
         (vignettes, infobullles) — get_activite_display seul reste
         en français (labels des TextChoices)."""
-        return gettext(self.get_activite_display())
+        return str(self.get_activite_display())
 
     @property
     def specialite_libelle(self):
         """Libellé de spécialité traduit (vide si aucune spécialité)."""
         if not self.specialite:
             return ""
-        return gettext(self.get_specialite_display())
+        return str(self.get_specialite_display())
 
     @property
     def emoji_vitrine(self):
@@ -365,14 +365,14 @@ class Exploitant(models.Model):
         activite = self.activite
         if activite in (self.Activite.MARAICHER,
                         self.Activite.ARBORICULTEUR):
-            return "🧺 Commande direct récolte"
+            return gettext("🧺 Commande direct récolte")
         if activite == self.Activite.RESTAURANT:
-            return "🍽️ Commander au restaurant"
+            return gettext("🍽️ Commander au restaurant")
         if activite == self.Activite.FOODTRUCK:
-            return "🚚 Commander au truck"
+            return gettext("🚚 Commander au truck")
         if activite == self.Activite.VITICULTEUR:
-            return "🍷 Commander au domaine"
-        return "🧺 Commander nos produits"
+            return gettext("🍷 Commander au domaine")
+        return gettext("🧺 Commander nos produits")
 
     # Libellé de la fiche pro adapté au métier : un foodtruck ou un
     # traiteur n'exploitent pas une « ferme » — la rubrique Paramètres,
@@ -384,59 +384,59 @@ class Exploitant(models.Model):
     # activités de transformation (brasserie, conserverie), et le
     # métier de la restauration (restaurant, traiteur, foodtruck).
     LIBELLES_FICHE = {
-        "MARAICHER": ("🥬", "Ma ferme"),
-        "ARBORICULTEUR": ("🍎", "Ma ferme"),
-        "ELEVEUR": ("🚜", "Ma ferme"),
-        "AUTRE": ("🌾", "Mon espace"),
-        "FROMAGER": ("🧀", "Ma fromagerie"),
-        "APICULTEUR": ("🍯", "Ma miellerie"),
-        "MICRO_BRASSEUR": ("🍺", "Ma boutique"),
-        "CONSERVERIE": ("🥫", "Ma boutique"),
-        "RESTAURANT": ("🍽️", "Mon restaurant"),
-        "TRAITEUR": ("🥗", "Mon traiteur"),
-        "FOODTRUCK": ("🚚", "Mon foodtruck"),
-        "VITICULTEUR": ("🍇", "Mon domaine"),
+        "MARAICHER": ("🥬", gettext_lazy("Ma ferme")),
+        "ARBORICULTEUR": ("🍎", gettext_lazy("Ma ferme")),
+        "ELEVEUR": ("🚜", gettext_lazy("Ma ferme")),
+        "AUTRE": ("🌾", gettext_lazy("Mon espace")),
+        "FROMAGER": ("🧀", gettext_lazy("Ma fromagerie")),
+        "APICULTEUR": ("🍯", gettext_lazy("Ma miellerie")),
+        "MICRO_BRASSEUR": ("🍺", gettext_lazy("Ma boutique")),
+        "CONSERVERIE": ("🥫", gettext_lazy("Ma boutique")),
+        "RESTAURANT": ("🍽️", gettext_lazy("Mon restaurant")),
+        "TRAITEUR": ("🥗", gettext_lazy("Mon traiteur")),
+        "FOODTRUCK": ("🚚", gettext_lazy("Mon foodtruck")),
+        "VITICULTEUR": ("🍇", gettext_lazy("Mon domaine")),
     }
 
     @property
     def libelle_fiche(self):
         """« Ma ferme », « Mon foodtruck » ou « Ma boutique » selon
         l'activité du pro."""
-        return self.LIBELLES_FICHE.get(self.activite, ("", "Mon espace"))[1]
+        return str(self.LIBELLES_FICHE.get(self.activite, ("", gettext_lazy("Mon espace")))[1])
 
     @property
     def titre_fiche(self):
         """Libellé précédé de son emoji, prêt pour un titre de page ou
         une entrée de menu."""
         emoji, libelle = self.LIBELLES_FICHE.get(
-            self.activite, ("🚜", "Mon espace"))
+            self.activite, ("🚜", gettext_lazy("Mon espace")))
         # Métier à spécialité : l'icône la porte aussi (🚚🍕, 🍽️🥗…),
         # comme sur la carte et les vignettes.
         if (self.activite in self.ACTIVITES_AVEC_SPECIALITE
                 and self.specialite):
             emoji = emoji + self.emoji_specialite
-        return f"{emoji} {libelle}"
+        return f"{emoji} {str(libelle)}"
 
     # Libellé « équipe » selon l'activité, page publique producteur :
     # « L'équipe d'éleveurs », « L'équipe de brasseurs »…
     EQUIPE_LIBELLES = {
-        "MARAICHER": "L'équipe de maraîchers",
-        "ARBORICULTEUR": "L'équipe d'arboriculteurs",
-        "ELEVEUR": "L'équipe d'éleveurs",
-        "FROMAGER": "L'équipe de fromagers",
-        "APICULTEUR": "L'équipe d'apiculteurs",
-        "MICRO_BRASSEUR": "L'équipe de brasseurs",
-        "CONSERVERIE": "L'équipe de la conserverie",
-        "FOODTRUCK": "L'équipe du foodtruck",
-        "TRAITEUR": "L'équipe de traiteurs",
-        "RESTAURANT": "L'équipe du restaurant",
-        "AUTRE": "L'équipe de l'espace",
+        "MARAICHER": gettext_lazy("L'équipe de maraîchers"),
+        "ARBORICULTEUR": gettext_lazy("L'équipe d'arboriculteurs"),
+        "ELEVEUR": gettext_lazy("L'équipe d'éleveurs"),
+        "FROMAGER": gettext_lazy("L'équipe de fromagers"),
+        "APICULTEUR": gettext_lazy("L'équipe d'apiculteurs"),
+        "MICRO_BRASSEUR": gettext_lazy("L'équipe de brasseurs"),
+        "CONSERVERIE": gettext_lazy("L'équipe de la conserverie"),
+        "FOODTRUCK": gettext_lazy("L'équipe du foodtruck"),
+        "TRAITEUR": gettext_lazy("L'équipe de traiteurs"),
+        "RESTAURANT": gettext_lazy("L'équipe du restaurant"),
+        "AUTRE": gettext_lazy("L'équipe de l'espace"),
     }
 
     @property
     def libelle_equipe(self):
-        return self.EQUIPE_LIBELLES.get(self.activite,
-                                        "L'équipe de l'espace")
+        return str(self.EQUIPE_LIBELLES.get(self.activite,
+                                        gettext_lazy("L'équipe de l'espace")))
 
     # Fréquence de publication par défaut selon l'activité
     # (sélecteur du dashboard) : le maraîcher publie chaque semaine,
@@ -466,7 +466,7 @@ class Exploitant(models.Model):
     @property
     def libelle_frequence_publication(self):
         """Libellé traduit de la fréquence de publication."""
-        return gettext(self.get_frequence_publication_display())
+        return str(self.get_frequence_publication_display())
 
     @property
     def titre_publications(self):
@@ -510,16 +510,16 @@ class Exploitant(models.Model):
          accordé à l'activité."""
         if self.activite in (self.Activite.MARAICHER,
                              self.Activite.ARBORICULTEUR):
-            return "Récoltes à venir"
+            return gettext("Récoltes à venir")
         if self.activite == self.Activite.FOODTRUCK:
-            return "Arrêts & marchés à venir"
+            return gettext("Arrêts & marchés à venir")
         if self.activite == self.Activite.TRAITEUR:
-            return "Plats à venir"
+            return gettext("Plats à venir")
         if self.activite in (self.Activite.APICULTEUR,
                              self.Activite.MICRO_BRASSEUR,
                              self.Activite.CONSERVERIE):
-            return "Productions à venir"
-        return "Produits à venir"
+            return gettext("Productions à venir")
+        return gettext("Produits à venir")
 
     # Activités disposant d'une CARTE / BOUTIQUE stable en vitrine (en
     # plus de l'encart de la semaine) : menus et plats pour traiteurs
@@ -555,10 +555,10 @@ class Exploitant(models.Model):
         foodtrucks exposent des EMPLACEMENTS (qui peuvent être sur des
         marchés), les autres des points de retrait."""
         if self.activite == self.Activite.FOODTRUCK:
-            return "Emplacements & marchés"
+            return gettext("Emplacements & marchés")
         if self.en_mode_boutique:
-            return "Boutiques, marchés & points de vente"
-        return "Boutiques, marchés & points de livraison"
+            return gettext("Boutiques, marchés & points de vente")
+        return gettext("Boutiques, marchés & points de livraison")
 
     def save(self, *args, **kwargs):
         # À la création : fréquence de publication par défaut adaptée
@@ -645,22 +645,22 @@ class ProfilClient(models.Model):
 
     user = models.OneToOneField(User, on_delete=models.CASCADE,
                                 related_name="profil_client")
-    telephone = models.CharField("Téléphone", max_length=20, blank=True)
-    adresse = models.CharField("Adresse", max_length=255, blank=True)
-    ville = models.CharField("Ville", max_length=100, blank=True)
-    code_postal = models.CharField("Code postal", max_length=10, blank=True)
+    telephone = models.CharField(gettext_lazy("Téléphone"), max_length=20, blank=True)
+    adresse = models.CharField(gettext_lazy("Adresse"), max_length=255, blank=True)
+    ville = models.CharField(gettext_lazy("Ville"), max_length=100, blank=True)
+    code_postal = models.CharField(gettext_lazy("Code postal"), max_length=10, blank=True)
     photo_url = models.URLField(
-        "Photo externe", max_length=1024, blank=True,
-        help_text="Lien vers une photo hébergée ailleurs (drive, cloud, "
-                  "réseau) : rien n'est hébergé par le portail.")
+        gettext_lazy("Photo externe"), max_length=1024, blank=True,
+        help_text=gettext_lazy("Lien vers une photo hébergée ailleurs (drive, cloud, "
+                  "réseau) : rien n'est hébergé par le portail."))
     alias = models.CharField(
-        "Alias affiché", max_length=80, blank=True,
-        help_text="S'il est renseigné, l'alias remplace le nom du compte "
+        gettext_lazy("Alias affiché"), max_length=80, blank=True,
+        help_text=gettext_lazy("S'il est renseigné, l'alias remplace le nom du compte "
                   "partout où il apparaît (salutation, commandes passées "
-                  "en nom propre) — personnalisable dans « Mon profil ».")
+                  "en nom propre) — personnalisable dans « Mon profil »."))
 
     def __str__(self):
-        return f"Client : {self.user.get_full_name() or self.user.username}"
+        return gettext('Client : {0}').format(self.user.get_full_name() or self.user.username)
 
 
 class Categorie(models.Model):
@@ -673,18 +673,18 @@ class Categorie(models.Model):
     catalogue = models.ForeignKey(
         "Catalogue", on_delete=models.CASCADE,
         related_name="categories", null=True, blank=True,
-        verbose_name="Catalogue")
-    nom = models.CharField("Nom", max_length=80)
+        verbose_name=gettext_lazy("Catalogue"))
+    nom = models.CharField(gettext_lazy("Nom"), max_length=80)
     slug = models.SlugField(max_length=100, blank=True)
-    position = models.PositiveSmallIntegerField("Position", default=0)
+    position = models.PositiveSmallIntegerField(gettext_lazy("Position"), default=0)
     # Médias externes de la catégorie (liens drive/cloud, un ou
     # plusieurs) : attributs["medias"] = ["https://…", …]
     attributs = models.JSONField(
-        "Attributs libres", default=dict, blank=True,
-        help_text='Ex : {"medias": ["https://…"]}')
+        gettext_lazy("Attributs libres"), default=dict, blank=True,
+        help_text=gettext_lazy('Ex : {"medias": ["https://…"]}'))
 
     class Meta:
-        verbose_name = "Catégorie"
+        verbose_name = gettext_lazy("Catégorie")
         constraints = [
             # Nom de catégorie unique PAR CATALOGUE : « Burgers » peut
             # exister dans plusieurs catalogues du même espace pro
@@ -725,22 +725,22 @@ class Catalogue(models.Model):
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="catalogues")
-    nom = models.CharField("Nom", max_length=120)
+    nom = models.CharField(gettext_lazy("Nom"), max_length=120)
     actif = models.BooleanField(
-        "Catalogue actif", default=False,
-        help_text="Un seul catalogue actif à la fois par espace pro : "
+        gettext_lazy("Catalogue actif"), default=False,
+        help_text=gettext_lazy("Un seul catalogue actif à la fois par espace pro : "
                   "c'est lui qui permet l'édition rapide des listes "
-                  "de publications saisonnières ou fixes.")
+                  "de publications saisonnières ou fixes."))
     archive = models.BooleanField(
-        "Archivé", default=False,
-        help_text="Catalogue rangé : plus proposé à l'édition ni aux "
-                  "publications, réactivable à tout moment.")
-    position = models.PositiveSmallIntegerField("Position", default=0)
-    cree_le = models.DateTimeField("Créé le", auto_now_add=True)
+        gettext_lazy("Archivé"), default=False,
+        help_text=gettext_lazy("Catalogue rangé : plus proposé à l'édition ni aux "
+                  "publications, réactivable à tout moment."))
+    position = models.PositiveSmallIntegerField(gettext_lazy("Position"), default=0)
+    cree_le = models.DateTimeField(gettext_lazy("Créé le"), auto_now_add=True)
 
     class Meta:
-        verbose_name = "Catalogue"
-        verbose_name_plural = "Catalogues"
+        verbose_name = gettext_lazy("Catalogue")
+        verbose_name_plural = gettext_lazy("Catalogues")
         ordering = ["position", "id"]
 
     def __str__(self):
@@ -753,35 +753,35 @@ class ProduitStandard(models.Model):
     copiable. Illustrations emojis/SVG embarquées : zéro dépendance."""
 
     class Unite(models.TextChoices):
-        KG = "KG", "le kg"
-        PIECE = "PC", "la pièce"
-        BOTTE = "BO", "la botte"
-        BARQUETTE = "BQ", "la barquette"
+        KG = "KG", gettext_lazy("le kg")
+        PIECE = "PC", gettext_lazy("la pièce")
+        BOTTE = "BO", gettext_lazy("la botte")
+        BARQUETTE = "BQ", gettext_lazy("la barquette")
 
-    nom = models.CharField("Nom", max_length=150)
-    categorie = models.CharField("Catégorie standard", max_length=80)
+    nom = models.CharField(gettext_lazy("Nom"), max_length=150)
+    categorie = models.CharField(gettext_lazy("Catégorie standard"), max_length=80)
     # Catalogue rattaché à une activité : le catalogue « maraîcher »
     # historique reste la base des producteurs maraîchers ; chaque
     # activité (arboriculture, élevage, fromagerie, ruche…) dispose de
     # sa propre liste, tous catalogues restant accessibles.
     activite = models.CharField(
-        "Activité", max_length=15,
+        gettext_lazy("Activité"), max_length=15,
         choices=Exploitant.Activite.choices,
         default=Exploitant.Activite.MARAICHER)
-    unite_vente = models.CharField("Unité de vente", max_length=2,
+    unite_vente = models.CharField(gettext_lazy("Unité de vente"), max_length=2,
                                    choices=Unite.choices, default=Unite.KG)
-    saisons = models.JSONField("Saisons", default=list, blank=True,
-                               help_text='Ex : ["printemps", "été"]')
-    emoji = models.CharField("Emoji", max_length=8, blank=True)
-    svg = models.TextField("SVG inline", blank=True)
+    saisons = models.JSONField(gettext_lazy("Saisons"), default=list, blank=True,
+                               help_text=gettext_lazy('Ex : ["printemps", "été"]'))
+    emoji = models.CharField(gettext_lazy("Emoji"), max_length=8, blank=True)
+    svg = models.TextField(gettext_lazy("SVG inline"), blank=True)
     prix_indicatif = models.DecimalField(
-        "Prix indicatif (€)", max_digits=6, decimal_places=2,
+        gettext_lazy("Prix indicatif (€)"), max_digits=6, decimal_places=2,
         null=True, blank=True,
-        help_text="Prix unitaire réaliste suggéré par défaut lors de la copie.")
+        help_text=gettext_lazy("Prix unitaire réaliste suggéré par défaut lors de la copie."))
 
     class Meta:
-        verbose_name = "Produit standard"
-        verbose_name_plural = "Produits standard (catalogue embarqué)"
+        verbose_name = gettext_lazy("Produit standard")
+        verbose_name_plural = gettext_lazy("Produits standard (catalogue embarqué)")
         ordering = ["categorie", "nom"]
 
     def __str__(self):
@@ -796,10 +796,10 @@ class Produit(models.Model):
     """
 
     class Unite(models.TextChoices):
-        KG = "KG", "le kg"
-        PIECE = "PC", "la pièce"
-        BOTTE = "BO", "la botte"
-        BARQUETTE = "BQ", "la barquette"
+        KG = "KG", gettext_lazy("le kg")
+        PIECE = "PC", gettext_lazy("la pièce")
+        BOTTE = "BO", gettext_lazy("la botte")
+        BARQUETTE = "BQ", gettext_lazy("la barquette")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="produits")
@@ -812,38 +812,38 @@ class Produit(models.Model):
     catalogue = models.ForeignKey(
         "Catalogue", on_delete=models.CASCADE,
         related_name="produits", null=True, blank=True,
-        verbose_name="Catalogue")
-    nom = models.CharField("Nom", max_length=150)
+        verbose_name=gettext_lazy("Catalogue"))
+    nom = models.CharField(gettext_lazy("Nom"), max_length=150)
     slug = models.SlugField(max_length=160, blank=True)
-    description = models.TextField("Description", blank=True)
-    illustration = models.ImageField("Photo",
+    description = models.TextField(gettext_lazy("Description"), blank=True)
+    illustration = models.ImageField(gettext_lazy("Photo"),
                                       upload_to=illustration_produit_chemin,
                                       blank=True, null=True)
     # Unité de vente : code de la liste par défaut OU libellé
     # personnalisé saisi par l'exploitant (16 caractères max).
-    unite_vente = models.CharField("Unité de vente", max_length=16,
+    unite_vente = models.CharField(gettext_lazy("Unité de vente"), max_length=16,
                                    choices=Unite.choices, default=Unite.KG)
-    attributs = models.JSONField("Attributs libres", default=dict, blank=True,
-                                 help_text='Ex : {"variété": "Butternut", "label": "AB"}')
+    attributs = models.JSONField(gettext_lazy("Attributs libres"), default=dict, blank=True,
+                                 help_text=gettext_lazy('Ex : {"variété": "Butternut", "label": "AB"}'))
     origine_standard = models.ForeignKey(ProduitStandard,
                                           on_delete=models.SET_NULL,
                                           null=True, blank=True,
                                           related_name="copies")
-    perso = models.BooleanField("Créé pour mon usage propre", default=False)
-    prix = models.DecimalField("Prix de référence (€)", max_digits=6,
+    perso = models.BooleanField(gettext_lazy("Créé pour mon usage propre"), default=False)
+    prix = models.DecimalField(gettext_lazy("Prix de référence (€)"), max_digits=6,
                                decimal_places=2, null=True, blank=True)
-    actif = models.BooleanField("Actif", default=True)
+    actif = models.BooleanField(gettext_lazy("Actif"), default=True)
     # Ordre d'affichage au sein de la catégorie (mode édition du
     # dashboard : boutons ▲▼ pour reclasser les produits).
-    position = models.PositiveSmallIntegerField("Position", default=0)
+    position = models.PositiveSmallIntegerField(gettext_lazy("Position"), default=0)
     emoji = models.CharField(
-        "Emoji", max_length=8, blank=True,
-        help_text="Symbole affiché dans toutes les listes : hérité du "
+        gettext_lazy("Emoji"), max_length=8, blank=True,
+        help_text=gettext_lazy("Symbole affiché dans toutes les listes : hérité du "
                   "produit type d'origine, ou deviné par mot-clé "
-                  "(commande charger_catalogues_activites).")
+                  "(commande charger_catalogues_activites)."))
 
     class Meta:
-        verbose_name = "Produit"
+        verbose_name = gettext_lazy("Produit")
         unique_together = ("exploitant", "slug")
         ordering = ["categorie__position", "categorie__nom",
                     "position", "nom"]
@@ -869,16 +869,18 @@ class Produit(models.Model):
         super().save(*args, **kwargs)
 
     # Libellé d'unité pour l'affichage public : « kg », « pièce(s) »…
-    UNITES_COURTES = {"KG": "kg", "PC": "pièce(s)", "BO": "botte(s)",
-                      "BQ": "barquette(s)"}
+    UNITES_COURTES = {"KG": gettext_lazy("kg"), "PC": gettext_lazy("pièce(s)"),
+                      "BO": gettext_lazy("botte(s)"),
+                      "BQ": gettext_lazy("barquette(s)")}
     # Singulier / pluriel accordés à la quantité (kg invariable).
-    UNITES_ACCORD = {"KG": ("kg", "kg"), "PC": ("pièce", "pièces"),
-                     "BO": ("botte", "bottes"),
-                     "BQ": ("barquette", "barquettes")}
+    UNITES_ACCORD = {"KG": (gettext_lazy("kg"), gettext_lazy("kg")),
+                     "PC": (gettext_lazy("pièce"), gettext_lazy("pièces")),
+                     "BO": (gettext_lazy("botte"), gettext_lazy("bottes")),
+                     "BQ": (gettext_lazy("barquette"), gettext_lazy("barquettes"))}
 
     @property
     def unite_courte(self):
-        return self.UNITES_COURTES.get(self.unite_vente, self.unite_vente)
+        return str(self.UNITES_COURTES.get(self.unite_vente, self.unite_vente))
 
     def unite_pour(self, quantite):
         """Libellé d'unité accordé à la quantité : 1 pièce, 2 pièces ;
@@ -889,7 +891,7 @@ class Produit(models.Model):
             q = 0
         singulier, pluriel = self.UNITES_ACCORD.get(
             self.unite_vente, (self.unite_vente, self.unite_vente))
-        return pluriel if q > 1 else singulier
+        return str(pluriel if q > 1 else singulier)
 
     @property
     def image_externe(self):
@@ -906,19 +908,19 @@ class SemaineRecolte(models.Model):
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="semaines")
-    lundi = models.DateField("Lundi de la semaine", db_index=True)
-    note = models.CharField("Note / actualité de la semaine", max_length=255,
+    lundi = models.DateField(gettext_lazy("Lundi de la semaine"), db_index=True)
+    note = models.CharField(gettext_lazy("Note / actualité de la semaine"), max_length=255,
                             blank=True)
-    publiee = models.BooleanField("Publiée aux clients", default=True)
+    publiee = models.BooleanField(gettext_lazy("Publiée aux clients"), default=True)
 
     class Meta:
-        verbose_name = "Semaine de récolte"
-        verbose_name_plural = "Semaines de récolte"
+        verbose_name = gettext_lazy("Semaine de récolte")
+        verbose_name_plural = gettext_lazy("Semaines de récolte")
         unique_together = ("exploitant", "lundi")
         ordering = ["-lundi"]
 
     def __str__(self):
-        return f"Récolte du {self.lundi} — {self.exploitant.nom_espace}"
+        return gettext('Récolte du {0} — {1}').format(self.lundi, self.exploitant.nom_espace)
 
 
 class LigneRecolte(models.Model):
@@ -935,15 +937,15 @@ class LigneRecolte(models.Model):
                                 related_name="lignes_recolte")
     # Facultatifs (restauration : une carte de plats n'a pas de volume
     # estimé) — null = publié sans plafond de disponibilité.
-    quantite_estimee = models.DecimalField("Quantité estimée",
+    quantite_estimee = models.DecimalField(gettext_lazy("Quantité estimée"),
                                            max_digits=8, decimal_places=2,
                                            null=True, blank=True)
-    prix_unitaire = models.DecimalField("Prix unitaire (€)",
+    prix_unitaire = models.DecimalField(gettext_lazy("Prix unitaire (€)"),
                                         max_digits=6, decimal_places=2,
                                         null=True, blank=True)
 
     class Meta:
-        verbose_name = "Ligne de récolte (estimation)"
+        verbose_name = gettext_lazy("Ligne de récolte (estimation)")
         unique_together = ("recolte", "produit")
 
     def __str__(self):
@@ -957,39 +959,39 @@ class PointLivraison(models.Model):
     n'importe lequel de ces types."""
 
     class Type(models.TextChoices):
-        LIVRAISON = "LIVRAISON", "Point de livraison / retrait"
-        BOUTIQUE = "BOUTIQUE", "Boutique / point de vente"
-        MARCHE = "MARCHE", "Marché"
-        EMPLACEMENT = "EMPLACEMENT", "Emplacement / arrêt foodtruck"
+        LIVRAISON = "LIVRAISON", gettext_lazy("Point de livraison / retrait")
+        BOUTIQUE = "BOUTIQUE", gettext_lazy("Boutique / point de vente")
+        MARCHE = "MARCHE", gettext_lazy("Marché")
+        EMPLACEMENT = "EMPLACEMENT", gettext_lazy("Emplacement / arrêt foodtruck")
 
     TYPE_EMOJIS = {"LIVRAISON": "📍", "BOUTIQUE": "🏪", "MARCHE": "🎪",
                    "EMPLACEMENT": "🚚"}
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="points_livraison")
-    nom = models.CharField("Nom", max_length=150)
-    adresse = models.CharField("Adresse", max_length=255)
-    ville = models.CharField("Ville", max_length=100)
-    code_postal = models.CharField("Code postal", max_length=10)
-    note = models.TextField("Précisions", blank=True)
+    nom = models.CharField(gettext_lazy("Nom"), max_length=150)
+    adresse = models.CharField(gettext_lazy("Adresse"), max_length=255)
+    ville = models.CharField(gettext_lazy("Ville"), max_length=100)
+    code_postal = models.CharField(gettext_lazy("Code postal"), max_length=10)
+    note = models.TextField(gettext_lazy("Précisions"), blank=True)
     # Position cartographique (Plan IGN) : géocodée depuis l'adresse ou
     # posée par clic sur la carte par le maraîcher ; transmise au client
     # dès que son panier passe en prêt/livré (lien vers la carte).
-    latitude = models.FloatField("Latitude", null=True, blank=True)
-    longitude = models.FloatField("Longitude", null=True, blank=True)
+    latitude = models.FloatField(gettext_lazy("Latitude"), null=True, blank=True)
+    longitude = models.FloatField(gettext_lazy("Longitude"), null=True, blank=True)
     # Type de mise en relation : livraison de paniers (maraîchers et
     # arboriculteurs), boutique / point de vente, ou marché — tout
     # producteur peut aussi déclarer des créneaux récurrents sur un
     # marché (stand hebdomadaire, bisomadaire, mensuel).
     type_point = models.CharField(
-        "Type de mise en relation", max_length=12,
+        gettext_lazy("Type de mise en relation"), max_length=12,
         choices=Type.choices, default=Type.LIVRAISON,
-        help_text="Livraison de paniers, vente en boutique ou stand de "
+        help_text=gettext_lazy("Livraison de paniers, vente en boutique ou stand de "
                   "marché : les créneaux récurrents se rattachent à "
-                  "n'importe lequel de ces points.")
+                  "n'importe lequel de ces points."))
 
     class Meta:
-        verbose_name = "Point de livraison"
+        verbose_name = gettext_lazy("Point de livraison")
         ordering = ["ville", "nom"]
 
     def __str__(self):
@@ -1004,9 +1006,9 @@ class CreneauLivraison(models.Model):
     """Créneau récurrent : jour, horaires, fréquence, capacité."""
 
     class Frequence(models.TextChoices):
-        HEBDO = "H", "Chaque semaine"
-        BIS = "B", "Une semaine sur deux"
-        MENSUEL = "M", "Une fois par mois"
+        HEBDO = "H", gettext_lazy("Chaque semaine")
+        BIS = "B", gettext_lazy("Une semaine sur deux")
+        MENSUEL = "M", gettext_lazy("Une fois par mois")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="creneaux")
@@ -1015,25 +1017,25 @@ class CreneauLivraison(models.Model):
                                         related_name="creneaux",
                                         blank=True, null=True)
     jour = models.PositiveSmallIntegerField(
-        "Jour",
-        choices=[(1, "Lundi"), (2, "Mardi"), (3, "Mercredi"), (4, "Jeudi"),
-                 (5, "Vendredi"), (6, "Samedi"), (7, "Dimanche")],
+        gettext_lazy("Jour"),
+        choices=[(1, gettext_lazy("Lundi")), (2, gettext_lazy("Mardi")), (3, gettext_lazy("Mercredi")), (4, gettext_lazy("Jeudi")),
+                 (5, gettext_lazy("Vendredi")), (6, gettext_lazy("Samedi")), (7, gettext_lazy("Dimanche"))],
     )
-    heure_debut = models.TimeField("Début")
-    heure_fin = models.TimeField("Fin")
-    frequence = models.CharField("Fréquence", max_length=1,
+    heure_debut = models.TimeField(gettext_lazy("Début"))
+    heure_fin = models.TimeField(gettext_lazy("Fin"))
+    frequence = models.CharField(gettext_lazy("Fréquence"), max_length=1,
                                 choices=Frequence.choices,
                                 default=Frequence.HEBDO)
     capacite = models.PositiveSmallIntegerField(
-        "Capacité (paniers/commandes)", default=10)
+        gettext_lazy("Capacité (paniers/commandes)"), default=10)
 
     class Meta:
-        verbose_name = "Créneau de livraison"
+        verbose_name = gettext_lazy("Créneau de livraison")
         ordering = ["jour", "heure_debut"]
 
     def __str__(self):
-        return (f"{self.get_jour_display()} {self.heure_debut}–{self.heure_fin} "
-                f"({self.get_frequence_display()})")
+        return (f"{str(self.get_jour_display())} {self.heure_debut}–{self.heure_fin} "
+                f"({str(self.get_frequence_display())})")
 
 
 class Carte(models.Model):
@@ -1047,25 +1049,25 @@ class Carte(models.Model):
     republiables) mais UNE SEULE est active à la fois."""
 
     class Statut(models.TextChoices):
-        BROUILLON = "BROUILLON", "Brouillon"
-        ACTIVE = "ACTIVE", "Publiée (active)"
-        ARCHIVEE = "ARCHIVEE", "Archivée"
+        BROUILLON = "BROUILLON", gettext_lazy("Brouillon")
+        ACTIVE = "ACTIVE", gettext_lazy("Publiée (active)")
+        ARCHIVEE = "ARCHIVEE", gettext_lazy("Archivée")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="cartes")
     nom = models.CharField(
-        "Nom de la carte", max_length=120,
-        help_text="Ex : « Carte du moment », « Menu de fête », "
-                  "« En boutique en ce moment ».")
-    statut = models.CharField("Statut", max_length=10,
+        gettext_lazy("Nom de la carte"), max_length=120,
+        help_text=gettext_lazy("Ex : « Carte du moment », « Menu de fête », "
+                  "« En boutique en ce moment »."))
+    statut = models.CharField(gettext_lazy("Statut"), max_length=10,
                               choices=Statut.choices,
                               default=Statut.BROUILLON, db_index=True)
-    creee_le = models.DateTimeField("Créée le", auto_now_add=True)
-    maj_le = models.DateTimeField("Mise à jour", auto_now=True)
+    creee_le = models.DateTimeField(gettext_lazy("Créée le"), auto_now_add=True)
+    maj_le = models.DateTimeField(gettext_lazy("Mise à jour"), auto_now=True)
 
     class Meta:
-        verbose_name = "Carte / boutique"
-        verbose_name_plural = "Cartes / boutiques"
+        verbose_name = gettext_lazy("Carte / boutique")
+        verbose_name_plural = gettext_lazy("Cartes / boutiques")
         ordering = ["-maj_le"]
 
     def __str__(self):
@@ -1094,33 +1096,33 @@ class LigneCarte(models.Model):
                                 null=True, blank=True,
                                 related_name="lignes_cartes")
     nom_libre = models.CharField(
-        "Nom (ligne libre)", max_length=150, blank=True, default="",
-        help_text="Si la ligne ne reprend pas un produit du catalogue.")
+        gettext_lazy("Nom (ligne libre)"), max_length=150, blank=True, default="",
+        help_text=gettext_lazy("Si la ligne ne reprend pas un produit du catalogue."))
     section = models.CharField(
-        "Section", max_length=80, blank=True, default="",
-        help_text="Ex : « Entrées », « Plats », « Fromages au lait cru »…")
-    description = models.TextField("Description", blank=True)
+        gettext_lazy("Section"), max_length=80, blank=True, default="",
+        help_text=gettext_lazy("Ex : « Entrées », « Plats », « Fromages au lait cru »…"))
+    description = models.TextField(gettext_lazy("Description"), blank=True)
     # Les lignes de carte reprennent l'unité du produit, y compris
     # une unité personnalisée (16 caractères max, liste par défaut).
-    unite_vente = models.CharField("Unité de vente", max_length=16,
+    unite_vente = models.CharField(gettext_lazy("Unité de vente"), max_length=16,
                                    choices=Produit.Unite.choices,
                                    default=Produit.Unite.KG)
-    prix = models.DecimalField("Prix (€)", max_digits=6, decimal_places=2,
+    prix = models.DecimalField(gettext_lazy("Prix (€)"), max_digits=6, decimal_places=2,
                                null=True, blank=True,
-                               help_text="Vide : prix du produit lié.")
+                               help_text=gettext_lazy("Vide : prix du produit lié."))
     # Stock publié sur la ligne (boutiques, cartes, menus) : vide =
     # vendu sans suivi de stock. Le restant affiché aux clients
     # décompte les quantités des commandes VALIDÉES uniquement
     # (après ajustement éventuel par l'exploitant).
     stock = models.DecimalField(
-        "Stock publié", max_digits=8, decimal_places=2, null=True,
+        gettext_lazy("Stock publié"), max_digits=8, decimal_places=2, null=True,
         blank=True,
-        help_text="Quantité mise en vente : vide = illimité.")
-    position = models.PositiveSmallIntegerField("Position", default=0)
+        help_text=gettext_lazy("Quantité mise en vente : vide = illimité."))
+    position = models.PositiveSmallIntegerField(gettext_lazy("Position"), default=0)
 
     class Meta:
-        verbose_name = "Ligne de carte"
-        verbose_name_plural = "Lignes de carte"
+        verbose_name = gettext_lazy("Ligne de carte")
+        verbose_name_plural = gettext_lazy("Lignes de carte")
         ordering = ["section", "position", "id"]
 
     def __str__(self):
@@ -1147,8 +1149,8 @@ class LigneCarte(models.Model):
 
     @property
     def unite_courte(self):
-        return Produit.UNITES_COURTES.get(self.unite_vente,
-                                          self.unite_vente)
+        return str(Produit.UNITES_COURTES.get(self.unite_vente,
+                                          self.unite_vente))
 
 
 class Commande(models.Model):
@@ -1160,10 +1162,10 @@ class Commande(models.Model):
     """
 
     class Statut(models.TextChoices):
-        NOUVELLE = "NOUVELLE", "À valider"
-        VALIDEE = "VALIDEE", "Validée"
-        REFUSEE = "REFUSEE", "Refusée"
-        ANNULEE = "ANNULEE", "Annulée"
+        NOUVELLE = "NOUVELLE", gettext_lazy("À valider")
+        VALIDEE = "VALIDEE", gettext_lazy("Validée")
+        REFUSEE = "REFUSEE", gettext_lazy("Refusée")
+        ANNULEE = "ANNULEE", gettext_lazy("Annulée")
 
     class AnnulationPar(models.TextChoices):
         """Qui a annulé la commande : le client depuis « Mes
@@ -1171,56 +1173,55 @@ class Commande(models.Model):
         préparation, motif transmis au client). Les deux cas
         partagent le statut ANNULEE mais se discernent partout,
         données comme interfaces."""
-        CLIENT = "CLIENT", "Client"
-        PRODUCTEUR = "PRODUCTEUR", "Producteur"
+        CLIENT = "CLIENT", gettext_lazy("Client")
+        PRODUCTEUR = "PRODUCTEUR", gettext_lazy("Producteur")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="commandes")
     client = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
                                blank=True, related_name="commandes",
-                               help_text="Null si client sans compte")
-    nom_client = models.CharField("Nom du client", max_length=150)
-    email_client = models.EmailField("E-mail du client", blank=True)
-    telephone_client = models.CharField("Téléphone du client", max_length=20,
+                               help_text=gettext_lazy("Null si client sans compte"))
+    nom_client = models.CharField(gettext_lazy("Nom du client"), max_length=150)
+    email_client = models.EmailField(gettext_lazy("E-mail du client"), blank=True)
+    telephone_client = models.CharField(gettext_lazy("Téléphone du client"), max_length=20,
                                         blank=True,
-                                        help_text="E-mail OU téléphone requis")
+                                        help_text=gettext_lazy("E-mail OU téléphone requis"))
     point_livraison = models.ForeignKey(PointLivraison,
                                        on_delete=models.SET_NULL,
                                        null=True, blank=True,
                                        related_name="commandes")
-    date_livraison = models.DateField("Date de livraison souhaitée")
-    statut = models.CharField("Statut", max_length=10,
+    date_livraison = models.DateField(gettext_lazy("Date de livraison souhaitée"))
+    statut = models.CharField(gettext_lazy("Statut"), max_length=10,
                               choices=Statut.choices,
                               default=Statut.NOUVELLE, db_index=True)
     annulee_par = models.CharField(
-        "Annulée par", max_length=12, choices=AnnulationPar.choices,
+        gettext_lazy("Annulée par"), max_length=12, choices=AnnulationPar.choices,
         blank=True, default="",
-        help_text="Discerne l'annulation client de l'annulation "
-                  "producteur (panier annulé en préparation).")
+        help_text=gettext_lazy("Discerne l'annulation client de l'annulation "
+                  "producteur (panier annulé en préparation)."))
     motif_annulation = models.CharField(
-        "Motif d'annulation", max_length=200, blank=True, default="",
-        help_text="Motif optionnel : saisi par le client à l'annulation, "
-                  "ou repris du panier pour une annulation producteur.")
-    total = models.DecimalField("Total (€)", max_digits=8, decimal_places=2,
+        gettext_lazy("Motif d'annulation"), max_length=200, blank=True, default="",
+        help_text=gettext_lazy("Motif optionnel : saisi par le client à l'annulation, "
+                  "ou repris du panier pour une annulation producteur."))
+    total = models.DecimalField(gettext_lazy("Total (€)"), max_digits=8, decimal_places=2,
                                 default=0)
-    note = models.TextField("Message du client", blank=True)
+    note = models.TextField(gettext_lazy("Message du client"), blank=True)
     motif_refus = models.TextField(
-        "Motif du refus", blank=True, default="",
-        help_text="Raison visible par le client quand le producteur "
-                  "refuse la commande.")
-    saisie_exploitant = models.BooleanField("Saisie directe de l'exploitant",
+        gettext_lazy("Motif du refus"), blank=True, default="",
+        help_text=gettext_lazy("Raison visible par le client quand le producteur "
+                  "refuse la commande."))
+    saisie_exploitant = models.BooleanField(gettext_lazy("Saisie directe de l'exploitant"),
                                            default=False)
     creee_le = models.DateTimeField(auto_now_add=True)
     validee_le = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        verbose_name = "Commande"
-        verbose_name_plural = "Commandes"
+        verbose_name = gettext_lazy("Commande")
+        verbose_name_plural = gettext_lazy("Commandes")
         ordering = ["-creee_le"]
 
     def __str__(self):
-        return (f"Commande #{self.pk} — {self.nom_client} "
-                f"→ {self.exploitant.nom_espace}")
+        return (gettext('Commande #{0} — {1} → {2}').format(self.pk, self.nom_client, self.exploitant.nom_espace))
 
     @property
     def libelle_statut(self):
@@ -1228,9 +1229,9 @@ class Commande(models.Model):
         producteur (panier annulé) — côté pro comme côté client."""
         if self.statut == self.Statut.ANNULEE:
             if self.annulee_par == self.AnnulationPar.PRODUCTEUR:
-                return "Annulée (producteur)"
-            return "Annulée (client)"
-        return self.get_statut_display()
+                return gettext("Annulée (producteur)")
+            return gettext("Annulée (client)")
+        return str(self.get_statut_display())
 
     @property
     def contact_client(self):
@@ -1245,12 +1246,12 @@ class LigneCommande(models.Model):
                                 related_name="lignes")
     produit = models.ForeignKey(Produit, on_delete=models.PROTECT,
                                 related_name="lignes_commande")
-    quantite = models.DecimalField("Quantité", max_digits=8, decimal_places=2)
-    prix_unitaire = models.DecimalField("Prix unitaire (€)",
+    quantite = models.DecimalField(gettext_lazy("Quantité"), max_digits=8, decimal_places=2)
+    prix_unitaire = models.DecimalField(gettext_lazy("Prix unitaire (€)"),
                                         max_digits=6, decimal_places=2)
 
     class Meta:
-        verbose_name = "Ligne de commande"
+        verbose_name = gettext_lazy("Ligne de commande")
 
     def total_ligne(self):
         return self.quantite * self.prix_unitaire
@@ -1263,22 +1264,22 @@ class Panier(models.Model):
     production et de l'export comptable."""
 
     class Statut(models.TextChoices):
-        PREPARATION = "PREPARATION", "En préparation"
-        PRET = "PRET", "Prêt"
-        LIVRE = "LIVRE", "Livré"
-        RECU = "RECU", "Reçu / retiré"
-        ANNULE = "ANNULE", "Annulé"
+        PREPARATION = "PREPARATION", gettext_lazy("En préparation")
+        PRET = "PRET", gettext_lazy("Prêt")
+        LIVRE = "LIVRE", gettext_lazy("Livré")
+        RECU = "RECU", gettext_lazy("Reçu / retiré")
+        ANNULE = "ANNULE", gettext_lazy("Annulé")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="paniers")
     client = models.ForeignKey(User, on_delete=models.SET_NULL, null=True,
                                blank=True, related_name="paniers")
-    nom_client = models.CharField("Nom du client", max_length=150)
-    email_client = models.EmailField("E-mail du client", blank=True)
-    telephone_client = models.CharField("Téléphone du client", max_length=20,
+    nom_client = models.CharField(gettext_lazy("Nom du client"), max_length=150)
+    email_client = models.EmailField(gettext_lazy("E-mail du client"), blank=True)
+    telephone_client = models.CharField(gettext_lazy("Téléphone du client"), max_length=20,
                                        blank=True)
-    numero = models.PositiveSmallIntegerField("N° de panier")
-    date_livraison = models.DateField("Jour de livraison", db_index=True)
+    numero = models.PositiveSmallIntegerField(gettext_lazy("N° de panier"))
+    date_livraison = models.DateField(gettext_lazy("Jour de livraison"), db_index=True)
     creneau = models.ForeignKey(CreneauLivraison, on_delete=models.SET_NULL,
                                 null=True, blank=True, related_name="paniers")
     point_livraison = models.ForeignKey(PointLivraison,
@@ -1287,34 +1288,34 @@ class Panier(models.Model):
                                         related_name="paniers")
     commande = models.ForeignKey(Commande, on_delete=models.SET_NULL,
                                  null=True, blank=True, related_name="paniers")
-    statut = models.CharField("Statut", max_length=12,
+    statut = models.CharField(gettext_lazy("Statut"), max_length=12,
                               choices=Statut.choices,
                               default=Statut.PREPARATION, db_index=True)
-    total = models.DecimalField("Total (€)", max_digits=8, decimal_places=2,
+    total = models.DecimalField(gettext_lazy("Total (€)"), max_digits=8, decimal_places=2,
                                 default=0)
-    note = models.TextField("Commentaire du producteur", blank=True,
-                            help_text="Visible par le client (ajustements, "
-                                      "remplacements éventuels)")
+    note = models.TextField(gettext_lazy("Commentaire du producteur"), blank=True,
+                            help_text=gettext_lazy("Visible par le client (ajustements, "
+                                      "remplacements éventuels)"))
     motif_annulation = models.TextField(
-        "Motif d'annulation", blank=True, default="",
-        help_text="Raison visible par le client quand un panier en "
+        gettext_lazy("Motif d'annulation"), blank=True, default="",
+        help_text=gettext_lazy("Raison visible par le client quand un panier en "
                   "préparation est annulé ; la commande repasse alors "
-                  "« Annulée » et peut être recommandée.")
+                  "« Annulée » et peut être recommandée."))
     # Instantané FIGÉ des infos du point de retrait à la création du
     # panier : si le producteur modifie ensuite le point (nom, adresse,
     # position), l'historique des paniers déjà livrés garde les infos
     # qui avaient été transmises aux clients.
-    point_nom = models.CharField("Nom du point (figé)", max_length=150,
+    point_nom = models.CharField(gettext_lazy("Nom du point (figé)"), max_length=150,
                                  blank=True, default="")
-    point_adresse = models.CharField("Adresse du point (figée)",
+    point_adresse = models.CharField(gettext_lazy("Adresse du point (figée)"),
                                      max_length=255, blank=True, default="")
-    point_code_postal = models.CharField("CP du point (figé)", max_length=10,
+    point_code_postal = models.CharField(gettext_lazy("CP du point (figé)"), max_length=10,
                                          blank=True, default="")
-    point_ville = models.CharField("Ville du point (figée)", max_length=100,
+    point_ville = models.CharField(gettext_lazy("Ville du point (figée)"), max_length=100,
                                    blank=True, default="")
-    point_latitude = models.FloatField("Latitude du point (figée)",
+    point_latitude = models.FloatField(gettext_lazy("Latitude du point (figée)"),
                                        null=True, blank=True)
-    point_longitude = models.FloatField("Longitude du point (figée)",
+    point_longitude = models.FloatField(gettext_lazy("Longitude du point (figée)"),
                                         null=True, blank=True)
 
     def save(self, *args, **kwargs):
@@ -1350,7 +1351,7 @@ class Panier(models.Model):
         }
 
     class Meta:
-        verbose_name = "Panier"
+        verbose_name = gettext_lazy("Panier")
         unique_together = ("exploitant", "client", "date_livraison", "numero")
         ordering = ["date_livraison", "numero"]
 
@@ -1371,8 +1372,7 @@ class Panier(models.Model):
         return None
 
     def __str__(self):
-        return (f"Panier n°{self.numero} — {self.nom_client} "
-                f"le {self.date_livraison}")
+        return (gettext('Panier n°{0} — {1} le {2}').format(self.numero, self.nom_client, self.date_livraison))
 
     @classmethod
     def prochain_numero(cls, exploitant, date_livraison, point_livraison=None,
@@ -1395,13 +1395,13 @@ class LignePanier(models.Model):
                                related_name="lignes")
     produit = models.ForeignKey(Produit, on_delete=models.PROTECT,
                                 related_name="lignes_panier")
-    quantite = models.DecimalField("Quantité livrée", max_digits=8,
+    quantite = models.DecimalField(gettext_lazy("Quantité livrée"), max_digits=8,
                                    decimal_places=2)
-    prix_unitaire = models.DecimalField("Prix unitaire (€)",
+    prix_unitaire = models.DecimalField(gettext_lazy("Prix unitaire (€)"),
                                         max_digits=6, decimal_places=2)
 
     class Meta:
-        verbose_name = "Ligne de panier (livré)"
+        verbose_name = gettext_lazy("Ligne de panier (livré)")
 
     def total_ligne(self):
         return self.quantite * self.prix_unitaire
@@ -1413,31 +1413,31 @@ class ModeleMessage(models.Model):
     défaut si le modèle personnalisé est cassé."""
 
     class Type(models.TextChoices):
-        CONFIRMATION_COMMANDE = "CONFIRMATION_COMMANDE", "Confirmation de commande"
-        PANIER_PRET = "PANIER_PRET", "Panier prêt"
-        LIVRAISON_FAITE = "LIVRAISON_FAITE", "Livraison faite"
-        BULLETIN = "BULLETIN", "Bulletin (newsletter)"
-        ANNONCE = "ANNONCE", "Annonce"
+        CONFIRMATION_COMMANDE = "CONFIRMATION_COMMANDE", gettext_lazy("Confirmation de commande")
+        PANIER_PRET = "PANIER_PRET", gettext_lazy("Panier prêt")
+        LIVRAISON_FAITE = "LIVRAISON_FAITE", gettext_lazy("Livraison faite")
+        BULLETIN = "BULLETIN", gettext_lazy("Bulletin (newsletter)")
+        ANNONCE = "ANNONCE", gettext_lazy("Annonce")
 
     class Canal(models.TextChoices):
-        EMAIL = "EMAIL", "E-mail"
-        SMS = "SMS", "SMS"
+        EMAIL = "EMAIL", gettext_lazy("E-mail")
+        SMS = "SMS", gettext_lazy("SMS")
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="modeles_message")
-    type = models.CharField("Type", max_length=25, choices=Type.choices)
-    canal = models.CharField("Canal", max_length=5, choices=Canal.choices,
+    type = models.CharField(gettext_lazy("Type"), max_length=25, choices=Type.choices)
+    canal = models.CharField(gettext_lazy("Canal"), max_length=5, choices=Canal.choices,
                              default=Canal.EMAIL)
-    objet = models.CharField("Objet", max_length=200)
-    corps = models.TextField("Corps")
-    actif = models.BooleanField("Actif", default=True)
+    objet = models.CharField(gettext_lazy("Objet"), max_length=200)
+    corps = models.TextField(gettext_lazy("Corps"))
+    actif = models.BooleanField(gettext_lazy("Actif"), default=True)
 
     class Meta:
-        verbose_name = "Modèle de message"
+        verbose_name = gettext_lazy("Modèle de message")
         unique_together = ("exploitant", "type", "canal")
 
     def __str__(self):
-        return f"{self.get_type_display()} ({self.get_canal_display()}) — {self.exploitant}"
+        return f"{str(self.get_type_display())} ({str(self.get_canal_display())}) — {self.exploitant}"
 
 
 class Bulletin(models.Model):
@@ -1447,16 +1447,16 @@ class Bulletin(models.Model):
                                    related_name="bulletins")
     semaine = models.ForeignKey(SemaineRecolte, on_delete=models.SET_NULL,
                                 null=True, blank=True)
-    objet = models.CharField("Objet", max_length=200)
-    corps = models.TextField("Corps")
+    objet = models.CharField(gettext_lazy("Objet"), max_length=200)
+    corps = models.TextField(gettext_lazy("Corps"))
     envoye_le = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        verbose_name = "Bulletin"
+        verbose_name = gettext_lazy("Bulletin")
         ordering = ["-envoye_le"]
 
     def __str__(self):
-        return f"Bulletin — {self.objet}"
+        return gettext('Bulletin — {0}').format(self.objet)
 
 
 class Annonce(models.Model):
@@ -1464,36 +1464,36 @@ class Annonce(models.Model):
 
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="annonces")
-    objet = models.CharField("Objet", max_length=200)
-    corps = models.TextField("Corps")
+    objet = models.CharField(gettext_lazy("Objet"), max_length=200)
+    corps = models.TextField(gettext_lazy("Corps"))
     envoye_le = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        verbose_name = "Annonce"
+        verbose_name = gettext_lazy("Annonce")
         ordering = ["-envoye_le"]
 
     def __str__(self):
-        return f"Annonce — {self.objet}"
+        return gettext('Annonce — {0}').format(self.objet)
 
 
 class PreferenceContact(models.Model):
     """Préférences de contact par couple client ↔ exploitant (issue #3)."""
 
     class Canal(models.TextChoices):
-        EMAIL = "EMAIL", "E-mail"
-        SMS = "SMS", "SMS"
+        EMAIL = "EMAIL", gettext_lazy("E-mail")
+        SMS = "SMS", gettext_lazy("SMS")
 
     client = models.ForeignKey(User, on_delete=models.CASCADE,
                                related_name="preferences_contact")
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="preferences_clients")
-    veut_bulletin = models.BooleanField("Recevoir le bulletin", default=True)
-    veut_annonces = models.BooleanField("Recevoir les annonces", default=True)
-    canal = models.CharField("Canal préféré", max_length=5,
+    veut_bulletin = models.BooleanField(gettext_lazy("Recevoir le bulletin"), default=True)
+    veut_annonces = models.BooleanField(gettext_lazy("Recevoir les annonces"), default=True)
+    canal = models.CharField(gettext_lazy("Canal préféré"), max_length=5,
                              choices=Canal.choices, default=Canal.EMAIL)
 
     class Meta:
-        verbose_name = "Préférence de contact"
+        verbose_name = gettext_lazy("Préférence de contact")
         unique_together = ("client", "exploitant")
 
     def __str__(self):
@@ -1507,35 +1507,35 @@ class ConfigMessagerie(models.Model):
     """
 
     class PasserelleSMS(models.TextChoices):
-        FREE = "FREE", "Free Mobile"
-        OVH = "OVH", "OVH"
-        TWILIO = "TWILIO", "Twilio"
-        HTTP_PERSO = "HTTP_PERSO", "HTTP personnalisée"
+        FREE = "FREE", gettext_lazy("Free Mobile")
+        OVH = "OVH", gettext_lazy("OVH")
+        TWILIO = "TWILIO", gettext_lazy("Twilio")
+        HTTP_PERSO = "HTTP_PERSO", gettext_lazy("HTTP personnalisée")
 
     exploitant = models.OneToOneField(Exploitant, on_delete=models.CASCADE,
                                       related_name="config_messagerie")
-    smtp_hote = models.CharField("Serveur SMTP", max_length=255, blank=True)
-    smtp_port = models.PositiveSmallIntegerField("Port SMTP", default=587)
-    smtp_utilisateur = models.CharField("Utilisateur SMTP", max_length=150,
+    smtp_hote = models.CharField(gettext_lazy("Serveur SMTP"), max_length=255, blank=True)
+    smtp_port = models.PositiveSmallIntegerField(gettext_lazy("Port SMTP"), default=587)
+    smtp_utilisateur = models.CharField(gettext_lazy("Utilisateur SMTP"), max_length=150,
                                        blank=True)
-    smtp_mot_de_passe = models.CharField("Mot de passe SMTP", max_length=255,
+    smtp_mot_de_passe = models.CharField(gettext_lazy("Mot de passe SMTP"), max_length=255,
                                          blank=True)
-    smtp_expediteur = models.EmailField("Adresse d'expédition", blank=True)
-    passerelle_sms = models.CharField("Passerelle SMS", max_length=15,
+    smtp_expediteur = models.EmailField(gettext_lazy("Adresse d'expédition"), blank=True)
+    passerelle_sms = models.CharField(gettext_lazy("Passerelle SMS"), max_length=15,
                                      choices=PasserelleSMS.choices, blank=True)
-    config_sms = models.JSONField("Configuration passerelle", default=dict,
+    config_sms = models.JSONField(gettext_lazy("Configuration passerelle"), default=dict,
                                   blank=True)
     quota_journalier = models.PositiveSmallIntegerField(
-        "Quota d'envois / jour", default=100)
+        gettext_lazy("Quota d'envois / jour"), default=100)
     heures_calmes = models.CharField(
-        "Heures calmes", max_length=11, blank=True,
-        help_text="Ex : 21:00-08:00 — pas d'envoi dans cette plage")
+        gettext_lazy("Heures calmes"), max_length=11, blank=True,
+        help_text=gettext_lazy("Ex : 21:00-08:00 — pas d'envoi dans cette plage"))
 
     class Meta:
-        verbose_name = "Configuration messagerie"
+        verbose_name = gettext_lazy("Configuration messagerie")
 
     def __str__(self):
-        return f"Messagerie de {self.exploitant}"
+        return gettext('Messagerie de {0}').format(self.exploitant)
 
 
 class ParametresVitrine(models.Model):
@@ -1543,23 +1543,23 @@ class ParametresVitrine(models.Model):
 
     exploitant = models.OneToOneField(Exploitant, on_delete=models.CASCADE,
                                       related_name="parametres_vitrine")
-    titre_accroche = models.CharField("Titre d'accroche", max_length=150,
+    titre_accroche = models.CharField(gettext_lazy("Titre d'accroche"), max_length=150,
                                       blank=True)
-    texte_accroche = models.TextField("Texte d'accroche", blank=True)
-    couleur_theme = models.CharField("Couleur d'accent", max_length=7,
+    texte_accroche = models.TextField(gettext_lazy("Texte d'accroche"), blank=True)
+    couleur_theme = models.CharField(gettext_lazy("Couleur d'accent"), max_length=7,
                                      default="#2e7d32")
-    image_banniere = models.ImageField("Bannière", upload_to=banniere_chemin,
+    image_banniere = models.ImageField(gettext_lazy("Bannière"), upload_to=banniere_chemin,
                                        blank=True, null=True)
-    afficher_recolte = models.BooleanField("Afficher la récolte", default=True)
-    afficher_catalogue = models.BooleanField("Afficher le catalogue", default=True)
-    afficher_creneaux = models.BooleanField("Afficher les créneaux", default=True)
-    reseaux = models.JSONField("Réseaux sociaux", default=dict, blank=True,
-                               help_text='Ex : {"facebook": "https://…"}')
+    afficher_recolte = models.BooleanField(gettext_lazy("Afficher la récolte"), default=True)
+    afficher_catalogue = models.BooleanField(gettext_lazy("Afficher le catalogue"), default=True)
+    afficher_creneaux = models.BooleanField(gettext_lazy("Afficher les créneaux"), default=True)
+    reseaux = models.JSONField(gettext_lazy("Réseaux sociaux"), default=dict, blank=True,
+                               help_text=gettext_lazy('Ex : {"facebook": "https://…"}'))
     # Paramètres de messagerie du propriétaire (page Paramètres) :
     # serveur SMTP d'envoi des e-mails (newsletters, annonces,
     # confirmations) et passerelle SMS pour la disponibilité hebdo.
-    messagerie = models.JSONField("Messagerie", default=dict, blank=True,
-                                  help_text='Ex : {"email_host": "smtp…"}')
+    messagerie = models.JSONField(gettext_lazy("Messagerie"), default=dict, blank=True,
+                                  help_text=gettext_lazy('Ex : {"email_host": "smtp…"}'))
     # Blocs d'info OPTIONNELS de la vitrine publique, activés par le
     # gérant depuis Paramètres > Mon espace. Un module absent du
     # dictionnaire (ou vide) n'est pas affiché :
@@ -1567,14 +1567,14 @@ class ParametresVitrine(models.Model):
     #    "horaires": [{"jour": "Lundi", "heures": "17:00-22:00"}, …],
     #    "faq": [{"q": "…", "r": "…"}],
     #    "carte": true}
-    modules = models.JSONField("Modules vitrine", default=dict, blank=True)
+    modules = models.JSONField(gettext_lazy("Modules vitrine"), default=dict, blank=True)
 
     class Meta:
-        verbose_name = "Paramètres de vitrine"
-        verbose_name_plural = "Paramètres de vitrine"
+        verbose_name = gettext_lazy("Paramètres de vitrine")
+        verbose_name_plural = gettext_lazy("Paramètres de vitrine")
 
     def __str__(self):
-        return f"Vitrine de {self.exploitant}"
+        return gettext('Vitrine de {0}').format(self.exploitant)
 
 
 
@@ -1591,27 +1591,27 @@ class MembreExploitation(models.Model):
     class RolePublic(models.TextChoices):
         """Statut PUBLIC du membre, affiché sur la vitrine — choisi par
         le gérant au moment du rattachement (modifiable ensuite)."""
-        ASSOCIE = "ASSOCIE", "Associé·e"
-        COLLABORATEUR = "COLLABORATEUR", "Collaborateur·rice"
-        SALARIE = "SALARIE", "Salarié·e"
-        STAGIAIRE = "STAGIAIRE", "Stagiaire"
+        ASSOCIE = "ASSOCIE", gettext_lazy("Associé·e")
+        COLLABORATEUR = "COLLABORATEUR", gettext_lazy("Collaborateur·rice")
+        SALARIE = "SALARIE", gettext_lazy("Salarié·e")
+        STAGIAIRE = "STAGIAIRE", gettext_lazy("Stagiaire")
 
     user = models.ForeignKey(User, on_delete=models.CASCADE,
                              related_name="membres_exploitation")
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                     related_name="membres")
-    telephone = models.CharField("Téléphone", max_length=20, blank=True)
+    telephone = models.CharField(gettext_lazy("Téléphone"), max_length=20, blank=True)
     # Rôle affiché sur la vitrine publique (associé, collaborateur,
     # salarié, stagiaire) — le compte support n'est jamais affiché.
     role_public = models.CharField(
-        "Rôle affiché publiquement", max_length=15,
+        gettext_lazy("Rôle affiché publiquement"), max_length=15,
         choices=RolePublic.choices, default=RolePublic.ASSOCIE,
-        help_text="Statut visible sur la vitrine, choisi par le gérant.")
-    ajoute_le = models.DateTimeField("Ajouté le", auto_now_add=True)
+        help_text=gettext_lazy("Statut visible sur la vitrine, choisi par le gérant."))
+    ajoute_le = models.DateTimeField(gettext_lazy("Ajouté le"), auto_now_add=True)
 
     class Meta:
-        verbose_name = "Membre de l'espace"
-        verbose_name_plural = "Membres de l'espace"
+        verbose_name = gettext_lazy("Membre de l'espace")
+        verbose_name_plural = gettext_lazy("Membres de l'espace")
         ordering = ["ajoute_le"]
         # Un compte peut être rattaché à plusieurs espaces pro (multi-
         # espace / multi-activité), mais une seule fois par espace.
@@ -1628,22 +1628,22 @@ class Favori(models.Model):
     les pros distinguent leurs Fournisseurs de leurs Clients pro."""
 
     class Nature(models.TextChoices):
-        CLIENT = "CLIENT", "Producteur suivi"
-        FOURNISSEUR = "FOURNISSEUR", "Fournisseur"
-        CLIENT_PRO = "CLIENT_PRO", "Client pro"
+        CLIENT = "CLIENT", gettext_lazy("Producteur suivi")
+        FOURNISSEUR = "FOURNISSEUR", gettext_lazy("Fournisseur")
+        CLIENT_PRO = "CLIENT_PRO", gettext_lazy("Client pro")
 
     user = models.ForeignKey(User, on_delete=models.CASCADE,
                              related_name="favoris")
     exploitant = models.ForeignKey(Exploitant, on_delete=models.CASCADE,
                                    related_name="clients_favoris")
-    nature = models.CharField("Nature du favori", max_length=20,
+    nature = models.CharField(gettext_lazy("Nature du favori"), max_length=20,
                               choices=Nature.choices,
                               default=Nature.CLIENT)
-    ajoute_le = models.DateTimeField("Ajouté le", auto_now_add=True)
+    ajoute_le = models.DateTimeField(gettext_lazy("Ajouté le"), auto_now_add=True)
 
     class Meta:
-        verbose_name = "Producteur favori"
-        verbose_name_plural = "Producteurs favoris"
+        verbose_name = gettext_lazy("Producteur favori")
+        verbose_name_plural = gettext_lazy("Producteurs favoris")
         unique_together = ("user", "exploitant")
         ordering = ["-ajoute_le"]
 
@@ -1664,21 +1664,21 @@ class ClientImporte(models.Model):
     client = models.ForeignKey(
         User, on_delete=models.SET_NULL, null=True, blank=True,
         related_name="clients_importes_chez",
-        verbose_name="Compte Localien rattaché",
-        help_text="Renseigné automatiquement à l'import si un compte "
-                  "utilise cet e-mail.")
-    nom = models.CharField("Nom du client", max_length=150)
-    email = models.EmailField("E-mail", blank=True)
-    telephone = models.CharField("Téléphone", max_length=20, blank=True)
-    ajoute_le = models.DateTimeField("Importé le", auto_now_add=True)
+        verbose_name=gettext_lazy("Compte Localien rattaché"),
+        help_text=gettext_lazy("Renseigné automatiquement à l'import si un compte "
+                  "utilise cet e-mail."))
+    nom = models.CharField(gettext_lazy("Nom du client"), max_length=150)
+    email = models.EmailField(gettext_lazy("E-mail"), blank=True)
+    telephone = models.CharField(gettext_lazy("Téléphone"), max_length=20, blank=True)
+    ajoute_le = models.DateTimeField(gettext_lazy("Importé le"), auto_now_add=True)
 
     class Meta:
-        verbose_name = "Client importé"
-        verbose_name_plural = "Clients importés"
+        verbose_name = gettext_lazy("Client importé")
+        verbose_name_plural = gettext_lazy("Clients importés")
         ordering = ["nom"]
 
     def __str__(self):
-        return f"{self.nom} (importé — {self.exploitant.nom_espace})"
+        return gettext('{0} (importé — {1})').format(self.nom, self.exploitant.nom_espace)
 
 
 class Visiteur(models.Model):
@@ -1687,19 +1687,19 @@ class Visiteur(models.Model):
     créée/mise à jour à chaque rendu de page. Alimente le dénombrement
     « visiteurs » de la page de recherche."""
 
-    session_key = models.CharField("Clé de session", max_length=40,
+    session_key = models.CharField(gettext_lazy("Clé de session"), max_length=40,
                                    unique=True)
-    premiere_visite = models.DateTimeField("Première visite",
+    premiere_visite = models.DateTimeField(gettext_lazy("Première visite"),
                                            auto_now_add=True)
-    derniere_visite = models.DateTimeField("Dernière visite",
+    derniere_visite = models.DateTimeField(gettext_lazy("Dernière visite"),
                                            auto_now=True)
 
     class Meta:
-        verbose_name = "Visiteur"
-        verbose_name_plural = "Visiteurs"
+        verbose_name = gettext_lazy("Visiteur")
+        verbose_name_plural = gettext_lazy("Visiteurs")
 
     def __str__(self):
-        return f"👀 Visiteur {self.session_key[:8]}…"
+        return gettext('👀 Visiteur {0}…').format(self.session_key[:8])
 
 
 class StatistiqueQuotidienne(models.Model):
@@ -1707,27 +1707,27 @@ class StatistiqueQuotidienne(models.Model):
     visibles, clients inscrits, visiteurs) : alimente les mini-graphes
     de tendance de la page de recherche. Aucune donnée personnelle."""
 
-    date = models.DateField("Jour", unique=True)
-    nb_producteurs = models.PositiveIntegerField("Producteurs", default=0)
-    nb_clients = models.PositiveIntegerField("Clients", default=0)
-    nb_visiteurs = models.PositiveIntegerField("Visiteurs", default=0)
+    date = models.DateField(gettext_lazy("Jour"), unique=True)
+    nb_producteurs = models.PositiveIntegerField(gettext_lazy("Producteurs"), default=0)
+    nb_clients = models.PositiveIntegerField(gettext_lazy("Clients"), default=0)
+    nb_visiteurs = models.PositiveIntegerField(gettext_lazy("Visiteurs"), default=0)
     # Variantes de la photo quotidienne : la fenêtre de stats de
     # chaque badge suit la bascule 🎃 Démo / 🧡 Réel (colonnes
     # « _reels » = sans les comptes de démonstration) et le mode de
     # visualisation (producteurs locaux, restauration, marchés).
-    nb_pros_reels = models.PositiveIntegerField("Pros réels", default=0)
-    nb_locaux = models.PositiveIntegerField("Producteurs locaux", default=0)
-    nb_locaux_reels = models.PositiveIntegerField("Producteurs locaux réels", default=0)
-    nb_restauration = models.PositiveIntegerField("Pros restauration", default=0)
-    nb_restauration_reels = models.PositiveIntegerField("Pros restauration réels", default=0)
-    nb_marches = models.PositiveIntegerField("Marchés", default=0)
-    nb_boutiques = models.PositiveIntegerField("Boutiques", default=0)
-    nb_marches_reels = models.PositiveIntegerField("Marchés réels", default=0)
-    nb_boutiques_reels = models.PositiveIntegerField("Boutiques réelles", default=0)
+    nb_pros_reels = models.PositiveIntegerField(gettext_lazy("Pros réels"), default=0)
+    nb_locaux = models.PositiveIntegerField(gettext_lazy("Producteurs locaux"), default=0)
+    nb_locaux_reels = models.PositiveIntegerField(gettext_lazy("Producteurs locaux réels"), default=0)
+    nb_restauration = models.PositiveIntegerField(gettext_lazy("Pros restauration"), default=0)
+    nb_restauration_reels = models.PositiveIntegerField(gettext_lazy("Pros restauration réels"), default=0)
+    nb_marches = models.PositiveIntegerField(gettext_lazy("Marchés"), default=0)
+    nb_boutiques = models.PositiveIntegerField(gettext_lazy("Boutiques"), default=0)
+    nb_marches_reels = models.PositiveIntegerField(gettext_lazy("Marchés réels"), default=0)
+    nb_boutiques_reels = models.PositiveIntegerField(gettext_lazy("Boutiques réelles"), default=0)
 
     class Meta:
-        verbose_name = "Statistique quotidienne"
-        verbose_name_plural = "Statistiques quotidiennes"
+        verbose_name = gettext_lazy("Statistique quotidienne")
+        verbose_name_plural = gettext_lazy("Statistiques quotidiennes")
         ordering = ["date"]
 
     def __str__(self):
@@ -1743,45 +1743,45 @@ class RetourUtilisateur(models.Model):
     bon axe d'amélioration de la feuille de route."""
 
     class Profil(models.TextChoices):
-        VISITEUR = "VISITEUR", "Visiteur sans compte"
-        CLIENT = "CLIENT", "Client Localien"
-        GERANT = "GERANT", "Gérant d'un espace pro"
-        DEV = "DEV", "Développeur / contributeur"
+        VISITEUR = "VISITEUR", gettext_lazy("Visiteur sans compte")
+        CLIENT = "CLIENT", gettext_lazy("Client Localien")
+        GERANT = "GERANT", gettext_lazy("Gérant d'un espace pro")
+        DEV = "DEV", gettext_lazy("Développeur / contributeur")
 
     class Axe(models.TextChoices):
-        OBJECTIFS = "OBJECTIFS", "Clarté des objectifs du portail"
-        ACCES_INFOS = "ACCES_INFOS", ("Accès aux informations des "
-                                     "producteurs locaux")
-        CREATION_COMPTE = "CREATION_COMPTE", "Facilité de création de compte"
-        ERGONOMIE = "ERGONOMIE", "Ergonomie générale"
-        BUG = "BUG", "Bug"
-        INSCRIPTION_PRO = "INSCRIPTION_PRO", "Inscription d'un espace pro"
-        GESTION = "GESTION", "Gestion des commandes et des clients"
+        OBJECTIFS = "OBJECTIFS", gettext_lazy("Clarté des objectifs du portail")
+        ACCES_INFOS = "ACCES_INFOS", (gettext_lazy("Accès aux informations des "
+                                     "producteurs locaux"))
+        CREATION_COMPTE = "CREATION_COMPTE", gettext_lazy("Facilité de création de compte")
+        ERGONOMIE = "ERGONOMIE", gettext_lazy("Ergonomie générale")
+        BUG = "BUG", gettext_lazy("Bug")
+        INSCRIPTION_PRO = "INSCRIPTION_PRO", gettext_lazy("Inscription d'un espace pro")
+        GESTION = "GESTION", gettext_lazy("Gestion des commandes et des clients")
         COMMUNICATION = ("COMMUNICATION",
-                         "Communication client (newsletter, annonces, SMS)")
-        VOCABULAIRE = "VOCABULAIRE", "Vocabulaire adapté à mon métier"
-        DASHBOARD = "DASHBOARD", "Ergonomie du dashboard et des paramètres"
-        AUTRE = "AUTRE", "Autre sujet"
+                         gettext_lazy("Communication client (newsletter, annonces, SMS)"))
+        VOCABULAIRE = "VOCABULAIRE", gettext_lazy("Vocabulaire adapté à mon métier")
+        DASHBOARD = "DASHBOARD", gettext_lazy("Ergonomie du dashboard et des paramètres")
+        AUTRE = "AUTRE", gettext_lazy("Autre sujet")
 
-    profil = models.CharField("Profil", max_length=10,
+    profil = models.CharField(gettext_lazy("Profil"), max_length=10,
                               choices=Profil.choices)
-    activite = models.CharField("Activité", max_length=15, blank=True,
+    activite = models.CharField(gettext_lazy("Activité"), max_length=15, blank=True,
                                 default="", choices=Exploitant.Activite.choices)
-    axe = models.CharField("Sujet", max_length=20, choices=Axe.choices)
-    message = models.TextField("Votre retour")
-    email = models.EmailField("E-mail de réponse", blank=True, default="")
-    page = models.CharField("Page concernée", max_length=200,
+    axe = models.CharField(gettext_lazy("Sujet"), max_length=20, choices=Axe.choices)
+    message = models.TextField(gettext_lazy("Votre retour"))
+    email = models.EmailField(gettext_lazy("E-mail de réponse"), blank=True, default="")
+    page = models.CharField(gettext_lazy("Page concernée"), max_length=200,
                             blank=True, default="")
     cree_le = models.DateTimeField(auto_now_add=True)
-    traite = models.BooleanField("Traité", default=False)
+    traite = models.BooleanField(gettext_lazy("Traité"), default=False)
 
     class Meta:
-        verbose_name = "Retour d'usage"
-        verbose_name_plural = "Retours d'usage"
+        verbose_name = gettext_lazy("Retour d'usage")
+        verbose_name_plural = gettext_lazy("Retours d'usage")
         ordering = ["-cree_le"]
 
     def __str__(self):
-        return f"📣 {self.get_profil_display()} — {self.get_axe_display()}"
+        return f"📣 {str(self.get_profil_display())} — {str(self.get_axe_display())}"
 
 
 def nom_affiche(user):

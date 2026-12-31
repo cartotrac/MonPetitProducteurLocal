@@ -1555,6 +1555,85 @@ check("i18n pro V5.3 : les autres langues conservent leur emoji",
       in html45it, r45it.status_code)
 
 
+# ------------- 46. messages Python pro, jours, unités et exports (V5.4)
+from portal import views as views46  # noqa: E402
+from portal.models import Commande  # noqa: E402
+
+with override("en"):
+    check("i18n pro V5.4 : messages Python EN",
+          gettext("Nom du client requis.") == "Customer name required."
+          and gettext(
+              "Commande #{0} validée → panier n°{1} créé pour {2}."
+          ).format(7, 3, "Alice") ==
+          "Order #7 validated → basket #3 created for Alice.")
+    check("i18n pro V5.4 : jours dynamiques EN",
+          views46._jour_nom(1) == "Monday"
+          and views46._phrase_jours([1, 2, 3, 4, 5]) ==
+          "from Monday to Friday"
+          and views46._phrase_jours_pluriel([4]) == "every Thursday")
+    produit46 = Produit(nom="Article test",
+                        unite_vente=Produit.Unite.PIECE)
+    check("i18n pro V5.4 : unités et accords EN",
+          produit46.unite_pour(1) == "piece"
+          and produit46.unite_pour(2) == "pieces"
+          and Produit(nom="Test kg", unite_vente=Produit.Unite.KG)
+          .unite_pour(2) == "kg")
+    check("i18n pro V5.4 : pluriel de récolte EN",
+          gettext(
+              "Récolte du {0} enregistrée : {1} article retenu."
+          ).format("05/01/2026", 1) ==
+          "Harvest for 05/01/2026 saved: 1 item selected."
+          and gettext(
+              "Récolte du {0} enregistrée : {1} articles retenus."
+          ).format("05/01/2026", 2) ==
+          "Harvest for 05/01/2026 saved: 2 items selected.")
+    check("i18n pro V5.4 : codes techniques et unités perso inchangés",
+          Produit.Unite.KG.value == "KG"
+          and Commande.Statut.NOUVELLE.value == "NOUVELLE"
+          and Produit(nom="Test perso",
+                      unite_vente="panier perso").unite_courte ==
+          "panier perso")
+
+r46csv = c39p.get("/en/espace-paniers/export.csv")
+csv46en = r46csv.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV détaillés EN",
+      r46csv.status_code == 200
+      and "Basket;Date;Status;Customer;Email;Phone;Delivery point;Product;"
+      "Unit;Quantity delivered;Unit price (EUR);Line total (EUR);"
+      "Basket total (EUR)" in csv46en, r46csv.status_code)
+r46csvprod = c39p.get("/en/espace-paniers/export.csv?mode=production")
+csv46prod = r46csvprod.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV production EN",
+      r46csvprod.status_code == 200
+      and "Product;Unit;Quantity delivered;Total (EUR);Basket count"
+      in csv46prod, r46csvprod.status_code)
+r46csvfr = c39p.get("/espace-paniers/export.csv")
+csv46fr = r46csvfr.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV FR inchangés",
+      r46csvfr.status_code == 200
+      and "Panier;Date;Statut;Client;E-mail;Telephone;Point de livraison;"
+      "Produit;Unite;Quantite livree;Prix unitaire (EUR);"
+      "Total ligne (EUR);Total panier (EUR)" in csv46fr,
+      r46csvfr.status_code)
+
+# Les TextChoices passent par gettext_lazy : le badge ambassadeur doit
+# materialiser les libelles en str, sans être masqué par le except large.
+r46badgeen = c39p.get("/en/espace-pro/")
+html46badgeen = r46badgeen.content.decode()
+check("i18n pro V5.4 : badge pro et activité EN sans erreur lazy",
+      r46badgeen.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgeen
+      and "Pro n°1 - 🏆 Market gardener !" in html46badgeen,
+      r46badgeen.status_code)
+r46badgefr = c39p.get("/espace-pro/")
+html46badgefr = r46badgefr.content.decode()
+check("i18n pro V5.4 : badge pro FR inchangé",
+      r46badgefr.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgefr
+      and "Pro n°1 - 🏆 Maraîcher·ère !" in html46badgefr,
+      r46badgefr.status_code)
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
