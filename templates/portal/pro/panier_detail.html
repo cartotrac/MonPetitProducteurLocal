@@ -1,107 +1,102 @@
 {% extends "base.html" %}
 {% load l10n %}{% load unites %}
-{% block title %}Panier n°{{ panier.numero }} — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Panier n°" %}{{ panier.numero }} — MonPetitProducteurLocal{% endblock %}
 {% block content %}
-<h1>🧺 Panier n°{{ panier.numero }} — {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}
+<h1>🧺 {% trans "Panier n°" %}{{ panier.numero }} — {% if panier.client %}{{ panier.client.get_full_name|default:panier.client.username }}{% else %}{{ panier.nom_client }}{% endif %}
   <span class="badge badge-{{ panier.statut }}">{{ panier.get_statut_display }}</span></h1>
 {% if photo_client %}
-  <p><img class="avatar" src="{{ photo_client }}" alt="Photo de {{ panier.nom_client }}"></p>
+  <p><img class="avatar" src="{{ photo_client }}" alt="{% trans "Photo de" %} {{ panier.nom_client }}"></p>
 {% endif %}
 <p>
-  📅 Livraison le {{ panier.date_livraison|date:"d/m/Y" }}
-  {% if panier.point_livraison %}à {{ panier.point_affiche.nom }}{% endif %}
+  📅 {% trans "Livraison le" %} {{ panier.date_livraison|date:"d/m/Y" }}
+  {% if panier.point_livraison %}{% trans "à" %} {{ panier.point_affiche.nom }}{% endif %}
   — 💰 {{ panier.total }} €
 </p>
 <p class="muted">✉️ {{ panier.email_client }}{% if panier.telephone_client %} · 📞 {{ panier.telephone_client }}{% endif %}
-   {% if panier.client %}· 💻 client avec compte{% else %}· sans compte{% endif %}
-   {% if panier.commande %}· issu de la <a href="{% url 'portal:order_list' %}">commande #{{ panier.commande.pk }}</a>{% endif %}</p>
+   {% if panier.client %}· 💻 {% trans "client avec compte" %}{% else %}· {% trans "sans compte" %}{% endif %}
+   {% if panier.commande %}· {% trans "issu de la" %} <a href="{% url 'portal:order_list' %}">{% trans "commande" %} #{{ panier.commande.pk }}</a>{% endif %}</p>
 
 <section>
-  <h2>Contenu livré</h2>
+  <h2>{% trans "Contenu livré" %}</h2>
   {% if verrouille %}
-    <div class="flash warning">🔒 Panier <strong>livré</strong> : le contenu est
-      <strong>verrouillé en lecture seule</strong> — c'est ce contenu qui
-      constitue le décompte de production et l'export comptable. Pour le
-      modifier, repassez d'abord le statut à « Prêt » ou « En préparation »
-      ci-dessous.</div>
+    <div class="flash warning">🔒 {% trans "Panier" %} <strong>{% trans "livré" %}</strong> : {% trans "le contenu est" %}
+      <strong>{% trans "verrouillé en lecture seule" %}</strong> — {% trans "c'est ce contenu qui constitue le décompte de production et l'export comptable." %} {% trans "Pour le modifier, repassez d'abord le statut à « Prêt » ou « En préparation » ci-dessous." %}</div>
     <table>
       <thead>
         <tr>
-          <th>Produit</th><th>Unité</th><th>Souhaité (client)</th>
-          <th>Livré</th><th>Prix/u</th><th>Total ligne</th>
+          <th>{% trans "Produit" %}</th><th>{% trans "Unité" %}</th><th>{% trans "Souhaité (client)" %}</th>
+          <th>{% trans "Livré" %}</th><th>{% trans "Prix/u" %}</th><th>{% trans "Total ligne" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for row in rows %}
           <tr{% if row.depasse %} class="ligne-exces"{% endif %}>
-            <td>{% if row.ligne.produit.emoji %}{{ row.ligne.produit.emoji }} {% endif %}{{ row.ligne.produit.nom }}{% if row.ajuste %} ⚠️ ajusté{% endif %}{% if row.dispo is not None %} <span class="muted">— dispo estimée : {{ row.dispo|qte }} {{ row.dispo|unite:row.ligne.produit }}</span>{% endif %}{% if row.depasse %} <span class="badge badge-exces">⚠️ sur-commandé</span>{% endif %}</td>
+            <td>{% if row.ligne.produit.emoji %}{{ row.ligne.produit.emoji }} {% endif %}{{ row.ligne.produit.nom }}{% if row.ajuste %} ⚠️ {% trans "ajusté" %}{% endif %}{% if row.dispo is not None %} <span class="muted">{% trans "— dispo estimée :" %} {{ row.dispo|qte }} {{ row.dispo|unite:row.ligne.produit }}</span>{% endif %}{% if row.depasse %} <span class="badge badge-exces">⚠️ {% trans "sur-commandé" %}</span>{% endif %}</td>
             <td>{{ row.ligne.produit.get_unite_vente_display }}</td>
-            <td>{% if row.souhaite is not None %}{{ row.souhaite }}{% else %}— (ajout){% endif %}</td>
+            <td>{% if row.souhaite is not None %}{{ row.souhaite }}{% else %}— {% trans "(ajout)" %}{% endif %}</td>
             <td>{{ row.ligne.quantite|qte }}</td>
             <td>{{ row.ligne.prix_unitaire }} €</td>
             <td>{{ row.ligne.total_ligne }} €</td>
           </tr>
         {% empty %}
-          <tr><td colspan="6" class="muted">Panier vide.</td></tr>
+          <tr><td colspan="6" class="muted">{% trans "Panier vide." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>
-    {% if panier.note %}<p class="muted">💬 Commentaire client : {{ panier.note }}</p>{% endif %}
+    {% if panier.note %}<p class="muted">💬 {% trans "Commentaire client :" %} {{ panier.note }}</p>{% endif %}
   {% else %}
-  <p class="muted">Ajustez les quantités réellement mises dans le panier, côte à côte
-     avec ce que le client avait souhaité. 0 = retirer la ligne, vide = conserver la quantité actuelle.
-     ⚠️ signale un écart avec la commande. C'est ce contenu qui constitue
-     le décompte de production et l'export comptable.</p>
+  <p class="muted">{% trans "Ajustez les quantités réellement mises dans le panier, côte à côte avec ce que le client avait souhaité." %} 0 = {% trans "retirer la ligne" %}, {% trans "vide" %} = {% trans "conserver la quantité actuelle." %} ⚠️ {% trans "signale un écart avec la commande." %} {% trans "C'est ce contenu qui constitue le décompte de production et l'export comptable." %}</p>
   <form method="post" action="{% url 'portal:panier_detail' panier.pk %}">
     {% csrf_token %}
     <input type="hidden" name="action" value="lignes">
     <table>
       <thead>
         <tr>
-          <th>Produit</th><th>Unité</th><th>Souhaité (client)</th>
-          <th>Livré</th><th>Prix/u</th><th>Total ligne</th>
+          <th>{% trans "Produit" %}</th><th>{% trans "Unité" %}</th><th>{% trans "Souhaité (client)" %}</th>
+          <th>{% trans "Livré" %}</th><th>{% trans "Prix/u" %}</th><th>{% trans "Total ligne" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for row in rows %}
           <tr{% if row.depasse %} class="ligne-exces"{% endif %}>
-            <td>{% if row.ligne.produit.emoji %}{{ row.ligne.produit.emoji }} {% endif %}{{ row.ligne.produit.nom }}{% if row.ajuste %} ⚠️ ajusté{% endif %}{% if row.dispo is not None %} <span class="muted">— dispo estimée : {{ row.dispo|qte }} {{ row.dispo|unite:row.ligne.produit }}</span>{% endif %}{% if row.depasse %} <span class="badge badge-exces">⚠️ sur-commandé</span>{% endif %}</td>
+            <td>{% if row.ligne.produit.emoji %}{{ row.ligne.produit.emoji }} {% endif %}{{ row.ligne.produit.nom }}{% if row.ajuste %} ⚠️ {% trans "ajusté" %}{% endif %}{% if row.dispo is not None %} <span class="muted">{% trans "— dispo estimée :" %} {{ row.dispo|qte }} {{ row.dispo|unite:row.ligne.produit }}</span>{% endif %}{% if row.depasse %} <span class="badge badge-exces">⚠️ {% trans "sur-commandé" %}</span>{% endif %}</td>
             <td>{{ row.ligne.produit.get_unite_vente_display }}</td>
-            <td>{% if row.souhaite is not None %}{{ row.souhaite }}{% else %}— (ajout){% endif %}</td>
+            <td>{% if row.souhaite is not None %}{{ row.souhaite }}{% else %}— {% trans "(ajout)" %}{% endif %}</td>
             <td><input type="number" step="{{ row.step }}" min="0"
-                       name="qty_{{ row.ligne.pk }}" value="{{ row.ligne.quantite|unlocalize }}"></td>
+                       name="qty_{{ row.ligne.pk }}" value="{{ row.ligne.quantite|unlocalize }}" title="{% trans "Quantité livrée" %}"></td>
             <td>{{ row.ligne.prix_unitaire }} €</td>
             <td>{{ row.ligne.total_ligne }} €</td>
           </tr>
         {% empty %}
-          <tr><td colspan="6" class="muted">Panier vide.</td></tr>
+          <tr><td colspan="6" class="muted">{% trans "Panier vide." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>
     <div class="inline-form">
       <label>
-        Ajouter un produit :
-        <select name="produit_ajout">
-          <option value="">—</option>
+        {% trans "Ajouter un produit :" %}
+        <select name="produit_ajout" title="{% trans "Sélectionner un produit à ajouter" %}">
+          <option value="">{% trans "—" %}</option>
           {% for produit in produits %}
             <option value="{{ produit.pk }}">{% if produit.emoji %}{{ produit.emoji }} {% endif %}{{ produit.nom }}{% if produit.prix %} ({{ produit.prix }} €/u){% endif %}</option>
           {% endfor %}
         </select>
       </label>
-      <label>Quantité :
-        <input type="number" step="0.01" min="0" name="qty_ajout" size="5">
+      <label>{% trans "Quantité :" %}
+        <input type="number" step="0.01" min="0" name="qty_ajout" size="5" title="{% trans "Quantité à ajouter" %}">
       </label>
-      <button class="btn" type="submit">💾 Enregistrer le panier</button>
+      <button class="btn" type="submit" title="{% trans "Enregistrer les modifications du panier" %}">💾 {% trans "Enregistrer le panier" %}</button>
     </div>
-    <label>Commentaire (visible par le client) :
-      <textarea name="note" rows="2">{{ panier.note }}</textarea>
+    <label>{% trans "Commentaire (visible par le client) :" %}
+      <textarea name="note" rows="2" placeholder="{% trans "Saisir un commentaire..." %}" title="{% trans "Commentaire visible par le client" %}">{{ panier.note }}</textarea>
     </label>
   </form>
   {% endif %}
 </section>
 
 <section>
-  <h2>Statut du panier</h2>
+  <h2>{% trans "Statut du panier" %}</h2>
   <div class="quick-actions">
     {% for valeur, libelle in panier.Statut.choices %}
       {% if valeur != 'ANNULE' %}
@@ -110,7 +105,7 @@
         <input type="hidden" name="action" value="statut">
         <input type="hidden" name="statut" value="{{ valeur }}">
         <button class="btn {% if panier.statut == valeur %}btn-active{% else %}btn-outline{% endif %}"
-                type="submit">{{ libelle }}</button>
+                type="submit" title="{% trans "Passer au statut" %} {{ libelle }}">{{ libelle }}</button>
       </form>
       {% endif %}
     {% endfor %}
@@ -119,19 +114,17 @@
   <form method="post" action="{% url 'portal:panier_detail' panier.pk %}" class="ajust-form">
     {% csrf_token %}
     <input type="hidden" name="action" value="annuler">
-    <label>❌ Annuler ce panier (motif visible par le client — la commande
-      repasse « Annulée » et le client peut la recommander en repartant
-      de ses quantités, date et point de livraison) :
-      <input type="text" name="motif" placeholder="Ex : récolte insuffisante, créneau impossible…" maxlength="300" required>
+    <label>❌ {% trans "Annuler ce panier (motif visible par le client — la commande repasse « Annulée » et le client peut la recommander en repartant de ses quantités, date et point de livraison) :" %}
+      <input type="text" name="motif" placeholder="{% trans "Ex : récolte insuffisante, créneau impossible…" %}" maxlength="300" required title="{% trans "Motif de l'annulation (visible par le client)" %}">
     </label>
     <button class="btn btn-danger" type="submit"
-            onclick="if(!confirm('Annuler le panier n°{{ panier.numero }} ? La commande d\\'origine repasse « Annulée » : le client pourra la recommander.'))event.preventDefault();">❌ Annuler le panier</button>
+            onclick="if(!confirm('{% trans "Annuler le panier n°" %}{{ panier.numero }} ? {% trans "La commande d'origine repasse « Annulée » : le client pourra la recommander." %}'))event.preventDefault();" title="{% trans "Annuler le panier" %}">❌ {% trans "Annuler le panier" %}</button>
   </form>
   {% elif panier.statut == 'ANNULE' %}
-  <p class="flash warning">❌ Panier annulé{% if panier.motif_annulation %} — motif : {{ panier.motif_annulation }}{% endif %}.
-     {% if panier.commande %}La commande d'origine est repassée « Annulée » : le client peut la recommander.{% endif %}</p>
+  <p class="flash warning">❌ {% trans "Panier annulé" %}{% if panier.motif_annulation %} — {% trans "motif :" %} {{ panier.motif_annulation }}{% endif %}.
+     {% if panier.commande %}{% trans "La commande d'origine est repassée « Annulée » : le client peut la recommander." %}{% endif %}</p>
   {% endif %}
 </section>
 
-<p><a href="{% url 'portal:panier_list' %}">← Retour aux paniers</a></p>
+<p><a href="{% url 'portal:panier_list' %}" title="{% trans "Retour à la liste des paniers" %}">← {% trans "Retour aux paniers" %}</a></p>
 {% endblock %}

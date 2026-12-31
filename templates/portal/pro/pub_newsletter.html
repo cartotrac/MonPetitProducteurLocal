@@ -1,64 +1,57 @@
 {% extends "base.html" %}
-{% block title %}Newsletter — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Newsletter — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
-<h1>✉️ Newsletter</h1>
-<p class="muted">Vos bulletins d'actualité (récoltes de la semaine,
-   actualités de la ferme). La diffusion part vers les
-   {{ nb_destinataires }} adresse(s) e-mail connues de vos clients —
-   comptes clients comme commandes sans compte ayant laissé un e-mail.</p>
+<h1>✉️ {% trans "Newsletter" %}</h1>
+<p class="muted">{% blocktrans with nb_destinataires=nb_destinataires %}Vos bulletins d'actualité (récoltes de la semaine, actualités de la ferme). La diffusion part vers les {{ nb_destinataires }} adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail.{% endblocktrans %}</p>
 
 <div class="dashboard-cols">
 <div class="dash-main">
 
 <section>
-  <h2>✉️ Nouvelle newsletter</h2>
+  <h2>✉️ {% trans "Nouvelle newsletter" %}</h2>
   <form method="post" class="form">
     {% csrf_token %}
     <input type="hidden" name="action" value="bulletin">
     {{ form_bulletin.as_p }}
-    <button class="btn" type="submit">💾 Créer la newsletter</button>
+    <button class="btn" type="submit">💾 {% trans "Créer la newsletter" %}</button>
   </form>
 </section>
 
 <section>
-  <h2>✉️ Mes newsletters</h2>
+  <h2>✉️ {% trans "Mes newsletters" %}</h2>
   {% for bulletin in bulletins %}
     <div class="card">
       <strong>{{ bulletin.objet }}</strong>
-      {% if bulletin.semaine %}<span class="muted">— récolte du
-        {{ bulletin.semaine.lundi|date:"d/m/Y" }}</span>{% endif %}
+      {% if bulletin.semaine %}<span class="muted">— {% trans "récolte du" %} {{ bulletin.semaine.lundi|date:"d/m/Y" }}</span>{% endif %}
       {% if bulletin.envoye_le %}
-        <span class="badge badge-ok">diffusée le {{ bulletin.envoye_le|date:"d/m/Y H:i" }}</span>
+        <span class="badge badge-ok">{% blocktrans with envoye_le=bulletin.envoye_le|date:"d/m/Y H:i" %}diffusée le {{ envoye_le }}{% endblocktrans %}</span>
       {% else %}
         <form class="inline" method="post">
           {% csrf_token %}
           <input type="hidden" name="action" value="diffuser">
           <input type="hidden" name="type" value="bulletin">
           <input type="hidden" name="publication_id" value="{{ bulletin.pk }}">
-          <button class="btn btn-sm" type="submit">📤 Diffuser</button>
+          <button class="btn btn-sm" type="submit">📤 {% trans "Diffuser" %}</button>
         </form>
         <form class="inline" method="post">
           {% csrf_token %}
           <input type="hidden" name="action" value="supprimer">
           <input type="hidden" name="publication_id" value="{{ bulletin.pk }}">
-          <button class="btn-link" type="submit">✖ Supprimer</button>
+          <button class="btn-link" type="submit">✖ {% trans "Supprimer" %}</button>
         </form>
       {% endif %}
       <p>{{ bulletin.corps|linebreaksbr }}</p>
     </div>
   {% empty %}
-    <p class="muted">Aucune newsletter pour l'instant.</p>
+    <p class="muted">{% trans "Aucune newsletter pour l'instant." %}</p>
   {% endfor %}
 </section>
 
 </div>
 <aside class="dash-side">
-  <h2>ℹ️ Diffusion</h2>
-  <p class="muted">Sans configuration e-mail (EMAIL_HOST), les messages
-     sont journalisés au lieu d'être envoyés. Sur AlwaysData, ajoutez
-     <code>EMAIL_HOST=localhost</code> et <code>EMAIL_PORT=25</code>
-     dans le .env pour un envoi réel. Configurez votre serveur SMTP
-     personnel depuis la page ✉️ Messagerie du menu Paramètres.</p>
+  <h2>ℹ️ {% trans "Diffusion" %}</h2>
+  <p class="muted">{% trans "Sans configuration e-mail (EMAIL_HOST), les messages sont journalisés au lieu d'être envoyés. Sur AlwaysData, ajoutez" %} <code>EMAIL_HOST=localhost</code> {% trans "et" %} <code>EMAIL_PORT=25</code> {% trans "dans le .env pour un envoi réel. Configurez votre serveur SMTP personnel depuis la page ✉️ Messagerie du menu Paramètres." %}</p>
 </aside>
 </div>
 {% endblock %}

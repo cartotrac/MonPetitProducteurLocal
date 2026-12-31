@@ -7581,3 +7581,32 @@ html.dark .badge-marche { background: #4a3520; color: #ffcc80;
 html.dark .badge-boutique { background: #4a2333; color: #f48fb1;
                             border-color: #7c3a52; }
 /* ===== fin REVUE V4.9 ========================================== */
+
+/* ===== REVUE V5.3 — Badge de langue dans le bandeau =====
+   GIF animés Wikimedia (ondulation native), code langue lisible,
+   sélecteur du pied de page conservé. ===== */
+.langue-courante {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; min-width: 56px; height: 32px; margin-left: 0.6rem;
+  border-radius: 6px; overflow: hidden; text-decoration: none;
+  background-size: cover; background-position: center;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+.langue-fr { background-image: url("https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif"); }
+.langue-en { background-image: url("https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif"); }
+.langue-courante-code {
+  position: relative; z-index: 1; padding: 0.1rem 0.35rem;
+  border-radius: 3px; background: rgba(0, 0, 0, 0.48);
+  color: #ffffff; font-size: 0.72rem; font-weight: 700; line-height: 1.2;
+}
+.langue-courante:hover { box-shadow: 0 0 0 2px #ffe082; }
+html.dark .langue-courante { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.drapeau-attribution {
+  display: block; margin-top: 0.35rem; font-size: 0.68rem;
+  color: var(--muted, #666666);
+}
+.drapeau-attribution a { color: inherit; text-decoration: underline; }
+@media (max-width: 960px) {
+  .langue-courante { margin-left: 0.4rem; }
+}
+/* ===== fin REVUE V5.3 ========================================== */

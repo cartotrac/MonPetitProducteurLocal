@@ -1,3 +1,4 @@
+from django.utils.translation import gettext, gettext_lazy
 from django import forms
 from django.contrib.auth.forms import (AuthenticationForm,
                                        UserCreationForm)
@@ -11,9 +12,9 @@ def _aide_mot_de_passe(form):
     """Aide courte et rassurante pour les mots de passe (au lieu du
     long texte par défaut de Django, anxiogène à l'inscription)."""
     form.fields["password1"].help_text = (
-        "Au moins 8 caractères. Évitez les mots de passe trop courants.")
+        gettext_lazy("Au moins 8 caractères. Évitez les mots de passe trop courants."))
     form.fields["password2"].help_text = (
-        "Retapez le mot de passe pour vérifier.")
+        gettext_lazy("Retapez le mot de passe pour vérifier."))
     # Gestionnaires de mots de passe du navigateur : à l'inscription,
     # ne jamais proposer le mot de passe existant du compte.
     form.fields["password1"].widget.attrs["autocomplete"] = "new-password"
@@ -28,50 +29,50 @@ class InscriptionExploitantForm(UserCreationForm):
     réseaux…) se complète ensuite dans la page ⚙️ Paramètres."""
 
     nom_espace = forms.CharField(
-        label="Nom de l'espace pro", max_length=150,
-        help_text="Le nom affiché sur votre vitrine (modifiable ensuite).")
+        label=gettext_lazy("Nom de l'espace pro"), max_length=150,
+        help_text=gettext_lazy("Le nom affiché sur votre vitrine (modifiable ensuite)."))
     est_demo = forms.BooleanField(
-        label="Espace de démonstration", required=False,
-        help_text="Cochez pour marquer cet espace comme fictif "
+        label=gettext_lazy("Espace de démonstration"), required=False,
+        help_text=gettext_lazy("Cochez pour marquer cet espace comme fictif "
                   "(test, formation, démo) : un badge 🧪 DÉMO la distingue "
                   "sur le portail. ⚠️ Attention : une exploitation de "
                   "démonstration peut être supprimée sans préavis lors "
-                  "des purges des jeux de démo.")
+                  "des purges des jeux de démo."))
     activite = forms.ChoiceField(
-        label="Activité", choices=Exploitant.Activite.choices,
+        label=gettext_lazy("Activité"), choices=Exploitant.Activite.choices,
         initial=Exploitant.Activite.MARAICHER,
-        help_text="Le symbole de votre métier apparaît sur votre fiche "
-                  "publique et les vignettes de recherche.")
+        help_text=gettext_lazy("Le symbole de votre métier apparaît sur votre fiche "
+                  "publique et les vignettes de recherche."))
     specialite = forms.ChoiceField(
-        label="Spécialité (selon le métier)", required=False,
-        choices=[("", "— Précisez la spécialité —")]
+        label=gettext_lazy("Spécialité (selon le métier)"), required=False,
+        choices=[("", gettext_lazy("— Précisez la spécialité —"))]
         + list(Exploitant.Specialite.choices),
-        help_text="OPTIONNELLE, liste propre à chaque métier : "
+        help_text=gettext_lazy("OPTIONNELLE, liste propre à chaque métier : "
                   "foodtruck, traiteur, restaurant, éleveur. Elle "
                   "s'affiche sur les pages publiques. Autre métier : "
-                  "laisser vide.")
-    adresse = forms.CharField(label="Adresse", max_length=255, required=False)
-    ville = forms.CharField(label="Ville", max_length=100, required=False)
+                  "laisser vide."))
+    adresse = forms.CharField(label=gettext_lazy("Adresse"), max_length=255, required=False)
+    ville = forms.CharField(label=gettext_lazy("Ville"), max_length=100, required=False)
     code_postal = forms.CharField(
-        label="Code postal", max_length=10, required=False,
-        help_text="Positionne votre exploitation sur la carte et sert à "
-                  "la recherche par département.")
+        label=gettext_lazy("Code postal"), max_length=10, required=False,
+        help_text=gettext_lazy("Positionne votre exploitation sur la carte et sert à "
+                  "la recherche par département."))
     departement = forms.CharField(
-        label="Département (auto si vide : 2 premiers chiffres du code "
-              "postal)", max_length=3, required=False)
+        label=gettext_lazy("Département (auto si vide : 2 premiers chiffres du code "
+              "postal)"), max_length=3, required=False)
     latitude = forms.FloatField(
-        label="Latitude (optionnel, pour la carte)", required=False,
+        label=gettext_lazy("Latitude (optionnel, pour la carte)"), required=False,
         widget=forms.NumberInput(attrs={"step": "any"}),
-        help_text="Position sur la carte (optionnel)")
+        help_text=gettext_lazy("Position sur la carte (optionnel)"))
     longitude = forms.FloatField(
-        label="Longitude (optionnel, pour la carte)", required=False,
+        label=gettext_lazy("Longitude (optionnel, pour la carte)"), required=False,
         widget=forms.NumberInput(attrs={"step": "any"}),
-        help_text="Position sur la carte (optionnel)")
-    telephone = forms.CharField(label="Téléphone", max_length=20,
+        help_text=gettext_lazy("Position sur la carte (optionnel)"))
+    telephone = forms.CharField(label=gettext_lazy("Téléphone"), max_length=20,
                                 required=False)
     photo_externe = forms.URLField(max_length=1024,
-        label="Photo de profil externe (drive, cloud, réseau — rien "
-              "n'est hébergé sur le portail)", required=False)
+        label=gettext_lazy("Photo de profil externe (drive, cloud, réseau — rien "
+              "n'est hébergé sur le portail)"), required=False)
 
     # Honeypot anti-bots : champ invisible, jamais rempli par un
     # humain — un robot qui le renseigne fait échouer le formulaire.
@@ -89,26 +90,26 @@ class InscriptionExploitantForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("first_name", "last_name", "email")
-        labels = {"first_name": "Prénom", "last_name": "Nom",
-                  "email": "E-mail"}
-        help_texts = {"email": "Sert d'identifiant de connexion : "
-                               "pas de nom d'utilisateur à inventer."}
+        labels = {"first_name": gettext_lazy("Prénom"), "last_name": gettext_lazy("Nom"),
+                  "email": gettext_lazy("E-mail")}
+        help_texts = {"email": gettext_lazy("Sert d'identifiant de connexion : "
+                               "pas de nom d'utilisateur à inventer.")}
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower().strip()
         if (User.objects.filter(username__iexact=email).exists()
                 or User.objects.filter(email__iexact=email).exists()):
             raise forms.ValidationError(
-                "Un compte existe déjà avec cet e-mail. "
+                gettext("Un compte existe déjà avec cet e-mail. "
                 "Essayez de vous connecter, ou demandez un nouveau "
-                "mot de passe via « Mot de passe oublié ? ».")
+                "mot de passe via « Mot de passe oublié ? »."))
         return email
 
     def clean(self):
         donnees = super().clean()
         if donnees.get("pieux"):
             # Honeypot rempli : robot — erreur volontairement générique.
-            raise forms.ValidationError("Formulaire invalide.")
+            raise forms.ValidationError(gettext("Formulaire invalide."))
         specialite = donnees.get("specialite")
         if specialite not in Exploitant.SPECIALITES_PAR_ACTIVITE.get(
                 donnees.get("activite"), []):
@@ -133,12 +134,12 @@ class InscriptionExploitantForm(UserCreationForm):
         # vignettes et pages publiques) et emojis de spécialité.
         self.fields["activite"].choices = [
             (code, Exploitant.ACTIVITE_EMOJIS.get(code, "🌾") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Activite.choices]
         self.fields["specialite"].choices = [
-            ("", "— Précisez la spécialité —")] + [
+            ("", gettext_lazy("— Précisez la spécialité —"))] + [
             (code, Exploitant.SPECIALITE_EMOJIS.get(code, "🚚") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Specialite.choices]
 
     def save(self, commit=True):
@@ -179,45 +180,45 @@ class InscriptionFermeSeuleForm(forms.Form):
     (profil Google ou inscription maison)."""
 
     nom_espace = forms.CharField(
-        label="Nom de l'espace pro", max_length=150,
-        help_text="Le nom affiché sur votre vitrine (modifiable ensuite).")
+        label=gettext_lazy("Nom de l'espace pro"), max_length=150,
+        help_text=gettext_lazy("Le nom affiché sur votre vitrine (modifiable ensuite)."))
     est_demo = forms.BooleanField(
-        label="Espace de démonstration", required=False,
-        help_text="Cochez pour marquer cet espace comme fictif "
+        label=gettext_lazy("Espace de démonstration"), required=False,
+        help_text=gettext_lazy("Cochez pour marquer cet espace comme fictif "
                   "(test, formation, démo) : un badge 🧪 DÉMO la distingue "
                   "sur le portail. ⚠️ Attention : une exploitation de "
                   "démonstration peut être supprimée sans préavis lors "
-                  "des purges des jeux de démo.")
+                  "des purges des jeux de démo."))
     activite = forms.ChoiceField(
-        label="Activité", choices=Exploitant.Activite.choices,
+        label=gettext_lazy("Activité"), choices=Exploitant.Activite.choices,
         initial=Exploitant.Activite.MARAICHER,
-        help_text="Le symbole de votre métier apparaît sur votre fiche "
-                  "publique et les vignettes de recherche.")
+        help_text=gettext_lazy("Le symbole de votre métier apparaît sur votre fiche "
+                  "publique et les vignettes de recherche."))
     specialite = forms.ChoiceField(
-        label="Spécialité (selon le métier)", required=False,
-        choices=[("", "— Précisez la spécialité —")]
+        label=gettext_lazy("Spécialité (selon le métier)"), required=False,
+        choices=[("", gettext_lazy("— Précisez la spécialité —"))]
         + list(Exploitant.Specialite.choices),
-        help_text="OPTIONNELLE, liste propre à chaque métier : "
+        help_text=gettext_lazy("OPTIONNELLE, liste propre à chaque métier : "
                   "foodtruck, traiteur, restaurant, éleveur. Elle "
                   "s'affiche sur les pages publiques. Autre métier : "
-                  "laisser vide.")
-    adresse = forms.CharField(label="Adresse", max_length=255, required=False)
-    ville = forms.CharField(label="Ville", max_length=100, required=False)
+                  "laisser vide."))
+    adresse = forms.CharField(label=gettext_lazy("Adresse"), max_length=255, required=False)
+    ville = forms.CharField(label=gettext_lazy("Ville"), max_length=100, required=False)
     code_postal = forms.CharField(
-        label="Code postal", max_length=10, required=False,
-        help_text="Positionne votre exploitation sur la carte et sert à "
-                  "la recherche par département.")
+        label=gettext_lazy("Code postal"), max_length=10, required=False,
+        help_text=gettext_lazy("Positionne votre exploitation sur la carte et sert à "
+                  "la recherche par département."))
     departement = forms.CharField(
-        label="Département (auto si vide : 2 premiers chiffres du code "
-              "postal)", max_length=3, required=False)
+        label=gettext_lazy("Département (auto si vide : 2 premiers chiffres du code "
+              "postal)"), max_length=3, required=False)
     latitude = forms.FloatField(
-        label="Latitude (optionnel, pour la carte)", required=False,
+        label=gettext_lazy("Latitude (optionnel, pour la carte)"), required=False,
         widget=forms.NumberInput(attrs={"step": "any"}),
-        help_text="Position sur la carte (optionnel)")
+        help_text=gettext_lazy("Position sur la carte (optionnel)"))
     longitude = forms.FloatField(
-        label="Longitude (optionnel, pour la carte)", required=False,
+        label=gettext_lazy("Longitude (optionnel, pour la carte)"), required=False,
         widget=forms.NumberInput(attrs={"step": "any"}),
-        help_text="Position sur la carte (optionnel)")
+        help_text=gettext_lazy("Position sur la carte (optionnel)"))
 
     # Honeypot anti-bots : le consentement CGU / politique de
     # confidentialité est recueilli dans le pop-up de choix (valable
@@ -235,7 +236,7 @@ class InscriptionFermeSeuleForm(forms.Form):
         donnees = super().clean()
         if donnees.get("pieux"):
             # Honeypot rempli : robot — erreur volontairement générique.
-            raise forms.ValidationError("Formulaire invalide.")
+            raise forms.ValidationError(gettext("Formulaire invalide."))
         specialite = donnees.get("specialite")
         if specialite not in Exploitant.SPECIALITES_PAR_ACTIVITE.get(
                 donnees.get("activite"), []):
@@ -252,12 +253,12 @@ class InscriptionFermeSeuleForm(forms.Form):
         # l'inscription complète.
         self.fields["activite"].choices = [
             (code, Exploitant.ACTIVITE_EMOJIS.get(code, "🌾") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Activite.choices]
         self.fields["specialite"].choices = [
-            ("", "— Précisez la spécialité —")] + [
+            ("", gettext_lazy("— Précisez la spécialité —"))] + [
             (code, Exploitant.SPECIALITE_EMOJIS.get(code, "🚚") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Specialite.choices]
 
     def save(self, utilisateur):
@@ -287,12 +288,12 @@ class InscriptionClientForm(UserCreationForm):
     d'utilisateur à inventer)."""
 
     telephone = forms.CharField(
-        label="Téléphone", max_length=20, required=False,
-        help_text="Optionnel — utile pour être prévenu d'un souci de "
-                  "livraison.")
+        label=gettext_lazy("Téléphone"), max_length=20, required=False,
+        help_text=gettext_lazy("Optionnel — utile pour être prévenu d'un souci de "
+                  "livraison."))
     photo_externe = forms.URLField(max_length=1024,
-        label="Photo de profil externe (drive, cloud, réseau — rien "
-              "n'est hébergé sur le portail)", required=False)
+        label=gettext_lazy("Photo de profil externe (drive, cloud, réseau — rien "
+              "n'est hébergé sur le portail)"), required=False)
 
     # Honeypot anti-bots : champ invisible, jamais rempli par un
     # humain — un robot qui le renseigne fait échouer le formulaire.
@@ -308,25 +309,25 @@ class InscriptionClientForm(UserCreationForm):
     class Meta:
         model = User
         fields = ("first_name", "last_name", "email")
-        labels = {"first_name": "Prénom", "last_name": "Nom",
-                  "email": "E-mail"}
-        help_texts = {"email": "Sert d'identifiant de connexion."}
+        labels = {"first_name": gettext_lazy("Prénom"), "last_name": gettext_lazy("Nom"),
+                  "email": gettext_lazy("E-mail")}
+        help_texts = {"email": gettext_lazy("Sert d'identifiant de connexion.")}
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower().strip()
         if (User.objects.filter(username__iexact=email).exists()
                 or User.objects.filter(email__iexact=email).exists()):
             raise forms.ValidationError(
-                "Un compte existe déjà avec cet e-mail. "
+                gettext("Un compte existe déjà avec cet e-mail. "
                 "Essayez de vous connecter, ou demandez un nouveau "
-                "mot de passe via « Mot de passe oublié ? ».")
+                "mot de passe via « Mot de passe oublié ? »."))
         return email
 
     def clean(self):
         donnees = super().clean()
         if donnees.get("pieux"):
             # Honeypot rempli : robot — erreur volontairement générique.
-            raise forms.ValidationError("Formulaire invalide.")
+            raise forms.ValidationError(gettext("Formulaire invalide."))
         return donnees
 
     def __init__(self, *args, **kwargs):
@@ -361,7 +362,7 @@ class ConnexionForm(AuthenticationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["username"].label = "Nom d'utilisateur ou e-mail"
+        self.fields["username"].label = gettext_lazy("Nom d'utilisateur ou e-mail")
         # Autofocus + gestionnaires de mots de passe du navigateur :
         # le bon mot de passe est proposé au bon endroit.
         self.fields["username"].widget.attrs["autofocus"] = "autofocus"
@@ -384,38 +385,38 @@ class ConnexionForm(AuthenticationForm):
             username__iexact=username).first()
         if resolu is not None and not resolu.has_usable_password():
             raise forms.ValidationError(
-                "Ce compte se connecte uniquement via Google : "
-                "utilisez le bouton « Continuer avec Google ».")
+                gettext("Ce compte se connecte uniquement via Google : "
+                "utilisez le bouton « Continuer avec Google »."))
         return username
 
 
 class ProduitForm(forms.ModelForm):
     image_externe = forms.URLField(
-        label="Lien photo externe (drive, cloud, réseau — rien n'est "
-              "hébergé sur le portail)", required=False)
+        label=gettext_lazy("Lien photo externe (drive, cloud, réseau — rien n'est "
+              "hébergé sur le portail)"), required=False)
     # Unité de vente personnalisée : saisie quand « Autre » est choisi.
     unite_autre = forms.CharField(
-        label="Unité personnalisée", required=False, max_length=16,
-        help_text="À renseigner si vous choisissez « Autre » "
-                  "ci-dessus (ex : « pot 500 g », « bûche 300 g »).")
+        label=gettext_lazy("Unité personnalisée"), required=False, max_length=16,
+        help_text=gettext_lazy("À renseigner si vous choisissez « Autre » "
+                  "ci-dessus (ex : « pot 500 g », « bûche 300 g »)."))
 
     class Meta:
         model = Produit
         fields = ["nom", "categorie", "description", "illustration",
                   "unite_vente", "prix", "actif"]
-        labels = {"nom": "Nom", "categorie": "Catégorie",
-                  "description": "Description", "illustration": "Photo",
-                  "unite_vente": "Unité de vente",
-                  "prix": "Prix de référence (€)",
-                  "actif": "Actif"}
+        labels = {"nom": gettext_lazy("Nom"), "categorie": gettext_lazy("Catégorie"),
+                  "description": gettext_lazy("Description"), "illustration": gettext_lazy("Photo"),
+                  "unite_vente": gettext_lazy("Unité de vente"),
+                  "prix": gettext_lazy("Prix de référence (€)"),
+                  "actif": gettext_lazy("Actif")}
         help_texts = {
-            "nom": "Ex : « Tomates anciennes », « Œufs plein air »…",
-            "description": "Quelques mots suffisent : variété, goût, "
-                           "préparation…",
-            "illustration": "2 Mo max — optionnelle.",
-            "prix": "Prix indicatif affiché aux clients ; vous "
-                    "l'ajustez chaque semaine dans la récolte si besoin.",
-            "actif": "Décochez pour masquer le produit sans le supprimer.",
+            "nom": gettext_lazy("Ex : « Tomates anciennes », « Œufs plein air »…"),
+            "description": gettext_lazy("Quelques mots suffisent : variété, goût, "
+                           "préparation…"),
+            "illustration": gettext_lazy("2 Mo max — optionnelle."),
+            "prix": gettext_lazy("Prix indicatif affiché aux clients ; vous "
+                    "l'ajustez chaque semaine dans la récolte si besoin."),
+            "actif": gettext_lazy("Décochez pour masquer le produit sans le supprimer."),
         }
 
     def __init__(self, *args, exploitant=None, **kwargs):
@@ -438,7 +439,7 @@ class ProduitForm(forms.ModelForm):
                 and self.instance.unite_vente not in Produit.Unite.values):
             unites.append((self.instance.unite_vente,
                            self.instance.unite_vente))
-        unites.append(("__autre__", "Autre (préciser)"))
+        unites.append(("__autre__", gettext_lazy("Autre (préciser)")))
         self.fields["unite_vente"].choices = unites
 
     def clean(self):
@@ -449,26 +450,26 @@ class ProduitForm(forms.ModelForm):
                 nettoye["unite_vente"] = autre[:16]
             else:
                 self.add_error("unite_vente",
-                               "Précisez l'unité personnalisée "
-                               "(ou choisissez dans la liste).")
+                               gettext("Précisez l'unité personnalisée "
+                               "(ou choisissez dans la liste)."))
         return nettoye
 
 
 class ProfilExploitantForm(forms.ModelForm):
     """Édition de sa fiche par un maraîcher (badge SIRET inclus)."""
     logo_externe = forms.URLField(
-        label="Lien logo externe", required=False)
+        label=gettext_lazy("Lien logo externe"), required=False)
     logo_forme = forms.ChoiceField(
-        label="Forme du logo", required=False,
-        choices=[("ROND", "⭕ Cercle (défaut)"),
-                 ("CARRE", "⬛ Carré"),
-                 ("ARRONDI", "🔲 Coins arrondis")],
-        help_text="Affichage du logo sur les vignettes de recherche "
-                  "et la vitrine publique.")
+        label=gettext_lazy("Forme du logo"), required=False,
+        choices=[("ROND", gettext_lazy("⭕ Cercle (défaut)")),
+                 ("CARRE", gettext_lazy("⬛ Carré")),
+                 ("ARRONDI", gettext_lazy("🔲 Coins arrondis"))],
+        help_text=gettext_lazy("Affichage du logo sur les vignettes de recherche "
+                  "et la vitrine publique."))
     site_web = forms.URLField(
-        label="Site web de l'exploitation", required=False)
-    facebook = forms.URLField(label="Page Facebook", required=False)
-    instagram = forms.URLField(label="Compte Instagram", required=False)
+        label=gettext_lazy("Site web de l'exploitation"), required=False)
+    facebook = forms.URLField(label=gettext_lazy("Page Facebook"), required=False)
+    instagram = forms.URLField(label=gettext_lazy("Compte Instagram"), required=False)
     field_order = ["nom_espace", "activite", "specialite", "siret", "mode_production",
                    "logo_externe", "logo_forme", "telephone", "mode_fonctionnement", "description",
                    "adresse", "ville", "code_postal", "departement", "latitude",
@@ -480,11 +481,11 @@ class ProfilExploitantForm(forms.ModelForm):
         # vignettes publiques) et emojis de spécialité foodtruck.
         self.fields["activite"].choices = [
             (code, Exploitant.ACTIVITE_EMOJIS.get(code, "🌾") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Activite.choices]
         self.fields["specialite"].choices = [
             (code, Exploitant.SPECIALITE_EMOJIS.get(code, "🚚") + " "
-             + libelle)
+             + str(libelle))
             for code, libelle in Exploitant.Specialite.choices]
 
     class Meta:
@@ -493,28 +494,28 @@ class ProfilExploitantForm(forms.ModelForm):
                   "description", "adresse", "ville", "code_postal",
                   "departement", "telephone", "latitude", "longitude",
                   "est_demo", "mode_fonctionnement"]
-        labels = {"nom_espace": "Nom de l'espace pro",
-                  "specialite": "Spécialité",
-                  "activite": "Activité",
-                  "siret": "SIRET (14 chiffres)",
-                  "mode_production": "Mode de production",
-                  "description": "Présentation",
-                  "departement": "Département (auto si vide)",
-                  "latitude": "Latitude (optionnel)",
-                  "longitude": "Longitude (optionnel)",
-                  "est_demo": "Exploitation de démonstration",
-                  "mode_fonctionnement": "Mode de fonctionnement"}
+        labels = {"nom_espace": gettext_lazy("Nom de l'espace pro"),
+                  "specialite": gettext_lazy("Spécialité"),
+                  "activite": gettext_lazy("Activité"),
+                  "siret": gettext_lazy("SIRET (14 chiffres)"),
+                  "mode_production": gettext_lazy("Mode de production"),
+                  "description": gettext_lazy("Présentation"),
+                  "departement": gettext_lazy("Département (auto si vide)"),
+                  "latitude": gettext_lazy("Latitude (optionnel)"),
+                  "longitude": gettext_lazy("Longitude (optionnel)"),
+                  "est_demo": gettext_lazy("Exploitation de démonstration"),
+                  "mode_fonctionnement": gettext_lazy("Mode de fonctionnement")}
         help_texts = {"est_demo": (
-            "Cochez pour marquer cette exploitation comme fictive "
+            gettext_lazy("Cochez pour marquer cette exploitation comme fictive "
             "(test, formation, démo) : un badge 🧪 DÉMO la distingue "
-            "sur le portail.")}
+            "sur le portail."))}
 
     def clean_facebook(self):
         url = (self.cleaned_data.get("facebook") or "").strip()
         if not url:
             return ""
         if "facebook.com" not in url.lower() and "fb.com" not in url.lower() and "fb.me" not in url.lower():
-            raise forms.ValidationError("L'adresse doit être un lien vers une page ou profil Facebook (ex : https://www.facebook.com/votrepage).")
+            raise forms.ValidationError(gettext("L'adresse doit être un lien vers une page ou profil Facebook (ex : https://www.facebook.com/votrepage)."))
         return url
 
     def clean_instagram(self):
@@ -522,7 +523,7 @@ class ProfilExploitantForm(forms.ModelForm):
         if not url:
             return ""
         if "instagram.com" not in url.lower():
-            raise forms.ValidationError("L'adresse doit être un lien vers un compte Instagram (ex : https://www.instagram.com/votrecompte).")
+            raise forms.ValidationError(gettext("L'adresse doit être un lien vers un compte Instagram (ex : https://www.instagram.com/votrecompte)."))
         return url
 
     def clean_specialite(self):
@@ -544,19 +545,19 @@ class ProfilPersonnelForm(forms.Form):
     (lien externe). L'e-mail et l'identifiant de connexion, données
     sensibles, se gèrent dans la section 🔐 Sécurité."""
 
-    prenom = forms.CharField(label="Prénom", max_length=150, required=False)
-    nom = forms.CharField(label="Nom", max_length=150, required=False)
-    telephone = forms.CharField(label="Téléphone", max_length=20,
+    prenom = forms.CharField(label=gettext_lazy("Prénom"), max_length=150, required=False)
+    nom = forms.CharField(label=gettext_lazy("Nom"), max_length=150, required=False)
+    telephone = forms.CharField(label=gettext_lazy("Téléphone"), max_length=20,
                                 required=False)
     photo_externe = forms.URLField(max_length=1024,
-        label="Photo de profil (lien externe — rien n'est hébergé "
-              "sur le portail)", required=False)
+        label=gettext_lazy("Photo de profil (lien externe — rien n'est hébergé "
+              "sur le portail)"), required=False)
     alias = forms.CharField(
-        label="Alias affiché", max_length=80, required=False,
-        help_text="S'il est renseigné, cet alias remplace votre nom "
+        label=gettext_lazy("Alias affiché"), max_length=80, required=False,
+        help_text=gettext_lazy("S'il est renseigné, cet alias remplace votre nom "
                   "partout où il apparaît (salutation, commandes passées "
                   "en votre nom propre) — laissez vide pour garder votre "
-                  "nom complet.")
+                  "nom complet."))
 
 class ProfilGerantForm(forms.Form):
     """Identité publique du GÉRANT de l'espace actif, éditée par le
@@ -564,13 +565,13 @@ class ProfilGerantForm(forms.Form):
     les informations affichées sur la vitrine (rubrique équipe).
     Le gérant lui-même édite les mêmes champs depuis « Mon profil »."""
 
-    prenom = forms.CharField(label="Prénom", max_length=150, required=False)
-    nom = forms.CharField(label="Nom", max_length=150, required=False)
-    telephone = forms.CharField(label="Téléphone", max_length=20,
+    prenom = forms.CharField(label=gettext_lazy("Prénom"), max_length=150, required=False)
+    nom = forms.CharField(label=gettext_lazy("Nom"), max_length=150, required=False)
+    telephone = forms.CharField(label=gettext_lazy("Téléphone"), max_length=20,
                                 required=False)
     photo_externe = forms.URLField(max_length=1024,
-        label="Photo du gérant (lien externe — rien n'est hébergé "
-              "sur le portail)", required=False)
+        label=gettext_lazy("Photo du gérant (lien externe — rien n'est hébergé "
+              "sur le portail)"), required=False)
 
 
 class BulletinForm(forms.ModelForm):
@@ -579,9 +580,9 @@ class BulletinForm(forms.ModelForm):
     class Meta:
         model = Bulletin
         fields = ["semaine", "objet", "corps"]
-        labels = {"semaine": "Récolte liée (optionnel)",
-                  "objet": "Objet du message",
-                  "corps": "Message"}
+        labels = {"semaine": gettext_lazy("Récolte liée (optionnel)"),
+                  "objet": gettext_lazy("Objet du message"),
+                  "corps": gettext_lazy("Message")}
 
     def __init__(self, *args, exploitant=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -599,7 +600,7 @@ class AnnonceForm(forms.ModelForm):
     class Meta:
         model = Annonce
         fields = ["objet", "corps"]
-        labels = {"objet": "Objet de l'annonce", "corps": "Annonce"}
+        labels = {"objet": gettext_lazy("Objet de l'annonce"), "corps": gettext_lazy("Annonce")}
 
 
 class MessagerieForm(forms.Form):
@@ -610,29 +611,29 @@ class MessagerieForm(forms.Form):
     laissé vide retire le paramètre correspondant."""
 
     email_host = forms.CharField(
-        label="Serveur SMTP (ex : smtp.alwaysdata.com)", required=False)
+        label=gettext_lazy("Serveur SMTP (ex : smtp.alwaysdata.com)"), required=False)
     email_port = forms.IntegerField(
-        label="Port SMTP (25 par défaut)", required=False,
+        label=gettext_lazy("Port SMTP (25 par défaut)"), required=False,
         min_value=1, max_value=65535)
-    email_user = forms.CharField(label="Utilisateur SMTP", required=False)
+    email_user = forms.CharField(label=gettext_lazy("Utilisateur SMTP"), required=False)
     email_password = forms.CharField(
-        label="Mot de passe SMTP", required=False,
+        label=gettext_lazy("Mot de passe SMTP"), required=False,
         widget=forms.PasswordInput(render_value=True))
     email_tls = forms.BooleanField(
-        label="Connexion chiffrée (STARTTLS)", required=False)
+        label=gettext_lazy("Connexion chiffrée (STARTTLS)"), required=False)
     email_from = forms.EmailField(
-        label="Adresse d'expédition (« From »)", required=False)
+        label=gettext_lazy("Adresse d'expédition (« From »)"), required=False)
     sms_url = forms.URLField(
-        label="Passerelle SMS — URL de l'API (ex : https://api…/messages)",
+        label=gettext_lazy("Passerelle SMS — URL de l'API (ex : https://api…/messages)"),
         required=False)
     sms_cle = forms.CharField(
-        label="Passerelle SMS — clé / jeton d'API", required=False,
+        label=gettext_lazy("Passerelle SMS — clé / jeton d'API"), required=False,
         widget=forms.PasswordInput(render_value=True))
     sms_expediteur = forms.CharField(
-        label="Passerelle SMS — nom d'expéditeur (11 caractères max)",
+        label=gettext_lazy("Passerelle SMS — nom d'expéditeur (11 caractères max)"),
         required=False, max_length=11)
     sms_dispo_hebdo = forms.BooleanField(
-        label="Envoyer chaque semaine la disponibilité des produits par SMS",
+        label=gettext_lazy("Envoyer chaque semaine la disponibilité des produits par SMS"),
         required=False)
 
 
@@ -650,19 +651,19 @@ class RetourUtilisateurForm(forms.ModelForm):
         model = RetourUtilisateur
         fields = ("profil", "activite", "axe", "message", "email", "page")
         labels = {
-            "profil": "Vous êtes",
-            "activite": "Votre activité",
-            "axe": "Sujet de votre retour",
-            "message": "Votre retour",
-            "email": "E-mail si vous souhaitez une réponse (facultatif)",
-            "page": "Page concernée (facultatif)",
+            "profil": gettext_lazy("Vous êtes"),
+            "activite": gettext_lazy("Votre activité"),
+            "axe": gettext_lazy("Sujet de votre retour"),
+            "message": gettext_lazy("Votre retour"),
+            "email": gettext_lazy("E-mail si vous souhaitez une réponse (facultatif)"),
+            "page": gettext_lazy("Page concernée (facultatif)"),
         }
         widgets = {
             "message": forms.Textarea(
                 attrs={"rows": 6,
-                       "placeholder": "Ce qui vous a gêné, manqué ou plu…"}),
+                       "placeholder": gettext_lazy("Ce qui vous a gêné, manqué ou plu…")}),
             "page": forms.TextInput(
-                attrs={"placeholder": "Ex : recherche, commande, dashboard…"}),
+                attrs={"placeholder": gettext_lazy("Ex : recherche, commande, dashboard…")}),
         }
 
     def clean(self):
@@ -670,5 +671,5 @@ class RetourUtilisateurForm(forms.ModelForm):
         if (nettoye.get("profil") == RetourUtilisateur.Profil.GERANT
                 and not nettoye.get("activite")):
             self.add_error("activite",
-                           "Indiquez votre activité pour orienter votre retour.")
+                           gettext("Indiquez votre activité pour orienter votre retour."))
         return nettoye

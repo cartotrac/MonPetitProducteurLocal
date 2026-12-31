@@ -307,3 +307,101 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 
 - Valider le rendu anglais sur préproduction, puis étendre la traduction
   aux autres pages pros et aux autres langues.
+
+## Journal d’itération — V5.3, gabarits pro et badge de langue FR/EN
+
+### Périmètre validé
+
+- Troisième passe de traduction anglaise de l’espace pro : les 25 gabarits
+  pros restants, leurs fragments inclus et les messages JavaScript associés.
+- Badge de langue courante dans le bandeau, avec un GIF animé Wikimedia
+  ondulé en fond pour le français et l’anglais.
+- Sélecteur de langue du pied de page conservé ; les autres langues gardent
+  leur emoji jusqu’à leur implémentation.
+
+### Fichiers modifiés
+
+- `templates/portal/pro/` et `templates/portal/_form_profil.html` :
+  `{% load i18n %}`, `{% trans %}` et `{% blocktrans with %}` pour les
+  fragments fixes et les variables.
+- `templates/base.html` : badge `.langue-courante`, ancre
+  `id="selecteur-langue"` et crédits des auteurs/licences des GIF.
+- `portal/context.py` : URL des GIF FR/EN et variable `drapeau_actif_image`.
+- `static/css/append.css` et `static/css/append.min.css` : styles du badge,
+  du code de langue et des crédits.
+- `locale/en/LC_MESSAGES/django.po` : 758 nouvelles entrées V5.3, sans
+  doublons, puis les libellés du pied de page.
+- `scripts/tests_locaux/test_parcours.py` : section 45 (gabarits, badge
+  FR/EN, crédits, page Clients anglaise et repli emoji pour l’italien).
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- Audit statique des balises Django et des variables des 25 gabarits.
+- `py_compile` de `portal/context.py` et du script de tests.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 1651 entrées,
+  contrôle `.mo` OK ; le `.mo` local n’est pas destiné à être commité.
+- Minification CSS via `scripts/optimiser_css.py` ; les classes du badge et
+  des crédits sont présentes dans `append.min.css`.
+- La CI « parcours » reste à valider sur la PR V5.3.
+
+### Reste à faire
+
+- Valider le rendu anglais sur préproduction, puis merger après CI verte.
+- V5.4 : traduire les libellés Python encore dynamiques dans
+  `portal/forms.py`, `portal/models.py` et `portal/views.py`, puis implémenter
+  les autres langues.
+
+## Journal d’itération — V5.4, messages Python de l’espace pro i18n FR/EN
+
+### Périmètre du lot
+
+- Quatrième passe de traduction anglaise de l’espace pro : libellés et
+  erreurs de `portal/forms.py`, métadonnées et choix de `portal/models.py`,
+  messages, jours dynamiques, unités, exports CSV et e-mails de
+  `portal/views.py`.
+- `portal/context.py` est inclus uniquement pour matérialiser en `str` les
+  libellés paresseux utilisés dans la salutation et le badge ambassadeur.
+- Les libellés paresseux (`gettext_lazy`) sont évalués dans la langue active
+  au rendu ; les codes techniques, les valeurs persistées et les unités
+  personnalisées ne sont pas traduits.
+
+### Fichiers modifiés
+
+- `portal/forms.py` : labels, aide, choix et erreurs de validation traduits.
+- `portal/models.py` : métadonnées, `TextChoices`, unités et libellés
+  dynamiques traduits.
+- `portal/views.py` : messages, jours, périodes, unités, en-têtes CSV et
+  contenus d’e-mails traduits.
+- `portal/context.py` : conversion en `str` des libellés d’activité et de
+  spécialité dans la salutation et le badge ambassadeur (compatibilité
+  `gettext_lazy`, sans nouvelle chaîne à traduire).
+- `locale/en/LC_MESSAGES/django.po` : 619 nouvelles entrées V5.4, sans
+  doublon, pour un catalogue de 2270 entrées.
+- `scripts/tests_locaux/test_parcours.py` : section 46 (messages Python,
+  jours, unités, pluriel de récolte, codes techniques, exports CSV FR/EN et
+  non-régression du badge ambassadeur EN/FR).
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` de `portal/context.py`, `portal/forms.py`, `portal/models.py`,
+  `portal/views.py` et du script de tests.
+- Extraction statique à jour : 1007 appels, 827 msgids uniques, aucun appel
+  dynamique et aucun msgid Python manquant dans le catalogue anglais.
+- Les 619 nouvelles traductions V5.4 correspondent exactement au `.po`, sans
+  doublon de `msgid` ni écart de placeholder détecté.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 2270 entrées,
+  contrôle `.mo` OK ; lecture indépendante avec `GNUTranslations` : 619
+  traductions V5.4 vérifiées, aucun écart. Le `.mo` local n’est pas destiné
+  à être commité.
+- La suite Django complète et les anciens contrôles Drive/pluriels déjà
+  corrigés sur `dev` restent à revérifier par le check « parcours » sur la
+  PR V5.4.
+
+### Reste à faire
+
+- Ouvrir la PR V5.4 depuis `dev` après validation explicite, puis attendre
+  le check « parcours » vert avant tout merge.
+- Valider le rendu anglais sur préproduction, puis implémenter les autres
+  langues.

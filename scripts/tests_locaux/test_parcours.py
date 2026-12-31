@@ -1339,11 +1339,10 @@ check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css
 # ------------- 42. points : pluriel « créneaux » + darkmode des badges (V4.9)
 points42 = open(os.path.join(RACINE, "templates", "portal", "pro",
                              "points.html"), encoding="utf-8").read()
-check("points : pluralise « créneaux » avec x dans les stats et les badges (V4.9)",
-      'créneau{{ nb_creneaux|pluralize:"x" }}' in points42
-      and 'créneau{{ point.nb_creneaux|pluralize:"x" }}' in points42
-      and 'créneau{{ nb_creneaux|pluralize }}' not in points42
-      and 'créneau{{ point.nb_creneaux|pluralize }}' not in points42)
+check("points : pluriel blocktrans « créneau/créneaux » dans les stats et les badges",
+      '{% blocktrans count nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and '{% blocktrans count point.nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and 'pluralize:"x"' not in points42)
 # Rendu réel : deux créneaux sur le point principal de la ferme.
 pt_pluriel = PointLivraison.objects.get(
     exploitant__slug="ferme", nom="Point principal")
@@ -1356,6 +1355,11 @@ html42 = r42.content.decode()
 check("points : « 2 créneaux » au lieu de « 2 créneaus » (V4.9)",
       r42.status_code == 200 and "2 créneaux" in html42
       and "2 créneaus" not in html42, r42.status_code)
+r42en = c39p.get("/en/points-livraison/")
+html42en = r42en.content.decode()
+check("points : pluriel anglais « 2 time slots »",
+      r42en.status_code == 200 and "2 time slots" in html42en
+      and "time slotx" not in html42en, r42en.status_code)
 append42 = open(os.path.join(RACINE, "static", "css", "append.css"),
                 encoding="utf-8").read()
 check("darkmode : les badges à fond clair ont un fond sombre et un texte clair (V4.9)",
@@ -1481,6 +1485,153 @@ check("i18n pro V5.2 : formulaire de publication FR inchangé",
       and "Semaine du" in r44formfr.content.decode()
       and "Publiée aux clients" in r44formfr.content.decode(),
       r44formfr.status_code)
+
+
+# ------------- 45. gabarits pro et badge de langue (V5.3)
+base45 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+contexte45 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+css45 = open(os.path.join(RACINE, "static", "css", "append.css"),
+             encoding="utf-8").read()
+check("i18n pro V5.3 : badge de langue dans le bandeau et ancre du sélecteur",
+      'class="langue-courante langue-{{ request.LANGUAGE_CODE }}"' in base45
+      and 'href="#selecteur-langue"' in base45
+      and 'id="selecteur-langue"' in base45)
+check("i18n pro V5.3 : GIF Wikimedia FR/EN et styles du badge",
+      "Animated-Flag-France.gif" in contexte45
+      and "Union_Jack.gif" in contexte45
+      and "Animated-Flag-France.gif" in css45
+      and "Union_Jack.gif" in css45
+      and ".langue-courante" in css45)
+check("i18n pro V5.3 : attribution des drapeaux animés",
+      "Drapeaux animés :" in base45 and "Dave Johnston" in base45
+      and "George Dingwall" in base45 and "CC BY 3.0" in base45)
+
+noms45 = [
+    "_rubrique_commandes.html", "_rubrique_paniers.html", "cartes.html",
+    "catalogue_standard.html", "clients.html", "equipe.html",
+    "harvest_form.html", "harvest_list.html", "order_direct.html",
+    "orders.html", "panier_detail.html", "paniers.html", "param_ferme.html",
+    "param_gerant.html", "param_messagerie.html", "param_profil.html",
+    "parametres.html", "points.html", "product_form.html", "produits.html",
+    "pub_annonces.html", "pub_newsletter.html", "publications.html",
+    "ventes.html",
+]
+chemins45 = [os.path.join(RACINE, "templates", "portal", "pro", nom)
+             for nom in noms45]
+chemins45.append(os.path.join(RACINE, "templates", "portal",
+                              "_form_profil.html"))
+check("i18n pro V5.3 : les 25 gabarits pro chargent i18n",
+      all(os.path.exists(chemin)
+          and "{% load i18n %}" in open(chemin, encoding="utf-8").read()
+          for chemin in chemins45))
+
+r45en = c39p.get("/en/espace-pro/")
+html45en = r45en.content.decode()
+check("i18n pro V5.3 : badge EN sur le dashboard pro",
+      r45en.status_code == 200
+      and 'class="langue-courante langue-en"' in html45en
+      and '<span class="langue-courante-code">EN</span>' in html45en,
+      r45en.status_code)
+r45fr = c39p.get("/espace-pro/")
+html45fr = r45fr.content.decode()
+check("i18n pro V5.3 : badge FR sur le dashboard pro",
+      r45fr.status_code == 200
+      and 'class="langue-courante langue-fr"' in html45fr
+      and '<span class="langue-courante-code">FR</span>' in html45fr,
+      r45fr.status_code)
+r45clients = c39p.get("/en/clients/")
+html45clients = r45clients.content.decode()
+check("i18n pro V5.3 : page Clients EN rendue depuis le gabarit traduit",
+      r45clients.status_code == 200 and "My customers" in html45clients
+      and "Mes clients — MonPetitProducteurLocal" not in html45clients,
+      r45clients.status_code)
+r45it = c.get("/it/")
+html45it = r45it.content.decode()
+check("i18n pro V5.3 : les autres langues conservent leur emoji",
+      r45it.status_code == 200 and "langue-courante" not in html45it
+      and '<span class="drapeau-actif" aria-hidden="true">🇮🇹</span>'
+      in html45it, r45it.status_code)
+
+
+# ------------- 46. messages Python pro, jours, unités et exports (V5.4)
+from portal import views as views46  # noqa: E402
+from portal.models import Commande  # noqa: E402
+
+with override("en"):
+    check("i18n pro V5.4 : messages Python EN",
+          gettext("Nom du client requis.") == "Customer name required."
+          and gettext(
+              "Commande #{0} validée → panier n°{1} créé pour {2}."
+          ).format(7, 3, "Alice") ==
+          "Order #7 validated → basket #3 created for Alice.")
+    check("i18n pro V5.4 : jours dynamiques EN",
+          views46._jour_nom(1) == "Monday"
+          and views46._phrase_jours([1, 2, 3, 4, 5]) ==
+          "from Monday to Friday"
+          and views46._phrase_jours_pluriel([4]) == "every Thursday")
+    produit46 = Produit(nom="Article test",
+                        unite_vente=Produit.Unite.PIECE)
+    check("i18n pro V5.4 : unités et accords EN",
+          produit46.unite_pour(1) == "piece"
+          and produit46.unite_pour(2) == "pieces"
+          and Produit(nom="Test kg", unite_vente=Produit.Unite.KG)
+          .unite_pour(2) == "kg")
+    check("i18n pro V5.4 : pluriel de récolte EN",
+          gettext(
+              "Récolte du {0} enregistrée : {1} article retenu."
+          ).format("05/01/2026", 1) ==
+          "Harvest for 05/01/2026 saved: 1 item selected."
+          and gettext(
+              "Récolte du {0} enregistrée : {1} articles retenus."
+          ).format("05/01/2026", 2) ==
+          "Harvest for 05/01/2026 saved: 2 items selected.")
+    check("i18n pro V5.4 : codes techniques et unités perso inchangés",
+          Produit.Unite.KG.value == "KG"
+          and Commande.Statut.NOUVELLE.value == "NOUVELLE"
+          and Produit(nom="Test perso",
+                      unite_vente="panier perso").unite_courte ==
+          "panier perso")
+
+r46csv = c39p.get("/en/espace-paniers/export.csv")
+csv46en = r46csv.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV détaillés EN",
+      r46csv.status_code == 200
+      and "Basket;Date;Status;Customer;Email;Phone;Delivery point;Product;"
+      "Unit;Quantity delivered;Unit price (EUR);Line total (EUR);"
+      "Basket total (EUR)" in csv46en, r46csv.status_code)
+r46csvprod = c39p.get("/en/espace-paniers/export.csv?mode=production")
+csv46prod = r46csvprod.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV production EN",
+      r46csvprod.status_code == 200
+      and "Product;Unit;Quantity delivered;Total (EUR);Basket count"
+      in csv46prod, r46csvprod.status_code)
+r46csvfr = c39p.get("/espace-paniers/export.csv")
+csv46fr = r46csvfr.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV FR inchangés",
+      r46csvfr.status_code == 200
+      and "Panier;Date;Statut;Client;E-mail;Telephone;Point de livraison;"
+      "Produit;Unite;Quantite livree;Prix unitaire (EUR);"
+      "Total ligne (EUR);Total panier (EUR)" in csv46fr,
+      r46csvfr.status_code)
+
+# Les TextChoices passent par gettext_lazy : le badge ambassadeur doit
+# materialiser les libelles en str, sans être masqué par le except large.
+r46badgeen = c39p.get("/en/espace-pro/")
+html46badgeen = r46badgeen.content.decode()
+check("i18n pro V5.4 : badge pro et activité EN sans erreur lazy",
+      r46badgeen.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgeen
+      and "Pro n°1 - 🏆 Market gardener !" in html46badgeen,
+      r46badgeen.status_code)
+r46badgefr = c39p.get("/espace-pro/")
+html46badgefr = r46badgefr.content.decode()
+check("i18n pro V5.4 : badge pro FR inchangé",
+      r46badgefr.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgefr
+      and "Pro n°1 - 🏆 Maraîcher·ère !" in html46badgefr,
+      r46badgefr.status_code)
 
 
 # ---------------------------------------------------------------- bilan

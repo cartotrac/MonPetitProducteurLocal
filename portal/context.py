@@ -76,6 +76,13 @@ DRAPEAUX_LANGUES = {
     "gl": "🏴", "pt": "🇵🇹", "eu": "🏴", "de": "🇩🇪", "nl": "🇳🇱",
 }
 
+# GIF animés Wikimedia pour le badge de langue du bandeau (V5.3).
+# Les autres langues conservent l'emoji jusqu'à leur implémentation.
+DRAPEAUX_LANGUES_IMAGES = {
+    "fr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif",
+    "en": "https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif",
+}
+
 
 def selecteur_langues(request):
     """Boutons du sélecteur de langue (pied de page) : code, nom, drapeau,
@@ -159,8 +166,10 @@ def instance_contexte(request):
                 "Gérant·e / propriétaire"
                 if actif.user_id == request.user.id
                 else "Compte rattaché")
-            salutation["activite"] = actif.get_activite_display()
-            salutation["specialite"] = (actif.get_specialite_display()
+            # gettext_lazy renvoie une promesse : la matérialiser en str
+            # avant tout usage Python ou concaténation (V5.4).
+            salutation["activite"] = str(actif.get_activite_display())
+            salutation["specialite"] = (str(actif.get_specialite_display())
                                         if actif.specialite else "")
         # Badge Ambassadeur : les 10 premiers espaces pro réels de
         # chaque activité (🏆 grand format pour les 3 premiers, 🏅
@@ -180,9 +189,9 @@ def instance_contexte(request):
                 # spécialité vivent dans le badge, plus dans le
                 # titre du bloc (« Pro n°1 - 🏆 Restaurant :
                 # Pizzeria ! »).
-                detail = actif.get_activite_display()
+                detail = str(actif.get_activite_display())
                 if actif.specialite:
-                    detail += " : " + actif.get_specialite_display()
+                    detail += " : " + str(actif.get_specialite_display())
                 if rang <= 3:
                     ambassadeur = {"icone": "🏆", "rang": rang,
                                    "format": "grand",
@@ -340,4 +349,5 @@ def instance_contexte(request):
         "langue_par_defaut": settings.LANGUAGE_CODE,
         "selecteur_langues": selecteur_langues(request),
         "drapeau_actif": DRAPEAUX_LANGUES.get(request.LANGUAGE_CODE, "🏳️"),
+        "drapeau_actif_image": DRAPEAUX_LANGUES_IMAGES.get(request.LANGUAGE_CODE, ""),
     }
