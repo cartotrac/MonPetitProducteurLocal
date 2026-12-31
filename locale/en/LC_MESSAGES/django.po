@@ -6846,3 +6846,65 @@ msgstr "✅ Thank you! Your feedback has been recorded — it directly influence
 
 msgid "Votre retour n'a pas pu être enregistré : vérifiez la fenêtre « Donner mon avis »."
 msgstr "Your feedback could not be recorded: check the « Give your opinion » pop-up."
+
+# V5.5 — navigation de l’en-tête et contrôles associés (base.html).
+
+msgid "🎃 Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1)"
+msgstr "🎃 DEMO accounts SHOWN — click to see only real producers (temporary toggle, beta v1)"
+
+msgid "🧡 Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1)"
+msgstr "🧡 Real results — click to also show DEMO accounts (temporary toggle, beta v1)"
+
+msgid "Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)"
+msgstr "Demo / Real toggle: show or hide demo accounts (temporary, beta v1)"
+
+msgid "Logo MonPetitProducteurLocal"
+msgstr "MonPetitProducteurLocal logo"
+
+msgid "Instance de démonstration"
+msgstr "Demo instance"
+
+msgid "Basculer en mode sombre"
+msgstr "Switch to dark mode"
+
+msgid "rattaché"
+msgstr "linked"
+
+msgid "Revenir en grand public : commander au nom propre (alias)"
+msgstr "Return to public mode: order under your own name (alias)"
+
+msgid "Revenir en grand public"
+msgstr "Return to public mode"
+
+msgid "Accéder à mon espace pro"
+msgstr "Access my pro space"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Gestion : clients, ventes, modalités, favoris"
+msgstr "Management: customers, sales, delivery options, favourites"
+
+msgid "Gestion"
+msgstr "Management"
+
+msgid "Modalités"
+msgstr "Delivery options"
+
+msgid "Publications : catalogue, récoltes, newsletter, annonces"
+msgstr "Publications: catalogue, harvests, newsletter, announcements"
+
+msgid "Publications"
+msgstr "Publications"
+
+msgid "Paramètres : profil, espace, équipe, messagerie"
+msgstr "Settings: profile, space, team, messaging"
+
+msgid "Profil gérant"
+msgstr "Manager profile"
+
+msgid "Fermer le menu"
+msgstr "Close the menu"
+
+msgid "Revenir en mode clair"
+msgstr "Switch to light mode"
