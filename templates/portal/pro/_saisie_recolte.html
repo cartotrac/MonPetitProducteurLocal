@@ -1,5 +1,6 @@
 {% load l10n %}
 {% load unites %}
+{% load i18n %}
 {% comment %}
 Zone de saisie d'une publication saisonnière, partagée entre la page
 de saisie (harvest_form.html) et le dashboard (édition en ligne sous
@@ -12,68 +13,67 @@ et retour="dashboard" (édition en ligne).
   {% if retour %}<input type="hidden" name="retour" value="{{ retour }}">{% endif %}
   <div class="card param-card">
     <div class="form-row">
-      <label>Semaine du <input type="date" name="lundi" value="{{ lundi_defaut|date:'Y-m-d' }}"></label>
+      <label>{% trans "Semaine du" %} <input type="date" name="lundi" value="{{ lundi_defaut|date:'Y-m-d' }}"></label>
       <label class="checkbox"><input type="checkbox" name="publiee" {% if not semaine or semaine.publiee %}checked{% endif %}>
-        Publiée aux clients</label>
+        {% trans "Publiée aux clients" %}</label>
     </div>
-    <p class="muted">Modifiez la date pour déplacer cette publication vers
-      une autre période (impossible si une publication y existe déjà).</p>
-    <label>Note de la période
+    <p class="muted">{% trans "Modifiez la date pour déplacer cette publication vers une autre période (impossible si une publication y existe déjà)." %}</p>
+    <label>{% trans "Note de la période" %}
       <input type="text" name="note" value="{{ semaine.note|default:'' }}"
-             placeholder="Ex : premières tomates de la saison !"></label>
+             placeholder="{% trans 'Ex : premières tomates de la saison !' %}"></label>
     {% if autres and not retour %}
       <div class="form-row">
-        <span class="muted">Reprendre les valeurs d'une autre publication :</span>
+        <span class="muted">{% trans "Reprendre les valeurs d'une autre publication :" %}</span>
         <select id="copier-select">
           {% for s in autres %}
-            <option value="{{ s.pk }}">Semaine du {{ s.lundi|date:"d/m/Y" }}</option>
+            <option value="{{ s.pk }}">{% trans "Semaine du" %} {{ s.lundi|date:"d/m/Y" }}</option>
           {% endfor %}
         </select>
         <button class="btn btn-sm btn-outline" type="button"
-                onclick="window.location='?copier=' + document.getElementById('copier-select').value;">↩️ Recharger</button>
+                onclick="window.location='?copier=' + document.getElementById('copier-select').value;">{% trans "↩️ Recharger" %}</button>
       </div>
     {% endif %}
   </div>
 
   <details class="saisie-nouveau card">
-    <summary><strong>✨ Nouveau {{ exploitant_courant.vocab.article }}</strong>
-      <span class="muted">— absent du catalogue ? créez-le ici : ➕ l'ajoute au catalogue actif et à cette publication, sans rechargement</span></summary>
+    <summary><strong>✨ {% trans "Nouveau" %} {{ exploitant_courant.vocab.article }}</strong>
+      <span class="muted">{% trans "— absent du catalogue ? créez-le ici : ➕ l'ajoute au catalogue actif et à cette publication, sans rechargement" %}</span></summary>
     <div class="form-row saisie-nouveau-champs saisie-np-ligne">
-      <label>Rubrique
+      <label>{% trans "Rubrique" %}
         <select id="np-cat-select" name="np_cat_pk">
-          <option value="">— sans rubrique —</option>
+          <option value="">{% trans "— sans rubrique —" %}</option>
           {% for g in paires %}{% if g.categorie.pk %}<option value="{{ g.categorie.pk }}">{{ g.nom }}</option>{% endif %}{% endfor %}
-          <option value="nouvelle">✨ Nouvelle rubrique…</option>
+          <option value="nouvelle">{% trans "✨ Nouvelle rubrique…" %}</option>
         </select>
         <input type="text" id="np-cat-nom" name="np_cat_nom" maxlength="80"
-               placeholder="Nom de la nouvelle rubrique" hidden></label>
+               placeholder="{% trans 'Nom de la nouvelle rubrique' %}" hidden></label>
     </div>
     <div class="form-row saisie-nouveau-champs saisie-np-ligne">
-      <label>Emoji
+      <label>{% trans "Emoji" %}
         <input type="text" name="np_emoji" maxlength="8" placeholder="🥕" class="emoji-choix emoji-compacte"
-               title="Facultatif : cliquez pour choisir, un emoji est deviné sinon"></label>
-      <label>Nom
-        <input type="text" id="np-nom" name="np_nom" maxlength="150" placeholder="Ex : Butternut"></label>
-      <label>Quantité estimée (facultatif)
-        <input type="text" name="np_qty" inputmode="decimal" placeholder="Ex : 20"></label>
+               title="{% trans 'Facultatif : cliquez pour choisir, un emoji est deviné sinon' %}"></label>
+      <label>{% trans "Nom" %}
+        <input type="text" id="np-nom" name="np_nom" maxlength="150" placeholder="{% trans 'Ex : Butternut' %}"></label>
+      <label>{% trans "Quantité estimée (facultatif)" %}
+        <input type="text" name="np_qty" inputmode="decimal" placeholder="{% trans 'Ex : 20' %}"></label>
     </div>
     <div class="form-row saisie-nouveau-champs saisie-np-ligne saisie-np-derniere">
-      <label>Prix €
-        <input type="text" name="np_prix" inputmode="decimal" placeholder="Ex : 4,50"
-               title="Devient son prix de référence au catalogue et son prix dans cette publication"></label>
-      <label>Unité
+      <label>{% trans "Prix €" %}
+        <input type="text" name="np_prix" inputmode="decimal" placeholder="{% trans 'Ex : 4,50' %}"
+               title="{% trans 'Devient son prix de référence au catalogue et son prix dans cette publication' %}"></label>
+      <label>{% trans "Unité" %}
         <select id="np-unite" name="np_unite">
-          <option value="KG">le kg</option>
-          <option value="PC">la pièce</option>
-          <option value="BO">la botte</option>
-          <option value="BQ">la barquette</option>
-          <option value="__perso">✨ personnalisée…</option>
+          <option value="KG">{% trans "le kg" %}</option>
+          <option value="PC">{% trans "la pièce" %}</option>
+          <option value="BO">{% trans "la botte" %}</option>
+          <option value="BQ">{% trans "la barquette" %}</option>
+          <option value="__perso">{% trans "✨ personnalisée…" %}</option>
         </select>
-        <input type="text" id="np-unite-nom" maxlength="16" placeholder="Ex : le panier"
-               title="Libellé libre (16 caractères max)" hidden></label>
-      <button type="button" id="np-creer" class="btn" title="Créer l'article : ajouté au catalogue actif et à la publication en cours">➕</button>
+        <input type="text" id="np-unite-nom" maxlength="16" placeholder="{% trans 'Ex : le panier' %}"
+               title="{% trans 'Libellé libre (16 caractères max)' %}" hidden></label>
+      <button type="button" id="np-creer" class="btn" title="{% trans "Créer l'article : ajouté au catalogue actif et à la publication en cours" %}">➕</button>
     </div>
-    <p class="muted">➕ crée l'article immédiatement ; ses quantité et prix sont retenus avec le reste au 💾.</p>
+    <p class="muted">{% trans "➕ crée l'article immédiatement ; ses quantité et prix sont retenus avec le reste au 💾." %}</p>
   </details>
 
   {% if paires %}
@@ -82,28 +82,27 @@ et retour="dashboard" (édition en ligne).
     {% endif %}{% endfor %}
     {% if paires|contient_sans_choisi %}
     <details class="saisie-sans card" id="saisie-sans">
-      <summary><strong>🗂️ Rubriques restées sans {{ exploitant_courant.vocab.article }} retenu</strong>
-        <span class="muted">— repliées en bas de la publication : rien n'en apparaît sur la vitrine ni chez les clients tant qu'un article n'y est pas retenu</span></summary>
+      <summary><strong>🗂️ {% trans "Rubriques restées sans" %} {{ exploitant_courant.vocab.article }} {% trans "retenu" %}</strong>
+        <span class="muted">{% trans "— repliées en bas de la publication : rien n'en apparaît sur la vitrine ni chez les clients tant qu'un article n'y est pas retenu" %}</span></summary>
       {% for groupe in paires %}{% if not groupe.nb_choisis %}
         {% include "portal/pro/_saisie_groupe.html" %}
       {% endif %}{% endfor %}
     </details>
     {% endif %}
   {% else %}
-    <p class="muted">Ajoutez d'abord des {{ exploitant_courant.vocab.articles }} à votre catalogue
-      (par exemple via « Importer des produits types »).</p>
+    <p class="muted">{% with articles=exploitant_courant.vocab.articles %}{% blocktrans %}Ajoutez d'abord des {{ articles }} à votre catalogue (par exemple via « Importer des produits types »).{% endblocktrans %}{% endwith %}</p>
   {% endif %}
 {% if est_proprietaire or user.is_superuser %}
-  <div class="recolte-zone-rubrique" id="recolte-zone-rubrique">➕ Nouvelle rubrique : glissez-déposez ici un article pour créer une rubrique</div>
+  <div class="recolte-zone-rubrique" id="recolte-zone-rubrique">{% trans "➕ Nouvelle rubrique : glissez-déposez ici un article pour créer une rubrique" %}</div>
 {% endif %}
   <div class="save-bar">
     <span class="saisie-compteur" id="saisie-compteur"></span>
     <button class="btn btn-lg" type="submit"
-            title="Ctrl + Entrée (ou ⌘ + Entrée) enregistre aussi la publication">💾 Enregistrer la {{ exploitant_courant.vocab.recolte }}</button>
+            title="{% trans 'Ctrl + Entrée (ou ⌘ + Entrée) enregistre aussi la publication' %}">💾 {% trans "Enregistrer la" %} {{ exploitant_courant.vocab.recolte }}</button>
     {% if retour %}
-      <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">Annuler</a>
+      <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">{% trans "Annuler" %}</a>
     {% else %}
-      <a class="btn btn-outline" href="{% url 'portal:harvest_list' %}">Annuler</a>
+      <a class="btn btn-outline" href="{% url 'portal:harvest_list' %}">{% trans "Annuler" %}</a>
     {% endif %}
   </div>
 </form>
@@ -146,7 +145,7 @@ et retour="dashboard" (édition en ligne).
         "X-CSRFToken": jeton
       }
     }).then(function (r) {
-      if (!r.ok) { throw new Error("erreur " + r.status); }
+      if (!r.ok) { throw new Error("{% trans "erreur" %} " + r.status); }
       return r;
     });
   }
@@ -167,8 +166,11 @@ et retour="dashboard" (édition en ligne).
       "tbody:not(.recolte-dispo) tr").length;
     var total = retenues
       + section.querySelectorAll(".recolte-dispo tr").length;
-    span.textContent = "(" + retenues + " retenue"
-      + (retenues > 1 ? "s" : "") + " sur " + total + " au catalogue)";
+    var libelleRetenue = retenues > 1
+      ? "{% trans "retenues sur" %}"
+      : "{% trans "retenue sur" %}";
+    span.textContent = "(" + retenues + " " + libelleRetenue + " "
+      + total + " " + "{% trans "au catalogue" %}";
   }
   function rafraichirTitres() {
     forme.querySelectorAll("section.harvest-cat").forEach(marquerCompteur);
@@ -183,10 +185,8 @@ et retour="dashboard" (édition en ligne).
       tr.querySelectorAll('input[name^="qty_"], input[name^="price_"]')
         .forEach(function (i) { i.value = ""; });
       retirer.title = deja
-        ? "Retenue retirée : elle quittera la publication au 💾 "
-          + "(re-cliquez pour annuler après avoir ressaisi)"
-        : "Retirer de la publication : quantité et prix vidés, la "
-          + "ligne quittera la publication au prochain 💾";
+        ? "{% trans "Retenue retirée : elle quittera la publication au 💾 (re-cliquez pour annuler après avoir ressaisi)" %}"
+        : "{% trans "Retirer de la publication : quantité et prix vidés, la ligne quittera la publication au prochain 💾" %}";
     }
   });
   document.addEventListener("input", function (e) {
@@ -274,8 +274,8 @@ et retour="dashboard" (édition en ligne).
         d.append("op", "cats_ordonner");
         d.append("pks", cats.join(","));
         postOrg(d, null).catch(function (err) {
-          alert("Réordre des rubriques non enregistré (" + err.message
-                + "). Rechargez la page et réessayez.");
+          alert("{% trans "Réordre des rubriques non enregistré" %} (" + err.message
+                + "). {% trans "Rechargez la page et réessayez" %}.");
         });
         tireeCat = null;
         return;
@@ -288,8 +288,8 @@ et retour="dashboard" (édition en ligne).
       d.append("pks", pksSection(section));
       d.append("rubrique_pk", section.getAttribute("data-cat") || "");
       postOrg(d, null).catch(function (err) {
-        alert("Déplacement non enregistré (" + err.message
-              + "). Rechargez la page et réessayez.");
+        alert("{% trans "Déplacement non enregistré" %} (" + err.message
+              + "). {% trans "Rechargez la page et réessayez" %}.");
       });
       if (section.closest("#saisie-sans")) {
         /* une ligne glissée dans une rubrique repliée : la rubrique
@@ -327,13 +327,12 @@ et retour="dashboard" (édition en ligne).
         zone.classList.remove("recolte-zone-active");
         var article = tiree.querySelector("strong");
         var nomArticle = article ? article.textContent.trim() : "";
-        var nom = prompt("Nom de la nouvelle rubrique où placer "
+        var nom = prompt("{% trans "Nom de la nouvelle rubrique où placer" %} "
                          + "« " + nomArticle + " » :");
         if (nom === null) { return; }
         nom = nom.trim();
         if (!nom) {
-          alert("Nom vide : le déplacement est annulé, la ligne reste "
-                + "dans sa rubrique.");
+          alert("{% trans "Nom vide : le déplacement est annulé, la ligne reste dans sa rubrique." %}");
           return;
         }
         tiree.classList.remove("recolte-tiree");
@@ -342,12 +341,11 @@ et retour="dashboard" (édition en ligne).
         d.append("pks", pksSection(tiree.closest("section.harvest-cat")));
         d.append("rubrique_nom", nom);
         postOrg(d, null).catch(function (err) {
-          alert("Déplacement non enregistré (" + err.message + ").");
+          alert("{% trans "Déplacement non enregistré" %} (" + err.message + ").");
         }).then(function () {
           tiree = null;
-          alert("Rubrique « " + nom + " » créée : « " + nomArticle
-                + " » y est classé. Enregistrez vos saisies (💾) puis "
-                + "rechargez la page pour voir la rubrique.");
+          alert("{% trans "Rubrique" %} « " + nom + " » {% trans "créée" %} : « " + nomArticle
+                + " » {% trans "y est classé" %}. {% trans "Enregistrez vos saisies (💾) puis rechargez la page pour voir la rubrique." %}");
         });
       });
     }
@@ -359,7 +357,7 @@ et retour="dashboard" (édition en ligne).
       var h3 = crayon.closest("h3");
       var span = h3.querySelector(".recolte-cat-nom");
       var actuel = span ? span.textContent.trim() : "";
-      var nom = prompt("Nouveau nom de la rubrique « " + actuel + " » :",
+      var nom = prompt("{% trans "Nouveau nom de la rubrique" %} « " + actuel + " » :",
                        actuel);
       if (nom === null) { return; }
       nom = nom.trim();
@@ -383,10 +381,10 @@ et retour="dashboard" (édition en ligne).
             });
           }
         } else {
-          alert((rep && rep.erreur) || "Renommage refusé : recharger la page.");
+          alert((rep && rep.erreur) || "{% trans "Renommage refusé : recharger la page." %}");
         }
       }).catch(function () {
-        alert("Renommage non enregistré. Recharger la page et réessayer.");
+        alert("{% trans "Renommage non enregistré. Recharger la page et réessayer." %}");
       });
     });
 
@@ -413,7 +411,7 @@ et retour="dashboard" (édition en ligne).
         var bloc = btnCreer.closest(".saisie-nouveau");
         var nom = bloc.querySelector('[name="np_nom"]').value.trim();
         if (!nom) {
-          alert("Donnez un nom à l'article.");
+          alert("{% trans "Donnez un nom à l'article." %}");
           bloc.querySelector('[name="np_nom"]').focus();
           return;
         }
@@ -427,7 +425,7 @@ et retour="dashboard" (édition en ligne).
         if (unite === "__perso") {
           unite = champUniteNom.value.trim();
           if (!unite) {
-            alert("Saisissez le libellé de l'unité personnalisée.");
+            alert("{% trans "Saisissez le libellé de l'unité personnalisée." %}");
             champUniteNom.focus();
             return;
           }
@@ -438,7 +436,7 @@ et retour="dashboard" (édition en ligne).
         if (catPk === "nouvelle") {
           var nomCat = champCatNom.value.trim();
           if (!nomCat) {
-            alert("Donnez le nom de la nouvelle rubrique.");
+            alert("{% trans "Donnez le nom de la nouvelle rubrique." %}");
             champCatNom.focus();
             return;
           }
@@ -447,7 +445,7 @@ et retour="dashboard" (édition en ligne).
         postOrg(d, null).then(function (r) { return r.json(); })
           .then(function (rep) {
             if (!rep || rep.statut !== "ok") {
-              alert((rep && rep.erreur) || "Création refusée. Réessayez.");
+              alert((rep && rep.erreur) || "{% trans "Création refusée. Réessayez." %}");
               return;
             }
             insererNouveau(rep);
@@ -458,7 +456,7 @@ et retour="dashboard" (édition en ligne).
             selUnite.value = "KG";
             champUniteNom.hidden = true;
           }).catch(function () {
-            alert("Création non enregistrée. Recharger la page et réessayer.");
+            alert("{% trans "Création non enregistrée. Recharger la page et réessayer." %}");
           });
       });
     }
@@ -470,7 +468,7 @@ et retour="dashboard" (édition en ligne).
       var h3 = document.createElement("h3");
       h3.className = "recolte-cat-tire";
       h3.draggable = true;
-      h3.title = "Glissez le titre pour réordonner la rubrique";
+      h3.title = "{% trans "Glissez le titre pour réordonner la rubrique" %}";
       var emoji = cat.emoji ? cat.emoji + " " : "";
       h3.innerHTML = emoji + '<span class="recolte-cat-nom">'
         + esc(cat.nom) + '</span> <span class="muted"></span>';
@@ -478,16 +476,16 @@ et retour="dashboard" (édition en ligne).
         var bouton = document.createElement("button");
         bouton.type = "button";
         bouton.className = "btn btn-sm btn-outline recolte-renommer";
-        bouton.title = "Renommer la rubrique (répercuté partout)";
+        bouton.title = "{% trans "Renommer la rubrique (répercuté partout)" %}";
         bouton.textContent = "✏️";
         h3.appendChild(bouton);
       }
       sec.appendChild(h3);
       var table = document.createElement("table");
       table.className = "table";
-      table.innerHTML = "<thead><tr><th>Produit</th>"
-        + "<th>Quantité estimée (facultatif)</th>"
-        + "<th>Prix unitaire (€)</th><th></th></tr></thead><tbody></tbody>";
+      table.innerHTML = "<thead><tr><th>{% trans "Produit" %}</th>"
+        + "<th>{% trans "Quantité estimée (facultatif)" %}</th>"
+        + "<th>{% trans "Prix unitaire (€)" %}</th><th></th></tr></thead><tbody></tbody>";
       sec.appendChild(table);
       /* position : après la dernière rubrique de la liste principale */
       var bloc = document.getElementById("saisie-sans");
@@ -580,11 +578,13 @@ et retour="dashboard" (édition en ligne).
         noms.push(t.getAttribute("data-nom"));
       });
       var rubrique = bloc.getAttribute("data-nom");
-      if (!confirm("Importer toute la rubrique « " + rubrique + " ?\n\n"
-        + noms.length + " produit" + (noms.length > 1 ? "s" : "")
+      var libelleProduits = noms.length > 1
+        ? "{% trans "produits" %}"
+        : "{% trans "produit" %}";
+      if (!confirm("{% trans "Importer toute la rubrique" %} « " + rubrique + " ?\n\n"
+        + noms.length + " " + libelleProduits
         + " : " + noms.join(", ")
-        + "\n\nChacun reprend son prix de référence et entre "
-        + "dans la publication.")) { return; }
+        + "\n\n{% trans "Chacun reprend son prix de référence et entre dans la publication." %}")) { return; }
       if (tbody) {
         tbody.hidden = false;
         /* import de la rubrique ENTIÈRE : chaque produit reprend son
@@ -608,15 +608,15 @@ et retour="dashboard" (édition en ligne).
   if (window.__mpplPaletteEmojiV2) { return; }
   window.__mpplPaletteEmojiV2 = true;
   var FAMILLES = [
-    ["Légumes", "🥕 🌽 🥔 🍠 🧄 🧅 🫑 🌶️ 🥦 🥬 🍆 🍅 🥒 🫒 🥗 🫘 🍄 🫚"],
-    ["Fruits", "🍎 🍐 🍊 🍋 🍌 🍇 🍓 🫐 🍑 🍒 🥝 🍍 🥭 🍉 🍈 🥑"],
-    ["Crèmerie", "🥛 🧈 🧀 🍦 🥧 🍮 🥣 🍶"],
-    ["Boulangerie & douceurs", "🥐 🥖 🥨 🥯 🍞 🧇 🥞 🥪 🍩 🍪 🧁 🎂 🍫 🍬 🍭"],
-    ["Viandes & poissons", "🥩 🍗 🍖 🥓 🐟 🦐 🦞 🦀 🦑 🐙 🥚"],
-    ["Boissons", "🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧃 ☕ 🍵 🥤 🫖 🧋 🍯"],
-    ["Restauration", "🍕 🍔 🌮 🌯 🥙 🍜 🍛 🍣 🥟 🍤 🍚 🍲 🫕 🥘 🍝 🧆 🫓 🍟 🌭"],
-    ["Ferme & élevage", "🐔 🐓 🐄 🐂 🐖 🐑 🐐 🐝 🦆 🐇 🦃"],
-    ["Divers", "⭐ ✨ ❤️ 🔥 🎁 🏷️ 🧺 🪣 📍 🚚 🏠"]
+    ["{% trans "Légumes" %}", "🥕 🌽 🥔 🍠 🧄 🧅 🫑 🌶️ 🥦 🥬 🍆 🍅 🥒 🫒 🥗 🫘 🍄 🫚"],
+    ["{% trans "Fruits" %}", "🍎 🍐 🍊 🍋 🍌 🍇 🍓 🫐 🍑 🍒 🥝 🍍 🥭 🍉 🍈 🥑"],
+    ["{% trans "Crèmerie" %}", "🥛 🧈 🧀 🍦 🥧 🍮 🥣 🍶"],
+    ["{% trans "Boulangerie & douceurs" %}", "🥐 🥖 🥨 🥯 🍞 🧇 🥞 🥪 🍩 🍪 🧁 🎂 🍫 🍬 🍭"],
+    ["{% trans "Viandes & poissons" %}", "🥩 🍗 🍖 🥓 🐟 🦐 🦞 🦀 🦑 🐙 🥚"],
+    ["{% trans "Boissons" %}", "🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧃 ☕ 🍵 🥤 🫖 🧋 🍯"],
+    ["{% trans "Restauration" %}", "🍕 🍔 🌮 🌯 🥙 🍜 🍛 🍣 🥟 🍤 🍚 🍲 🫕 🥘 🍝 🧆 🫓 🍟 🌭"],
+    ["{% trans "Ferme & élevage" %}", "🐔 🐓 🐄 🐂 🐖 🐑 🐐 🐝 🦆 🐇 🦃"],
+    ["{% trans "Divers" %}", "⭐ ✨ ❤️ 🔥 🎁 🏷️ 🧺 🪣 📍 🚚 🏠"]
   ];
   var panneau = null, champ = null, famille = -1;
   function fermer() {
@@ -656,7 +656,7 @@ et retour="dashboard" (édition en ligne).
     }
     var fra = document.createElement("div"); fra.className = "emoji2-fratrie";
     var t = document.createElement("button");
-    t.type = "button"; t.className = "emoji2-famille tous"; t.textContent = "Tous";
+    t.type = "button"; t.className = "emoji2-famille tous"; t.textContent = "{% trans "Tous" %}";
     t.addEventListener("click", function () { famille = -1; marquerActif(null); dessiner(); });
     fra.appendChild(t);
     FAMILLES.forEach(function (f, i) {
@@ -673,7 +673,7 @@ et retour="dashboard" (édition en ligne).
     var g = document.createElement("div"); g.className = "emoji2-grille";
     panneau.appendChild(g);
     var hint = document.createElement("div"); hint.className = "emoji2-aide";
-    hint.textContent = "Filtrez par famille, ou tapez librement votre émoji dans le champ.";
+    hint.textContent = "{% trans "Filtrez par famille, ou tapez librement votre émoji dans le champ." %}";
     panneau.appendChild(hint);
     document.body.appendChild(panneau);
     var r = champ.getBoundingClientRect();
@@ -727,9 +727,10 @@ et retour="dashboard" (édition en ligne).
     });
     var cible = document.getElementById("saisie-compteur");
     if (cible) {
-      cible.textContent = nb + " retenue" + (nb > 1 ? "s" : "")
-        + (rubriques ? " · " + rubriques + " rubrique"
-           + (rubriques > 1 ? "s" : "") : "");
+      var libelleRetenues = nb > 1 ? "{% trans "retenues" %}" : "{% trans "retenue" %}";
+      var libelleRubriques = rubriques > 1 ? "{% trans "rubriques" %}" : "{% trans "rubrique" %}";
+      cible.textContent = nb + " " + libelleRetenues
+        + (rubriques ? " · " + rubriques + " " + libelleRubriques : "");
     }
   }
   form.addEventListener("input", compter);
@@ -753,13 +754,12 @@ et retour="dashboard" (édition en ligne).
     if (p) { p.remove(); return; }
     p = document.createElement("div");
     p.className = "aide-raccourcis";
-    p.innerHTML = "<span class='fermer'>✕</span>Saisie d'une publication"
+    p.innerHTML = "<span class='fermer'>✕</span>{% trans "Saisie d'une publication" %}"
       + "<ul>"
-      + "<li><kbd>Ctrl</kbd> + <kbd>↵</kbd> enregistrer</li>"
-      + "<li>Un {{ article }} entre dans la publication dès que sa"
-      + " quantité OU son prix est saisi</li>"
-      + "<li>➕ : importer du catalogue un article non affiché</li>"
-      + "<li><kbd>?</kbd> ouvrir / fermer cette aide</li>"
+      + "<li><kbd>Ctrl</kbd> + <kbd>↵</kbd> {% trans "enregistrer" %}</li>"
+      + "<li>{% trans "Un" %} {{ article }} {% trans "entre dans la publication dès que sa quantité OU son prix est saisi" %}</li>
+      + "<li>{% trans "➕ : importer du catalogue un article non affiché" %}</li>"
+      + "<li><kbd>?</kbd> {% trans "ouvrir / fermer cette aide" %}</li>"
       + "</ul>";
     document.body.appendChild(p);
     p.addEventListener("click", function () { p.remove(); });
