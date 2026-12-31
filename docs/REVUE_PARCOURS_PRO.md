@@ -224,3 +224,38 @@ Les cinq personas partagent les mêmes templates transverse ; leurs vocabulaires
 Le titre « Points de vente & horaires d'ouverture » vient du vocab du
 mode boutique. Pour les foodtrucks, proposition à valider :
 « Emplacements & arrêts » et « horaires d'arrêt ».
+
+## Journal d’itération — V5.1, dashboard pro i18n FR/EN
+
+### Périmètre validé
+
+- Première passe de traduction des pages pros, en français et anglais.
+- Dashboard pro : textes statiques (onboarding, aide des raccourcis,
+  titres, boutons, libellés de fréquence et de quinzaines).
+- Vocabulaire dynamique simple : `Exploitant.vocab`, `libelle_rythme`,
+  `titre_publications`, `titre_semaine`, `titre_carte_boutique` et
+  `libelle_frequence_publication`.
+- Libellés du calendrier de publication dans `_calendrier_recoltes`.
+
+### Fichiers modifiés
+
+- `templates/portal/pro/dashboard.html` : `{% load i18n %}` et
+  `{% trans %}` sur les blocs ciblés, y compris les libellés JS des
+  raccourcis clavier.
+- `portal/models.py` : `gettext` sur le vocabulaire métier et les titres.
+- `portal/views.py` : mois et libellés « Sem. n° / Quinzaine » traduits.
+- `locale/en/LC_MESSAGES/django.po` : msgids et traductions anglaises.
+- `scripts/tests_locaux/test_parcours.py` : section 43 (vocabulaire
+  FR/EN et rendu `/en/espace-pro/`).
+
+### Vérifications
+
+- `py_compile` de `portal/models.py`, `portal/views.py` et du script de
+  tests.
+- La CI compile les catalogues `.po` vers `.mo` avant la suite « parcours ».
+
+### Reste à faire
+
+- V5.2 : phrases de livraison, météo et gabarit `_saisie_recolte.html`.
+- Extensions aux autres pages pros et aux autres langues après validation
+  du rendu anglais.

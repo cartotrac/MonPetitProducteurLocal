@@ -1384,6 +1384,36 @@ check("darkmode V4.9 : contrastes WCAG AA >= 4.5 des badges corrigés",
       and _contraste("#ffcc80", "#4a3520") >= 4.5
       and _contraste("#f48fb1", "#4a2333") >= 4.5)
 
+# ------------- 43. dashboard pro : i18n FR/EN (V5.1)
+from django.utils.translation import override  # noqa: E402
+
+with override("en"):
+    check("i18n pro : vocab EN — points de livraison traduits",
+          espace_ferme.vocab["points"] == "Delivery points",
+          espace_ferme.vocab["points"])
+    check("i18n pro : titre des publications EN",
+          espace_ferme.titre_publications.startswith("Posts"),
+          espace_ferme.titre_publications)
+with override("fr"):
+    check("i18n pro : vocab FR inchangé",
+          espace_ferme.vocab["points"] == "Points de livraison",
+          espace_ferme.vocab["points"])
+r43 = c39p.get("/en/espace-pro/")
+html43 = r43.content.decode()
+check("i18n pro : /en/espace-pro/ répond 200", r43.status_code == 200,
+      r43.status_code)
+check("i18n pro : dashboard EN — Bienvenue et Mes clients traduits",
+      r43.status_code == 200 and "Welcome" in html43
+      and "My customers" in html43 and "Bienvenue" not in html43,
+      r43.status_code)
+check("i18n pro : dashboard EN — vocabulaire Points de livraison traduit",
+      r43.status_code == 200 and "Delivery points" in html43)
+r43fr = c39p.get("/espace-pro/")
+check("i18n pro : dashboard FR inchangé",
+      r43fr.status_code == 200 and "Bienvenue" in r43fr.content.decode()
+      and "Mes clients" in r43fr.content.decode())
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:
