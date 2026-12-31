@@ -3,7 +3,7 @@
 {% block title %}{% trans "Publications — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
 <h1>{% trans "📣 Mes publications" %}</h1>
-<p class="muted">{% blocktrans %}Newsletters (récoltes de la semaine, actualités) et annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les {{ nb_destinataires }} adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail.{% endblocktrans %}</p>
+<p class="muted">{% blocktrans with nb_destinataires=nb_destinataires %}Newsletters (récoltes de la semaine, actualités) et annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les {{ nb_destinataires }} adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail.{% endblocktrans %}</p>
 
 <div class="dashboard-cols">
 <div class="dash-main">
