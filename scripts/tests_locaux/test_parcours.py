@@ -1260,3 +1260,579 @@ for lang in ["fr"] + TOUTES_LANGUES:
           -1 < i_rest < i_vins < i_mar and "visu=" not in pied38[i_mar + len("visu=marches"):])
 
 # ------------- 39. navigation pro : restauration des contrôles V4.5/V4.6
+# (REVUE V4.8) : les tests UI documentés dans docs/REVUE_PARCOURS_PRO.md
+# avaient été perdus lors des ajouts i18n, et le correctif JS V4.6
+# (seuil 960 px) était absent de base.html — il est rétabli ici.
+base39 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+check("nav tablette : les deux gestionnaires JS du menu suivent le seuil du burger (960 px), plus de 820 px résiduel",
+      base39.count('matchMedia("(max-width: 960px)")') >= 2
+      and 'matchMedia("(max-width: 820px)")' not in base39)
+append39 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("nav tablette : la plage CSS 821-960 px de l'accordéon V4.6 est présente",
+      "@media (min-width: 821px) and (max-width: 960px)" in append39
+      and ".nav-gestion.ouvert > .nav-gestion-menu" in append39
+      and ".nav-gestion:not(.ouvert) > .nav-gestion-menu" in append39)
+dash39 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                           "dashboard.html"), encoding="utf-8").read()
+check("dashboard : le raccourci G (catalogues) est conditionné au propriétaire/support",
+      re.search(r"\{%\s*if est_proprietaire or user\.is_superuser\s*%\}\s*\[\"G\"",
+                dash39) is not None)
+# Un membre rattaché ne voit ni étape catalogue ni raccourci G (V4.5).
+c39 = Client()
+c39.login(username="associe", password="pw12345!")
+espace_truck = Exploitant.objects.get(slug="truck")
+c39.session["mppl_espace_actif"] = espace_truck.pk
+c39.session.save()
+r39 = c39.get("/espace-pro/")
+html39 = r39.content.decode()
+check("dashboard membre : pas d'étape catalogue dans la check-list ni de raccourci G (V4.5)",
+      r39.status_code == 200
+      and "Créez votre catalogue" not in html39
+      and "Gérer les catalogues" not in html39,
+      r39.status_code)
+# Le propriétaire, lui, les voit.
+c39p = Client()
+c39p.login(username="ferme", password="pw12345!")
+espace_ferme = Exploitant.objects.get(slug="ferme")
+c39p.session["mppl_espace_actif"] = espace_ferme.pk
+c39p.session.save()
+r39p = c39p.get("/espace-pro/")
+check("dashboard propriétaire : étape catalogue et raccourci G présents (V4.5)",
+      r39p.status_code == 200
+      and "Créez votre catalogue" in r39p.content.decode()
+      and "Gérer les catalogues" in r39p.content.decode(),
+      r39p.status_code)
+
+# ------------- 40. onboarding pro : étape « fiche complète » (REVUE V4.8)
+r40 = c39p.get("/espace-pro/")
+html40 = r40.content.decode()
+check("onboarding : l'étape « fiche » est proposée au propriétaire, fiche incomplète (⬜)",
+      r40.status_code == 200
+      and re.search(r'<li class="[^"]*">\s*⬜\s*Complétez votre fiche',
+                    html40) is not None)
+# Compléter la fiche : SIRET + logo (la description est semée pour « ferme »).
+espace_ferme.siret = "12345678901234"
+espace_ferme.logo = "logos/ferme_test.png"
+espace_ferme.save()
+r40b = c39p.get("/espace-pro/")
+html40b = r40b.content.decode()
+check("onboarding : l'étape « fiche » est validée (✅) avec SIRET + logo + description",
+      re.search(r'<li class="onboarding-fait">\s*✅\s*Complétez votre fiche',
+                html40b) is not None)
+check("onboarding : l'étape « fiche » est réservée au propriétaire",
+      "Complétez votre fiche" not in c39.get("/espace-pro/").content.decode())
+
+# ------------- 41. catalogue rapide : champ média confiné à 390 px (V4.8)
+check("catalogue rapide mobile : le champ média passe en pleine largeur sous 480 px (V4.8)",
+      "REVUE V4.8" in append39
+      and re.search(r"@media \(max-width: 480px\)\s*\{[^@]*\.gestion-media-champ",
+                    append39, re.S) is not None
+      and re.search(r"\.gestion-media-champ\s*\{[^}]*flex-wrap:\s*wrap",
+                    append39, re.S) is not None)
+css_min41 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("catalogue rapide mobile : les règles V4.8 sont aussi dans append.min.css",
+      "@media (max-width:480px){.gestion-champ-large{flex:1 1 100%}"
+      in css_min41 and ".gestion-media-champ{flex-wrap:wrap;max-width:100%}"
+      in css_min41)
+
+
+# ------------- 42. points : pluriel « créneaux » + darkmode des badges (V4.9)
+points42 = open(os.path.join(RACINE, "templates", "portal", "pro",
+                             "points.html"), encoding="utf-8").read()
+check("points : pluriel blocktrans « créneau/créneaux » dans les stats et les badges",
+      '{% blocktrans count nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and '{% blocktrans count point.nb_creneaux as n %}créneau{% plural %}créneaux{% endblocktrans %}' in points42
+      and 'pluralize:"x"' not in points42)
+# Rendu réel : deux créneaux sur le point principal de la ferme.
+pt_pluriel = PointLivraison.objects.get(
+    exploitant__slug="ferme", nom="Point principal")
+CreneauLivraison.objects.create(
+    exploitant=e_ferme, point_livraison=pt_pluriel, jour=4,
+    heure_debut=datetime.time(14, 0), heure_fin=datetime.time(16, 0),
+    frequence=CreneauLivraison.Frequence.HEBDO)
+r42 = c39p.get("/points-livraison/")
+html42 = r42.content.decode()
+check("points : « 2 créneaux » au lieu de « 2 créneaus » (V4.9)",
+      r42.status_code == 200 and "2 créneaux" in html42
+      and "2 créneaus" not in html42, r42.status_code)
+r42en = c39p.get("/en/points-livraison/")
+html42en = r42en.content.decode()
+check("points : pluriel anglais « 2 time slots »",
+      r42en.status_code == 200 and "2 time slots" in html42en
+      and "time slotx" not in html42en, r42en.status_code)
+append42 = open(os.path.join(RACINE, "static", "css", "append.css"),
+                encoding="utf-8").read()
+check("darkmode : les badges à fond clair ont un fond sombre et un texte clair (V4.9)",
+      "REVUE V4.9" in append42
+      and "html.dark .badge-ok" in append42
+      and "html.dark .badge-VALIDATED" in append42
+      and "html.dark .badge-PENDING" in append42
+      and "html.dark .badge-REFUSED" in append42
+      and "html.dark .badge-DONE" in append42
+      and "html.dark .badge-marche" in append42
+      and "html.dark .badge-boutique" in append42)
+css_min42 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                 encoding="utf-8").read()
+check("darkmode : les règles V4.9 sont aussi dans append.min.css",
+      "html.dark .badge-ok,html.dark .badge-VALIDATED{background:#2e5b31;color:#d6f5d6}"
+      in css_min42
+      and "html.dark .badge-PENDING,html.dark .badge-encours,"
+      "html.dark .badge-PREPARATION,html.dark .badge-LIVRE{background:#4a4232;color:#ffd54f}"
+      in css_min42)
+check("darkmode V4.9 : contrastes WCAG AA >= 4.5 des badges corrigés",
+      _contraste("#d6f5d6", "#2e5b31") >= 4.5
+      and _contraste("#e6e4da", "#3a3f35") >= 4.5
+      and _contraste("#ffd54f", "#4a4232") >= 4.5
+      and _contraste("#ffcdd2", "#5b2c30") >= 4.5
+      and _contraste("#b2ebf2", "#164e5b") >= 4.5
+      and _contraste("#ffcc80", "#4a3520") >= 4.5
+      and _contraste("#f48fb1", "#4a2333") >= 4.5)
+
+# ------------- 43. dashboard pro : i18n FR/EN (V5.1)
+from django.utils.translation import override  # noqa: E402
+
+with override("en"):
+    check("i18n pro : vocab EN — points de livraison traduits",
+          espace_ferme.vocab["points"] == "Delivery points",
+          espace_ferme.vocab["points"])
+    check("i18n pro : titre des publications EN",
+          espace_ferme.titre_publications.startswith("Posts"),
+          espace_ferme.titre_publications)
+with override("fr"):
+    check("i18n pro : vocab FR inchangé",
+          espace_ferme.vocab["points"] == "Points de livraison",
+          espace_ferme.vocab["points"])
+r43 = c39p.get("/en/espace-pro/")
+html43 = r43.content.decode()
+check("i18n pro : /en/espace-pro/ répond 200", r43.status_code == 200,
+      r43.status_code)
+check("i18n pro : dashboard EN — titre Bienvenue et Mes clients traduits",
+      r43.status_code == 200 and "<h1>Welcome" in html43
+      and "My customers" in html43 and "<h1>Bienvenue" not in html43,
+      r43.status_code)
+check("i18n pro : dashboard EN — vocabulaire Points de livraison traduit",
+      r43.status_code == 200 and "Delivery points" in html43)
+r43fr = c39p.get("/espace-pro/")
+check("i18n pro : dashboard FR inchangé",
+      r43fr.status_code == 200 and "Bienvenue" in r43fr.content.decode()
+      and "Mes clients" in r43fr.content.decode())
+
+
+# ------------- 44. livraison, météo et publication : i18n FR/EN (V5.2)
+import time  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from django.utils.translation import gettext  # noqa: E402
+from portal import meteo as meteo_v52  # noqa: E402
+from portal.views import _phrase_jours, _phrase_jours_pluriel  # noqa: E402
+
+# Le cache météo doit conserver le libellé source et traduire à chaque lecture.
+exploitant_meteo_v52 = SimpleNamespace(
+    latitude=12.3456, longitude=98.7654, ville="Test", nom_espace="Test")
+cle_meteo_v52 = ("meteo", 12.3456, 98.7654)
+meteo_v52._cache[cle_meteo_v52] = (
+    time.time(), {"libelle": "Ciel dégagé"})
+try:
+    with override("en"):
+        check("i18n pro V5.2 : cache météo EN — libellé traduit à la lecture",
+              meteo_v52.meteo_synthese(exploitant_meteo_v52)["libelle"]
+              == "Clear sky")
+    with override("fr"):
+        check("i18n pro V5.2 : cache météo FR — même cache, libellé source",
+              meteo_v52.meteo_synthese(exploitant_meteo_v52)["libelle"]
+              == "Ciel dégagé")
+finally:
+    meteo_v52._cache.pop(cle_meteo_v52, None)
+
+with override("en"):
+    check("i18n pro V5.2 : phrase de livraison EN — le jeudi",
+          _phrase_jours([4]) == "on Thursday", _phrase_jours([4]))
+    check("i18n pro V5.2 : phrase de marché EN — tous les jeudis",
+          _phrase_jours_pluriel([4]) == "every Thursday",
+          _phrase_jours_pluriel([4]))
+    check("i18n pro V5.2 : météo EN — Ciel dégagé",
+          gettext("Ciel dégagé") == "Clear sky", gettext("Ciel dégagé"))
+with override("fr"):
+    check("i18n pro V5.2 : phrase de livraison FR inchangée",
+          _phrase_jours([4]) == "le jeudi", _phrase_jours([4]))
+    check("i18n pro V5.2 : phrase de marché FR inchangée",
+          _phrase_jours_pluriel([4]) == "tous les jeudis",
+          _phrase_jours_pluriel([4]))
+    check("i18n pro V5.2 : météo FR inchangée",
+          gettext("Ciel dégagé") == "Ciel dégagé")
+
+r44 = c39p.get("/en/espace-pro/")
+html44 = r44.content.decode()
+check("i18n pro V5.2 : dashboard EN — livraisons et créneau du marché traduits",
+      r44.status_code == 200 and "Deliveries" in html44
+      and "every Wednesday" in html44 and "tous les mercredis" not in html44,
+      r44.status_code)
+r44fr = c39p.get("/espace-pro/")
+html44fr = r44fr.content.decode()
+check("i18n pro V5.2 : dashboard FR inchangé — livraisons et marché",
+      r44fr.status_code == 200 and "Livraisons" in html44fr
+      and "tous les mercredis" in html44fr, r44fr.status_code)
+
+r44form = c39p.get("/en/espace-pro/?lundi=2026-12-28")
+html44form = r44form.content.decode()
+check("i18n pro V5.2 : formulaire de publication EN traduit",
+      r44form.status_code == 200 and "Week of" in html44form
+      and "Visible to customers" in html44form
+      and "Publiée aux clients" not in html44form, r44form.status_code)
+r44formfr = c39p.get("/espace-pro/?lundi=2026-12-28")
+check("i18n pro V5.2 : formulaire de publication FR inchangé",
+      r44formfr.status_code == 200
+      and "Semaine du" in r44formfr.content.decode()
+      and "Publiée aux clients" in r44formfr.content.decode(),
+      r44formfr.status_code)
+
+
+# ------------- 45. gabarits pro et badge de langue (V5.3)
+base45 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+contexte45 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+css45 = open(os.path.join(RACINE, "static", "css", "append.css"),
+             encoding="utf-8").read()
+check("i18n pro V5.3 : badge de langue dans le bandeau et ancre du sélecteur",
+      'class="langue-courante langue-{{ request.LANGUAGE_CODE }}"' in base45
+      and 'href="#selecteur-langue"' in base45
+      and 'id="selecteur-langue"' in base45)
+check("i18n pro V5.3 : GIF Wikimedia FR/EN et styles du badge",
+      "Animated-Flag-France.gif" in contexte45
+      and "Union_Jack.gif" in contexte45
+      and "Animated-Flag-France.gif" in css45
+      and "Union_Jack.gif" in css45
+      and ".langue-courante" in css45)
+check("i18n pro V5.3 : attribution des drapeaux animés",
+      "Drapeaux :" in base45 and "Dave Johnston" in base45
+      and "George Dingwall" in base45 and "CC BY 3.0" in base45)
+
+noms45 = [
+    "_rubrique_commandes.html", "_rubrique_paniers.html", "cartes.html",
+    "catalogue_standard.html", "clients.html", "equipe.html",
+    "harvest_form.html", "harvest_list.html", "order_direct.html",
+    "orders.html", "panier_detail.html", "paniers.html", "param_ferme.html",
+    "param_gerant.html", "param_messagerie.html", "param_profil.html",
+    "parametres.html", "points.html", "product_form.html", "produits.html",
+    "pub_annonces.html", "pub_newsletter.html", "publications.html",
+    "ventes.html",
+]
+chemins45 = [os.path.join(RACINE, "templates", "portal", "pro", nom)
+             for nom in noms45]
+chemins45.append(os.path.join(RACINE, "templates", "portal",
+                              "_form_profil.html"))
+check("i18n pro V5.3 : les 25 gabarits pro chargent i18n",
+      all(os.path.exists(chemin)
+          and "{% load i18n %}" in open(chemin, encoding="utf-8").read()
+          for chemin in chemins45))
+
+r45en = c39p.get("/en/espace-pro/")
+html45en = r45en.content.decode()
+check("i18n pro V5.3 : badge EN sur le dashboard pro",
+      r45en.status_code == 200
+      and 'class="langue-courante langue-en"' in html45en
+      and '<span class="langue-courante-code">EN</span>' in html45en,
+      r45en.status_code)
+r45fr = c39p.get("/espace-pro/")
+html45fr = r45fr.content.decode()
+check("i18n pro V5.3 : badge FR sur le dashboard pro",
+      r45fr.status_code == 200
+      and 'class="langue-courante langue-fr"' in html45fr
+      and '<span class="langue-courante-code">FR</span>' in html45fr,
+      r45fr.status_code)
+r45clients = c39p.get("/en/clients/")
+html45clients = r45clients.content.decode()
+check("i18n pro V5.3 : page Clients EN rendue depuis le gabarit traduit",
+      r45clients.status_code == 200 and "My customers" in html45clients
+      and "Mes clients — MonPetitProducteurLocal" not in html45clients,
+      r45clients.status_code)
+r45it = c.get("/it/")
+html45it = r45it.content.decode()
+check("i18n pro V5.6 : badge et drapeau pour l’italien",
+      r45it.status_code == 200
+      and 'class="langue-courante langue-it"' in html45it
+      and '<img class="drapeau-actif-image" '
+      'src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif"'
+      in html45it, r45it.status_code)
+
+
+# ------------- 46. messages Python pro, jours, unités et exports (V5.4)
+from portal import views as views46  # noqa: E402
+from portal.models import Commande  # noqa: E402
+
+with override("en"):
+    check("i18n pro V5.4 : messages Python EN",
+          gettext("Nom du client requis.") == "Customer name required."
+          and gettext(
+              "Commande #{0} validée → panier n°{1} créé pour {2}."
+          ).format(7, 3, "Alice") ==
+          "Order #7 validated → basket #3 created for Alice.")
+    check("i18n pro V5.4 : jours dynamiques EN",
+          views46._jour_nom(1) == "Monday"
+          and views46._phrase_jours([1, 2, 3, 4, 5]) ==
+          "from Monday to Friday"
+          and views46._phrase_jours_pluriel([4]) == "every Thursday")
+    produit46 = Produit(nom="Article test",
+                        unite_vente=Produit.Unite.PIECE)
+    check("i18n pro V5.4 : unités et accords EN",
+          produit46.unite_pour(1) == "piece"
+          and produit46.unite_pour(2) == "pieces"
+          and Produit(nom="Test kg", unite_vente=Produit.Unite.KG)
+          .unite_pour(2) == "kg")
+    check("i18n pro V5.4 : pluriel de récolte EN",
+          gettext(
+              "Récolte du {0} enregistrée : {1} article retenu."
+          ).format("05/01/2026", 1) ==
+          "Harvest for 05/01/2026 saved: 1 item selected."
+          and gettext(
+              "Récolte du {0} enregistrée : {1} articles retenus."
+          ).format("05/01/2026", 2) ==
+          "Harvest for 05/01/2026 saved: 2 items selected.")
+    check("i18n pro V5.4 : codes techniques et unités perso inchangés",
+          Produit.Unite.KG.value == "KG"
+          and Commande.Statut.NOUVELLE.value == "NOUVELLE"
+          and Produit(nom="Test perso",
+                      unite_vente="panier perso").unite_courte ==
+          "panier perso")
+
+r46csv = c39p.get("/en/espace-paniers/export.csv")
+csv46en = r46csv.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV détaillés EN",
+      r46csv.status_code == 200
+      and "Basket;Date;Status;Customer;Email;Phone;Delivery point;Product;"
+      "Unit;Quantity delivered;Unit price (EUR);Line total (EUR);"
+      "Basket total (EUR)" in csv46en, r46csv.status_code)
+r46csvprod = c39p.get("/en/espace-paniers/export.csv?mode=production")
+csv46prod = r46csvprod.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV production EN",
+      r46csvprod.status_code == 200
+      and "Product;Unit;Quantity delivered;Total (EUR);Basket count"
+      in csv46prod, r46csvprod.status_code)
+r46csvfr = c39p.get("/espace-paniers/export.csv")
+csv46fr = r46csvfr.content.decode("utf-8-sig")
+check("i18n pro V5.4 : en-têtes CSV FR inchangés",
+      r46csvfr.status_code == 200
+      and "Panier;Date;Statut;Client;E-mail;Telephone;Point de livraison;"
+      "Produit;Unite;Quantite livree;Prix unitaire (EUR);"
+      "Total ligne (EUR);Total panier (EUR)" in csv46fr,
+      r46csvfr.status_code)
+
+# Les TextChoices passent par gettext_lazy : le badge ambassadeur doit
+# materialiser les libelles en str, sans être masqué par le except large.
+r46badgeen = c39p.get("/en/espace-pro/")
+html46badgeen = r46badgeen.content.decode()
+check("i18n pro V5.4 : badge pro et activité EN sans erreur lazy",
+      r46badgeen.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgeen
+      and "Pro n°1 - 🏆 Market gardener !" in html46badgeen,
+      r46badgeen.status_code)
+r46badgefr = c39p.get("/espace-pro/")
+html46badgefr = r46badgefr.content.decode()
+check("i18n pro V5.4 : badge pro FR inchangé",
+      r46badgefr.status_code == 200
+      and 'class="badge-ambassadeur badge-ambassadeur-grand"' in html46badgefr
+      and "Pro n°1 - 🏆 Maraîcher·ère !" in html46badgefr,
+      r46badgefr.status_code)
+
+
+# ------------- 47. navigation de l’en-tête pro et contrôles associés (V5.5)
+r47en = c39p.get("/en/espace-pro/")
+html47en = r47en.content.decode()
+check("i18n nav pro V5.5 : menus et titres EN",
+      r47en.status_code == 200
+      and 'data-libelle="Management"' in html47en
+      and 'title="Management: customers, sales, delivery options, favourites"'
+      in html47en
+      and "👤 My customers" in html47en and "🧾 Sales" in html47en
+      and "📍 Delivery options" in html47en
+      and "⭐ My favourites" in html47en and "📚 Catalogue" in html47en
+      and "✉️ Newsletter" in html47en and "📌 Announcements" in html47en
+      and "👤 My profile" in html47en and "👥 My team" in html47en
+      and "✉️ Messaging" in html47en
+      and 'data-libelle="Publications"' in html47en
+      and 'title="Publications: catalogue, harvests, newsletter, announcements"'
+      in html47en
+      and 'data-libelle="Settings"' in html47en
+      and 'title="Settings: profile, space, team, messaging"' in html47en,
+      r47en.status_code)
+check("i18n nav pro V5.5 : contrôles, accessibilité et JS EN",
+      r47en.status_code == 200
+      and 'alt="MonPetitProducteurLocal logo"' in html47en
+      and 'title="Demo instance"' in html47en and ">DEMO</span>" in html47en
+      and 'title="Switch to dark mode"' in html47en
+      and 'aria-label="Switch to dark mode"' in html47en
+      and 'title="Return to public mode: order under your own name (alias)"'
+      in html47en
+      and 'aria-label="Return to public mode"' in html47en
+      and 'burger.setAttribute("aria-label", "Close the menu");' in html47en
+      and 'bouton.title = sombre ? "Switch to light mode"' in html47en,
+      r47en.status_code)
+r47public = c.get("/en/recherche/")
+html47public = r47public.content.decode()
+check("i18n nav publique V5.5 : bascule démo et mode sombre EN",
+      r47public.status_code == 200
+      and 'aria-label="Demo / Real toggle: show or hide demo accounts (temporary, beta v1)"'
+      in html47public
+      and 'title="Switch to dark mode"' in html47public,
+      r47public.status_code)
+r47fr = c39p.get("/espace-pro/")
+html47fr = r47fr.content.decode()
+check("i18n nav pro V5.5 : libellés FR inchangés",
+      r47fr.status_code == 200
+      and 'title="Gestion : clients, ventes, modalités, favoris"' in html47fr
+      and ">👤 Mes clients</a>" in html47fr
+      and 'title="Basculer en mode sombre"' in html47fr
+      and 'burger.setAttribute("aria-label", "Fermer le menu");' in html47fr
+      and 'data-libelle="Management"' not in html47fr,
+      r47fr.status_code)
+
+
+# ------------- 48. drapeaux et catalogues des 11 langues (V5.6)
+contexte48 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+base48 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+css48min = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                encoding="utf-8").read()
+images48 = {
+    "fr": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-France.gif",
+    "en": "https://upload.wikimedia.org/wikipedia/commons/6/66/Union_Jack.gif",
+    "es": "https://upload.wikimedia.org/wikipedia/commons/d/da/Animated-Flag-Spain.gif",
+    "oc": "https://upload.wikimedia.org/wikipedia/commons/4/45/Flag_of_Occitania.svg",
+    "ca": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Flag_of_Catalonia.svg",
+    "it": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Animated-Flag-Italy.gif",
+    "gl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Flag_of_Galicia.svg",
+    "pt": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Animated-Flag-Portugal.gif",
+    "eu": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Flag_of_the_Basque_Country.svg",
+    "de": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Animated-Flag-Germany.gif",
+    "nl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Animated-Flag-Netherlands.gif",
+}
+check("i18n V5.6 : les 11 drapeaux sont configurés",
+      all(urlle in contexte48 for urlle in images48.values())
+      and '"image": DRAPEAUX_LANGUES_IMAGES.get(code, "")' in contexte48)
+check("i18n V5.6 : badge et sélecteur affichent les images",
+      "background-image: url('{{ drapeau_actif_image }}');" in base48
+      and 'class="btn-langue-icone"' in base48
+      and 'class="drapeau-actif-image"' in base48)
+check("i18n V5.6 : crédits de tous les drapeaux",
+      all(nom in base48 for nom in [
+          "Dave Johnston", "George Dingwall", "Motoroil", "Nimlar",
+          "Pedro A. Gracia Fajardo", "Daniele Schirmo",
+      ])
+      and "CC BY 3.0" in base48 and "CC BY-SA 2.5" in base48
+      and "Drapeaux :" in base48)
+check("i18n V5.6 : styles CSS minifiés",
+      ".btn-langue-icone" in css48min
+      and ".drapeau-actif-image" in css48min)
+
+catalogues48 = {
+    "es": "Bienvenido", "oc": "Benlèu", "ca": "Benvingut",
+    "it": "Benvenuto", "gl": "Benvido", "pt": "Bem-vindo",
+    "eu": "Ongi etorri", "de": "Willkommen", "nl": "Welkom",
+}
+libelles48 = {
+    "es": {"Accueil": "Inicio"},
+    "oc": {"🧾 Ventes": "🧾 Vendas"},
+    "ca": {"Trouver": "Trobar", "traiteur": "càtering"},
+    "it": {"Trouver": "Trova"},
+    "gl": {"Accueil": "Inicio",
+           "Mentions légales &amp; RGPD": "Menciós legais &amp; RGPD"},
+    "pt": {"Accueil": "Início"},
+    "de": {"Accueil": "Startseite"},
+    "nl": {"Accueil": "Startpagina"},
+}
+for langue48, bienvenue48 in catalogues48.items():
+    po48 = open(os.path.join(RACINE, "locale", langue48, "LC_MESSAGES",
+                             "django.po"), encoding="utf-8").read()
+    check(f"i18n V5.6 : catalogue {langue48} complet",
+          len(re.findall(r"(?m)^msgid ", po48)) == 2291
+          and f'msgid "Bienvenue"\nmsgstr "{bienvenue48}"' in po48
+          and 'msgid "Drapeaux :"' in po48)
+    for msgid48, msgstr48 in libelles48.get(langue48, {}).items():
+        check(f"i18n V5.6 : libellé {langue48} — {msgid48}",
+              f'msgid "{msgid48}"\nmsgstr "{msgstr48}"' in po48)
+    if langue48 in {"eu", "nl"}:
+        check(f"i18n V5.6 : placeholder %d {langue48}",
+              '#{%d}' not in po48 and '#%d' in po48)
+    reponse48 = c.get(f"/{langue48}/")
+    html48 = reponse48.content.decode()
+    check(f"i18n V5.6 : badge et sélecteur {langue48}",
+          reponse48.status_code == 200
+          and f'class="langue-courante langue-{langue48}"' in html48
+          and f'class="drapeau-actif-image" src="{images48[langue48]}"'
+          in html48
+          and html48.count('class="btn-langue-icone"') >= 11,
+          reponse48.status_code)
+
+
+# ------------- 49. créoles antillais et réunionnais (V5.7)
+settings57 = open(os.path.join(RACINE, "config", "settings.py"),
+                  encoding="utf-8").read()
+contexte57 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+base57 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+images57 = {
+    "gcf": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Flag_of_Guadeloupe_(Local).svg",
+    "rcf": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Proposed_flag_of_R%C3%A9union_(VAR).svg",
+}
+check("i18n V5.7 : 13 langues dont GCF et RCF",
+      '("gcf", "Kreyòl antillais")' in settings57
+      and '("rcf", "Kréol réyinyoné")' in settings57
+      and settings57.count('    ("') >= 13)
+check("i18n V5.7 : drapeaux GCF/RCF et crédits",
+      all(urlle in contexte57 for urlle in images57.values())
+      and '"gcf": "🇬🇵"' in contexte57 and '"rcf": "🇷🇪"' in contexte57
+      and all(nom in base57 for nom in ["Germenfer", "Ch1902", "CC BY-SA 4.0"]))
+
+catalogues57 = {
+    "gcf": {
+        "Bienvenue": "Byenveni", "Accueil": "Akèy", "Trouver": "Jwenn",
+        "horaires d'ouverture": "lè ouvèti",
+    },
+    "rcf": {
+        "Bienvenue": "Byenvini", "Accueil": "Akèy", "Trouver": "Trouv",
+        "horaires d'ouverture": "lorèr d'ouvertir",
+    },
+}
+for langue57, libelles57 in catalogues57.items():
+    po57 = open(os.path.join(RACINE, "locale", langue57, "LC_MESSAGES",
+                             "django.po"), encoding="utf-8").read()
+    js57 = open(os.path.join(RACINE, "locale", langue57, "LC_MESSAGES",
+                             "djangojs.po"), encoding="utf-8").read()
+    check(f"i18n V5.7 : catalogues {langue57} complets",
+          len(re.findall(r"(?m)^msgid ", po57)) == 2291
+          and len(re.findall(r"(?m)^msgid ", js57)) == 91
+          and 'msgid "Drapeaux :"' in po57
+          and f'"Language: {langue57}\\n"' in po57
+          and "ankor ankor" not in po57)
+    for msgid57, msgstr57 in libelles57.items():
+        check(f"i18n V5.7 : libellé {langue57} — {msgid57}",
+              f'msgid "{msgid57}"\nmsgstr "{msgstr57}"' in po57)
+    reponse57 = c.get(f"/{langue57}/")
+    html57 = reponse57.content.decode()
+    check(f"i18n V5.7 : badge et sélecteur {langue57}",
+          reponse57.status_code == 200
+          and f'class="langue-courante langue-{langue57}"' in html57
+          and f'class="drapeau-actif-image" src="{images57[langue57]}"'
+          in html57
+          and html57.count('class="btn-langue-icone"') >= 13,
+          reponse57.status_code)
+
+
+# ---------------------------------------------------------------- bilan
+print("== RÉUSSITES ==")
+for x in OK:
+    print(" OK", x)
+print("== ÉCHECS ==")
+for x in KO:
+    print(" KO", x)
+if os.path.exists(BASE):
+    os.remove(BASE)
+sys.exit(1 if KO else 0)
+
+# (lot pages légales — i18n 6 langues)
