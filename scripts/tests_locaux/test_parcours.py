@@ -1634,6 +1634,58 @@ check("i18n pro V5.4 : badge pro FR inchangé",
       r46badgefr.status_code)
 
 
+# ------------- 47. navigation de l’en-tête pro et contrôles associés (V5.5)
+r47en = c39p.get("/en/espace-pro/")
+html47en = r47en.content.decode()
+check("i18n nav pro V5.5 : menus et titres EN",
+      r47en.status_code == 200
+      and 'data-libelle="Management"' in html47en
+      and 'title="Management: customers, sales, delivery options, favourites"'
+      in html47en
+      and "👤 My customers" in html47en and "🧾 Sales" in html47en
+      and "📍 Delivery options" in html47en
+      and "⭐ My favourites" in html47en and "📚 Catalogue" in html47en
+      and "✉️ Newsletter" in html47en and "📌 Announcements" in html47en
+      and "👤 My profile" in html47en and "👥 My team" in html47en
+      and "✉️ Messaging" in html47en
+      and 'data-libelle="Publications"' in html47en
+      and 'title="Publications: catalogue, harvests, newsletter, announcements"'
+      in html47en
+      and 'data-libelle="Settings"' in html47en
+      and 'title="Settings: profile, space, team, messaging"' in html47en,
+      r47en.status_code)
+check("i18n nav pro V5.5 : contrôles, accessibilité et JS EN",
+      r47en.status_code == 200
+      and 'alt="MonPetitProducteurLocal logo"' in html47en
+      and 'title="Demo instance"' in html47en and ">DEMO</span>" in html47en
+      and 'title="Switch to dark mode"' in html47en
+      and 'aria-label="Switch to dark mode"' in html47en
+      and 'title="Return to public mode: order under your own name (alias)"'
+      in html47en
+      and 'aria-label="Return to public mode"' in html47en
+      and 'burger.setAttribute("aria-label", "Close the menu");' in html47en
+      and 'bouton.title = sombre ? "Switch to light mode"' in html47en,
+      r47en.status_code)
+r47public = c.get("/en/recherche/")
+html47public = r47public.content.decode()
+check("i18n nav publique V5.5 : bascule démo et mode sombre EN",
+      r47public.status_code == 200
+      and 'aria-label="Demo / Real toggle: show or hide demo accounts (temporary, beta v1)"'
+      in html47public
+      and 'title="Switch to dark mode"' in html47public,
+      r47public.status_code)
+r47fr = c39p.get("/espace-pro/")
+html47fr = r47fr.content.decode()
+check("i18n nav pro V5.5 : libellés FR inchangés",
+      r47fr.status_code == 200
+      and 'title="Gestion : clients, ventes, modalités, favoris"' in html47fr
+      and ">👤 Mes clients</a>" in html47fr
+      and 'title="Basculer en mode sombre"' in html47fr
+      and 'burger.setAttribute("aria-label", "Fermer le menu");' in html47fr
+      and 'data-libelle="Management"' not in html47fr,
+      r47fr.status_code)
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

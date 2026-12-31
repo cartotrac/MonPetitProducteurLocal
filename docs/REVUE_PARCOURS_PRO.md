@@ -405,3 +405,43 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   le check « parcours » vert avant tout merge.
 - Valider le rendu anglais sur préproduction, puis implémenter les autres
   langues.
+
+## Journal d’itération : V5.5, navigation de l’en-tête pro i18n FR/EN
+
+### Périmètre du lot
+
+- Cinquième passe de traduction anglaise : en-tête de navigation de
+  `templates/base.html` et ses contrôles associés.
+- Menus Gestion, Publications et Paramètres, bascules d’espace et de
+  démonstration, mode sombre, libellés d’accessibilité et scripts du burger.
+- Le bloc session, le pied de page, les autres gabarits et les autres langues
+  ne sont pas modifiés dans ce lot.
+
+### Fichiers modifiés
+
+- `templates/base.html` : balises `{% trans %}` sur les libellés visibles,
+  titres, `aria-label`, `data-libelle`, alternatives et chaînes JavaScript.
+- `locale/en/LC_MESSAGES/django.po` : 20 nouvelles entrées V5.5, pour un
+  catalogue de 2290 entrées ; les traductions existantes sont réutilisées.
+- `scripts/tests_locaux/test_parcours.py` : section 47 (navigation pro EN/FR,
+  contrôles publics EN et libellés JavaScript).
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` du script de tests.
+- Audit du gabarit : 111 appels `trans`, 79 msgids uniques, aucun msgid
+  manquant, balises `if`, `for` et `block` équilibrées.
+- Aucun ancien libellé brut détecté dans la navigation cible.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 2290 entrées,
+  contrôle `.mo` OK ; lecture indépendante avec `GNUTranslations` : 79
+  msgids du gabarit vérifiés, aucun écart. Le `.mo` local n’est pas commité.
+- La suite Django complète reste à valider par le check « parcours » en CI,
+  Django n’étant pas disponible dans l’environnement local.
+
+### Reste à faire
+
+- Validation explicite de CartOtraC avant création de la branche, du push et
+  de la PR V5.5 depuis `dev`.
+- Attendre le check « parcours » vert avant tout merge, puis implémenter les
+  autres langues.
