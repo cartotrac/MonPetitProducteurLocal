@@ -1,22 +1,18 @@
+
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
-{% block title %}{{ exploitant.libelle_fiche }} — MonPetitProducteurLocal{% endblock %}
+{% block title %}{{ exploitant.libelle_fiche }} — {% trans "MonPetitProducteurLocal" %}{% endblock %}
 {% block extra_style %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
 {% block content %}
 <h1>{{ exploitant.titre_fiche }}</h1>
-<p class="muted">Ces informations sont affichées sur votre vitrine
-   publique : activité, SIRET, logo (fichier ou lien externe), réseaux
-   sociaux, position. Le département est déduit du code postal si vous
-   le laissez vide. L'agencement reprend le formulaire d'inscription :
-   nom + case démo, activité + spécialité (listes selon le métier),
-   carte de position avec géocodage inverse, adresse et
-   coordonnées.</p>
+<p class="muted">{% trans "Ces informations sont affichées sur votre vitrine publique : activité, SIRET, logo (fichier ou lien externe), réseaux sociaux, position. Le département est déduit du code postal si vous le laissez vide. L'agencement reprend le formulaire d'inscription : nom + case démo, activité + spécialité (listes selon le métier), carte de position avec géocodage inverse, adresse et coordonnées." %}</p>
 
 <form method="post" enctype="multipart/form-data" class="form param-ferme-form">
   {% csrf_token %}
   <input type="hidden" name="section" value="espace">
   {% if form_espace.non_field_errors %}
-    <div class="flash warning">⚠️ Merci de corriger les champs indiqués ci-dessous.</div>
+    <div class="flash warning">⚠️ {% trans "Merci de corriger les champs indiqués ci-dessous." %}</div>
   {% endif %}
 
   {# 1. RUBRIQUE IDENTITÉ DE L'ÉTABLISSEMENT #}
@@ -26,13 +22,13 @@
         <span class="param-bloc-icone">🏷️</span>
         <div>
           <h2 id="titre-ferme">{{ exploitant.titre_fiche }}</h2>
-          <p class="muted param-bloc-desc">Identité légale et appellation de votre espace sur la vitrine publique.</p>
+          <p class="muted param-bloc-desc">{% trans "Identité légale et appellation de votre espace sur la vitrine publique." %}</p>
         </div>
       </div>
-      <div class="badge-demo-top" title="Cochez pour marquer cette exploitation comme fictive (test, formation, démo) : un badge 🧪 DÉMO la distingue sur le portail.">
+      <div class="badge-demo-top" title="{% trans "Cochez pour marquer cette exploitation comme fictive (test, formation, démo) : un badge 🧪 DÉMO la distingue sur le portail." %}">
         <label class="case-demo" for="id_est_demo">
           {{ form_espace.est_demo }}
-          <span class="badge-demo-texte">🧪 Mode Démo</span>
+          <span class="badge-demo-texte">🧪 {% trans "Mode Démo" %}</span>
         </label>
       </div>
     </div>
@@ -47,10 +43,10 @@
       </div>
 
       <div class="form-champ">
-        <label for="id_telephone">Téléphone :</label>
+        <label for="id_telephone">{% trans "Téléphone" %} :</label>
         <div class="champ-tel-wrap">
           <div class="champ-tel-ligne">
-            <span class="tel-indicatif" id="tel-indicatif" title="Indicatif détecté automatiquement">🇫🇷 +33</span>
+            <span class="tel-indicatif" id="tel-indicatif" title="{% trans "Indicatif détecté automatiquement" %}">🇫🇷 +33</span>
             {{ form_espace.telephone }}
           </div>
         </div>
@@ -76,7 +72,7 @@
         {{ form_espace.specialite.label_tag }}
         {{ form_espace.specialite }}
         {{ form_espace.specialite.errors }}
-        <span class="helptext">Selon métier</span>
+        <span class="helptext">{% trans "Selon métier" %}</span>
       </div>
       <div class="form-champ">
         {{ form_espace.mode_production.label_tag }}
@@ -89,25 +85,25 @@
     <div class="form-duo form-duo-contact">
       <div class="form-champ" data-picker-custom>
         <div class="champ-avec-info">
-          <label for="id_logo_externe">URL du logo :</label>
-          <span class="info-bulle" title="Lien direct (.jpg, .png, .webp) ou lien Google Drive. Rien n'est stocké sur le portail.">ℹ️</span>
+          <label for="id_logo_externe">{% trans "URL du logo" %} :</label>
+          <span class="info-bulle" title="{% trans "Lien direct (.jpg, .png, .webp) ou lien Google Drive. Rien n'est stocké sur le portail." %}">ℹ️</span>
         </div>
         <div class="logo-url-wrap">
           {{ form_espace.logo_externe }}
-          <a class="btn btn-outline btn-mini btn-drive-logo" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener" title="Ouvrir mon Google Drive dans un nouvel onglet">☁️ Drive</a>
+          <a class="btn btn-outline btn-mini btn-drive-logo" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener" title="{% trans "Ouvrir mon Google Drive dans un nouvel onglet" %}">☁️ {% trans "Drive" %}</a>
         </div>
         {{ form_espace.logo_externe.errors }}
-        <span class="helptext">Lien image web ou Drive</span>
+        <span class="helptext">{% trans "Lien image web ou Drive" %}</span>
         <div class="champ-logo-forme">
           <div class="param-logo-apercu-cadre mini-preview-nom" data-photo-apercu="id_logo_externe">
             <div class="image-picker-cadre logo-mini-cadre logo-forme-{{ exploitant.logo_forme|lower }}">
-              <img class="image-picker-img" alt="Logo">
+              <img class="image-picker-img" alt="{% trans "Logo" %}">
               <div class="image-picker-placeholder">🖼️</div>
               <div class="image-picker-erreur">❌</div>
             </div>
           </div>
           <div class="champ-logo-forme-select">
-            <label for="id_logo_forme">Forme du logo :</label>
+            <label for="id_logo_forme">{% trans "Forme du logo" %} :</label>
             {{ form_espace.logo_forme }}
             {{ form_espace.logo_forme.errors }}
           </div>
@@ -126,7 +122,7 @@
       {{ form_espace.description.label_tag }}
       {{ form_espace.description }}
       {{ form_espace.description.errors }}
-      <span class="helptext">Quelques lignes de présentation pour vos visiteurs et clients.</span>
+      <span class="helptext">{% trans "Quelques lignes de présentation pour vos visiteurs et clients." %}</span>
     </div>
   </section>
 
@@ -136,8 +132,8 @@
       <div class="param-summary-gauche">
         <span class="param-bloc-icone">🌐</span>
         <div>
-          <h2>{% if nb_equipe_hors_support > 1 %}Nos Réseaux sociaux &amp; Liens{% else %}Mes Réseaux sociaux &amp; Liens{% endif %}</h2>
-          <p class="muted param-bloc-desc">Permettez à vos clients de suivre vos actualités en direct sur le web et les réseaux sociaux.</p>
+          <h2>{% if nb_equipe_hors_support > 1 %}{% trans "Nos Réseaux sociaux & Liens" %}{% else %}{% trans "Mes Réseaux sociaux & Liens" %}{% endif %}</h2>
+          <p class="muted param-bloc-desc">{% trans "Permettez à vos clients de suivre vos actualités en direct sur le web et les réseaux sociaux." %}</p>
         </div>
       </div>
       <span class="badge-deroulable-fleche">▼</span>
@@ -147,22 +143,22 @@
       <div class="champ-reseau-wrap">
         <div class="champ-reseau-header">
           <svg class="reseau-icon-field" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-          <label for="id_site_web" id="label_site_web" class="label-reseau-cliquable">Site web officiel :</label>
+          <label for="id_site_web" id="label_site_web" class="label-reseau-cliquable">{% trans "Site web officiel" %} :</label>
         </div>
         {{ form_espace.site_web }}
         {{ form_espace.site_web.errors }}
-        <span class="helptext">Exemple : https://mon-domaine.fr</span>
+        <span class="helptext">{% trans "Exemple : https://mon-domaine.fr" %}</span>
       </div>
 
       <div class="form-duo form-duo-reseaux">
         <div class="champ-reseau-wrap">
           <div class="champ-reseau-header">
             <svg class="reseau-icon-field" width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-            <label for="id_facebook" id="label_facebook" class="label-reseau-cliquable">Page Facebook :</label>
+            <label for="id_facebook" id="label_facebook" class="label-reseau-cliquable">{% trans "Page Facebook" %} :</label>
           </div>
           {{ form_espace.facebook }}
           {{ form_espace.facebook.errors }}
-          <span class="helptext">Lien vers votre page publique</span>
+          <span class="helptext">{% trans "Lien vers votre page publique" %}</span>
         </div>
 
         <div class="champ-reseau-wrap">
@@ -177,13 +173,12 @@
                   <stop offset="100%" stop-color="#bc1888"/>
                 </linearGradient>
               </defs>
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-            <label for="id_instagram" id="label_instagram" class="label-reseau-cliquable">Compte Instagram :</label>
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <label for="id_instagram" id="label_instagram" class="label-reseau-cliquable">{% trans "Compte Instagram" %} :</label>
           </div>
           {{ form_espace.instagram }}
           {{ form_espace.instagram.errors }}
-          <span class="helptext">Lien vers votre profil public</span>
+          <span class="helptext">{% trans "Lien vers votre profil public" %}</span>
         </div>
       </div>
     </div>
@@ -194,8 +189,8 @@
     <div class="param-bloc-entete">
       <span class="param-bloc-icone">📍</span>
       <div>
-        <h2>Localisation &amp; Coordonnées</h2>
-        <p class="muted param-bloc-desc">Adresse postale et positionnement géographique sur la carte interactive.</p>
+        <h2>{% trans "Localisation & Coordonnées" %}</h2>
+        <p class="muted param-bloc-desc">{% trans "Adresse postale et positionnement géographique sur la carte interactive." %}</p>
       </div>
     </div>
 
@@ -205,9 +200,9 @@
          data-dept-input="id_departement"
          style="height: 320px; border-radius: 12px; margin: 1rem 0 0.6rem;"></div>
     <p class="muted" style="font-size: 0.88rem; line-height: 1.45;">
-      👆 Positionnez {{ exploitant.libelle_fiche|lower }} :
-      <strong>cliquez ou déplacez le marqueur</strong> pour calculer automatiquement adresse et coordonnées GPS ;
-      ou <strong>recherchez une commune</strong> avec le champ de recherche intégré.
+      👆 {% blocktrans with nom=exploitant.libelle_fiche|lower %}Positionnez {{ nom }} :{% endblocktrans %}
+      <strong>{% trans "cliquez ou déplacez le marqueur" %}</strong> {% trans "pour calculer automatiquement adresse et coordonnées GPS" %} ;
+      {% trans "ou" %} <strong>{% trans "recherchez une commune" %}</strong> {% trans "avec le champ de recherche intégré." %}
     </p>
 
     <div class="form-champ">
@@ -217,7 +212,7 @@
     </div>
 
     <div class="form-duo">
-      <div class="form-champ">
+<div class="form-champ">
         {{ form_espace.ville.label_tag }}
         {{ form_espace.ville }}
         {{ form_espace.ville.errors }}
@@ -231,7 +226,7 @@
 
     <div class="form-trio">
       <div class="form-champ champ-dept-auto">
-        <label for="id_departement">Département (auto) :</label>
+        <label for="id_departement">{% trans "Département (auto) :" %}</label>
         {{ form_espace.departement }}
         {{ form_espace.departement.errors }}
       </div>
@@ -239,13 +234,13 @@
         {{ form_espace.latitude.label_tag }}
         {{ form_espace.latitude }}
         {{ form_espace.latitude.errors }}
-        <span class="helptext">Latitude GPS</span>
+        <span class="helptext">{% trans "Latitude GPS" %}</span>
       </div>
       <div class="form-champ">
         {{ form_espace.longitude.label_tag }}
         {{ form_espace.longitude }}
         {{ form_espace.longitude.errors }}
-        <span class="helptext">Longitude GPS</span>
+        <span class="helptext">{% trans "Longitude GPS" %}</span>
       </div>
     </div>
   </section>
@@ -255,72 +250,72 @@
     <div class="param-bloc-entete-titre">
       <span class="param-bloc-icone">🧩</span>
       <div>
-        <h2>Blocs optionnels de la vitrine</h2>
-        <p class="muted param-bloc-desc">Activez des blocs d'information sur votre vitrine publique : un champ laissé vide retire le bloc correspondant.</p>
+        <h2>{% trans "Blocs optionnels de la vitrine" %}</h2>
+        <p class="muted param-bloc-desc">{% trans "Activez des blocs d'information sur votre vitrine publique : un champ laissé vide retire le bloc correspondant." %}</p>
       </div>
     </div>
 
     <div class="form-champ">
-      <label for="id_modules_apropos">Bloc « À propos » :</label>
+      <label for="id_modules_apropos">{% trans "Bloc « À propos » :" %}</label>
       <textarea name="modules_apropos" id="id_modules_apropos" rows="4"
-                placeholder="Présentez votre établissement en quelques phrases…">{% if modules_vitrine.apropos %}{{ modules_vitrine.apropos.texte }}{% endif %}</textarea>
-      <span class="helptext">Un texte ici active le bloc « À propos » sur la vitrine.</span>
+                placeholder="{% trans "Présentez votre établissement en quelques phrases…" %}">{% if modules_vitrine.apropos %}{{ modules_vitrine.apropos.texte }}{% endif %}</textarea>
+      <span class="helptext">{% trans "Un texte ici active le bloc « À propos » sur la vitrine." %}</span>
     </div>
 
     <div class="form-champ">
-      <label for="id_modules_horaires">Bloc « Horaires » (un jour par ligne) :</label>
+      <label for="id_modules_horaires">{% trans "Bloc « Horaires » (un jour par ligne) :" %}</label>
       <textarea name="modules_horaires" id="id_modules_horaires" rows="7"
-                placeholder="Lundi : 17:00 – 22:00&#10;Mardi : 11:00 – 14:00&#10;Dimanche : fermé">{% for h in modules_vitrine.horaires %}{{ h.jour }} : {{ h.heures }}
+                placeholder="{% trans "Lundi : 17:00 – 22:00&#10;Mardi : 11:00 – 14:00&#10;Dimanche : fermé" %}">{% for h in modules_vitrine.horaires %}{{ h.jour }} : {{ h.heures }}
 {% endfor %}</textarea>
-      <span class="helptext">Format « Jour : horaires ». Chaque ligne renseignée ajoute un jour au bloc.</span>
+      <span class="helptext">{% trans "Format « Jour : horaires ». Chaque ligne renseignée ajoute un jour au bloc." %}</span>
     </div>
 
     <div class="form-champ">
-      <label for="id_modules_faq">Bloc « Questions fréquentes » (une par ligne) :</label>
+      <label for="id_modules_faq">{% trans "Bloc « Questions fréquentes » (une par ligne) :" %}</label>
       <textarea name="modules_faq" id="id_modules_faq" rows="5"
-                placeholder="Acceptez-vous les commandes de dernière minute ? | Appelez-nous avant 18h.">{% for f in modules_vitrine.faq %}{{ f.q }} | {{ f.r }}
+                placeholder="{% trans "Acceptez-vous les commandes de dernière minute ? | Appelez-nous avant 18h." %}">{% for f in modules_vitrine.faq %}{{ f.q }} | {{ f.r }}
 {% endfor %}</textarea>
-      <span class="helptext">Format « Question | Réponse ». Chaque ligne renseignée ajoute une question dépliable.</span>
+      <span class="helptext">{% trans "Format « Question | Réponse ». Chaque ligne renseignée ajoute une question dépliable." %}</span>
     </div>
 
     <div class="form-champ">
       <label class="case-demo" for="id_modules_carte">
         <input type="checkbox" name="modules_carte" id="id_modules_carte" {% if modules_vitrine.carte %}checked{% endif %}>
-        <span class="badge-demo-texte">📍 Mini-carte « Nous trouver »</span>
+        <span class="badge-demo-texte">📍 {% trans "Mini-carte « Nous trouver »" %}</span>
       </label>
-      <span class="helptext">Affiche une mini-carte de localisation sur la vitrine (position GPS renseignée ci-dessus).</span>
+      <span class="helptext">{% trans "Affiche une mini-carte de localisation sur la vitrine (position GPS renseignée ci-dessus)." %}</span>
     </div>
   </section>
 
   <p class="muted" style="text-align: center; margin-top: 1rem;">
-    🗓️ La fréquence de publication (hebdomadaire, quinzaine, mensuelle)
-    se règle sur le <a href="{% url 'portal:dashboard' %}#recoltes">dashboard</a>.
+    🗓️ {% trans "La fréquence de publication (hebdomadaire, quinzaine, mensuelle) se règle sur le" %}
+    <a href="{% url 'portal:dashboard' %}#recoltes">{% trans "dashboard" %}</a>.
   </p>
 
   <div class="save-bar param-save-bar" style="margin-top: 1.5rem;">
-    <button class="btn btn-lg btn-auth-submit" type="submit">💾 Enregistrer {{ exploitant.libelle_fiche|lower }}</button>
+    <button class="btn btn-lg btn-auth-submit" type="submit">💾 {% trans "Enregistrer" %} {{ exploitant.libelle_fiche|lower }}</button>
   </div>
 </form>
 
 {# Modale élégante d'alerte Mode Démo #}
 <dialog id="dlg-alerte-demo" class="dialog-choix-inscription dialog-alerte-demo">
   <div class="choix-inscription-card">
-    <button class="choix-inscription-fermer" type="button" id="btn-annuler-demo-croix" aria-label="Fermer">✕</button>
+    <button class="choix-inscription-fermer" type="button" id="btn-annuler-demo-croix" aria-label="{% trans "Fermer" %}">✕</button>
     <div class="choix-inscription-header">
       <span class="choix-icon">🧪</span>
-      <h2>Activation du Mode Démo</h2>
-      <p class="demo-sous-titre">Usage temporaire &amp; essai de fonctionnalités</p>
+      <h2>{% trans "Activation du Mode Démo" %}</h2>
+      <p class="demo-sous-titre">{% trans "Usage temporaire & essai de fonctionnalités" %}</p>
     </div>
     <div class="demo-alerte-corps">
       <div class="demo-avertissement-box">
-        <strong>⚠️ PLANNING DE PURGE &amp; SUPPRESSION :</strong>
-        <p>Cet espace sera marqué publiquement comme fictif (badge 🧪 DÉMO). L'ensemble des données (espace, récoltes, commandes, messages et clients liés) seront <strong>intégralement supprimés à l'issue de la phase de tests de version</strong>.</p>
+        <strong>⚠️ {% trans "PLANNING DE PURGE & SUPPRESSION :" %}</strong>
+        <p>{% trans "Cet espace sera marqué publiquement comme fictif (badge 🧪 DÉMO). L'ensemble des données (espace, récoltes, commandes, messages et clients liés) seront intégralement supprimés à l'issue de la phase de tests de version." %}</p>
       </div>
-      <p class="muted demo-conseil">Ne saisissez aucune donnée de production réelle dans ce mode.</p>
+      <p class="muted demo-conseil">{% trans "Ne saisissez aucune donnée de production réelle dans ce mode." %}</p>
     </div>
     <div class="demo-dialog-actions">
-      <button type="button" class="btn btn-demo-confirmer" id="btn-confirmer-demo">J'ai compris, activer le mode Démo</button>
-      <button type="button" class="btn btn-outline" id="btn-annuler-demo">Annuler</button>
+      <button type="button" class="btn btn-demo-confirmer" id="btn-confirmer-demo">{% trans "J'ai compris, activer le mode Démo" %}</button>
+      <button type="button" class="btn btn-outline" id="btn-annuler-demo">{% trans "Annuler" %}</button>
     </div>
   </div>
 </dialog>
@@ -345,8 +340,8 @@
       🔎 recherche intelligente et géocodage inverse bidirectionnel
       (marqueur ↔ champs d'adresse). */
 (function () {
-  var TITRES = { "FOODTRUCK": "🚚 Mon foodtruck",
-                 "TRAITEUR": "🥗 Ma boutique" };
+  var TITRES = { "FOODTRUCK": "🚚 {% trans "Mon foodtruck" %}",
+                 "TRAITEUR": "🥗 {% trans "Ma boutique" %}" };
   /* Listes conditionnelles : spécialités proposées par métier —
      identiques à Exploitant.SPECIALITES_PAR_ACTIVITE côté serveur. */
   var SPECIALITES_PAR_ACT = {
@@ -393,7 +388,7 @@
     }
     if (ligneSpe) { ligneSpe.classList.toggle("champ-grise", !actives); }
     if (titre && act) {
-      titre.textContent = TITRES[act.value] || "🚜 Ma ferme";
+      titre.textContent = TITRES[act.value] || "🚜 {% trans "Ma ferme" %}";
     }
   }
   if (act) {
@@ -414,7 +409,7 @@
         if (typeof dlgDemo.showModal === "function") {
           dlgDemo.showModal();
         } else {
-          var ok = confirm("🧪 ATTENTION : ACTIVATION DU MODE DÉMO\n\nCe mode est réservé à un usage temporaire d'essai.\nLes espaces démo et données associées sont supprimés à l'issue des tests.\n\nConfirmer ?");
+          var ok = confirm("🧪 {% trans "ATTENTION : ACTIVATION DU MODE DÉMO" %}\n\n{% trans "Ce mode est réservé à un usage temporaire d'essai." %}\n{% trans "Les espaces démo et données associées sont supprimés à l'issue des tests." %}\n\n{% trans "Confirmer ?" %}");
           if (!ok) demoCheck.checked = false;
         }
       }

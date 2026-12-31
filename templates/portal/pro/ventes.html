@@ -1,15 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load unites %}{% load l10n %}
-{% block title %}Ventes — MonPetitProducteurLocal{% endblock %}
+{% block title %}{% trans "Ventes — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
-<h1>🧾 Ventes</h1>
-<p class="muted">Deux rubriques : les commandes reçues <strong>à traiter</strong>
-   (une fois validées, elles passent en paniers), puis les paniers à
-   préparer et livrer. Les filtres détaillés restent sur les pages
-   « Commandes » et « Paniers ».</p>
+<h1>{% trans "🧾 Ventes" %}</h1>
+<p class="muted">{% trans "Deux rubriques : les commandes reçues" %} <strong>{% trans "à traiter" %}</strong>
+{% trans "(une fois validées, elles passent en paniers), puis les paniers à préparer et livrer. Les filtres détaillés restent sur les pages « Commandes » et « Paniers »." %}</p>
 <div class="quick-actions ventes-onglets">
-  <a class="btn btn-sm" href="#rubrique-commandes">📥 Commandes reçues</a>
-  <a class="btn btn-sm" href="#rubrique-paniers">🧺 Paniers &amp; livraisons</a>
+  <a class="btn btn-sm" href="#rubrique-commandes">{% trans "📥 Commandes reçues" %}</a>
+  <a class="btn btn-sm" href="#rubrique-paniers">{% trans "🧺 Paniers &amp; livraisons" %}</a>
 </div>
 <section id="rubrique-commandes" class="ventes-rubrique">
   {% include "portal/pro/_rubrique_commandes.html" with jours_badges=jours_badges_commandes filtre_statut=filtre_statut_commandes %}

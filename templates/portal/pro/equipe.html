@@ -1,109 +1,102 @@
 {% extends "base.html" %}
-{% block title %}Mon équipe — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Mon équipe — MonPetitProducteurLocal" %}{% endblock %}
 {% block content %}
-<h1>👨‍🌾 Mon équipe</h1>
-<p class="muted">Plusieurs comptes individuels peuvent gérer
-   <strong>{{ exploitant.nom_espace }}</strong> : commandes, paniers et
-   publications. Le catalogue est géré par le propriétaire. Chacun se connecte avec son propre identifiant
-   et garde ses infos personnelles ; la fiche de l'exploitation
-   (SIRET, adresse, logo…) est partagée.</p>
+<h1>👨‍🌾 {% trans "Mon équipe" %}</h1>
+<p class="muted">{% trans "Plusieurs comptes individuels peuvent gérer" %}
+   <strong>{{ exploitant.nom_espace }}</strong> : {% trans "commandes, paniers et" %}
+   {% trans "publications." %} {% trans "Le catalogue est géré par le propriétaire." %}
+   {% trans "Chacun se connecte avec son propre identifiant et garde ses infos personnelles ; la fiche de l'exploitation" %}
+   (SIRET, {% trans "adresse" %}, {% trans "logo…" %}) {% trans "est partagée." %}</p>
 
-<h2>Comptes rattachés</h2>
+<h2>{% trans "Comptes rattachés" %}</h2>
 <ul>
   <li{% if exploitant.user == request.user %} class="equipe-compte-courant"{% endif %}>👑 <strong>{{ exploitant.user.get_full_name|default:exploitant.user.username }}</strong>
-      — {{ exploitant.user.email }} <span class="muted">(propriétaire)</span>
-      {% if exploitant.user == request.user %}<span class="badge badge-encours">👁️ votre accès actuel</span>{% endif %}</li>
+      — {{ exploitant.user.email }} <span class="muted">({% trans "propriétaire" %})</span>
+      {% if exploitant.user == request.user %}<span class="badge badge-encours">👁️ {% trans "votre accès actuel" %}</span>{% endif %}</li>
   {% for membre in membres %}
     <li{% if membre.user == request.user %} class="equipe-compte-courant"{% endif %}>👤 <strong>{{ membre.user.get_full_name|default:membre.user.username }}</strong>
         — {{ membre.user.email }}
-        {% if membre.user == request.user %}<span class="badge badge-encours">👁️ votre accès actuel</span>{% endif %}
+        {% if membre.user == request.user %}<span class="badge badge-encours">👁️ {% trans "votre accès actuel" %}</span>{% endif %}
         {% if membre.telephone %}· 📞 {{ membre.telephone }}{% endif %}
-        <span class="muted">(ajouté le {{ membre.ajoute_le|date:"d/m/Y" }})</span>
+        <span class="muted">({% trans "ajouté le" %} {{ membre.ajoute_le|date:"d/m/Y" }})</span>
         {% if membre.user.is_superuser %}
-          <span class="muted">🛟 support — jamais affiché sur la vitrine</span>
+          <span class="muted">🛟 {% trans "support — jamais affiché sur la vitrine" %}</span>
         {% else %}
-          <span class="muted">— {{ membre.get_role_public_display }} sur la vitrine</span>
+          <span class="muted">— {{ membre.get_role_public_display }} {% trans "sur la vitrine" %}</span>
         {% endif %}
         {% if est_proprietaire and not membre.user.is_superuser %}
         <form class="inline" method="post" action="{% url 'portal:equipe_manage' %}">
           {% csrf_token %}
           <input type="hidden" name="action" value="role">
           <input type="hidden" name="membre_id" value="{{ membre.pk }}">
-          <label class="muted">Rôle public
+          <label class="muted">{% trans "Rôle public" %}
           <select name="role_public" onchange="this.form.submit()">
             {% for valeur, libelle in roles_public %}
               <option value="{{ valeur }}" {% if membre.role_public == valeur %}selected{% endif %}>{{ libelle }}</option>
             {% endfor %}
           </select></label>
-          <noscript><button class="btn btn-sm" type="submit">OK</button></noscript>
+          <noscript><button class="btn btn-sm" type="submit">{% trans "OK" %}</button></noscript>
         </form>
         <form class="inline" method="post"
               action="{% url 'portal:equipe_manage' %}">
           {% csrf_token %}
           <input type="hidden" name="action" value="retirer">
           <input type="hidden" name="membre_id" value="{{ membre.pk }}">
-          <button class="btn-link" type="submit">✖ Retirer</button>
+          <button class="btn-link" type="submit">✖ {% trans "Retirer" %}</button>
         </form>
         {% endif %}
     </li>
   {% empty %}
-    <li class="muted">Aucun autre compte rattaché pour l'instant.</li>
+    <li class="muted">{% trans "Aucun autre compte rattaché pour l'instant." %}</li>
   {% endfor %}
 </ul>
 
 {% if est_proprietaire %}
-<h2>Rattacher un compte</h2>
-<p class="muted">La personne doit d'abord créer son compte sur le portail
-   (page « Devenir client »). Renseignez ensuite son e-mail ou son
-   identifiant ci-dessous.</p>
+<h2>{% trans "Rattacher un compte" %}</h2>
+<p class="muted">{% trans "La personne doit d'abord créer son compte sur le portail (page « Devenir client »). Renseignez ensuite son e-mail ou son identifiant ci-dessous." %}</p>
 <form method="post" class="form">
   {% csrf_token %}
   <input type="hidden" name="action" value="ajouter">
-  <label>E-mail ou identifiant du compte
+  <label>{% trans "E-mail ou identifiant du compte" %}
     <input type="text" name="membre" required
-           placeholder="prenom.nom@exemple.fr"></label>
-  <label>Téléphone (optionnel)
+           placeholder="{% trans "prenom.nom@exemple.fr" %}"></label>
+  <label>{% trans "Téléphone (optionnel)" %}
     <input type="tel" name="telephone" placeholder="06…"></label>
-  <label>Rôle affiché sur la vitrine publique
+  <label>{% trans "Rôle affiché sur la vitrine publique" %}
     <select name="role_public">
       {% for valeur, libelle in roles_public %}
         <option value="{{ valeur }}">{{ libelle }}</option>
       {% endfor %}
     </select></label>
-  <button class="btn" type="submit">➕ Rattacher à l'exploitation</button>
+  <button class="btn" type="submit">➕ {% trans "Rattacher à l'exploitation" %}</button>
 </form>
 
 {% if admins_instance %}
-<h2>🛟 Support de l'instance</h2>
-<p class="muted">En cas de besoin — paramétrage du compte, anomalie,
-   aide à la prise en main — rattachez en un clic l'admin de
-   l'instance à votre équipe : il obtient les mêmes droits que le
-   gérant (sauf la propriété de l'espace) et vous pouvez le retirer
-   à tout moment dans la liste ci-dessus. Le compte gérant, lui,
-   ne peut jamais être retiré.</p>
+<h2>🛟 {% trans "Support de l'instance" %}</h2>
+<p class="muted">{% trans "En cas de besoin — paramétrage du compte, anomalie, aide à la prise en main — rattachez en un clic l'admin de l'instance à votre équipe : il obtient les mêmes droits que le gérant (sauf la propriété de l'espace) et vous pouvez le retirer à tout moment dans la liste ci-dessus. Le compte gérant, lui, ne peut jamais être retiré." %}</p>
 {% if admins_instance|length == 1 %}
 <form method="post" class="form">
   {% csrf_token %}
   <input type="hidden" name="action" value="support">
   <input type="hidden" name="admin" value="{{ admins_instance.0.pk }}">
-  <button class="btn" type="submit">🛟 Rattacher {{ admins_instance.0.get_full_name|default:admins_instance.0.username }} — {{ admins_instance.0.email }}</button>
+  <button class="btn" type="submit">🛟 {% trans "Rattacher" %} {{ admins_instance.0.get_full_name|default:admins_instance.0.username }} — {{ admins_instance.0.email }}</button>
 </form>
 {% else %}
 <form method="post" class="form">
   {% csrf_token %}
   <input type="hidden" name="action" value="support">
-  <label>Compte admin à rattacher
+  <label>{% trans "Compte admin à rattacher" %}
     <select name="admin" required>
       {% for a in admins_instance %}
       <option value="{{ a.pk }}">{{ a.get_full_name|default:a.username }} — {{ a.email }}</option>
       {% endfor %}
     </select></label>
-  <button class="btn" type="submit">🛟 Rattacher le support choisi</button>
+  <button class="btn" type="submit">🛟 {% trans "Rattacher le support choisi" %}</button>
 </form>
 {% endif %}
 {% endif %}
 {% else %}
-<p class="flash info">Seul le propriétaire du compte peut ajouter ou
-   retirer des membres.</p>
+<p class="flash info">{% trans "Seul le propriétaire du compte peut ajouter ou retirer des membres." %}</p>
 {% endif %}
 {% endblock %}

@@ -2703,3 +2703,2285 @@ msgstr "error"
 msgid "Retenue retirée : elle quittera la publication au 💾 (re-cliquez pour annuler après avoir ressaisi)"
 msgstr "Selection removed: it will leave the publication at 💾 (click again to cancel after re-entering values)"
 
+
+# V5.3 — Espace pro : traduction anglaise des gabarits restants
+
+msgid "(ajout)"
+msgstr "(add)"
+
+msgid "(jour, horaires, fréquence, capacité) cadrent les dates proposées aux clients — en mode boutique, ils font office d'horaires d'ouverture de vos points de vente."
+msgstr "(day, schedules, frequency, capacity) define the dates offered to customers — in shop mode, they serve as opening hours for your points of sale."
+
+msgid "(le plus simple)"
+msgstr "(the simplest)"
+
+msgid "(libellés, unités, prix, descriptifs, médias de produits ou de catégories)"
+msgstr "(labels, units, prices, descriptions, media for products or categories)"
+
+msgid "(une fois validées, elles passent en paniers), puis les paniers à préparer et livrer. Les filtres détaillés restent sur les pages « Commandes » et « Paniers »."
+msgstr "(once validated, they move to baskets), then the baskets to prepare and deliver. Detailed filters remain on the ‘Orders’ and ‘Baskets’ pages."
+
+msgid "(à créer dans votre compte Google, pas votre mot de passe habituel)."
+msgstr "(to be created in your Google account, not your usual password)."
+
+msgid "(…/file/d/ID/view?usp=sharing) ne s'affiche pas dans une balise <img>."
+msgstr "(…/file/d/ID/view?usp=sharing) does not display in an <img> tag."
+
+msgid "ATTENTION : ACTIVATION DU MODE DÉMO"
+msgstr "WARNING: DEMO MODE ACTIVATION"
+
+msgid "Acceptez-vous les commandes de dernière minute ? | Appelez-nous avant 18h."
+msgstr "Do you accept last-minute orders? | Call us before 6 PM."
+
+msgid "Activation du Mode Démo"
+msgstr "Demo Mode Activation"
+
+msgid "Activer le mode édition et placer ce point sur la carte"
+msgstr "Enable edit mode and place this point on the map"
+
+msgid "Activez des blocs d'information sur votre vitrine publique : un champ laissé vide retire le bloc correspondant."
+msgstr "Enable information blocks on your public showcase: an empty field removes the corresponding block."
+
+msgid "Adresse"
+msgstr "Address"
+
+msgid "Adresse (déduite du clic)"
+msgstr "Address (derived from click)"
+
+msgid "Adresse de récupération du compte : un message de réinitialisation y sera envoyé si vous perdez votre mot de passe."
+msgstr "Account recovery address: a reset message will be sent here if you lose your password."
+
+msgid "Adresse postale et positionnement géographique sur la carte interactive."
+msgstr "Postal address and geographic positioning on the interactive map."
+
+msgid "Affiche une mini-carte de localisation sur la vitrine (position GPS renseignée ci-dessus)."
+msgstr "Displays a mini location map on the showcase (GPS position specified above)."
+
+msgid "Afficher ce point sur la carte"
+msgstr "Display this point on the map"
+
+msgid "Ajout d'une ligne depuis le catalogue : la sélection d'un produit précharge son descriptif et rappelle son prix de référence (le champ prix vide = prix du catalogue, affiché tel quel en vitrine)."
+msgstr "Adding a line from the catalog: selecting a product preloads its description and recalls its reference price (empty price field = catalog price, displayed as-is on the showcase)."
+
+msgid "Ajouter ce lien à la catégorie"
+msgstr "Add this link to the category"
+
+msgid "Ajouter la ligne"
+msgstr "Add the line"
+
+msgid "Ajouter le créneau"
+msgstr "Add the time slot"
+
+msgid "Ajouter le média"
+msgstr "Add the media"
+
+msgid "Ajouter un créneau général"
+msgstr "Add a general time slot"
+
+msgid "Ajouter un créneau à"
+msgstr "Add a time slot to"
+
+msgid "Ajouter un produit :"
+msgstr "Add a product:"
+
+msgid "Ajouter une ligne ou importer une catégorie dans"
+msgstr "Add a line or import a category into"
+
+msgid "Ajoutez ou retirez des lignes, puis enregistrez avec le 💾"
+msgstr "Add or remove lines, then save with 💾"
+
+msgid "Ajustez les quantités réellement mises dans le panier, côte à côte avec ce que le client avait souhaité."
+msgstr "Adjust the quantities actually placed in the basket, side by side with what the customer requested."
+
+msgid "Alternative à l'e-mail pour se connecter — unique sur tout le portail, disponibilité vérifiée en direct pendant la frappe."
+msgstr "Alternative to email for login — unique across the entire portal, availability checked in real-time as you type."
+
+msgid "AlwaysData"
+msgstr "AlwaysData"
+
+msgid "Annonces — MonPetitProducteurLocal"
+msgstr "Announcements — MonPetitProducteurLocal"
+
+msgid "Annuler ce panier (motif visible par le client — la commande repasse « Annulée » et le client peut la recommander en repartant de ses quantités, date et point de livraison) :"
+msgstr "Cancel this basket (reason visible to the customer — the order will be marked as « Cancelled » and the customer can reorder using their quantities, date, and delivery point):"
+
+msgid "Annuler le panier"
+msgstr "Cancel the basket"
+
+msgid "Annuler le panier n°"
+msgstr "Cancel basket #"
+
+msgid "Annulés"
+msgstr "Cancelled"
+
+msgid "Après chaque modification : 💾 enregistrez, puis testez avec le bouton ✉️ — le résultat s'affiche en haut de la page."
+msgstr "After each modification: 💾 save, then test with the ✉️ button — the result appears at the top of the page."
+
+msgid "Archiver"
+msgstr "Archive"
+
+msgid "Archiver «"
+msgstr "Archive «"
+
+msgid "Archivée"
+msgstr "Archived"
+
+msgid "Archivée : cliquez pour la consulter ou la republier"
+msgstr "Archived: click to view or republish"
+
+msgid "Astuce : chaque catalogue est un"
+msgstr "Tip: each catalog is a"
+
+msgid "Aucun autre compte rattaché pour l'instant."
+msgstr "No other accounts linked for now."
+
+msgid "Aucun client pour l'instant. Deux façons d'alimenter ce suivi : reprenez vos contacts historiques en important une liste, ou laissez les commandes et paniers créés le remplir au fil du temps."
+msgstr "No customers yet. Two ways to populate this tracking: import a list of your historical contacts, or let orders and baskets fill it over time."
+
+msgid "Aucun créneau : les clients se voient proposer tous les jours. Créez vos créneaux sur un point ci-dessous pour cadrer vos livraisons et passages de marché."
+msgstr "No time slots: customers are offered every day. Create your time slots on a point below to frame your deliveries and market visits."
+
+msgid "Aucun créneau sur ce point."
+msgstr "No time slots for this point."
+
+msgid "Aucun panier pour l'instant. Validez une commande (ou saisissez-en une directement) et le panier numéroté sera créé automatiquement."
+msgstr "No baskets yet. Validate an order (or enter one directly) and the numbered basket will be created automatically."
+
+msgid "Aucun point de livraison : créez-en un dans « Livraison » avant de valider cette commande."
+msgstr "No delivery point: create one in « Delivery » before validating this order."
+
+msgid "Aucun point de livraison : le panier ne peut pas être numéroté. Créez-en un d'abord dans"
+msgstr "No delivery point: the basket cannot be numbered. Create one first in"
+
+msgid "Aucun point pour l'instant : ouvrez la carte ci-dessus, activez ✏️ Édition puis ➕ Nouveau point — marché, boutique, dépôt de paniers…"
+msgstr "No points yet: open the map above, enable ✏️ Edit mode, then ➕ New point — market, shop, basket drop-off…"
+
+msgid "Aucun point — voir « Livraison »"
+msgstr "No points — see « Delivery »"
+
+msgid "Aucun produit type pour cette activité pour l'instant : créez vos produits directement depuis votre page Catalogues."
+msgstr "No standard products for this activity yet: create your products directly from your Catalogs page."
+
+msgid "Aucune %(recolte)s passée."
+msgstr "No past %(recolte)s."
+
+msgid "Aucune %(recolte)s planifiée. Anticipez en créant les semaines à venir : elles s'afficheront au bon moment sur la vitrine."
+msgstr "No scheduled %(recolte)s. Plan ahead by creating upcoming weeks: they will appear at the right time on the showcase."
+
+msgid "Aucune %(recolte)s pour la semaine en cours : votre vitrine n'affiche donc rien de nouveau. Les valeurs de la semaine précédente seront reprises automatiquement."
+msgstr "No %(recolte)s for the current week: your showcase therefore displays nothing new. Values from the previous week will be automatically reused."
+
+msgid "Aucune annonce pour l'instant."
+msgstr "No announcements yet."
+
+msgid "Aucune annonce pour l'instant. Une annonce est ponctuelle et courte (« paniers disponibles samedi », « fermeture exceptionnelle ») : rédigée ci-dessus, elle part vers vos clients en un clic."
+msgstr "No announcements yet. An announcement is short and timely (« baskets available on Saturday », « exceptional closure »): written above, it is sent to your customers with one click."
+
+msgid "Aucune commande pour l'instant"
+msgstr "No orders yet"
+
+msgid "Aucune ligne pour l'instant — ajoutez vos produits ou des lignes libres ci-dessous."
+msgstr "No lines yet — add your products or free lines below."
+
+msgid "Aucune newsletter pour l'instant."
+msgstr "No newsletters yet."
+
+msgid "Aucune newsletter pour l'instant. Une newsletter annonce vos %(recoltes)s de la semaine ou vos actualités à toutes les adresses e-mail connues de vos clients. Créez la première ci-dessus, puis diffusez-la quand elle est prête."
+msgstr "No newsletters yet. A newsletter announces your weekly %(recoltes)s or your news to all known email addresses of your customers. Create the first one above, then send it when it's ready."
+
+msgid "Autre (motif personnel) :"
+msgstr "Other (personal reason):"
+
+msgid "Autre…"
+msgstr "Other…"
+
+msgid "Bloc « Horaires » (un jour par ligne) :"
+msgstr "« Opening Hours » block (one day per line):"
+
+msgid "Bloc « Questions fréquentes » (une par ligne) :"
+msgstr "« FAQ » block (one per line):"
+
+msgid "Bloc « À propos » :"
+msgstr "« About » block:"
+
+msgid "Blocs optionnels de la vitrine"
+msgstr "Optional showcase blocks"
+
+msgid "Boutons 🅶 « lien Drive » : un lien de PARTAGE Google Drive"
+msgstr "Buttons 🅶 « Drive link »: a Google Drive SHARE link"
+
+msgid "Brouillon"
+msgstr "Draft"
+
+msgid "Brouillon en préparation — ✅ pour le publier"
+msgstr "Draft in progress — ✅ to publish"
+
+msgid "C'est ce contenu qui constitue le décompte de production et l'export comptable."
+msgstr "This content constitutes the production breakdown and accounting export."
+
+msgid "CP"
+msgstr "Postal Code"
+
+msgid "Calendrier"
+msgstr "Calendar"
+
+msgid "Canal préféré"
+msgstr "Preferred channel"
+
+msgid "Capacité"
+msgstr "Capacity"
+
+msgid "Capacité (paniers)"
+msgstr "Capacity (baskets)"
+
+msgid "Cartographie de mes points"
+msgstr "Mapping of my points"
+
+msgid "Catalogue actif : celui qui alimente les publications"
+msgstr "Active catalog: the one that feeds the publications"
+
+msgid "Catalogue de départ proposé selon votre activité — les autres restent accessibles par les onglets. Cochez les produits que vous vendez (toute une catégorie d'un clic), indiquez un prix si vous le connaissez, puis copiez-les : les catégories correspondantes sont créées automatiquement dans votre liste. Tout reste modifiable ensuite."
+msgstr "Starter catalog proposed based on your activity — others remain accessible via tabs. Check the products you sell (an entire category with one click), enter a price if you know it, then copy them: the corresponding categories are automatically created in your list. Everything remains editable afterward."
+
+msgid "Catalogue de produits types : compteur de sélection en direct (barre flottante, masquée sans sélection), bascule « tout cocher » par catégorie. Les produits déjà dans la liste active de l'exploitant ne portent pas de case (rien à recopier) et restent visibles (✅)."
+msgstr "Standard product catalog: live selection counter (floating bar, hidden without selection), « select all » toggle per category. Products already in the operator's active list have no checkbox (nothing to copy) and remain visible (✅)."
+
+msgid "Catalogues : glisser-déposer des produits ET des catégories."
+msgstr "Catalogs: drag and drop products AND categories."
+
+msgid "Catalogues par activité"
+msgstr "Catalogues by activity"
+
+msgid "Catalogues — MonPetitProducteurLocal"
+msgstr "Catalogues — MonPetitProducteurLocal"
+
+msgid "Catégorie"
+msgstr "Category"
+
+msgid "Catégorie vers le bas"
+msgstr "Move category down"
+
+msgid "Catégorie vers le haut"
+msgstr "Move category up"
+
+msgid "Ce catalogue est vide pour l'instant. Ajoutez un premier"
+msgstr "This catalogue is currently empty. Add a first"
+
+msgid "Ce mode est réservé à un usage temporaire d'essai."
+msgstr "This mode is reserved for temporary trial use."
+
+msgid "Ce produit est déjà dans votre liste active"
+msgstr "This product is already in your active list"
+
+msgid "Ces informations sont affichées sur votre vitrine publique : activité, SIRET, logo (fichier ou lien externe), réseaux sociaux, position. Le département est déduit du code postal si vous le laissez vide."
+msgstr "This information is displayed on your public showcase: activity, SIRET, logo (file or external link), social networks, location. The department is deduced from the postal code if left blank."
+
+msgid "Ces informations sont affichées sur votre vitrine publique : activité, SIRET, logo (fichier ou lien externe), réseaux sociaux, position. Le département est déduit du code postal si vous le laissez vide. L'agencement reprend le formulaire d'inscription : nom + case démo, activité + spécialité (listes selon le métier), carte de position avec géocodage inverse, adresse et coordonnées."
+msgstr "This information is displayed on your public showcase: activity, SIRET, logo (file or external link), social networks, location. The department is deduced from the postal code if left blank. The layout follows the registration form: name + demo checkbox, activity + specialty (lists based on profession), location map with reverse geocoding, address, and contact details."
+
+msgid "Ces jours cadrent les dates proposées aux clients."
+msgstr "These days frame the dates offered to customers."
+
+msgid "Cet espace sera marqué publiquement comme fictif (badge 🧪 DÉMO). L'ensemble des données (espace, récoltes, commandes, messages et clients liés) seront intégralement supprimés à l'issue de la phase de tests de version."
+msgstr "This space will be publicly marked as fictional (🧪 DEMO badge). All data (space, harvests, orders, messages, and related customers) will be completely deleted at the end of the version testing phase."
+
+msgid "Chacun se connecte avec son propre identifiant et garde ses infos personnelles ; la fiche de l'exploitation"
+msgstr "Each person logs in with their own identifier and keeps their personal information; the farm profile"
+
+msgid "Changer de catégorie (sans glisser-déposer)"
+msgstr "Change category (without drag-and-drop)"
+
+msgid "Chaque onglet est un"
+msgstr "Each tab is a"
+
+msgid "Chaque onglet est une carte —"
+msgstr "Each tab is a card —"
+
+msgid "Chaque semaine publiée apparaît sur votre vitrine et devient commandable. Publiez à votre rythme : chaque semaine, une semaine sur deux, quand vous voulez."
+msgstr "Each published week appears on your showcase and becomes orderable. Publish at your own pace: every week, every other week, whenever you want."
+
+msgid "Client"
+msgstr "Customer"
+
+msgid "Cliquer pour éditer ce catalogue (brouillon éditable)"
+msgstr "Click to edit this catalogue (editable draft)"
+
+msgid "Cliquez sur la carte pour choisir l'emplacement du nouveau point."
+msgstr "Click on the map to choose the location of the new point."
+
+msgid "Cliquez sur la carte pour positionner l'espace : latitude/longitude sont renseignées automatiquement."
+msgstr "Click on the map to position the space: latitude/longitude are filled in automatically."
+
+msgid "Cocher / décocher tous les produits de cette catégorie"
+msgstr "Check / uncheck all products in this category"
+
+msgid "Cocher pour retirer du catalogue"
+msgstr "Check to remove from the catalogue"
+
+msgid "Cochez pour marquer cette exploitation comme fictive (test, formation, démo) : un badge 🧪 DÉMO la distingue sur le portail."
+msgstr "Check to mark this farm as fictional (test, training, demo): a 🧪 DEMO badge distinguishes it on the portal."
+
+msgid "Cochez un ou plusieurs jours : un créneau sera créé pour chacun sur"
+msgstr "Check one or more days: a slot will be created for each on"
+
+msgid "Code postal"
+msgstr "Postal code"
+
+msgid "Coller un lien (Drive, cloud, photo en ligne…)"
+msgstr "Paste a link (Drive, cloud, online photo, etc.)"
+
+msgid "Coller un lien de PARTAGE Google Drive : converti automatiquement en lien d'affichage direct"
+msgstr "Paste a Google Drive SHARE link: automatically converted to a direct display link"
+
+msgid "Coller un lien de PARTAGE Google Drive : converti en lien d'affichage direct"
+msgstr "Paste a Google Drive SHARE link: converted to a direct display link"
+
+msgid "Coller un lien de partage Google Drive"
+msgstr "Paste a Google Drive share link"
+
+msgid "Collez d'abord le lien du média ici"
+msgstr "Paste the media link here first"
+
+msgid "Collez le lien de PARTAGE Google Drive de l\\'image (dans Drive : clic droit sur l\\'image > Partager > Copier le lien) :"
+msgstr "Paste the Google Drive SHARE link of the image (in Drive: right-click on the image > Share > Copy link):"
+
+msgid "Colonnes « nom ; email ; téléphone », l'en-tête est optionnel — formats acceptés : CSV (point-virgule ou virgule), XLSX (Excel) et ODS (LibreOffice), première feuille lue. Un client dont l'e-mail correspond à un compte Localien est rattaché automatiquement (badge « compte ») ; les lignes sans nom ni contact et les doublons sont ignorés."
+msgstr "Columns « name; email; phone », header is optional — accepted formats: CSV (semicolon or comma), XLSX (Excel), and ODS (LibreOffice), first sheet read. A customer whose email matches a Localien account is automatically linked (badge « account »); lines without a name or contact and duplicates are ignored."
+
+msgid "Commande passée hors portail (téléphone, marché…) : elle est enregistrée comme validée et le panier numéroté est créé immédiatement. Les prix de référence du catalogue s'appliquent ; le contenu reste ajustable dans la préparation du panier."
+msgstr "Order placed outside the portal (phone, market, etc.): it is recorded as validated and the numbered basket is created immediately. The catalogue reference prices apply; the content remains adjustable in the basket preparation."
+
+msgid "Commande reçue trop tard"
+msgstr "Order received too late"
+
+msgid "Commandes reçues — MonPetitProducteurLocal"
+msgstr "Received orders — MonPetitProducteurLocal"
+
+msgid "Commentaire (visible par le client) :"
+msgstr "Comment (visible to the customer):"
+
+msgid "Commentaire client :"
+msgstr "Customer comment:"
+
+msgid "Commentaire visible par le client"
+msgstr "Comment visible to the customer"
+
+msgid "Composez plusieurs cartes (brouillons, versions archivées et republiables) : une seule est publiée à la fois."
+msgstr "Compose multiple cards (drafts, archived and republishable versions): only one is published at a time."
+
+msgid "Comprendre points et créneaux (2 min)"
+msgstr "Understanding points and slots (2 min)"
+
+msgid "Compte Instagram"
+msgstr "Instagram account"
+
+msgid "Compte admin à rattacher"
+msgstr "Admin account to link"
+
+msgid "Compte du gérant : %(username)s — %(email)s (identifiants de connexion non modifiables ici)."
+msgstr "Manager account: %(username)s — %(email)s (login credentials cannot be modified here)."
+
+msgid "Comptes rattachés"
+msgstr "Linked accounts"
+
+msgid "Confirmer ?"
+msgstr "Confirm?"
+
+msgid "Confirmer le refus"
+msgstr "Confirm refusal"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Contenu livré"
+msgstr "Delivered content"
+
+msgid "Copier catégories, produits et médias dans un nouveau catalogue"
+msgstr "Copy categories, products, and media into a new catalogue"
+
+msgid "Copier cette carte en BROUILLON « (copie) » : toutes les lignes reprises (produits, sections, prix, stocks), ajustez-la puis publiez-la"
+msgstr "Copy this card as a DRAFT « (copy) »: all lines are copied (products, sections, prices, stock), adjust it then publish it"
+
+msgid "Copier cette carte en brouillon (lignes reprises) : ajustez-la puis publiez-la"
+msgstr "Copy this card as a draft (lines copied): adjust it then publish it"
+
+msgid "Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)"
+msgstr "Copy this publication to the next available period (draft to review before publishing)"
+
+msgid "Copier la sélection"
+msgstr "Copy selection"
+
+msgid "Créer en brouillon"
+msgstr "Create as draft"
+
+msgid "Créer la newsletter"
+msgstr "Create the newsletter"
+
+msgid "Créer le point"
+msgstr "Create the point"
+
+msgid "Créer un point à l'endroit choisi sur la carte"
+msgstr "Create a point at the chosen location on the map"
+
+msgid "Créer une nouvelle carte"
+msgstr "Create a new card"
+
+msgid "Créez votre première carte"
+msgstr "Create your first card"
+
+msgid "Créez, dupliquez, activez, archivez : rien ne se perd."
+msgstr "Create, duplicate, activate, archive: nothing is lost."
+
+msgid "Créez-la en brouillon, ajoutez vos lignes, puis publiez-la quand elle est prête."
+msgstr "Create it as a draft, add your lines, then publish it when it's ready."
+
+msgid "Créneau"
+msgstr "Slot"
+
+msgid "Créneau / point de livraison complet"
+msgstr "Slot / delivery point full"
+
+msgid "Créneaux généraux (sans point)"
+msgstr "General slots (without point)"
+
+msgid "Date de livraison"
+msgstr "Delivery date"
+
+msgid "Dernière livraison"
+msgstr "Last delivery"
+
+msgid "Descendre"
+msgstr "Move down"
+
+msgid "Descendre (vos saisies de la carte sont appliquées aussi)"
+msgstr "Move down (your card entries are also applied)"
+
+msgid "Descendre la catégorie"
+msgstr "Move category down"
+
+msgid "Descendre la ligne"
+msgstr "Move line down"
+
+msgid "Descriptif"
+msgstr "Description"
+
+msgid "Descriptif (affiché en vitrine)"
+msgstr "Description (displayed on showcase)"
+
+msgid "Descriptif court pour la vitrine"
+msgstr "Short description for the showcase"
+
+msgid "Description (optionnel)"
+msgstr "Description (optional)"
+
+msgid "Deux rubriques : les commandes reçues"
+msgstr "Two sections: received orders"
+
+msgid "Diffuser"
+msgstr "Broadcast"
+
+msgid "Diffusion"
+msgstr "Broadcast"
+
+msgid "Données sensibles du compte : vos identifiants de connexion (e-mail — sert à la récupération en cas de mot de passe perdu — et identifiant alternatif) et votre mot de passe — l'actuel est demandé en confirmation. Vous resterez connecté après l'enregistrement."
+msgstr "Sensitive account data: your login credentials (email — used for password recovery — and alternate ID) and your password — the current one is requested for confirmation. You will remain logged in after saving."
+
+msgid "Drive"
+msgstr "Drive"
+
+msgid "Dupliquer"
+msgstr "Duplicate"
+
+msgid "Dupliquez la liste de l'été pour préparer celle de l'automne, renommez, puis ⚡ activez celui qui alimente vos publications."
+msgstr "Duplicate the summer list to prepare the fall one, rename it, then ⚡ activate the one that feeds your posts."
+
+msgid "Dès qu'un client commande sur votre vitrine, elle apparaît ici."
+msgstr "As soon as a customer orders from your storefront, it appears here."
+
+msgid "Début"
+msgstr "Start"
+
+msgid "Déjà dans votre liste active personnalisable"
+msgstr "Already in your customizable active list"
+
+msgid "Département (auto) :"
+msgstr "Department (auto):"
+
+msgid "Déplacer dans la catégorie"
+msgstr "Move to category"
+
+msgid "Déplacer dans la catégorie choisie"
+msgstr "Move to selected category"
+
+msgid "Déplacer un point ou en créer un"
+msgstr "Move a point or create one"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "E-mail (identifiant de connexion)"
+msgstr "Email (login ID)"
+
+msgid "E-mail OU téléphone requis. Si l'e-mail correspond à un compte client, la commande est rattachée à son compte."
+msgstr "Email OR phone required. If the email matches a customer account, the order is linked to their account."
+
+msgid "E-mail ou identifiant du compte"
+msgstr "Email or account ID"
+
+msgid "Emoji de l'article (facultatif) : cliquez pour choisir, affiché dans les publications et la vitrine — enregistré par le 💾 Tout enregistrer"
+msgstr "Article emoji (optional): click to choose, displayed in posts and the storefront — saved by the 💾 Save All"
+
+msgid "Emplacement :"
+msgstr "Location:"
+
+msgid "En cas de besoin — paramétrage du compte, anomalie, aide à la prise en main — rattachez en un clic l'admin de l'instance à votre équipe : il obtient les mêmes droits que le gérant (sauf la propriété de l'espace) et vous pouvez le retirer à tout moment dans la liste ci-dessus. Le compte gérant, lui, ne peut jamais être retiré."
+msgstr "If needed — account settings, issues, onboarding help — add the instance admin to your team with one click: they get the same rights as the manager (except space ownership) and you can remove them at any time from the list above. The manager account, however, can never be removed."
+
+msgid "En préparation"
+msgstr "In preparation"
+
+msgid "Enregistre en une fois : produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché"
+msgstr "Saves all at once: products (labels, units, prices, descriptions, media), categories (labels, media), and the display order"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Enregistrer ce nom"
+msgstr "Save this name"
+
+msgid "Enregistrer e-mail / mot de passe"
+msgstr "Save email / password"
+
+msgid "Enregistrer la carte"
+msgstr "Save the card"
+
+msgid "Enregistrer la commande"
+msgstr "Save the order"
+
+msgid "Enregistrer la messagerie"
+msgstr "Save the messaging"
+
+msgid "Enregistrer le nouveau nom de la carte"
+msgstr "Save the new card name"
+
+msgid "Enregistrer le panier"
+msgstr "Save the cart"
+
+msgid "Enregistrer le profil gérant"
+msgstr "Save the manager profile"
+
+msgid "Enregistrer les modifications du panier"
+msgstr "Save cart changes"
+
+msgid "Enregistrer ma fiche"
+msgstr "Save my profile"
+
+msgid "Enregistrer mon profil"
+msgstr "Save my profile"
+
+msgid "Estimé"
+msgstr "Estimated"
+
+msgid "Ex : 12"
+msgstr "Ex: 12"
+
+msgid "Ex : 12,50"
+msgstr "Ex: 12.50"
+
+msgid "Ex : Carte d'été 2027, Produits fixes, Marché d'hiver…"
+msgstr "Ex: Summer 2027 Card, Fixed Products, Winter Market…"
+
+msgid "Ex : Carte du moment, Menu de fête, En boutique en ce moment…"
+msgstr "Ex: Current Card, Party Menu, In-Store Now…"
+
+msgid "Ex : Entrées, Plats, Fromages au lait cru…"
+msgstr "Ex: Starters, Main Courses, Raw Milk Cheeses…"
+
+msgid "Ex : Fruits"
+msgstr "Ex: Fruits"
+
+msgid "Ex : Légumes d'hiver"
+msgstr "Ex: Winter Vegetables"
+
+msgid "Ex : Marché couvert"
+msgstr "Ex: Covered Market"
+
+msgid "Ex : Menu du marché, Plat du jour…"
+msgstr "Ex: Market Menu, Dish of the Day…"
+
+msgid "Ex : Radis rose"
+msgstr "Ex: Pink Radish"
+
+msgid "Ex : récolte insuffisante, créneau impossible…"
+msgstr "Ex: insufficient harvest, impossible time slot…"
+
+msgid "Ex : à côté de la fontaine"
+msgstr "Ex: next to the fountain"
+
+msgid "Ex. gros événement à la ferme ce jour-là…"
+msgstr "Ex. big event at the farm that day…"
+
+msgid "Exemple : https://mon-domaine.fr"
+msgstr "Example: https://my-domain.com"
+
+msgid "Exemples de configuration SMTP"
+msgstr "SMTP configuration examples"
+
+msgid "Export CSV (détail)"
+msgstr "Export CSV (detailed)"
+
+msgid "Export production"
+msgstr "Export production"
+
+msgid "Facultatif : cliquez pour choisir, affiché dans les publications et la vitrine, un emoji est deviné sinon"
+msgstr "Optional: click to choose, displayed in posts and the storefront, an emoji is guessed otherwise"
+
+msgid "Faire de «"
+msgstr "Make «"
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Fin"
+msgstr "End"
+
+msgid "Format « Jour : horaires ». Chaque ligne renseignée ajoute un jour au bloc."
+msgstr "Format: « Day: Hours ». Each filled line adds a day to the block."
+
+msgid "Format « Question | Réponse ». Chaque ligne renseignée ajoute une question dépliable."
+msgstr "Format: « Question | Answer ». Each filled line adds a collapsible question."
+
+msgid "Forme du logo"
+msgstr "Logo shape"
+
+msgid "Fréquence"
+msgstr "Frequency"
+
+msgid "Glissez pour réordonner les catégories (à la souris)"
+msgstr "Drag to reorder categories (with mouse)"
+
+msgid "Glissez pour réordonner ou changer de catégorie (à la souris)"
+msgstr "Drag to reorder or change category (with mouse)"
+
+msgid "Gmail"
+msgstr "Gmail"
+
+msgid "Identifiant de connexion (facultatif)"
+msgstr "Login ID (optional)"
+
+msgid "Identité légale et appellation de votre espace sur la vitrine publique."
+msgstr "Legal identity and name of your space on the public storefront."
+
+msgid "Identité publique du gérant de cet espace, affichée sur la vitrine (rubrique « %(rubrique)s ») : nom affiché et photo. Page réservée au support : le gérant lui-même édite ces informations depuis son propre « Mon profil »."
+msgstr "Public identity of the manager of this space, displayed on the showcase (section « %(rubrique)s »): displayed name and photo. Support-only page: the manager edits this information themselves from their own « My profile »."
+
+msgid "Illustration de %(nom)s"
+msgstr "Illustration of %(nom)s"
+
+msgid "Illustration du produit"
+msgstr "Product illustration"
+
+msgid "Image introuvable : lien direct requis (.jpg, .png, .webp…)."
+msgstr "Image not found: direct link required (.jpg, .png, .webp…)."
+
+msgid "Importer"
+msgstr "Import"
+
+msgid "Importer la catégorie entière"
+msgstr "Import the entire category"
+
+msgid "Importer ma liste de clients"
+msgstr "Import my customer list"
+
+msgid "Importer ma liste de clients (CSV, XLSX, ODS)"
+msgstr "Import my customer list (CSV, XLSX, ODS)"
+
+msgid "Importé depuis la liste des produits types : %(get_activite_display)s"
+msgstr "Imported from the standard product list: %(get_activite_display)s"
+
+msgid "Indicatif détecté automatiquement"
+msgstr "Country code detected automatically"
+
+msgid "Indiquez le motif du refus (visible par le client) :"
+msgstr "Specify the reason for refusal (visible to the customer):"
+
+msgid "Itinéraire"
+msgstr "Route"
+
+msgid "J'ai compris, activer le mode Démo"
+msgstr "I understand, enable Demo mode"
+
+msgid "Jour"
+msgstr "Day"
+
+msgid "Jours"
+msgstr "Days"
+
+msgid "L'e-mail de test part vers l'adresse de « Mon profil ». Le SMS de test part vers votre numéro Free Mobile configuré dans l'admin (passerelle V1)."
+msgstr "The test email is sent to the address in « My Profile ». The test SMS is sent to your Free Mobile number configured in the admin (V1 gateway)."
+
+msgid "L'ordre sérialisé est envoyé avec le bouton 💾 Enregistrer, en même temps que les modifications de champs."
+msgstr "The serialized order is sent with the 💾 Save button, at the same time as field modifications."
+
+msgid "La commande d'origine est repassée « Annulée » : le client peut la recommander."
+msgstr "The original order is set back to « Cancelled »: the customer can reorder it."
+
+msgid "La commande d'origine repasse « Annulée » : le client pourra la recommander."
+msgstr "The original order is set back to « Cancelled »: the customer will be able to reorder it."
+
+msgid "La fréquence de publication (hebdomadaire, quinzaine, mensuelle) se règle sur le"
+msgstr "The publication frequency (weekly, bi-weekly, monthly) is set on the"
+
+msgid "La personne doit d'abord créer son compte sur le portail (page « Devenir client »). Renseignez ensuite son e-mail ou son identifiant ci-dessous."
+msgstr "The person must first create their account on the portal (page « Become a customer »). Then enter their email or ID below."
+
+msgid "La position se règle sur la carte en haut de page (mode édition ✏️ : déplacez le marqueur). Les paniers déjà livrés ne sont pas affectés : ils conservent le nom et la position transmis aux clients."
+msgstr "The position is set on the map at the top of the page (edit mode ✏️: move the marker). Already delivered baskets are not affected: they retain the name and position sent to customers."
+
+msgid "Latitude GPS"
+msgstr "GPS Latitude"
+
+msgid "Le badge ✅ marque le catalogue actif dans les onglets ;"
+msgstr "The ✅ badge marks the active catalog in the tabs;"
+
+msgid "Le bouton ouvre une fenêtre « collez le lien de partage »,"
+msgstr "The button opens a window « paste the share link »,"
+
+msgid "Le catalogue est géré par le propriétaire."
+msgstr "The catalog is managed by the owner."
+
+msgid "Le drag n'est activé qu'au mousedown sur la poignée ⠿ (la sélection de texte dans les champs reste naturelle)."
+msgstr "Drag is only activated on mousedown on the handle ⠿ (text selection in fields remains natural)."
+
+msgid "Le prix saisi est un"
+msgstr "The entered price is a"
+
+msgid "Les"
+msgstr "The"
+
+msgid "Les clients ne peuvent choisir que les dates tombant sur ces jours (et uniquement ceux du point sélectionné)."
+msgstr "Customers can only choose dates falling on these days (and only those of the selected point)."
+
+msgid "Les commandes à traiter, refusées et annulées sont regroupées par jour de livraison — l'en-tête de chaque jour les compte par statut (code couleur). Produits rangés par catégorie. Une fois validée, une commande devient un panier : son suivi se poursuit dans la rubrique"
+msgstr "Orders to process, refused, and cancelled are grouped by delivery day — the header of each day counts them by status (color code). Products sorted by category. Once validated, an order becomes a basket: its tracking continues in the section"
+
+msgid "Les espaces démo et données associées sont supprimés à l'issue des tests."
+msgstr "Demo spaces and associated data are deleted after the tests."
+
+msgid "Les lignes reprennent les produits du catalogue actif ou restent libres (plat du jour, menu…)."
+msgstr "The lines take the products from the active catalog or remain free (dish of the day, menu, etc.)."
+
+msgid "Les lignes reprennent vos produits du catalogue actif"
+msgstr "The lines take your products from the active catalog"
+
+msgid "Les paniers sont regroupés par jour de livraison, du plus récent au plus ancien — l'en-tête de chaque jour compte les paniers par statut (code couleur : orange en préparation, vert prêt, jaune livré, vert foncé reçu). Produits rangés par catégorie. Le dernier jour est déplié."
+msgstr "Baskets are grouped by delivery day, from most recent to oldest — the header of each day counts baskets by status (color code: orange in preparation, green ready, yellow delivered, dark green received). Products sorted by category. The last day is expanded."
+
+msgid "Les produits et catégories listés viennent du catalogue actif"
+msgstr "The listed products and categories come from the active catalog"
+
+msgid "Les produits non retenus restent importables par le bouton ➕ de chaque catégorie ;"
+msgstr "Unselected products can still be imported via the ➕ button in each category;"
+
+msgid "Les valeurs"
+msgstr "The values"
+
+msgid "Libellé de la catégorie — enregistré par le 💾 Tout enregistrer en bas de page"
+msgstr "Category label — saved by the 💾 Save All at the bottom of the page"
+
+msgid "Lien Drive non reconnu : utilisez « Partager > Copier le lien » dans Google Drive."
+msgstr "Drive link not recognized: use « Share > Copy link » in Google Drive."
+
+msgid "Lien de ce média (drive, cloud…)"
+msgstr "Link to this media (Drive, cloud, etc.)"
+
+msgid "Lien direct (.jpg, .png, .webp) ou lien Google Drive. Rien n'est stocké sur le portail."
+msgstr "Direct link (.jpg, .png, .webp) or Google Drive link. Nothing is stored on the portal."
+
+msgid "Lien direct (.jpg/.png/.webp) ou lien de partage Drive — converti automatiquement."
+msgstr "Direct link (.jpg/.png/.webp) or Drive share link — automatically converted."
+
+msgid "Lien direct (.jpg/.png/.webp) ou lien de partage Drive — converti automatiquement. Rien n'est hébergé sur le portail."
+msgstr "Direct link (.jpg/.png/.webp) or Drive share link — automatically converted. Nothing is hosted on the portal."
+
+msgid "Lien image web ou Drive"
+msgstr "Web or Drive image link"
+
+msgid "Lien photo externe (drive, cloud…)"
+msgstr "External photo link (Drive, cloud, etc.)"
+
+msgid "Lien vers votre page publique"
+msgstr "Link to your public page"
+
+msgid "Lien vers votre profil public"
+msgstr "Link to your public profile"
+
+msgid "Liste"
+msgstr "List"
+
+msgid "Livraison"
+msgstr "Delivery"
+
+msgid "Livraison le"
+msgstr "Delivery on"
+
+msgid "Livré"
+msgstr "Delivered"
+
+msgid "Livrés"
+msgstr "Delivered"
+
+msgid "Localisation & Coordonnées"
+msgstr "Location & Coordinates"
+
+msgid "Longitude GPS"
+msgstr "GPS Longitude"
+
+msgid "Lundi : 17:00 – 22:00&#10;Mardi : 11:00 – 14:00&#10;Dimanche : fermé"
+msgstr "Monday: 17:00 – 22:00&#10;Tuesday: 11:00 – 14:00&#10;Sunday: closed"
+
+msgid "M'envoyer un SMS de test"
+msgstr "Send me a test SMS"
+
+msgid "M'envoyer un e-mail de test"
+msgstr "Send me a test email"
+
+msgid "Ma ferme"
+msgstr "My farm"
+
+msgid "Ma semaine type"
+msgstr "My typical week"
+
+msgid "Merci de corriger les champs indiqués ci-dessous."
+msgstr "Please correct the fields indicated below."
+
+msgid "Mes Réseaux sociaux & Liens"
+msgstr "My Social Networks & Links"
+
+msgid "Mes cartes (✅ = publiée sur la vitrine)"
+msgstr "My maps (✅ = published on the showcase)"
+
+msgid "Mes catalogues"
+msgstr "My catalogs"
+
+msgid "Mes catalogues (✅ = actif, celui des publications)"
+msgstr "My catalogs (✅ = active, the one for publications)"
+
+msgid "Mes clients — MonPetitProducteurLocal"
+msgstr "My customers — MonPetitProducteurLocal"
+
+msgid "Mes newsletters"
+msgstr "My newsletters"
+
+msgid "Mes points"
+msgstr "My points"
+
+msgid "Mes récoltes"
+msgstr "My harvests"
+
+msgid "Messagerie"
+msgstr "Messaging"
+
+msgid "Messagerie (e-mails & SMS)"
+msgstr "Messaging (emails & SMS)"
+
+msgid "Messagerie du menu Paramètres."
+msgstr "Messaging from the Settings menu."
+
+msgid "Messagerie — MonPetitProducteurLocal"
+msgstr "Messaging — MonPetitProducteurLocal"
+
+msgid "Mini-carte « Nous trouver »"
+msgstr "Mini-map « Find us »"
+
+msgid "Mode Démo"
+msgstr "Demo Mode"
+
+msgid "Modifications non enregistrées"
+msgstr "Unsaved changes"
+
+msgid "Modifier"
+msgstr "Edit"
+
+msgid "Modifier le point (nom / type / adresse)"
+msgstr "Edit the point (name / type / address)"
+
+msgid "Modèle CSV"
+msgstr "CSV template"
+
+msgid "Modèle ODS"
+msgstr "ODS template"
+
+msgid "Modèle XLSX"
+msgstr "XLSX template"
+
+msgid "Mon foodtruck"
+msgstr "My food truck"
+
+msgid "Mon profil — MonPetitProducteurLocal"
+msgstr "My profile — MonPetitProducteurLocal"
+
+msgid "Mon équipe"
+msgstr "My team"
+
+msgid "Mon équipe — MonPetitProducteurLocal"
+msgstr "My team — MonPetitProducteurLocal"
+
+msgid "MonPetitProducteurLocal"
+msgstr "MonPetitProducteurLocal"
+
+msgid "Monter"
+msgstr "Move up"
+
+msgid "Monter (vos saisies de la carte sont appliquées aussi)"
+msgstr "Move up (your map entries are also applied)"
+
+msgid "Monter la catégorie"
+msgstr "Move category up"
+
+msgid "Monter la ligne"
+msgstr "Move line up"
+
+msgid "Motif de l'annulation (visible par le client)"
+msgstr "Cancellation reason (visible to the customer)"
+
+msgid "Média"
+msgstr "Media"
+
+msgid "Média de %(nom)s"
+msgstr "Media for %(nom)s"
+
+msgid "Média de la catégorie %(nom)s"
+msgstr "Media for category %(nom)s"
+
+msgid "Médias"
+msgstr "Media"
+
+msgid "Médias de catégorie : ajout et retrait UN PAR UN (un champ url par média) — plus de saisie multiligne."
+msgstr "Category media: add and remove ONE BY ONE (one URL field per media) — no more multiline input."
+
+msgid "Ne saisissez aucune donnée de production réelle dans ce mode."
+msgstr "Do not enter any real production data in this mode."
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "Newsletter — MonPetitProducteurLocal"
+msgstr "Newsletter — MonPetitProducteurLocal"
+
+msgid "Newsletters (récoltes de la semaine, actualités) et annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les %(nb_destinataires)s adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail."
+msgstr "Newsletters (weekly harvests, news) and one-off announcements (e.g., ‘baskets available on Saturday’). Distribution goes to the %(nb_destinataires)s known email address(es) of your customers — customer accounts as well as orders without an account that left an email."
+
+msgid "Nom de la carte / boutique"
+msgstr "Map / shop name"
+
+msgid "Nom de la carte — modifiable à tout moment, même publiée"
+msgstr "Map name — can be modified at any time, even if published"
+
+msgid "Nom de la ligne libre"
+msgstr "Custom line name"
+
+msgid "Nom de la nouvelle carte / boutique"
+msgstr "New map / shop name"
+
+msgid "Nom du catalogue"
+msgstr "Catalog name"
+
+msgid "Nom du client"
+msgstr "Customer name"
+
+msgid "Nom du duplicata (obligatoire)"
+msgstr "Duplicate name (required)"
+
+msgid "Nos Réseaux sociaux & Liens"
+msgstr "Our Social Networks & Links"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Nouveau catalogue"
+msgstr "New catalog"
+
+msgid "Nouvelle carte"
+msgstr "New map"
+
+msgid "Nouvelle catégorie seule"
+msgstr "New category only"
+
+msgid "Nouvelle newsletter"
+msgstr "New newsletter"
+
+msgid "Nouvelle semaine"
+msgstr "New week"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "OVH"
+msgstr "OVH"
+
+msgid "Ordre modifié — cliquez sur 💾 Enregistrer"
+msgstr "Order modified — click on 💾 Save"
+
+msgid "Ou importer TOUTE une catégorie du catalogue (un produit par ligne, tout préchargé)"
+msgstr "Or import an ENTIRE category from the catalog (one product per line, all preloaded)"
+
+msgid "Ou ligne libre (plat, menu…)"
+msgstr "Or custom line (dish, menu, etc.)"
+
+msgid "Ouvrir la carte"
+msgstr "Open the map"
+
+msgid "Ouvrir mon Google Drive dans un nouvel onglet"
+msgstr "Open my Google Drive in a new tab"
+
+msgid "PLANNING DE PURGE & SUPPRESSION :"
+msgstr "PURGE & DELETION SCHEDULE:"
+
+msgid "Page Facebook"
+msgstr "Facebook Page"
+
+msgid "Page réservée au gérant de l'espace (ou au support)."
+msgstr "Page reserved for the space manager (or support)."
+
+msgid "Palette d'émojis v2 : familles filtrables, saisie libre conservée."
+msgstr "Emoji palette v2: filterable families, free input preserved."
+
+msgid "Panier"
+msgstr "Basket"
+
+msgid "Panier annulé"
+msgstr "Cancelled basket"
+
+msgid "Panier n°"
+msgstr "Basket #"
+
+msgid "Panier vide."
+msgstr "Empty basket."
+
+msgid "Paniers — MonPetitProducteurLocal"
+msgstr "Baskets — MonPetitProducteurLocal"
+
+msgid "Paramètres — MonPetitProducteurLocal"
+msgstr "Settings — MonPetitProducteurLocal"
+
+msgid "Passer au statut"
+msgstr "Change to status"
+
+msgid "Permettez à vos clients de suivre vos actualités en direct sur le web et les réseaux sociaux."
+msgstr "Allow your customers to follow your news live on the web and social media."
+
+msgid "Photo de"
+msgstr "Photo of"
+
+msgid "Photo du client"
+msgstr "Customer photo"
+
+msgid "Plusieurs comptes individuels peuvent gérer"
+msgstr "Multiple individual accounts can manage"
+
+msgid "Point de livraison (requis pour valider — le panier est numéroté par jour et par point) :"
+msgstr "Delivery point (required to validate — the basket is numbered by day and by point):"
+
+msgid "Point de livraison :"
+msgstr "Delivery point:"
+
+msgid "Positionnez %(nom)s :"
+msgstr "Position %(nom)s:"
+
+msgid "Pour :"
+msgstr "For:"
+
+msgid "Pour le modifier, repassez d'abord le statut à « Prêt » ou « En préparation » ci-dessous."
+msgstr "To modify it, first change the status back to ‘Ready’ or ‘In preparation’ below."
+
+msgid "Prix (€)"
+msgstr "Price (€)"
+
+msgid "Prix de la ligne libre"
+msgstr "Custom line price"
+
+msgid "Prix de référence"
+msgstr "Reference price"
+
+msgid "Prix de référence du catalogue : "
+msgstr "Catalog reference price: "
+
+msgid "Prix de vente en euros par unité"
+msgstr "Selling price in euros per unit"
+
+msgid "Prix libre"
+msgstr "Free price"
+
+msgid "Prix € (vide = prix du produit lié)"
+msgstr "Price € (empty = linked product price)"
+
+msgid "Prix/u"
+msgstr "Price/unit"
+
+msgid "Produit / plat · section"
+msgstr "Product / dish · section"
+
+msgid "Produit(s) indisponible(s) à cette date"
+msgstr "Product(s) unavailable on this date"
+
+msgid "Produits commandés — %(nom)s"
+msgstr "Ordered products — %(nom)s"
+
+msgid "Produits déjà présents dans votre liste active"
+msgstr "Products already in your active list"
+
+msgid "Produits types"
+msgstr "Typical products"
+
+msgid "Produits types par activité"
+msgstr "Typical products by activity"
+
+msgid "Profil gérant — %(espace)s — MonPetitProducteurLocal"
+msgstr "Manager profile — %(espace)s — MonPetitProducteurLocal"
+
+msgid "Précisions"
+msgstr "Details"
+
+msgid "Précisions du client"
+msgstr "Customer details"
+
+msgid "Préparer / modifier"
+msgstr "Prepare / edit"
+
+msgid "Présentez votre établissement en quelques phrases…"
+msgstr "Describe your establishment in a few sentences…"
+
+msgid "Prêts"
+msgstr "Ready"
+
+msgid "Publications — MonPetitProducteurLocal"
+msgstr "Publications — MonPetitProducteurLocal"
+
+msgid "Publier la"
+msgstr "Publish the"
+
+msgid "Publier sur la vitrine"
+msgstr "Publish on the showcase"
+
+msgid "Publiée"
+msgstr "Published"
+
+msgid "Publiée sur la vitrine publique"
+msgstr "Published on the public showcase"
+
+msgid "Quantité"
+msgstr "Quantity"
+
+msgid "Quantité :"
+msgstr "Quantity:"
+
+msgid "Quantité livrée"
+msgstr "Delivered quantity"
+
+msgid "Quantité mise en vente — vide = illimité. Le restant décompte les commandes validées."
+msgstr "Quantity for sale — empty = unlimited. The remaining subtracts validated orders."
+
+msgid "Quantité retenue pour"
+msgstr "Quantity reserved for"
+
+msgid "Quantité à ajouter"
+msgstr "Quantity to add"
+
+msgid "Quantité à retenir (0 = retirer la ligne)"
+msgstr "Quantity to reserve (0 = remove the line)"
+
+msgid "Quantités ajustables en place, à côté de chaque produit (0 = retirer la ligne) :"
+msgstr "Quantities adjustable in place, next to each product (0 = remove the line):"
+
+msgid "Quantités estimées de la %(recolte)s de la semaine du %(semaine_lundi)s : la colonne « Reste » est l'estimation moins ce qui est déjà commandé. Vous pouvez saisir plus : le panier reste ajustable à la préparation."
+msgstr "Estimated quantities for the %(recolte)s of the week starting %(semaine_lundi)s: the « Remaining » column is the estimate minus what has already been ordered. You can enter more: the basket remains adjustable during preparation."
+
+msgid "Quelques lignes de présentation pour vos visiteurs et clients."
+msgstr "A few lines of introduction for your visitors and customers."
+
+msgid "Raccourcis clavier : "
+msgstr "Keyboard shortcuts: "
+
+msgid "Raccourcis clavier de la page Cartes : N crée une carte (ouvre le bloc replié et focus le nom), A ouvre l'ajout de ligne, « ? » ouvre l'aide. Inactifs pendant la saisie."
+msgstr "Keyboard shortcuts for the Cards page: N creates a card (opens the collapsed block and focuses the name), A opens the line addition, « ? » opens help. Inactive during input."
+
+msgid "Raccourcis clavier de la page Catalogues : N crée un nouvel article (focus dans le champ du bloc ➕), S enregistre tout le formulaire, « ? » ouvre l'aide. Inactifs pendant la saisie."
+msgstr "Keyboard shortcuts for the Catalogs page: N creates a new item (focuses the field in the ➕ block), S saves the entire form, « ? » opens help. Inactive during input."
+
+msgid "Raccourcis de la page"
+msgstr "Page shortcuts"
+
+msgid "Ranger ce catalogue (réactivable)"
+msgstr "Archive this catalog (can be reactivated)"
+
+msgid "Rattacher"
+msgstr "Attach"
+
+msgid "Rattacher le support choisi"
+msgstr "Attach the selected support"
+
+msgid "Rattacher un compte"
+msgstr "Attach an account"
+
+msgid "Rattacher à l'exploitation"
+msgstr "Attach to the farm"
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Rechercher un client…"
+msgstr "Search for a customer…"
+
+msgid "Refuser…"
+msgstr "Refuse…"
+
+msgid "Refusée — motif :"
+msgstr "Refused — reason:"
+
+msgid "Refusées"
+msgstr "Refused"
+
+msgid "Regroupés par identité de contact : compte client, ou nom + e-mail / téléphone pour les clients sans compte."
+msgstr "Grouped by contact identity: customer account, or name + email / phone for customers without an account."
+
+msgid "Renommer"
+msgstr "Rename"
+
+msgid "Renseignez la"
+msgstr "Fill in the"
+
+msgid "Repris du catalogue à l'import, ajustable ici"
+msgstr "Taken from the catalog on import, adjustable here"
+
+msgid "Reste (estimé)"
+msgstr "Remaining (estimated)"
+
+msgid "Retapez le nouveau mot de passe pour vérifier."
+msgstr "Re-enter the new password to verify."
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Retirer (vos autres saisies sont appliquées aussi)"
+msgstr "Remove (your other inputs are also applied)"
+
+msgid "Retirer ce média"
+msgstr "Remove this media"
+
+msgid "Retirer ce produit du catalogue"
+msgstr "Remove this product from the catalog"
+
+msgid "Retirer du catalogue"
+msgstr "Remove from catalog"
+
+msgid "Retirer du catalogue les produits cochés ? Les commandes passées sont conservées."
+msgstr "Remove the checked products from the catalog? Past orders are preserved."
+
+msgid "Retirer la ligne"
+msgstr "Remove the line"
+
+msgid "Retirer les produits cochés"
+msgstr "Remove checked products"
+
+msgid "Retirer « %(nom)s » du catalogue ? Les commandes passées sont conservées."
+msgstr "Remove « %(nom)s » from the catalog? Past orders are preserved."
+
+msgid "Retirés"
+msgstr "Removed"
+
+msgid "Retour au dashboard"
+msgstr "Back to dashboard"
+
+msgid "Retour aux paniers"
+msgstr "Back to baskets"
+
+msgid "Retour à l'espace pro"
+msgstr "Back to pro space"
+
+msgid "Retour à la liste des paniers"
+msgstr "Back to basket list"
+
+msgid "Retour à mes catalogues"
+msgstr "Back to my catalogs"
+
+msgid "Réactiver ce catalogue et en faire le catalogue actif"
+msgstr "Reactivate this catalog and make it the active catalog"
+
+msgid "Récolte insuffisante cette semaine"
+msgstr "Insufficient harvest this week"
+
+msgid "Rôle affiché sur la vitrine publique"
+msgstr "Role displayed on the public showcase"
+
+msgid "Rôle public"
+msgstr "Public role"
+
+msgid "Saisir un commentaire..."
+msgstr "Enter a comment..."
+
+msgid "Saisir une commande directe"
+msgstr "Enter a direct order"
+
+msgid "Saisir une commande — MonPetitProducteurLocal"
+msgstr "Enter an order — MonPetitProducteurLocal"
+
+msgid "Saisons types de ce produit"
+msgstr "Typical seasons for this product"
+
+msgid "Sans catégorie"
+msgstr "No category"
+
+msgid "Sans configuration e-mail (EMAIL_HOST), les messages sont journalisés au lieu d'être envoyés. Sur AlwaysData, ajoutez"
+msgstr "Without email configuration (EMAIL_HOST), messages are logged instead of being sent. On AlwaysData, add"
+
+msgid "Section (optionnel)"
+msgstr "Section (optional)"
+
+msgid "Section de la ligne (Entrées, Plats, Fromages…), reprise du catalogue à l'import"
+msgstr "Line section (Starters, Dishes, Cheeses…), taken from the catalog on import"
+
+msgid "Sections des paramètres"
+msgstr "Parameter sections"
+
+msgid "Selon métier"
+msgstr "By profession"
+
+msgid "Semaine en cours"
+msgstr "Current week"
+
+msgid "Semaine prochaine"
+msgstr "Next week"
+
+msgid "Semaine précédente"
+msgstr "Previous week"
+
+msgid "Semaine suivante"
+msgstr "Next week"
+
+msgid "Semaine suivante ➡️"
+msgstr "Next week ➡️"
+
+msgid "Serveur SMTP d'envoi de vos publications (newsletters, annonces, notifications de panier) : renseignez-le ici pour que vos e-mails partent au nom de votre espace, sans dépendre de la configuration du serveur. Champs vides = paramètre retiré."
+msgstr "SMTP server for sending your publications (newsletters, announcements, cart notifications): enter it here so your emails are sent under your space's name, without relying on the server's configuration. Empty fields = parameter removed."
+
+msgid "Serveur SMTP d'envoi de vos publications (newsletters, annonces, notifications de panier) : renseignez-le ici pour que vos e-mails partent au nom de votre ferme, sans dépendre de la configuration du serveur. Champs vides = paramètre retiré."
+msgstr "SMTP server for sending your publications (newsletters, announcements, cart notifications): enter it here so your emails are sent under your farm's name, without relying on the server's configuration. Empty fields = parameter removed."
+
+msgid "Seul le propriétaire du compte peut ajouter ou retirer des membres."
+msgstr "Only the account owner can add or remove members."
+
+msgid "Site web officiel"
+msgstr "Official website"
+
+msgid "Souhaité (client)"
+msgstr "Requested (customer)"
+
+msgid "Statut du panier"
+msgstr "Cart status"
+
+msgid "Stock publié"
+msgstr "Published stock"
+
+msgid "Stock publié (vide = illimité, sans suivi)"
+msgstr "Published stock (empty = unlimited, no tracking)"
+
+msgid "Suivi des modifications : tout champ édité dans le bloc produits"
+msgstr "Change tracking: any field edited in the products block"
+
+msgid "Support de l'instance"
+msgstr "Instance support"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Supprimer DÉFINITIVEMENT «"
+msgstr "PERMANENTLY delete «"
+
+msgid "Supprimer ce catalogue archivé"
+msgstr "Delete this archived catalog"
+
+msgid "Supprimer ce créneau"
+msgstr "Delete this slot"
+
+msgid "Supprimer définitivement ce catalogue archivé"
+msgstr "Permanently delete this archived catalog"
+
+msgid "Supprimer définitivement ce préréglage et son contenu (les produits déjà commandés sont conservés hors catalogue : l'historique reste intact)"
+msgstr "Permanently delete this preset and its content (already ordered products are kept outside the catalog: history remains intact)"
+
+msgid "Supprimer la %(recolte)s du %(lundi)s ?"
+msgstr "Delete the %(recolte)s from %(lundi)s?"
+
+msgid "Supprimer la catégorie"
+msgstr "Delete the category"
+
+msgid "Supprimer la catégorie (les produits sont conservés)"
+msgstr "Delete the category (products are kept)"
+
+msgid "Supprimer la catégorie « %(nom)s » ? Les produits deviennent « sans catégorie » (aucun produit supprimé)."
+msgstr "Delete the category « %(nom)s »? Products will become « uncategorized » (no products deleted)."
+
+msgid "Supprimer le point"
+msgstr "Delete the point"
+
+msgid "Sélectionner un produit à ajouter"
+msgstr "Select a product to add"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "Total (€)"
+msgstr "Total (€)"
+
+msgid "Total ligne"
+msgstr "Line total"
+
+msgid "Tous les points"
+msgstr "All points"
+
+msgid "Tout ce qui concerne votre compte et votre espace (%(libelle_fiche)s), sur une seule page. Chaque section s'enregistre séparément — pensez à cliquer sur le bouton 💾 de la section modifiée."
+msgstr "Everything related to your account and your space (%(libelle_fiche)s), on a single page. Each section saves separately — remember to click the 💾 button of the modified section."
+
+msgid "Tout cocher"
+msgstr "Select all"
+
+msgid "Tout enregistrer"
+msgstr "Save all"
+
+msgid "Tout producteur peut déclarer des créneaux récurrents sur un marché (stand hebdomadaire, une semaine sur deux, mensuel…). Les"
+msgstr "Any producer can declare recurring slots on a market (weekly stall, every other week, monthly, etc.)."
+
+msgid "Tout voir"
+msgstr "View all"
+
+msgid "Toutes"
+msgstr "All"
+
+msgid "Triés par heure, colonne du jour surlignée."
+msgstr "Sorted by time, today's column highlighted."
+
+msgid "Trois façons d'alimenter la carte : un produit du catalogue actif (prix, unité et descriptif préchargés), toute une catégorie d'un coup, ou une ligne libre (plat du jour, menu…)."
+msgstr "Three ways to populate the menu: a product from the active catalog (price, unit, and description preloaded), an entire category at once, or a free line (dish of the day, menu, etc.)."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Téléphone"
+msgstr "Phone"
+
+msgid "Téléphone (optionnel)"
+msgstr "Phone (optional)"
+
+msgid "URL du logo"
+msgstr "Logo URL"
+
+msgid "Un ou plusieurs médias pour personnaliser la catégorie"
+msgstr "One or more media to customize the category"
+
+msgid "Un produit du catalogue actif"
+msgstr "A product from the active catalog"
+
+msgid "Un seul"
+msgstr "Only one"
+
+msgid "Un seul bouton 💾"
+msgstr "A single 💾 button"
+
+msgid "Un seul catalogue est actif (✅)"
+msgstr "Only one catalog is active (✅)"
+
+msgid "Un texte ici active le bloc « À propos » sur la vitrine."
+msgstr "Text here activates the « About » block on the showcase."
+
+msgid "Une fois créée, glissez-y des"
+msgstr "Once created, drag items into it"
+
+msgid "Une « carte » est une liste publiée sur votre vitrine : carte de plats (restaurant, foodtruck), buffets (traiteur) ou articles en boutique (fromager, apiculteur, conserverie…)."
+msgstr "A « menu » is a published list on your showcase: dish menu (restaurant, food truck), buffets (caterer), or shop items (cheesemonger, beekeeper, cannery, etc.)."
+
+msgid "Usage temporaire & essai de fonctionnalités"
+msgstr "Temporary use & feature testing"
+
+msgid "Valider"
+msgstr "Validate"
+
+msgid "Ventes — MonPetitProducteurLocal"
+msgstr "Sales — MonPetitProducteurLocal"
+
+msgid "Vers le bas"
+msgstr "Down"
+
+msgid "Vers le haut"
+msgstr "Up"
+
+msgid "Vide = prix de référence du catalogue, affiché tel quel en vitrine"
+msgstr "Empty = catalog reference price, displayed as-is on the showcase"
+
+msgid "Ville"
+msgstr "City"
+
+msgid "Voir le catalogue pour"
+msgstr "View the catalog for"
+
+msgid "Vos annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les"
+msgstr "Your one-off announcements (e.g., « baskets available on Saturday »). The distribution goes to"
+
+msgid "Vos bulletins d'actualité (récoltes de la semaine, actualités de la ferme). La diffusion part vers les %(nb_destinataires)s adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail."
+msgstr "Your newsletters (weekly harvests, farm news). The distribution goes to the %(nb_destinataires)s known email address(es) of your customers — both customer accounts and orders without an account that left an email."
+
+msgid "Vos commandes de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les commandes du jour."
+msgstr "Your weekly orders in 7 boxes: navigate week by week, each box lists the day's orders."
+
+msgid "Vos identifiants de connexion (e-mail, identifiant) se modifient dans la section 🔐 Sécurité ci-dessous."
+msgstr "Your login credentials (email, username) can be modified in the 🔐 Security section below."
+
+msgid "Vos lieux de mise en relation avec la clientèle et leurs"
+msgstr "Your customer interaction locations and their"
+
+msgid "Vos paniers de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les paniers du jour."
+msgstr "Your weekly baskets in 7 boxes: navigate week by week, each box lists the day's baskets."
+
+msgid "Vos points sur une carte : recherche"
+msgstr "Your points on a map: search"
+
+msgid "Votre catalogue est vide."
+msgstr "Your catalog is empty."
+
+msgid "Votre identité de compte individuel : prénom, nom, e-mail, téléphone et photo (lien externe). Modifier votre nom met à jour toutes vos commandes et paniers passés."
+msgstr "Your individual account identity: first name, last name, email, phone, and photo (external link). Changing your name updates all your past orders and baskets."
+
+msgid "Votre identité de compte individuel : prénom, nom, téléphone et photo (lien externe). Ces informations servent aux clients et aux autres producteurs pour vous identifier et vous contacter. Modifier votre nom met à jour toutes vos commandes et paniers passés — exactement comme sur le profil du compte client : seuls vos droits diffèrent. Votre e-mail, sensible (récupération de compte), se gère dans la section 🔐 Sécurité ci-dessous."
+msgstr "Your individual account identity: first name, last name, phone, and photo (external link). This information is used by customers and other producers to identify and contact you. Changing your name updates all your past orders and baskets — exactly like on the customer account profile: only your permissions differ. Your email, which is sensitive (account recovery), is managed in the 🔐 Security section below."
+
+msgid "Votre vitrine affiche la carte"
+msgstr "Your showcase displays the menu"
+
+msgid "active"
+msgstr "active"
+
+msgid "adresse"
+msgstr "address"
+
+msgid "adresse(s) e-mail connues de vos clients."
+msgstr "known email address(es) of your customers."
+
+msgid "aide"
+msgstr "help"
+
+msgid "ajoute une ligne avec vignette,"
+msgstr "adds a line with a thumbnail,"
+
+msgid "ajouter une ligne"
+msgstr "add a line"
+
+msgid "ajouter une ligne · "
+msgstr "add a line · "
+
+msgid "ajouté le"
+msgstr "added on"
+
+msgid "ajusté"
+msgstr "adjusted"
+
+msgid "ajusté :"
+msgstr "adjusted:"
+
+msgid "appliquent aussi vos saisies en cours — rien n'est perdu."
+msgstr "also apply your current entries — nothing is lost."
+
+msgid "archiver range sans rien supprimer,"
+msgstr "archive without deleting anything,"
+
+msgid "au"
+msgstr "to the"
+
+msgid "aucun créneau"
+msgstr "no time slot"
+
+msgid "avec ce filtre"
+msgstr "with this filter"
+
+msgid "avec le champ de recherche intégré."
+msgstr "with the built-in search field."
+
+msgid "boutiques / points de vente"
+msgstr "shops / points of sale"
+
+msgid "brouillon éditable — ⚡ pour le publier"
+msgstr "editable draft — ⚡ to publish"
+
+msgid "c'est ce contenu qui constitue le décompte de production et l'export comptable."
+msgstr "this content constitutes the production tally and accounting export."
+
+msgid "c'est lui qui alimente vos"
+msgstr "it feeds your"
+
+msgid "capacité"
+msgstr "capacity"
+
+msgid "catalogue : "
+msgstr "catalog: "
+
+msgid "catalogue préréglage"
+msgstr "catalog preset"
+
+msgid "changez de catalogue dans"
+msgstr "change catalog in"
+
+msgid "ci-dessous, ou partez d'une liste toute prête : les"
+msgstr "below, or start from a ready-made list: the"
+
+msgid "client avec compte"
+msgstr "customer with account"
+
+msgid "cliquez l'endroit sur la carte, le formulaire minimal s'ouvre avec l'adresse déduite automatiquement."
+msgstr "click the location on the map, the minimal form opens with the address automatically deduced."
+
+msgid "cliquez ou déplacez le marqueur"
+msgstr "click or move the marker"
+
+msgid "cliquez pour les afficher"
+msgstr "click to display them"
+
+msgid "commandes, paniers et"
+msgstr "orders, carts and"
+
+msgid "commandés"
+msgstr "ordered"
+
+msgid "complet"
+msgstr "complete"
+
+msgid "compte"
+msgstr "account"
+
+msgid "conserver la quantité actuelle."
+msgstr "keep the current quantity."
+
+msgid "contact préféré :"
+msgstr "preferred contact:"
+
+msgid "créneau"
+msgstr "time slot"
+
+msgid "créneaux au clic sur un marqueur."
+msgstr "time slots on marker click."
+
+msgid "dans le .env pour un envoi réel."
+msgstr "in the .env for actual sending."
+
+msgid "dans le .env pour un envoi réel. Configurez votre serveur SMTP personnel depuis la page"
+msgstr "in the .env for actual sending. Configure your personal SMTP server from the page"
+
+msgid "dans le .env pour un envoi réel. Configurez votre serveur SMTP personnel depuis la page ✉️ Messagerie du menu Paramètres."
+msgstr "in the .env for actual sending. Configure your personal SMTP server from the ✉️ Messaging page in the Settings menu."
+
+msgid "dans un champ média est aussi converti automatiquement."
+msgstr "in a media field is also automatically converted."
+
+msgid "dashboard"
+msgstr "dashboard"
+
+msgid "demandé :"
+msgstr "requested:"
+
+msgid "diffusée le"
+msgstr "sent on"
+
+msgid "diffusée le %(envoye_le)s"
+msgstr "sent on %(envoye_le)s"
+
+msgid "dispo estimée :"
+msgstr "estimated availability:"
+
+msgid "déjà dans votre liste"
+msgstr "already in your list"
+
+msgid "déjà pré-structurées par catégorie et illustrées par les médias héros."
+msgstr "already pre-structured by category and illustrated with hero media."
+
+msgid "déplacez un marqueur, une fenêtre propose l'adresse déduite (modifiable) — enregistrez ou annulez."
+msgstr "move a marker, a window suggests the deduced address (editable) — save or cancel."
+
+msgid "elles ne bloquent ni ne décomptent aucune commande. Laissez vide un produit pour l'écarter de la publication."
+msgstr "they do not block or deduct any order. Leave a product empty to exclude it from publication."
+
+msgid "email (si connu)"
+msgstr "email (if known)"
+
+msgid "emplacements / arrêts foodtruck"
+msgstr "locations / food truck stops"
+
+msgid "en bas de page (commun aux produits, catégories et médias)."
+msgstr "at the bottom of the page (common to products, categories, and media)."
+
+msgid "en permanence, en plus de"
+msgstr "permanently, in addition to"
+
+msgid "enregistre"
+msgstr "saves"
+
+msgid "est partagée."
+msgstr "is shared."
+
+msgid "estimations"
+msgstr "estimates"
+
+msgid "et ajoutez ses médias dans son en-tête."
+msgstr "and add its media in its header."
+
+msgid "et le prix pour chaque produit retenu. Ces quantités sont des"
+msgstr "and the price for each selected product. These quantities are"
+
+msgid "et remplit le champ média voisin ; un lien Drive collé à la main"
+msgstr "and fills the adjacent media field; a Drive link pasted manually"
+
+msgid "et vos"
+msgstr "and your"
+
+msgid "ex : 2,50"
+msgstr "e.g.: 2.50"
+
+msgid "ex : pot 500 g"
+msgstr "e.g.: 500 g jar"
+
+msgid "hôte"
+msgstr "host"
+
+msgid "identifiant = votre adresse Gmail, mot de passe = "
+msgstr "identifier = your Gmail address, password = "
+
+msgid "identifiant = votre adresse Gmail, mot de passe = mot de passe d'application (à créer dans votre compte Google, pas votre mot de passe habituel)."
+msgstr "identifier = your Gmail address, password = application password (to be created in your Google account, not your usual password)."
+
+msgid "identifiants de votre adresse e-mail OVH."
+msgstr "credentials for your OVH email address."
+
+msgid "illimité"
+msgstr "unlimited"
+
+msgid "importé"
+msgstr "imported"
+
+msgid "issu de la"
+msgstr "from the"
+
+msgid "jours couverts"
+msgstr "covered days"
+
+msgid "l'ensemble. Les liens vides sont ignorés côté serveur."
+msgstr "the whole. Empty links are ignored server-side."
+
+msgid "la publiée,"
+msgstr "the published one,"
+
+msgid "la retire"
+msgstr "removes it"
+
+msgid "le catalogue actif est géré par le propriétaire de l'espace."
+msgstr "the active catalog is managed by the space owner."
+
+msgid "le contenu est"
+msgstr "the content is"
+
+msgid "le convertit en lien d'affichage direct (uc?export=view&id=ID)"
+msgstr "converts it into a direct display link (uc?export=view&id=ID)"
+
+msgid "le plus simple"
+msgstr "the simplest"
+
+msgid "les archives."
+msgstr "the archives."
+
+msgid "les brouillons,"
+msgstr "the drafts,"
+
+msgid "libre"
+msgstr "free"
+
+msgid "listes de référence"
+msgstr "reference lists"
+
+msgid "livré"
+msgstr "delivered"
+
+msgid "localisés sur la carte"
+msgstr "located on the map"
+
+msgid "logo…"
+msgstr "logo…"
+
+msgid "marchés"
+msgstr "markets"
+
+msgid "marquées « reprise »"
+msgstr "marked as « pickup »"
+
+msgid "modifiez uniquement ce qui change, laissez le reste tel quel."
+msgstr "only edit what changes, leave the rest as is."
+
+msgid "mot de passe d'application"
+msgstr "application password"
+
+msgid "motif :"
+msgstr "reason:"
+
+msgid "non localisé — le placer sur la carte"
+msgstr "not located — place it on the map"
+
+msgid "nouveau"
+msgstr "new"
+
+msgid "nouvelle"
+msgstr "new"
+
+msgid "nouvelle carte"
+msgstr "new card"
+
+msgid "nouvelle carte · "
+msgstr "new card · "
+
+msgid "n°"
+msgstr "No."
+
+msgid "ou"
+msgstr "or"
+
+msgid "ou créée ici, avec médias externes par produit et par catégorie."
+msgstr "or create it here, with external media per product and category."
+
+msgid "ou restent libres (plat du jour, menu…) : prix, unités, descriptifs et médias sont préchargés du catalogue, puis ajustables ligne à ligne, comme dans « Mes catalogues » : une seule sauvegarde"
+msgstr "or remain free (daily special, menu, etc.): prices, units, descriptions, and media are preloaded from the catalog, then adjustable line by line, as in « My Catalogs »: a single save"
+
+msgid "paniers de capacité / semaine"
+msgstr "baskets capacity / week"
+
+msgid "par carte."
+msgstr "per card."
+
+msgid "passe en surbrillance et le badge « ✏️ Modifications non enregistrées » apparaît dans la barre 💾 jusqu'à la sauvegarde — plus d'incertitude sur ce qui est appliqué."
+msgstr "highlights and the « ✏️ Unsaved changes » badge appears in the 💾 bar until saved — no more uncertainty about what is applied."
+
+msgid "passées"
+msgstr "past"
+
+msgid "point"
+msgstr "point"
+
+msgid "port"
+msgstr "port"
+
+msgid "position"
+msgstr "position"
+
+msgid "pour calculer automatiquement adresse et coordonnées GPS"
+msgstr "to automatically calculate address and GPS coordinates"
+
+msgid "pour toute la carte : prix, stocks, sections, descriptifs et noms libres. Les boutons"
+msgstr "for the entire card: prices, stock, sections, descriptions, and free names. The buttons"
+
+msgid "prenom.nom@exemple.fr"
+msgstr "first.last@example.com"
+
+msgid "prix"
+msgstr "price"
+
+msgid "prix de référence"
+msgstr "reference price"
+
+msgid "prix à définir"
+msgstr "price to be set"
+
+msgid "prix, unités, descriptifs et médias préchargés"
+msgstr "prices, units, descriptions, and media preloaded"
+
+msgid "produit(s) sélectionné(s) — copiés dans votre liste active (catégories créées automatiquement)"
+msgstr "selected product(s) — copied to your active list (categories created automatically)"
+
+msgid "produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché, en une fois. Tout champ modifié passe en surbrillance orange et le badge « ✏️ Modifications non enregistrées » apparaît jusqu'à la sauvegarde. Glisser-déposer : saisissez la poignée ⠿ d'un produit pour le déplacer (au sein d'une catégorie ou vers une autre), ou celle d'une catégorie pour réordonner. « Autre… » ouvre une unité personnalisée. Prix ou descriptif vide = effacé."
+msgstr "products (labels, units, prices, descriptions, media), categories (labels, media), and the displayed order, all at once. Any modified field highlights in orange and the « ✏️ Unsaved changes » badge appears until saved. Drag and drop: grab the ⠿ handle of a product to move it (within a category or to another), or the handle of a category to reorder. « Other… » opens a custom unit. Empty price or description = deleted."
+
+msgid "propriétaire"
+msgstr "owner"
+
+msgid "préréglage"
+msgstr "preset"
+
+msgid "publications saisonnières"
+msgstr "seasonal publications"
+
+msgid "publications vitrines"
+msgstr "showcase publications"
+
+msgid "publications."
+msgstr "publications."
+
+msgid "quantité estimée"
+msgstr "estimated quantity"
+
+msgid "recadrage"
+msgstr "cropping"
+
+msgid "recherchez une commune"
+msgstr "search for a town"
+
+msgid "reprendre mes contacts historiques"
+msgstr "retrieve my historical contacts"
+
+msgid "reprises"
+msgstr "pickups"
+
+msgid "requis — le panier est numéroté par jour et par point"
+msgstr "required — the basket is numbered by day and by point"
+
+msgid "retirer la ligne"
+msgstr "remove the line"
+
+msgid "retiré à la validation"
+msgstr "removed upon validation"
+
+msgid "récolte du"
+msgstr "harvest of"
+
+msgid "récurrents — visibles sur votre vitrine et proposés à la commande."
+msgstr "recurring — visible on your showcase and available for order."
+
+msgid "saisonnière ou fixe, importée des"
+msgstr "seasonal or fixed, imported from"
+
+msgid "sans catégorie"
+msgstr "uncategorized"
+
+msgid "sans identifiant"
+msgstr "without an ID"
+
+msgid "sans point"
+msgstr "without a point"
+
+msgid "sem."
+msgstr "wk."
+
+msgid "si besoin."
+msgstr "if needed."
+
+msgid "si votre offre inclut le service e-mail."
+msgstr "if your offer includes the email service."
+
+msgid "signale un écart avec la commande."
+msgstr "indicates a discrepancy with the order."
+
+msgid "sont vos lieux de mise en relation :"
+msgstr "are your meeting points:"
+
+msgid "suggéré"
+msgstr "suggested"
+
+msgid "support — jamais affiché sur la vitrine"
+msgstr "support — never displayed on the showcase"
+
+msgid "supprime définitivement le préréglage (les produits déjà commandés sont conservés hors catalogue : l'historique des commandes reste intact)."
+msgstr "permanently deletes the preset (already ordered products are kept outside the catalog: order history remains intact)."
+
+msgid "sur la vitrine"
+msgstr "on the showcase"
+
+msgid "sur-commandé"
+msgstr "over-ordered"
+
+msgid "sur-commandé cette semaine"
+msgstr "over-ordered this week"
+
+msgid "tout enregistrer"
+msgstr "save all"
+
+msgid "types"
+msgstr "types"
+
+msgid "types de votre métier sont importés en un clic, puis libres d'être modifiés."
+msgstr "your business types are imported in one click, then free to be modified."
+
+msgid "téléphone (si pas d'e-mail)"
+msgstr "phone (if no email)"
+
+msgid "un catalogue par saison ou par usage."
+msgstr "one catalog per season or per use."
+
+msgid "une liste de catégories et de"
+msgstr "a list of categories and"
+
+msgid "verrouillé en lecture seule"
+msgstr "locked in read-only mode"
+
+msgid "vide"
+msgstr "empty"
+
+msgid "viennent de la semaine du"
+msgstr "come from the week of"
+
+msgid "visible en édition uniquement"
+msgstr "visible in edit mode only"
+
+msgid "voir sur la carte"
+msgstr "view on map"
+
+msgid "vos créneaux « une semaine sur deux » ou mensuels qui ne tombent pas cette semaine :"
+msgstr "your slots « every other week » or monthly that do not fall this week:"
+
+msgid "votre accès actuel"
+msgstr "your current access"
+
+msgid "vous l'ajusterez chaque semaine dans votre récolte si nécessaire."
+msgstr "you will adjust it each week in your harvest if necessary."
+
+msgid "«"
+msgstr "«"
+
+msgid "« Livraison »"
+msgstr "‘Delivery’"
+
+msgid "« Une semaine sur deux » suit les semaines ISO : paires ou impaires, indiqué sur chaque créneau avec sa date."
+msgstr "‘Every other week’ follows ISO weeks: even or odd, indicated on each slot with its date."
+
+msgid "»"
+msgstr "‘’"
+
+msgid "» ? Rien n'est supprimé : il reste réactivable ci-dessous."
+msgstr "‘? Nothing is deleted: it can be reactivated below."
+
+msgid "» avec ses catégories et produits ? Cette action est irréversible."
+msgstr "‘ with its categories and products? This action is irreversible."
+
+msgid "» le catalogue actif (celui des publications)"
+msgstr "‘ the active catalog (the one used for publications)"
+
+msgid "À traiter"
+msgstr "To process"
+
+msgid "Éditer en détail"
+msgstr "Edit in detail"
+
+msgid "Éditer l'article"
+msgstr "Edit the item"
+
+msgid "Édition détaillée : photo, descriptif complet"
+msgstr "Detailed editing: photo, full description"
+
+msgid "à"
+msgstr "to"
+
+msgid "à définir à la validation"
+msgstr "to be defined upon validation"
+
+msgid "à venir"
+msgstr "Upcoming"
+
+msgid "—"
+msgstr "—"
+
+msgid "— MonPetitMaraicher"
+msgstr "— MonPetitMaraicher"
+
+msgid "— MonPetitProducteurLocal"
+msgstr "— MonPetitProducteurLocal"
+
+msgid "— aucun —"
+msgstr "— none —"
+
+msgid "— choisir un point —"
+msgstr "— select a location —"
+
+msgid "— dispo estimée :"
+msgstr "— estimated availability:"
+
+msgid "— ou ligne libre ci-dessous —"
+msgstr "— or free line below —"
+
+msgid "— récolte du"
+msgstr "— harvest from"
+
+msgid "— sans catégorie —"
+msgstr "— no category —"
+
+msgid "… ou nouvelle catégorie"
+msgstr "... or new category"
+
+msgid "ℹ️ Diffusion"
+msgstr "ℹ️ Distribution"
+
+msgid "⌨️ Raccourcis clavier :"
+msgstr "⌨️ Keyboard shortcuts:"
+
+msgid "☁️ Drive"
+msgstr "☁️ Drive"
+
+msgid "♻️ Réactiver"
+msgstr "♻️ Reactivate"
+
+msgid "⚡ Activer"
+msgstr "⚡ Activate"
+
+msgid "✅ actif — alimente les publications"
+msgstr "✅ active — feeds publications"
+
+msgid "✉️ M'envoyer un e-mail de test"
+msgstr "✉️ Send me a test email"
+
+msgid "✉️ Mes newsletters"
+msgstr "✉️ My newsletters"
+
+msgid "✉️ Messagerie (e-mails &amp; SMS)"
+msgstr "✉️ Messaging (emails &amp; SMS)"
+
+msgid "✉️ Nouvelle newsletter"
+msgstr "✉️ New newsletter"
+
+msgid "✍️"
+msgstr "✍️"
+
+msgid "✏️ Mode édition"
+msgstr "✏️ Edit mode"
+
+msgid "✏️ Renommer"
+msgstr "✏️ Rename"
+
+msgid "✖ Supprimer"
+msgstr "✖ Delete"
+
+msgid "❌ Annulées client"
+msgstr "❌ Cancelled by customer"
+
+msgid "❌ Image introuvable : lien direct requis (.jpg, .png, .webp…)."
+msgstr "❌ Image not found: direct link required (.jpg, .png, .webp…)."
+
+msgid "➕ Ajouter au catalogue «"
+msgstr "➕ Add to catalog ‘"
+
+msgid "➕ Ajouter un"
+msgstr "➕ Add a"
+
+msgid "➕ Créer"
+msgstr "➕ Create"
+
+msgid "➕ Créer l'"
+msgstr "➕ Create the"
+
+msgid "➕ Nouveau point"
+msgstr "➕ New location"
+
+msgid "⬅️ Semaine précédente"
+msgstr "⬅️ Previous week"
+
+msgid "🏷 Créer la catégorie"
+msgstr "🏷 Create the category"
+
+msgid "👤 Aucune photo"
+msgstr "👤 No photo"
+
+msgid "👤 Photo de profil"
+msgstr "👤 Profile picture"
+
+msgid "👤 Photo du gérant"
+msgstr "👤 Manager's photo"
+
+msgid "💡 Exemples de configuration SMTP"
+msgstr "💡 SMTP configuration examples"
+
+msgid "💾 Créer l'annonce"
+msgstr "💾 Create the announcement"
+
+msgid "💾 Créer la newsletter"
+msgstr "💾 Create the newsletter"
+
+msgid "💾 Enregistrer la messagerie"
+msgstr "💾 Save messaging"
+
+msgid "📋 Liste"
+msgstr "📋 List"
+
+msgid "📌 Annonces"
+msgstr "📌 Announcements"
+
+msgid "📌 Mes annonces"
+msgstr "📌 My announcements"
+
+msgid "📌 Nouvelle annonce"
+msgstr "📌 New announcement"
+
+msgid "📍 Point :"
+msgstr "📍 Location:"
+
+msgid "📑 Dupliquer"
+msgstr "📑 Duplicate"
+
+msgid "📚 Importer des produits types"
+msgstr "📚 Import template products"
+
+msgid "📚 Mes catalogues"
+msgstr "📚 My catalogs"
+
+msgid "📝 Saisir une commande"
+msgstr "📝 Enter an order"
+
+msgid "📣 Mes publications"
+msgstr "📣 My publications"
+
+msgid "📤 Diffuser"
+msgstr "📤 Distribute"
+
+msgid "📥 Archiver"
+msgstr "📥 Archive"
+
+msgid "📥 Archivés ("
+msgstr "📥 Archived ("
+
+msgid "📥 Commandes reçues"
+msgstr "📥 Received orders"
+
+msgid "📦"
+msgstr "📦"
+
+msgid "📦 Importer des"
+msgstr "📦 Import"
+
+msgid "📱 M'envoyer un SMS de test"
+msgstr "📱 Send me a test SMS"
+
+msgid "🔐 Sécurité — identifiants de connexion et mot de passe (cliquer pour déplier)"
+msgstr "🔐 Security — login credentials and password (click to expand)"
+
+msgid "🖼️ Ma photo Google"
+msgstr "🖼️ My Google photo"
+
+msgid "🗂 Catalogue «"
+msgstr "🗂 Catalog ‘"
+
+msgid "🗑 Supprimer"
+msgstr "🗑 Delete"
+
+msgid "🗓️ Calendrier"
+msgstr "🗓️ Calendar"
+
+msgid "🚫 Annulées par moi"
+msgstr "🚫 Cancelled by me"
+
+msgid "🧑‍🌾 Profil gérant de %(espace)s"
+msgstr "🧑‍🌾 %(espace)s manager profile"
+
+msgid "🧺 Paniers"
+msgstr "🧺 Baskets"
+
+msgid "🧺 Paniers &amp; livraisons"
+msgstr "🧺 Baskets &amp; deliveries"
+
+msgid "🧺 Validées → Paniers &amp; livraisons"
+msgstr "🧺 Validated → Baskets &amp; deliveries"
+
+msgid "Drapeaux animés :"
+msgstr "Animated flags:"
+
+msgid "usage libre"
+msgstr "free to use"

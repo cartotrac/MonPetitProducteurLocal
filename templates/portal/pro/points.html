@@ -1,38 +1,29 @@
+
 {% extends "base.html" %}
+{% load i18n %}
 {% load static %}
 {% block title %}{{ exploitant.vocab.points }} — MonPetitProducteurLocal{% endblock %}
 {% block extra_style %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
 {% block content %}
 <h1>📍 {{ exploitant.vocab.points }} &amp; {{ exploitant.vocab.creneaux }}</h1>
-<p class="muted chapeau-points">Vos lieux de mise en relation avec la
-   clientèle et leurs {{ exploitant.vocab.creneaux }} récurrents —
-   visibles sur votre vitrine et proposés à la commande.</p>
+<p class="muted chapeau-points">{% trans "Vos lieux de mise en relation avec la clientèle et leurs" %} {{ exploitant.vocab.creneaux }} {% trans "récurrents — visibles sur votre vitrine et proposés à la commande." %}</p>
 
 <div class="points-stats">
-  <div class="stat-points"><strong>{{ nb_points }}</strong><span>point{{ nb_points|pluralize }}</span></div>
-  <div class="stat-points"><strong>{{ nb_localises }}/{{ nb_points }}</strong><span>localisés sur la carte</span></div>
-  <div class="stat-points"><strong>{{ nb_creneaux }}</strong><span>créneau{{ nb_creneaux|pluralize:"x" }}</span></div>
-  <div class="stat-points"><strong>{{ jours_couverts }}/7</strong><span>jours couverts</span></div>
-  {% if capacite_hebdo %}<div class="stat-points"><strong>{{ capacite_hebdo }}</strong><span>paniers de capacité / semaine</span></div>{% endif %}
+  <div class="stat-points"><strong>{{ nb_points }}</strong><span>{% trans "point" %}{{ nb_points|pluralize }}</span></div>
+  <div class="stat-points"><strong>{{ nb_localises }}/{{ nb_points }}</strong><span>{% trans "localisés sur la carte" %}</span></div>
+  <div class="stat-points"><strong>{{ nb_creneaux }}</strong><span>{% trans "créneau" %}{{ nb_creneaux|pluralize:"x" }}</span></div>
+  <div class="stat-points"><strong>{{ jours_couverts }}/7</strong><span>{% trans "jours couverts" %}</span></div>
+  {% if capacite_hebdo %}<div class="stat-points"><strong>{{ capacite_hebdo }}</strong><span>{% trans "paniers de capacité / semaine" %}</span></div>{% endif %}
 </div>
 
 <details class="aide-bloc">
-  <summary>❓ Comprendre points et créneaux (2 min)</summary>
-  <p class="muted">Les <strong>points</strong> sont vos lieux de mise en
-     relation : 📍 {{ exploitant.vocab.points_min }}
-     ({{ exploitant.vocab.paniers_min }}), 🏪 boutiques / points de
-     vente, 🎪 marchés{% if est_foodtruck %} et 🚚 emplacements /
-     arrêts foodtruck{% endif %}. Tout producteur peut déclarer des
-     créneaux récurrents sur un marché (stand hebdomadaire, une semaine
-     sur deux, mensuel…). Les <strong>{{ exploitant.vocab.creneaux }}</strong>
-     (jour, horaires, fréquence, capacité) cadrent les dates proposées
-     aux clients — en mode boutique, ils font office d'horaires
-     d'ouverture de vos points de vente.</p>
+  <summary>❓ {% trans "Comprendre points et créneaux (2 min)" %}</summary>
+  <p class="muted">{% trans "Les" %} <strong>{% trans "points" %}</strong> {% trans "sont vos lieux de mise en relation :" %} 📍 {{ exploitant.vocab.points_min }} ({{ exploitant.vocab.paniers_min }}), 🏪 {% trans "boutiques / points de vente" %}, 🎪 {% trans "marchés" %}{% if est_foodtruck %} {% trans "et" %} 🚚 {% trans "emplacements / arrêts foodtruck" %}{% endif %}. {% trans "Tout producteur peut déclarer des créneaux récurrents sur un marché (stand hebdomadaire, une semaine sur deux, mensuel…). Les" %} <strong>{{ exploitant.vocab.creneaux }}</strong> {% trans "(jour, horaires, fréquence, capacité) cadrent les dates proposées aux clients — en mode boutique, ils font office d'horaires d'ouverture de vos points de vente." %}</p>
 </details>
 
 <section class="harvest-bloc">
-  <h2>🗓 Ma semaine type
-    <span class="jour-date">sem. {{ num_semaine }} · du {{ lundi_semaine|date:"d/m" }} au {{ dimanche_semaine|date:"d/m" }}</span></h2>
+  <h2>🗓 {% trans "Ma semaine type" %}
+    <span class="jour-date">{% trans "sem." %} {{ num_semaine }} · {% trans "du" %} {{ lundi_semaine|date:"d/m" }} {% trans "au" %} {{ dimanche_semaine|date:"d/m" }}</span></h2>
   {% if creneaux %}
     <div class="planning-scroll">
     <table class="table planning-semaine">
@@ -45,7 +36,7 @@
             {% for puce in jour.creneaux %}
               <div class="creneau-puce">
                 <span class="creneau-heures">{{ puce.creneau.heure_debut|time:"H:i" }}–{{ puce.creneau.heure_fin|time:"H:i" }}</span>
-                <span class="creneau-point">{% if puce.creneau.point_livraison %}{{ puce.creneau.point_livraison.emoji_type }} {{ puce.creneau.point_livraison.nom }}{% else %}• sans point{% endif %}</span>
+                <span class="creneau-point">{% if puce.creneau.point_livraison %}{{ puce.creneau.point_livraison.emoji_type }} {{ puce.creneau.point_livraison.nom }}{% else %}• {% trans "sans point" %}{% endif %}</span>
                 {% if puce.creneau.frequence != 'H' %}<span class="creneau-freq">{{ puce.freq_libelle }} · {{ puce.date_str }}</span>{% endif %}
               </div>
             {% empty %}
@@ -57,10 +48,9 @@
     </table>
     </div>
     {% if planning_prochain_actif %}
-    <p class="sous-titre-semaine">➡️ Semaine prochaine
-       <span class="jour-date">sem. {{ num_semaine_prochaine }} · du {{ lundi_prochain|date:"d/m" }} au {{ dimanche_prochain|date:"d/m" }}</span>
-       — vos créneaux « une semaine sur deux » ou mensuels qui ne
-       tombent pas cette semaine :</p>
+    <p class="sous-titre-semaine">➡️ {% trans "Semaine prochaine" %}
+       <span class="jour-date">{% trans "sem." %} {{ num_semaine_prochaine }} · {% trans "du" %} {{ lundi_prochain|date:"d/m" }} {% trans "au" %} {{ dimanche_prochain|date:"d/m" }}</span>
+       — {% trans "vos créneaux « une semaine sur deux » ou mensuels qui ne tombent pas cette semaine :" %}</p>
     <div class="planning-scroll">
     <table class="table planning-semaine planning-prochain">
       <thead><tr>
@@ -72,7 +62,7 @@
             {% for puce in jour.creneaux %}
               <div class="creneau-puce">
                 <span class="creneau-heures">{{ puce.creneau.heure_debut|time:"H:i" }}–{{ puce.creneau.heure_fin|time:"H:i" }}</span>
-                <span class="creneau-point">{% if puce.creneau.point_livraison %}{{ puce.creneau.point_livraison.emoji_type }} {{ puce.creneau.point_livraison.nom }}{% else %}• sans point{% endif %}</span>
+                <span class="creneau-point">{% if puce.creneau.point_livraison %}{{ puce.creneau.point_livraison.emoji_type }} {{ puce.creneau.point_livraison.nom }}{% else %}• {% trans "sans point" %}{% endif %}</span>
                 <span class="creneau-freq">{{ puce.freq_libelle }} · {{ puce.date_str }}</span>
               </div>
             {% empty %}
@@ -84,31 +74,19 @@
     </table>
     </div>
     {% endif %}
-    <p class="muted">Triés par heure, colonne du jour surlignée.
-       « Une semaine sur deux » suit les semaines ISO : paires ou
-       impaires, indiqué sur chaque créneau avec sa date. Les clients ne
-       peuvent choisir que les dates tombant sur ces jours (et uniquement
-       ceux du point sélectionné).</p>
+    <p class="muted">{% trans "Triés par heure, colonne du jour surlignée." %} {% trans "« Une semaine sur deux » suit les semaines ISO : paires ou impaires, indiqué sur chaque créneau avec sa date." %} {% trans "Les clients ne peuvent choisir que les dates tombant sur ces jours (et uniquement ceux du point sélectionné)." %}</p>
   {% else %}
     <p class="card etat-vide"><span class="etat-vide-emoji">🗓</span>
-       Aucun créneau : les clients se voient proposer tous les jours.
-       Créez vos créneaux sur un point ci-dessous pour cadrer vos
-       livraisons et passages de marché.</p>
+       {% trans "Aucun créneau : les clients se voient proposer tous les jours. Créez vos créneaux sur un point ci-dessous pour cadrer vos livraisons et passages de marché." %}</p>
   {% endif %}
 </section>
 
 <section class="harvest-bloc">
-  <h2 id="carte">🗺️ Cartographie de mes points</h2>
-  <p class="muted">Vos points sur une carte : recherche 🔎, position
-     🎯, recadrage ⤢, créneaux au clic sur un marqueur.</p>
+  <h2 id="carte">🗺️ {% trans "Cartographie de mes points" %}</h2>
+  <p class="muted">{% trans "Vos points sur une carte : recherche" %} 🔎, {% trans "position" %} 🎯, {% trans "recadrage" %} ⤢, {% trans "créneaux au clic sur un marqueur." %}</p>
   <details class="aide-bloc">
-    <summary>❓ Déplacer un point ou en créer un</summary>
-    <p class="muted"><strong>✏️ Mode édition</strong> : déplacez un
-       marqueur, une fenêtre propose l'adresse déduite (modifiable) —
-       enregistrez ou annulez. <strong>➕ Nouveau point</strong> (visible
-       en édition uniquement) : cliquez l'endroit sur la carte, le
-       formulaire minimal s'ouvre avec l'adresse déduite
-       automatiquement.</p>
+    <summary>❓ {% trans "Déplacer un point ou en créer un" %}</summary>
+    <p class="muted"><strong>{% trans "✏️ Mode édition" %}</strong> : {% trans "déplacez un marqueur, une fenêtre propose l'adresse déduite (modifiable) — enregistrez ou annulez." %} <strong>{% trans "➕ Nouveau point" %}</strong> ({% trans "visible en édition uniquement" %}) : {% trans "cliquez l'endroit sur la carte, le formulaire minimal s'ouvre avec l'adresse déduite automatiquement." %}</p>
   </details>
   {{ points_geo|json_script:"points-carte" }}
   <div id="carte-points" class="points-carte"></div>
@@ -126,38 +104,37 @@
   </form>
 
   <details class="point-edition point-creation" id="creation-point" hidden>
-    <summary>➕ Créer un point à l'endroit choisi sur la carte</summary>
+    <summary>➕ {% trans "Créer un point à l'endroit choisi sur la carte" %}</summary>
     <form method="post" class="form card">
       {% csrf_token %}
       <input type="hidden" name="action" value="point_creer">
       <input type="hidden" name="latitude" id="id_latitude">
       <input type="hidden" name="longitude" id="id_longitude">
-      <p class="muted" id="creation-point-position">Cliquez sur la carte
-         pour choisir l'emplacement du nouveau point.</p>
+      <p class="muted" id="creation-point-position">{% trans "Cliquez sur la carte pour choisir l'emplacement du nouveau point." %}</p>
       <div class="form-row">
-        <label>Type
+        <label>{% trans "Type" %}
           <select name="type_point">
             {% for valeur, libelle in types_points %}
               <option value="{{ valeur }}"{% if exploitant.en_mode_boutique and valeur == "BOUTIQUE" or not exploitant.en_mode_boutique and valeur == "LIVRAISON" %} selected{% endif %}>{{ libelle }}</option>
             {% endfor %}
           </select></label>
-        <label>Nom <input type="text" name="nom" required placeholder="Ex : Marché couvert"></label>
+        <label>{% trans "Nom" %} <input type="text" name="nom" required placeholder="{% trans "Ex : Marché couvert" %}"></label>
       </div>
       <div class="form-row">
-        <label>Ville <input type="text" name="ville" id="id_ville" required placeholder="Ville"></label>
-        <label>Code postal <input type="text" name="code_postal" id="id_code_postal" placeholder="CP"></label>
+        <label>{% trans "Ville" %} <input type="text" name="ville" id="id_ville" required placeholder="{% trans "Ville" %}"></label>
+        <label>{% trans "Code postal" %} <input type="text" name="code_postal" id="id_code_postal" placeholder="{% trans "CP" %}"></label>
       </div>
       <div class="form-row">
-        <label>Adresse <input type="text" name="adresse" id="id_adresse" placeholder="Adresse (déduite du clic)"></label>
-        <label>Précisions <input type="text" name="note" placeholder="Ex : à côté de la fontaine"></label>
+        <label>{% trans "Adresse" %} <input type="text" name="adresse" id="id_adresse" placeholder="{% trans "Adresse (déduite du clic)" %}"></label>
+        <label>{% trans "Précisions" %} <input type="text" name="note" placeholder="{% trans "Ex : à côté de la fontaine" %}"></label>
       </div>
-      <button class="btn" type="submit">Créer le point</button>
+      <button class="btn" type="submit">{% trans "Créer le point" %}</button>
     </form>
   </details>
 </section>
 
 <section class="harvest-bloc">
-  <h2>📍 Mes points <span class="compteur-section">{{ nb_points }}</span></h2>
+  <h2>📍 {% trans "Mes points" %} <span class="compteur-section">{{ nb_points }}</span></h2>
   {% for point in points %}
     <div class="card harvest-item">
       <div>
@@ -166,54 +143,51 @@
         {{ point.code_postal }} {{ point.ville }}
         {% if point.note %}<span class="muted">— {{ point.note }}</span>{% endif %}
         {% if point.latitude %}
-          <a class="badge badge-ok lien-exposer" href="#carte" data-point="{{ point.pk }}" title="Afficher ce point sur la carte">🗺️ voir sur la carte</a>
+          <a class="badge badge-ok lien-exposer" href="#carte" data-point="{{ point.pk }}" title="{% trans "Afficher ce point sur la carte" %}">🗺️ {% trans "voir sur la carte" %}</a>
         {% else %}
-          <a class="badge badge-encours lien-localiser" href="#carte" data-point="{{ point.pk }}" title="Activer le mode édition et placer ce point sur la carte">📍 non localisé — le placer sur la carte</a>
+          <a class="badge badge-encours lien-localiser" href="#carte" data-point="{{ point.pk }}" title="{% trans "Activer le mode édition et placer ce point sur la carte" %}">📍 {% trans "non localisé — le placer sur la carte" %}</a>
         {% endif %}
         {% if point.nb_creneaux %}
-          <span class="badge badge-stats">🗓 {{ point.nb_creneaux }} créneau{{ point.nb_creneaux|pluralize:"x" }}{% if point.capacite_totale %} · capacité {{ point.capacite_totale }}/sem.{% endif %}</span>
+          <span class="badge badge-stats">🗓 {{ point.nb_creneaux }} {% trans "créneau" %}{{ point.nb_creneaux|pluralize:"x" }}{% if point.capacite_totale %} · {% trans "capacité" %} {{ point.capacite_totale }}/{% trans "sem." %}{% endif %}</span>
         {% else %}
-          <span class="badge badge-encours">🗓 aucun créneau</span>
+          <span class="badge badge-encours">🗓 {% trans "aucun créneau" %}</span>
         {% endif %}
 
         <details class="point-edition">
-          <summary>✏️ Modifier le point (nom / type / adresse)</summary>
+          <summary>✏️ {% trans "Modifier le point (nom / type / adresse)" %}</summary>
           <form method="post" class="form">
             {% csrf_token %}
             <input type="hidden" name="action" value="point_modifier">
             <input type="hidden" name="pk" value="{{ point.pk }}">
             <div class="form-row">
-              <label>Type
+              <label>{% trans "Type" %}
                 <select name="type_point">
                   {% for valeur, libelle in types_points %}
                     <option value="{{ valeur }}"{% if point.type_point == valeur %} selected{% endif %}>{{ libelle }}</option>
                   {% endfor %}
                 </select></label>
-              <label>Nom <input type="text" name="nom" value="{{ point.nom }}" required></label>
+              <label>{% trans "Nom" %} <input type="text" name="nom" value="{{ point.nom }}" required></label>
             </div>
             <div class="form-row">
-              <label>Adresse <input type="text" name="adresse" value="{{ point.adresse }}"></label>
+              <label>{% trans "Adresse" %} <input type="text" name="adresse" value="{{ point.adresse }}"></label>
             </div>
             <div class="form-row">
-              <label>Code postal <input type="text" name="code_postal" value="{{ point.code_postal }}"></label>
-              <label>Ville <input type="text" name="ville" value="{{ point.ville }}"></label>
+              <label>{% trans "Code postal" %} <input type="text" name="code_postal" value="{{ point.code_postal }}"></label>
+              <label>{% trans "Ville" %} <input type="text" name="ville" value="{{ point.ville }}"></label>
             </div>
-            <p class="muted">La position se règle sur la carte en haut de
-               page (mode édition ✏️ : déplacez le marqueur). Les paniers
-               déjà livrés ne sont pas affectés : ils conservent le nom
-               et la position transmis aux clients.</p>
-            <button class="btn btn-sm" type="submit">💾 Enregistrer</button>
+            <p class="muted">{% trans "La position se règle sur la carte en haut de page (mode édition ✏️ : déplacez le marqueur). Les paniers déjà livrés ne sont pas affectés : ils conservent le nom et la position transmis aux clients." %}</p>
+            <button class="btn btn-sm" type="submit">💾 {% trans "Enregistrer" %}</button>
           </form>
         </details>
 
         <ul class="creneaux-liste">
           {% for creneau in point.creneaux.all %}
             <li>🗓 {{ creneau.get_jour_display }} {{ creneau.heure_debut|time:"H:i" }}–{{ creneau.heure_fin|time:"H:i" }},
-                {{ creneau.get_frequence_display|lower }}{% if point.type_point == 'LIVRAISON' %}, capacité {{ creneau.capacite }}{% endif %}
+                {{ creneau.get_frequence_display|lower }}{% if point.type_point == 'LIVRAISON' %}, {% trans "capacité" %} {{ creneau.capacite }}{% endif %}
               <form method="post" class="inline">{% csrf_token %}
                 <input type="hidden" name="action" value="creneau_supprimer">
                 <input type="hidden" name="pk" value="{{ creneau.pk }}">
-                <button class="btn btn-sm btn-danger" type="submit" title="Supprimer ce créneau">🗑</button>
+                <button class="btn btn-sm btn-danger" type="submit" title="{% trans "Supprimer ce créneau" %}">🗑</button>
               </form>
               <details class="creneau-edition">
                 <summary>✏️</summary>
@@ -221,61 +195,59 @@
                   {% csrf_token %}
                   <input type="hidden" name="action" value="creneau_modifier">
                   <input type="hidden" name="pk" value="{{ creneau.pk }}">
-                  <label>Jour
+                  <label>{% trans "Jour" %}
                     <select name="jour">
                       {% for valeur, libelle in jours %}
                         <option value="{{ valeur }}"{% if creneau.jour|stringformat:"s" == valeur|stringformat:"s" %} selected{% endif %}>{{ libelle }}</option>
                       {% endfor %}
                     </select></label>
-                  <label>Début <input type="time" name="heure_debut" value="{{ creneau.heure_debut|time:'H:i' }}" required></label>
-                  <label>Fin <input type="time" name="heure_fin" value="{{ creneau.heure_fin|time:'H:i' }}" required></label>
-                  <label>Fréquence
+                  <label>{% trans "Début" %} <input type="time" name="heure_debut" value="{{ creneau.heure_debut|time:'H:i' }}" required></label>
+                  <label>{% trans "Fin" %} <input type="time" name="heure_fin" value="{{ creneau.heure_fin|time:'H:i' }}" required></label>
+                  <label>{% trans "Fréquence" %}
                     <select name="frequence">
                       {% for valeur, libelle in frequences %}
                         <option value="{{ valeur }}"{% if creneau.frequence == valeur %} selected{% endif %}>{{ libelle }}</option>
                       {% endfor %}
                     </select></label>
                   {% if point.type_point == 'LIVRAISON' %}
-                  <label>Capacité <input type="number" name="capacite" min="1" value="{{ creneau.capacite }}"></label>
+                  <label>{% trans "Capacité" %} <input type="number" name="capacite" min="1" value="{{ creneau.capacite }}"></label>
                   {% endif %}
                   <button class="btn btn-sm" type="submit">💾</button>
                 </form>
               </details>
             </li>
           {% empty %}
-            <li class="muted">Aucun créneau sur ce point.</li>
+            <li class="muted">{% trans "Aucun créneau sur ce point." %}</li>
           {% endfor %}
         </ul>
 
         <details class="point-edition">
-          <summary>➕ Ajouter un créneau à {{ point.nom }}</summary>
+          <summary>➕ {% trans "Ajouter un créneau à" %} {{ point.nom }}</summary>
           <form method="post" class="form card">
             {% csrf_token %}
             <input type="hidden" name="action" value="creneau_ajouter">
             <input type="hidden" name="point" value="{{ point.pk }}">
-            <p class="muted">Cochez un ou plusieurs jours : un créneau sera
-               créé pour chacun sur {{ point.emoji_type }} {{ point.nom }}.
-               Ces jours cadrent les dates proposées aux clients.</p>
+            <p class="muted">{% trans "Cochez un ou plusieurs jours : un créneau sera créé pour chacun sur" %} {{ point.emoji_type }} {{ point.nom }}. {% trans "Ces jours cadrent les dates proposées aux clients." %}</p>
             <fieldset class="form-row jours-choix">
-              <legend>Jours</legend>
+              <legend>{% trans "Jours" %}</legend>
               {% for valeur, libelle in jours %}
                 <label class="jour-puce"><input type="checkbox" name="jours" value="{{ valeur }}"> {{ libelle }}</label>
               {% endfor %}
             </fieldset>
             <div class="form-row">
-              <label>Début <input type="time" name="heure_debut" required></label>
-              <label>Fin <input type="time" name="heure_fin" required></label>
-              <label>Fréquence
+              <label>{% trans "Début" %} <input type="time" name="heure_debut" required></label>
+              <label>{% trans "Fin" %} <input type="time" name="heure_fin" required></label>
+              <label>{% trans "Fréquence" %}
                 <select name="frequence">
                   {% for valeur, libelle in frequences %}
                     <option value="{{ valeur }}">{{ libelle }}</option>
                   {% endfor %}
                 </select></label>
               {% if point.type_point == 'LIVRAISON' %}
-              <label>Capacité (paniers) <input type="number" name="capacite" min="1" value="10"></label>
+              <label>{% trans "Capacité (paniers)" %} <input type="number" name="capacite" min="1" value="10"></label>
               {% endif %}
             </div>
-            <button class="btn" type="submit">Ajouter le créneau</button>
+            <button class="btn" type="submit">{% trans "Ajouter le créneau" %}</button>
           </form>
         </details>
       </div>
@@ -287,27 +259,25 @@
         <input type="hidden" name="action" value="point_supprimer">
         <input type="hidden" name="pk" value="{{ point.pk }}">
         <button class="btn btn-sm btn-danger" type="submit"
-                title="Supprimer le point « {{ point.nom }} » ({{ point.get_type_point_display }})">🗑 Supprimer</button>
+                title="{% trans "Supprimer le point" %} « {{ point.nom }} » ({{ point.get_type_point_display }})">🗑 {% trans "Supprimer" %}</button>
       </form>
     </div>
   {% empty %}
-    <p class="muted">Aucun point pour l'instant : ouvrez la carte
-       ci-dessus, activez ✏️ Édition puis ➕ Nouveau point — marché,
-       boutique, dépôt de paniers…
-       <a class="btn btn-sm" href="#carte">🗺️ Ouvrir la carte</a></p>
+    <p class="muted">{% trans "Aucun point pour l'instant : ouvrez la carte ci-dessus, activez ✏️ Édition puis ➕ Nouveau point — marché, boutique, dépôt de paniers…" %}
+       <a class="btn btn-sm" href="#carte">🗺️ {% trans "Ouvrir la carte" %}</a></p>
   {% endfor %}
 
   {% if creneaux_sans_point %}
     <div class="card harvest-item">
-      <div><strong>Créneaux généraux (sans point)</strong>
+      <div><strong>{% trans "Créneaux généraux (sans point)" %}</strong>
         <ul class="creneaux-liste">
           {% for creneau in creneaux_sans_point %}
             <li>🗓 {{ creneau.get_jour_display }} {{ creneau.heure_debut|time:"H:i" }}–{{ creneau.heure_fin|time:"H:i" }},
-                {{ creneau.get_frequence_display|lower }}, capacité {{ creneau.capacite }}
+                {{ creneau.get_frequence_display|lower }}, {% trans "capacité" %} {{ creneau.capacite }}
               <form method="post" class="inline">{% csrf_token %}
                 <input type="hidden" name="action" value="creneau_supprimer">
                 <input type="hidden" name="pk" value="{{ creneau.pk }}">
-                <button class="btn btn-sm btn-danger" type="submit">🗑</button>
+                <button class="btn btn-sm btn-danger" type="submit" title="{% trans "Supprimer ce créneau" %}">🗑</button>
               </form>
               <details class="creneau-edition">
                 <summary>✏️</summary>
@@ -315,21 +285,21 @@
                   {% csrf_token %}
                   <input type="hidden" name="action" value="creneau_modifier">
                   <input type="hidden" name="pk" value="{{ creneau.pk }}">
-                  <label>Jour
+                  <label>{% trans "Jour" %}
                     <select name="jour">
                       {% for valeur, libelle in jours %}
                         <option value="{{ valeur }}"{% if creneau.jour|stringformat:"s" == valeur|stringformat:"s" %} selected{% endif %}>{{ libelle }}</option>
                       {% endfor %}
                     </select></label>
-                  <label>Début <input type="time" name="heure_debut" value="{{ creneau.heure_debut|time:'H:i' }}" required></label>
-                  <label>Fin <input type="time" name="heure_fin" value="{{ creneau.heure_fin|time:'H:i' }}" required></label>
-                  <label>Fréquence
+                  <label>{% trans "Début" %} <input type="time" name="heure_debut" value="{{ creneau.heure_debut|time:'H:i' }}" required></label>
+                  <label>{% trans "Fin" %} <input type="time" name="heure_fin" value="{{ creneau.heure_fin|time:'H:i' }}" required></label>
+                  <label>{% trans "Fréquence" %}
                     <select name="frequence">
                       {% for valeur, libelle in frequences %}
                         <option value="{{ valeur }}"{% if creneau.frequence == valeur %} selected{% endif %}>{{ libelle }}</option>
                       {% endfor %}
                     </select></label>
-                  <label>Capacité <input type="number" name="capacite" min="1" value="{{ creneau.capacite }}"></label>
+                  <label>{% trans "Capacité" %} <input type="number" name="capacite" min="1" value="{{ creneau.capacite }}"></label>
                   <button class="btn btn-sm" type="submit">💾</button>
                 </form>
               </details>
@@ -337,29 +307,29 @@
           {% endfor %}
         </ul>
         <details class="point-edition">
-          <summary>➕ Ajouter un créneau général</summary>
+          <summary>➕ {% trans "Ajouter un créneau général" %}</summary>
           <form method="post" class="form card">
             {% csrf_token %}
             <input type="hidden" name="action" value="creneau_ajouter">
             <input type="hidden" name="point" value="">
             <fieldset class="form-row jours-choix">
-              <legend>Jours</legend>
+              <legend>{% trans "Jours" %}</legend>
               {% for valeur, libelle in jours %}
                 <label class="jour-puce"><input type="checkbox" name="jours" value="{{ valeur }}"> {{ libelle }}</label>
               {% endfor %}
             </fieldset>
             <div class="form-row">
-              <label>Début <input type="time" name="heure_debut" required></label>
-              <label>Fin <input type="time" name="heure_fin" required></label>
-              <label>Fréquence
+              <label>{% trans "Début" %} <input type="time" name="heure_debut" required></label>
+              <label>{% trans "Fin" %} <input type="time" name="heure_fin" required></label>
+              <label>{% trans "Fréquence" %}
                 <select name="frequence">
                   {% for valeur, libelle in frequences %}
                     <option value="{{ valeur }}">{{ libelle }}</option>
                   {% endfor %}
                 </select></label>
-              <label>Capacité (paniers) <input type="number" name="capacite" min="1" value="10"></label>
+              <label>{% trans "Capacité (paniers)" %} <input type="number" name="capacite" min="1" value="10"></label>
             </div>
-            <button class="btn" type="submit">Ajouter le créneau</button>
+            <button class="btn" type="submit">{% trans "Ajouter le créneau" %}</button>
           </form>
         </details>
       </div>

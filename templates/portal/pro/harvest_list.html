@@ -1,33 +1,32 @@
 {% extends "base.html" %}
-{% block title %}{% if exploitant %}{{ exploitant.vocab.recoltes_titre }}{% else %}Mes récoltes{% endif %} — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% if exploitant %}{{ exploitant.vocab.recoltes_titre }}{% else %}{% trans "Mes récoltes" %}{% endif %} — MonPetitProducteurLocal{% endblock %}
 {% block content %}
-<h1>{% if exploitant %}{{ exploitant.vocab.recoltes_emoji }} {{ exploitant.vocab.recoltes_titre }}{% else %}🧺 Mes récoltes{% endif %}</h1>
-<p class="muted">Chaque semaine publiée apparaît sur votre vitrine et devient
-   commandable. Publiez à votre rythme : chaque semaine, une semaine sur deux,
-   quand vous voulez.</p>
+<h1>{% if exploitant %}{{ exploitant.vocab.recoltes_emoji }} {{ exploitant.vocab.recoltes_titre }}{% else %}🧺 {% trans "Mes récoltes" %}{% endif %}</h1>
+<p class="muted">{% trans "Chaque semaine publiée apparaît sur votre vitrine et devient commandable. Publiez à votre rythme : chaque semaine, une semaine sur deux, quand vous voulez." %}</p>
 
 <div class="quick-actions">
-  <a class="btn" href="{% url 'portal:harvest_new' %}">{% if exploitant %}{{ exploitant.vocab.nouvelle_recolte }}{% else %}➕ Nouvelle semaine{% endif %}</a>
-  <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">← Tableau de bord</a>
+  <a class="btn" href="{% url 'portal:harvest_new' %}">{% if exploitant %}{{ exploitant.vocab.nouvelle_recolte }}{% else %}➕ {% trans "Nouvelle semaine" %}{% endif %}</a>
+  <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">← {% trans "Tableau de bord" %}</a>
 </div>
 
 <section class="harvest-bloc">
-  <h2>📅 Semaine en cours <span class="muted">(du {{ lundi_courant|date:"d/m/Y" }})</span></h2>
+  <h2>📅 {% trans "Semaine en cours" %} <span class="muted">({% trans "du" %} {{ lundi_courant|date:"d/m/Y" }})</span></h2>
   {% if courante %}
     <div class="card harvest-item{% if not courante.publiee %} is-hidden{% endif %}">
       <div class="harvest-item-head">
-        <strong>{{ exploitant.vocab.recolte|capfirst }} du {{ courante.lundi|date:"d/m/Y" }}</strong>
+        <strong>{{ exploitant.vocab.recolte|capfirst }} {% trans "du" %} {{ courante.lundi|date:"d/m/Y" }}</strong>
         <span class="badge {{ courante.publiee|yesno:'badge-ok,badge-off' }}">
           {{ courante.publiee|yesno:'Publiée ✅,Non publiée ⏸' }}</span>
-        <span class="muted">{{ courante.nb_lignes }} produit{{ courante.nb_lignes|pluralize }}</span>
+        <span class="muted">{{ courante.nb_lignes }} {% trans "produit" %}{{ courante.nb_lignes|pluralize }}</span>
       </div>
       <div class="harvest-actions">
-        <a class="btn btn-sm" href="{% url 'portal:harvest_manage' courante.pk %}">✏️ Modifier</a>
+        <a class="btn btn-sm" href="{% url 'portal:harvest_manage' courante.pk %}">✏️ {% trans "Modifier" %}</a>
         <form method="post" class="inline">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ courante.pk }}">
           <input type="hidden" name="action" value="dupliquer">
           <button class="btn btn-sm btn-outline" type="submit"
-                  title="Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)">📑 Dupliquer</button>
+                  title="{% trans "Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)" %}">📑 {% trans "Dupliquer" %}</button>
         </form>
         <form method="post" class="inline">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ courante.pk }}">
@@ -38,69 +37,66 @@
     </div>
   {% else %}
     <p class="card etat-vide"><span class="etat-vide-emoji">📅</span>
-      Aucune {{ exploitant.vocab.recolte }} pour la semaine en cours : votre
-      vitrine n'affiche donc rien de nouveau. Les valeurs de la semaine
-      précédente seront reprises automatiquement.
-      <a class="btn btn-sm" href="{% url 'portal:harvest_new' %}">➕ Publier la {{ exploitant.vocab.recolte }} de la semaine</a></p>
+      {% blocktrans with recolte=exploitant.vocab.recolte %}Aucune {{ recolte }} pour la semaine en cours : votre vitrine n'affiche donc rien de nouveau. Les valeurs de la semaine précédente seront reprises automatiquement.{% endblocktrans %}
+      <a class="btn btn-sm" href="{% url 'portal:harvest_new' %}">➕ {% trans "Publier la" %} {{ exploitant.vocab.recolte }} {% trans "de la semaine" %}</a></p>
   {% endif %}
 </section>
 
 <section class="harvest-bloc">
-  <h2>⏭️ {{ exploitant.vocab.recoltes|capfirst }} à venir</h2>
+  <h2>⏭️ {{ exploitant.vocab.recoltes|capfirst }} {% trans "à venir" %}</h2>
   {% for s in a_venir %}
     <div class="card harvest-item
 {% if not s.publiee %} is-hidden{% endif %}">
       <div class="harvest-item-head">
-        <strong>Semaine du {{ s.lundi|date:"d/m/Y" }}</strong>
+        <strong>{% trans "Semaine du" %} {{ s.lundi|date:"d/m/Y" }}</strong>
         <span class="badge {{ s.publiee|yesno:'badge-ok,badge-off' }}">
           {{ s.publiee|yesno:'Publiée ✅,Non publiée ⏸' }}</span>
-        <span class="muted">{{ s.nb_lignes }} produit{{ s.nb_lignes|pluralize }}</span>
+        <span class="muted">{{ s.nb_lignes }} {% trans "produit" %}{{ s.nb_lignes|pluralize }}</span>
         {% if s.note %}<span class="muted">— « {{ s.note }} »</span>{% endif %}
       </div>
       <div class="harvest-actions">
-        <a class="btn btn-sm" href="{% url 'portal:harvest_manage' s.pk %}">✏️ Modifier</a>
+        <a class="btn btn-sm" href="{% url 'portal:harvest_manage' s.pk %}">✏️ {% trans "Modifier" %}</a>
         <form method="post" class="inline">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ s.pk }}">
           <input type="hidden" name="action" value="dupliquer">
           <button class="btn btn-sm btn-outline" type="submit"
-                  title="Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)">📑 Dupliquer</button>
+                  title="{% trans "Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)" %}">📑 {% trans "Dupliquer" %}</button>
         </form>
         <form method="post" class="inline">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ s.pk }}">
           <input type="hidden" name="action" value="{{ s.publiee|yesno:'depublier,publier' }}">
           <button class="btn btn-sm btn-outline" type="submit">{{ s.publiee|yesno:'Masquer,Publier' }}</button>
         </form>
-        <form method="post" class="inline" onsubmit="return confirm('Supprimer la {{ exploitant.vocab.recolte }} du {{ s.lundi|date:'d/m/Y' }} ?');">{% csrf_token %}
+        <form method="post" class="inline" onsubmit="return confirm('{% blocktrans with recolte=exploitant.vocab.recolte lundi=s.lundi|date:'d/m/Y' %}Supprimer la {{ recolte }} du {{ lundi }} ?{% endblocktrans %}');">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ s.pk }}">
           <input type="hidden" name="action" value="supprimer">
-          <button class="btn btn-sm btn-danger" type="submit">🗑 Supprimer</button>
+          <button class="btn btn-sm btn-danger" type="submit">🗑 {% trans "Supprimer" %}</button>
         </form>
       </div>
     </div>
   {% empty %}
-    <p class="muted">Aucune {{ exploitant.vocab.recolte }} planifiée. Anticipez en créant les
-      semaines à venir : elles s'afficheront au bon moment sur la vitrine.</p>
+    <p class="muted">{% blocktrans with recolte=exploitant.vocab.recolte %}Aucune {{ recolte }} planifiée. Anticipez en créant les semaines à venir : elles s'afficheront au bon moment sur la vitrine.{% endblocktrans %}</p>
   {% endfor %}
 </section>
 
 <section class="harvest-bloc">
-  <h2>📁 {{ exploitant.vocab.recoltes|capfirst }} passées</h2>
+  <h2>📁 {{ exploitant.vocab.recoltes|capfirst }} {% trans "passées" %}</h2>
   {% for s in passees %}
     <div class="card harvest-item past">
       <div class="harvest-item-head">
-        <strong>Semaine du {{ s.lundi|date:"d/m/Y" }}</strong>
-        <span class="muted">{{ s.nb_lignes }} produit{{ s.nb_lignes|pluralize }}</span>
+        <strong>{% trans "Semaine du" %} {{ s.lundi|date:"d/m/Y" }}</strong>
+        <span class="muted">{{ s.nb_lignes }} {% trans "produit" %}{{ s.nb_lignes|pluralize }}</span>
       </div>
       <div class="harvest-actions">
-        <a class="btn btn-sm btn-outline" href="{% url 'portal:harvest_manage' s.pk %}">✏️ Modifier</a>
+        <a class="btn btn-sm btn-outline" href="{% url 'portal:harvest_manage' s.pk %}">✏️ {% trans "Modifier" %}</a>
         <form method="post" class="inline">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ s.pk }}">
           <input type="hidden" name="action" value="dupliquer">
           <button class="btn btn-sm btn-outline" type="submit"
-                  title="Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)">📑 Dupliquer</button>
+                  title="{% trans "Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)" %}">📑 {% trans "Dupliquer" %}</button>
         </form>
         <form method="post" class="inline" onsubmit="return
- confirm('Supprimer la {{ exploitant.vocab.recolte }} du {{ s.lundi|date:'d/m/Y' }} ?');">{% csrf_token %}
+ confirm('{% blocktrans with recolte=exploitant.vocab.recolte lundi=s.lundi|date:'d/m/Y' %}Supprimer la {{ recolte }} du {{ lundi }} ?{% endblocktrans %}');">{% csrf_token %}
           <input type="hidden" name="pk" value="{{ s.pk }}">
           <input type="hidden" name="action" value="supprimer">
           <button class="btn btn-sm btn-danger" type="submit">🗑</button>
@@ -108,7 +104,7 @@
       </div>
     </div>
   {% empty %}
-    <p class="muted">Aucune {{ exploitant.vocab.recolte }} passée.</p>
+    <p class="muted">{% blocktrans with recolte=exploitant.vocab.recolte %}Aucune {{ recolte }} passée.{% endblocktrans %}</p>
   {% endfor %}
 </section>
 {% endblock %}

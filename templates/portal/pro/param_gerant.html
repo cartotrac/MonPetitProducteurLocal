@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Profil gérant — {{ exploitant.nom_espace }} — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{% blocktrans with espace=exploitant.nom_espace %}Profil gérant — {{ espace }} — MonPetitProducteurLocal{% endblocktrans %}{% endblock %}
 {% block content %}
-<h1>🧑‍🌾 Profil gérant de {{ exploitant.nom_espace }}</h1>
-<p class="muted">Identité publique du gérant de cet espace, affichée sur
-   la vitrine (rubrique « {{ exploitant.libelle_equipe }} ») : nom affiché
-   et photo. Page réservée au support : le gérant lui-même édite ces
-   informations depuis son propre « Mon profil ».</p>
+<h1>{% blocktrans with espace=exploitant.nom_espace %}🧑‍🌾 Profil gérant de {{ espace }}{% endblocktrans %}</h1>
+<p class="muted">{% blocktrans with rubrique=exploitant.libelle_equipe %}Identité publique du gérant de cet espace, affichée sur la vitrine (rubrique « {{ rubrique }} ») : nom affiché et photo. Page réservée au support : le gérant lui-même édite ces informations depuis son propre « Mon profil ».{% endblocktrans %}</p>
 
 <section class="harvest-bloc">
   <div class="card">
@@ -14,7 +12,7 @@
     {% csrf_token %}
     <input type="hidden" name="section" value="gerant">
     {% if form_gerant.non_field_errors %}
-      <div class="flash warning">⚠️ Merci de corriger les champs indiqués ci-dessous.</div>
+      <div class="flash warning">⚠️ {% trans "Merci de corriger les champs indiqués ci-dessous." %}</div>
     {% endif %}
     <div class="profil-mise-en-page">
       <div class="profil-champs">
@@ -27,7 +25,7 @@
         <div class="form-champ">{{ form_gerant.telephone.label_tag }}
           <div class="champ-tel-wrap">
             <div class="champ-tel-ligne">
-              <span class="tel-indicatif" id="tel-indicatif" title="Indicatif détecté automatiquement">🇫🇷 +33</span>
+              <span class="tel-indicatif" id="tel-indicatif" title="{% trans "Indicatif détecté automatiquement" %}">🇫🇷 +33</span>
               {{ form_gerant.telephone }}
             </div>
           </div>
@@ -36,24 +34,22 @@
       <div class="profil-photo">
         <div class="image-picker" data-photo-apercu="id_photo_externe">
           <div class="image-picker-cadre">
-            <img class="image-picker-img" alt="👤 Photo du gérant">
-            <div class="image-picker-placeholder">👤 Aucune photo</div>
-            <div class="image-picker-erreur">❌ Image introuvable : lien direct requis (.jpg, .png, .webp…).</div>
+            <img class="image-picker-img" alt="{% trans "👤 Photo du gérant" %}">
+            <div class="image-picker-placeholder">{% trans "👤 Aucune photo" %}</div>
+            <div class="image-picker-erreur">❌ {% trans "Image introuvable : lien direct requis (.jpg, .png, .webp…)." %}</div>
           </div>
         </div>
         <div class="profil-photo-url" data-picker-custom>
           {{ form_gerant.photo_externe.label_tag }} {{ form_gerant.photo_externe }}
           {{ form_gerant.photo_externe.errors }}
-          <span class="helptext">Lien direct (.jpg/.png/.webp) ou lien de
-            partage Drive — converti automatiquement.</span>
+          <span class="helptext">{% trans "Lien direct (.jpg/.png/.webp) ou lien de partage Drive — converti automatiquement." %}</span>
         </div>
       </div>
     </div>
-    <p class="muted">Compte du gérant : {{ gerant.username }} —
-       {{ gerant.email }} (identifiants de connexion non modifiables ici).</p>
+    <p class="muted">{% blocktrans with username=gerant.username email=gerant.email %}Compte du gérant : {{ username }} — {{ email }} (identifiants de connexion non modifiables ici).{% endblocktrans %}</p>
     <div class="save-bar">
-      <button class="btn" type="submit">💾 Enregistrer le profil gérant</button>
-      <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">Annuler</a>
+      <button class="btn" type="submit">💾 {% trans "Enregistrer le profil gérant" %}</button>
+      <a class="btn btn-outline" href="{% url 'portal:dashboard' %}">{% trans "Annuler" %}</a>
     </div>
   </form>
   </div>

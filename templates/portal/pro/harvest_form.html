@@ -1,25 +1,17 @@
 {% extends "base.html" %}
 {% load l10n %}
-{% block title %}{{ exploitant_courant.vocab.recolte|capfirst }} {% if semaine %}du {{ semaine.lundi|date:"d/m/Y" }}{% else %}nouvelle{% endif %} — MonPetitProducteurLocal{% endblock %}
+{% load i18n %}
+{% block title %}{{ exploitant_courant.vocab.recolte|capfirst }} {% if semaine %}{% trans "du" %} {{ semaine.lundi|date:"d/m/Y" }}{% else %}{% trans "nouvelle" %}{% endif %} — MonPetitProducteurLocal{% endblock %}
 {% block content %}
-<h1>{{ exploitant_courant.vocab.recoltes_emoji }} {% if semaine %}{{ exploitant_courant.vocab.recolte|capfirst }} du {{ semaine.lundi|date:"d/m/Y" }}{% else %}Nouvelle {{ exploitant_courant.vocab.recolte }}{% endif %}</h1>
-<p>Renseignez la <strong>quantité estimée</strong> et le prix pour chaque produit
-   retenu. Ces quantités sont des <strong>estimations</strong> : elles ne
-   bloquent ni ne décomptent aucune commande. Laissez vide un produit
-   pour l'écarter de la publication.</p>
+<h1>{{ exploitant_courant.vocab.recoltes_emoji }} {% if semaine %}{{ exploitant_courant.vocab.recolte|capfirst }} {% trans "du" %} {{ semaine.lundi|date:"d/m/Y" }}{% else %}{% trans "Nouvelle" %} {{ exploitant_courant.vocab.recolte }}{% endif %}</h1>
+<p>{% trans "Renseignez la" %} <strong>{% trans "quantité estimée" %}</strong> {% trans "et le prix pour chaque produit retenu. Ces quantités sont des" %} <strong>{% trans "estimations" %}</strong> : {% trans "elles ne bloquent ni ne décomptent aucune commande. Laissez vide un produit pour l'écarter de la publication." %}</p>
 {% if catalogue_actif %}
-<p class="muted">Les produits et catégories listés viennent du catalogue
-   actif <strong>« {{ catalogue_actif.nom }} »</strong> ✅ (prix, unités, descriptifs
-   et médias préchargés). Les produits non retenus restent importables
-   par le bouton ➕ de chaque catégorie ;
-   {% if est_proprietaire or user.is_superuser %}changez de catalogue dans
-   <a href="{% url 'portal:product_list' %}">Mes catalogues</a> si besoin.{% else %}le catalogue actif est géré par le propriétaire de l'espace.{% endif %}</p>
+<p class="muted">{% trans "Les produits et catégories listés viennent du catalogue actif" %} <strong>{% trans "«" %} {{ catalogue_actif.nom }} {% trans "»" %}</strong> ✅ ({% trans "prix, unités, descriptifs et médias préchargés" %}). {% trans "Les produits non retenus restent importables par le bouton ➕ de chaque catégorie ;" %}
+   {% if est_proprietaire or user.is_superuser %}{% trans "changez de catalogue dans" %} <a href="{% url 'portal:product_list' %}">{% trans "Mes catalogues" %}</a> {% trans "si besoin." %}{% else %}{% trans "le catalogue actif est géré par le propriétaire de l'espace." %}{% endif %}</p>
 {% endif %}
 
 {% if source %}
-  <div class="flash info">💡 Les valeurs <strong>reprises</strong> (marquées
-    « reprise ») viennent de la semaine du {{ source.lundi|date:"d/m/Y" }} :
-    modifiez uniquement ce qui change, laissez le reste tel quel.</div>
+  <div class="flash info">💡 {% trans "Les valeurs" %} <strong>{% trans "reprises" %}</strong> ({% trans "marquées « reprise »" %}) {% trans "viennent de la semaine du" %} {{ source.lundi|date:"d/m/Y" }} : {% trans "modifiez uniquement ce qui change, laissez le reste tel quel." %}</div>
 {% endif %}
 
 {% include "portal/pro/_saisie_recolte.html" %}
