@@ -27,12 +27,12 @@
   <nav class="nav container">
     <div class="nav-gauche">
       {% if request.resolver_match.url_name == "producer_search" and not request.GET.apercu %}
-      <button type="button" id="bascule-demo" class="bascule-demo bascule-demo-nav{% if demo %} actif{% endif %}" title="{% if demo %}🎃 Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1){% else %}🧡 Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1){% endif %}" aria-pressed="{% if demo %}true{% else %}false{% endif %}" aria-label="Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)">
+      <button type="button" id="bascule-demo" class="bascule-demo bascule-demo-nav{% if demo %} actif{% endif %}" title="{% if demo %}{% trans "🎃 Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1)" %}{% else %}{% trans "🧡 Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1)" %}{% endif %}" aria-pressed="{% if demo %}true{% else %}false{% endif %}" aria-label="{% trans "Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)" %}">
         <span class="bascule-icone">{% if demo %}🎃{% else %}🧡{% endif %}</span>
       </button>
       {% endif %}
-      <a class="brand" href="{% url 'portal:home' %}" id="brand-accueil"><img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="Logo MonPetitProducteurLocal" width="30" height="30"> MonPetitProducteurLocal{% if mode_pro %}<span class="brand-demo-badge" title="Instance de démonstration">DÉMO</span>{% endif %}</a>
-      <button class="btn-darkmode" type="button" id="btn-darkmode" title="Basculer en mode sombre" aria-label="Basculer en mode sombre">🌙</button>
+      <a class="brand" href="{% url 'portal:home' %}" id="brand-accueil"><img class="brand-logo" src="{% static 'img/logo.svg' %}" alt="{% trans "Logo MonPetitProducteurLocal" %}" width="30" height="30"> MonPetitProducteurLocal{% if mode_pro %}<span class="brand-demo-badge" title="{% trans "Instance de démonstration" %}">{% trans "DÉMO" %}</span>{% endif %}</a>
+      <button class="btn-darkmode" type="button" id="btn-darkmode" title="{% trans "Basculer en mode sombre" %}" aria-label="{% trans "Basculer en mode sombre" %}">🌙</button>
       {% if user.is_authenticated and nb_espaces_pro %}
         {% if nb_espaces_pro > 1 %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
@@ -40,18 +40,18 @@
           <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
             <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
             {% for e in espaces_pro_liste %}
-              <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
+              <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · {% trans "rattaché" %}{% endif %}</option>
             {% endfor %}
           </select>
         </form>
         {% endif %}
         {% if mode_pro %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
-          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="grand-public" title="Revenir en grand public : commander au nom propre (alias)" aria-label="Revenir en grand public">🧺</button>
+          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="grand-public" title="{% trans "Revenir en grand public : commander au nom propre (alias)" %}" aria-label="{% trans "Revenir en grand public" %}">🧺</button>
         </form>
         {% else %}
         <form class="inline" method="post" action="{% url 'portal:bascule_espace' %}">
-          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="pro" title="Accéder à mon espace pro" aria-label="Accéder à mon espace pro">{% if nb_espaces_pro == 1 %}{{ exploitant_courant.emoji_vitrine }}{% else %}🚜{% endif %}</button>
+          {% csrf_token %}<button class="btn-darkmode btn-espace" type="submit" name="action" value="pro" title="{% trans "Accéder à mon espace pro" %}" aria-label="{% trans "Accéder à mon espace pro" %}">{% if nb_espaces_pro == 1 %}{{ exploitant_courant.emoji_vitrine }}{% else %}🚜{% endif %}</button>
         </form>
         {% endif %}
       {% endif %}
@@ -66,7 +66,7 @@
         <select name="espace" class="select-espace" title="{% trans "Changer d'espace pro" %}" aria-label="{% trans "Changer d'espace pro" %}" onchange="this.form.submit()">
           <option value="client"{% if not mode_pro %} selected{% endif %}>🧺 {% trans "Espace client" %}</option>
           {% for e in espaces_pro_liste %}
-            <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · rattaché{% endif %}</option>
+            <option value="{{ e.pk }}"{% if mode_pro and exploitant_courant.pk == e.pk %} selected{% endif %}>{{ e.emoji }} {{ e.nom }}{% if e.role == "MEMBRE" %} · {% trans "rattaché" %}{% endif %}</option>
           {% endfor %}
         </select>
       </form>
@@ -74,36 +74,36 @@
       <a href="{% url 'portal:producer_search' %}" class="nav-chercher {% if request.path == '/recherche/' %}nav-actif{% endif %}" data-libelle="{% trans "Trouver" %}" title="{% trans "Trouver mes producteurs locaux" %}" aria-label="{% trans "Trouver mes producteurs locaux" %}"><span class="nav-chercher-icone"><span class="nav-chercher-colis">🧺</span><span class="nav-chercher-loupe">🔍</span></span></a>
       {% if user.is_authenticated %}
         {% if mode_pro %}
-          <a href="{% url 'portal:dashboard' %}" title="Dashboard" aria-label="Dashboard" data-libelle="Dashboard" class="nav-icone{% if request.path == '/espace-pro/' %} nav-actif{% endif %}">📊</a>
+          <a href="{% url 'portal:dashboard' %}" title="{% trans "Dashboard" %}" aria-label="{% trans "Dashboard" %}" data-libelle="{% trans "Dashboard" %}" class="nav-icone{% if request.path == '/espace-pro/' %} nav-actif{% endif %}">📊</a>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if '/clients' in request.path or '/espace-ventes' in request.path or '/espace-commandes' in request.path or '/espace-paniers' in request.path or '/points-livraison' in request.path or '/mes-producteurs' in request.path %} nav-actif{% endif %}" href="{% url 'portal:clients_suivi' %}" title="Gestion : clients, ventes, modalités, favoris" aria-label="Gestion" data-libelle="Gestion" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-gestion">🗂️</a>
+            <a class="nav-gestion-titre{% if '/clients' in request.path or '/espace-ventes' in request.path or '/espace-commandes' in request.path or '/espace-paniers' in request.path or '/points-livraison' in request.path or '/mes-producteurs' in request.path %} nav-actif{% endif %}" href="{% url 'portal:clients_suivi' %}" title="{% trans "Gestion : clients, ventes, modalités, favoris" %}" aria-label="{% trans "Gestion" %}" data-libelle="{% trans "Gestion" %}" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-gestion">🗂️</a>
             <div class="nav-gestion-menu" id="menu-nav-gestion">
-              <a href="{% url 'portal:clients_suivi' %}" class="{% if request.resolver_match.url_name == 'clients_suivi' %}nav-actif{% endif %}">👤 Mes clients</a>
-              <a href="{% url 'portal:ventes' %}" class="{% if request.resolver_match.url_name == 'ventes' %}nav-actif{% endif %}">🧾 Ventes</a>
-              <a href="{% url 'portal:points_manage' %}" class="{% if request.resolver_match.url_name == 'points_manage' %}nav-actif{% endif %}">📍 Modalités</a>
-              <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.resolver_match.url_name == 'mes_producteurs' %}nav-actif{% endif %}">⭐ Mes favoris</a>
+              <a href="{% url 'portal:clients_suivi' %}" class="{% if request.resolver_match.url_name == 'clients_suivi' %}nav-actif{% endif %}">{% trans "👤 Mes clients" %}</a>
+              <a href="{% url 'portal:ventes' %}" class="{% if request.resolver_match.url_name == 'ventes' %}nav-actif{% endif %}">{% trans "🧾 Ventes" %}</a>
+              <a href="{% url 'portal:points_manage' %}" class="{% if request.resolver_match.url_name == 'points_manage' %}nav-actif{% endif %}">📍 {% trans "Modalités" %}</a>
+              <a href="{% url 'portal:mes_producteurs' %}" class="{% if request.resolver_match.url_name == 'mes_producteurs' %}nav-actif{% endif %}">{% trans "⭐ Mes favoris" %}</a>
             </div>
           </div>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="Publications : catalogue, récoltes, newsletter, annonces" aria-label="Publications" data-libelle="Publications" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
+            <a class="nav-gestion-titre{% if 'catalogue' in request.path or '/espace-produits' in request.path or '/espace-recolte' in request.path or '/mes-cartes' in request.path or '/publications' in request.path %} nav-actif{% endif %}" {% if est_proprietaire or user.is_superuser %}href="{% url 'portal:product_list' %}"{% else %}href="{% url 'portal:harvest_list' %}"{% endif %} title="{% trans "Publications : catalogue, récoltes, newsletter, annonces" %}" aria-label="{% trans "Publications" %}" data-libelle="{% trans "Publications" %}" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-publications">📢</a>
             <div class="nav-gestion-menu" id="menu-nav-publications">
-              {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}">📚 Catalogue</a>{% endif %}
+              {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' %}nav-actif{% endif %}">{% trans "📚 Catalogue" %}</a>{% endif %}
               <a href="{% url 'portal:harvest_list' %}" class="{% if request.resolver_match.url_name == 'harvest_list' %}nav-actif{% endif %}">{% if exploitant_courant %}{{ exploitant_courant.vocab.recoltes_emoji }} {{ exploitant_courant.vocab.recoltes|capfirst }}{% else %}🧺 {% trans "Récoltes" %}{% endif %}</a>
               {% if exploitant_courant and exploitant_courant.a_carte_boutique %}
               <a href="{% url 'portal:cartes_manage' %}" class="{% if request.resolver_match.url_name == 'cartes_manage' %}nav-actif{% endif %}">🧾 {{ exploitant_courant.titre_carte_boutique }}</a>
               {% endif %}
-              <a href="{% url 'portal:pub_rubrique' 'newsletter' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'newsletter' %}nav-actif{% endif %}">✉️ Newsletter</a>
-              <a href="{% url 'portal:pub_rubrique' 'annonces' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'annonces' %}nav-actif{% endif %}">📌 Annonces</a>
+              <a href="{% url 'portal:pub_rubrique' 'newsletter' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'newsletter' %}nav-actif{% endif %}">✉️ {% trans "Newsletter" %}</a>
+              <a href="{% url 'portal:pub_rubrique' 'annonces' %}" class="{% if request.resolver_match.url_name == 'pub_rubrique' and request.resolver_match.kwargs.rubrique == 'annonces' %}nav-actif{% endif %}">{% trans "📌 Annonces" %}</a>
             </div>
           </div>
           <div class="nav-gestion">
-            <a class="nav-gestion-titre{% if '/parametres/' in request.path or '/equipe/' in request.path %} nav-actif{% endif %}" href="{% url 'portal:param_rubrique' 'profil' %}" title="Paramètres : profil, espace, équipe, messagerie" aria-label="Paramètres" data-libelle="Paramètres" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-parametres">⚙️</a>
+            <a class="nav-gestion-titre{% if '/parametres/' in request.path or '/equipe/' in request.path %} nav-actif{% endif %}" href="{% url 'portal:param_rubrique' 'profil' %}" title="{% trans "Paramètres : profil, espace, équipe, messagerie" %}" aria-label="{% trans "Paramètres" %}" data-libelle="{% trans "Paramètres" %}" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-nav-parametres">⚙️</a>
             <div class="nav-gestion-menu" id="menu-nav-parametres">
-              <a href="{% url 'portal:param_rubrique' 'profil' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'profil' %}nav-actif{% endif %}">👤 Mon profil</a>
-              {% if user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'gerant' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'gerant' %}nav-actif{% endif %}">🧑‍🌾 Profil gérant</a>{% endif %}
+              <a href="{% url 'portal:param_rubrique' 'profil' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'profil' %}nav-actif{% endif %}">👤 {% trans "Mon profil" %}</a>
+              {% if user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'gerant' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'gerant' %}nav-actif{% endif %}">🧑‍🌾 {% trans "Profil gérant" %}</a>{% endif %}
               {% if est_proprietaire or user.is_superuser %}<a href="{% url 'portal:param_rubrique' 'espace' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'espace' %}nav-actif{% endif %}">{{ exploitant_courant.titre_fiche }}</a>{% endif %}
-              {% if est_proprietaire %}<a href="{% url 'portal:equipe_manage' %}" class="{% if request.resolver_match.url_name == 'equipe_manage' %}nav-actif{% endif %}">👥 Mon équipe</a>{% endif %}
-              {% if est_proprietaire %}<a href="{% url 'portal:param_rubrique' 'messagerie' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'messagerie' %}nav-actif{% endif %}">✉️ Messagerie</a>{% endif %}
+              {% if est_proprietaire %}<a href="{% url 'portal:equipe_manage' %}" class="{% if request.resolver_match.url_name == 'equipe_manage' %}nav-actif{% endif %}">👥 {% trans "Mon équipe" %}</a>{% endif %}
+              {% if est_proprietaire %}<a href="{% url 'portal:param_rubrique' 'messagerie' %}" class="{% if request.resolver_match.url_name == 'param_rubrique' and request.resolver_match.kwargs.rubrique == 'messagerie' %}nav-actif{% endif %}">✉️ {% trans "Messagerie" %}</a>{% endif %}
             </div>
           </div>
         {% else %}
@@ -489,7 +489,7 @@
     if (liens.classList.contains("ouvert")) {
       liens.classList.remove("ouvert");
       burger.setAttribute("aria-expanded", "false");
-      burger.setAttribute("aria-label", "Ouvrir le menu");
+      burger.setAttribute("aria-label", "{% trans "Ouvrir le menu" %}");
       burger.textContent = "☰";
     }
   }
@@ -497,7 +497,7 @@
   function ouvrirMenu() {
     liens.classList.add("ouvert");
     burger.setAttribute("aria-expanded", "true");
-    burger.setAttribute("aria-label", "Fermer le menu");
+    burger.setAttribute("aria-label", "{% trans "Fermer le menu" %}");
     burger.textContent = "✕";
   }
 
@@ -582,8 +582,8 @@
   function appliquer(sombre) {
     document.documentElement.classList.toggle("dark", sombre);
     bouton.textContent = sombre ? "☀️" : "🌙";
-    bouton.title = sombre ? "Revenir en mode clair"
-                          : "Basculer en mode sombre";
+    bouton.title = sombre ? "{% trans "Revenir en mode clair" %}"
+                          : "{% trans "Basculer en mode sombre" %}";
   }
   var sombre = false;
   try { sombre = localStorage.getItem("mppl_dark") === "1"; }
