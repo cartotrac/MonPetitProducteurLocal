@@ -367,7 +367,10 @@
         <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Occitania.svg" target="_blank" rel="noopener">Nimlar</a> (OC, domaine public) ·
         <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg" target="_blank" rel="noopener">Pedro A. Gracia Fajardo</a> (GL, domaine public) ·
         <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg" target="_blank" rel="noopener">Daniele Schirmo</a> (EU,
-        <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>)
+        <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Guadeloupe_(Local).svg" target="_blank" rel="noopener">Germenfer</a> (GCF,
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) ·
+        <a href="https://commons.wikimedia.org/wiki/File:Proposed_flag_of_R%C3%A9union_(VAR).svg" target="_blank" rel="noopener">Ch1902</a> (RCF, domaine public)
       </small>
     </div>
   </div>
@@ -1123,49 +1126,3 @@
   var btnFerme = document.getElementById("retour-fermer");
   if (btnFerme) {
     btnFerme.addEventListener("click", function () { dlg.close(); });
-  }
-  dlg.addEventListener("click", function (evt) {
-    if (evt.target === dlg) { dlg.close(); }
-  });
-  var selProfil = document.getElementById("id_profil");
-  var selAxe = document.getElementById("id_axe");
-  var blocAct = document.getElementById("bloc-activite");
-  var ligneProfil = document.getElementById("retour-ligne-profil");
-  var profilInitial = selProfil ? selProfil.value : "VISITEUR";
-  function majAxes() {
-    var p = selProfil.value;
-    selAxe.querySelectorAll("option").forEach(function (o) {
-      var profs = (o.dataset.profils || "").split(" ");
-      o.hidden = profs.indexOf(p) === -1;
-    });
-    var visible = selAxe.querySelector("option:not([hidden])");
-    if (visible && selAxe.selectedOptions[0] &&
-        selAxe.selectedOptions[0].hidden) {
-      selAxe.value = visible.value;
-    }
-    blocAct.classList.toggle("champ-cache", p !== "GERANT");
-  }
-  if (selProfil && selAxe) {
-    selProfil.addEventListener("change", majAxes);
-    majAxes();
-    document.querySelectorAll(".retour-onglet").forEach(function (o) {
-      o.addEventListener("click", function () {
-        document.querySelectorAll(".retour-onglet").forEach(
-          function (a) { a.classList.remove("actif"); });
-        o.classList.add("actif");
-        var dev = o.dataset.onglet === "dev";
-        selProfil.value = dev ? "DEV" : profilInitial;
-        if (ligneProfil) {
-          ligneProfil.classList.toggle("champ-cache", dev);
-        }
-        majAxes();
-      });
-    });
-  }
-  if (new URLSearchParams(window.location.search).get("avis") === "1") {
-    dlg.showModal();
-  }
-})();
-</script>
-</body>
-</html>
