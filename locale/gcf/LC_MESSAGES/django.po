@@ -1702,3 +1702,5202 @@ msgid "Aide du portail"
 msgstr "Èd pòtay la"
 
 msgid "Fermer ✕"
+msgstr "Fèmen ✕"
+
+msgid "Bienvenue"
+msgstr "Byenveni"
+
+msgid "🧪 ESPACE DE DÉMONSTRATION"
+msgstr "🧪 ESPAS DEMONSTRASYON"
+
+msgid "est un espace fictif."
+msgstr "sé on espas fiktif."
+
+msgid "Tout ce que vous y faites (publications, commandes, paniers) sert à découvrir le portail : les données sont réinitialisables par le gestionnaire et rien n'est destiné à de vrais clients."
+msgstr "Tout sa ou ka fè la (piblikasyon, komann, panié) sé pou ou ka dekouvri pòtay la : donné yo ka réinitializé pa jérans èk pa sé pou klan réyèl."
+
+msgid "Les visiteurs voient ce même badge sur votre vitrine."
+msgstr "Vizité yo wè badj sa a sou vitrin ou."
+
+msgid "🚀 Bienvenue dans votre espace"
+msgstr "🚀 Byenvini nan espas ou"
+
+msgid "étape"
+msgstr "etap"
+
+msgid "avant que tout soit prêt"
+msgstr "anvan tout ka parè"
+
+msgid "Complétez votre fiche (SIRET, logo, description)"
+msgstr "Konplété fich ou (SIRET, logo, deskripsyon)"
+
+msgid "compléter maintenant"
+msgstr "konplété kounye a"
+
+msgid "Créez votre catalogue d'"
+msgstr "Kréyé katalòg ou a"
+
+msgid "articles"
+msgstr "atik"
+
+msgid "c'est par ici"
+msgstr "sé pa la"
+
+msgid "Publiez votre première publication (elle apparaît sur votre vitrine)"
+msgstr "Pibliyé premyé piblikasyon ou (li ka parèt sou vitrin ou)"
+
+msgid "publier maintenant"
+msgstr "pibliyé kounye a"
+
+msgid "Indiquez où vous livrez / remettez les commandes"
+msgstr "Endiké kote ou ka livré / remèt komann yo"
+
+msgid "définir un point"
+msgstr "définni on pwen"
+
+msgid "Dernière publication publiée il y a"
+msgstr "Dènyé piblikasyon pibliyé il y a"
+
+msgid "jours"
+msgstr "jou"
+
+msgid "la fréquence réglée de l'espace"
+msgstr "frékans réglé espas la"
+
+msgid "laisse penser qu'une nouvelle est attendue."
+msgstr "ka fè kwè on nouvo piblikasyon ka atann."
+
+msgid "Publier maintenant"
+msgstr "Pibliyé kounye a"
+
+msgid "📍 Points & créneaux"
+msgstr "📍 Pwen & kréno"
+
+msgid "⭐ Mes favoris"
+msgstr "⭐ Favoris mwen"
+
+msgid "Gagnez du temps : touches rapides"
+msgstr "Gayé tan : rachkout klavye"
+
+msgid "publier"
+msgstr "pibliyé"
+
+msgid "clients"
+msgstr "klan"
+
+msgid "catalogues"
+msgstr "katalòg"
+
+msgid "points"
+msgstr "pwen"
+
+msgid "vitrine"
+msgstr "vitrin"
+
+msgid "appuyez sur"
+msgstr "apwiyé sou"
+
+msgid "pour l'aide"
+msgstr "pou èd"
+
+msgid "📚 Catalogue"
+msgstr "📚 Katalòg"
+
+msgid "📝 Commande directe"
+msgstr "📝 Komann direkt"
+
+msgid "⏳ Commandes à valider"
+msgstr "⏳ Komann pou validé"
+
+msgid "cliquez pour replier/déplier"
+msgstr "kliké pou plié/déplié"
+
+msgid "Commande"
+msgstr "Komann"
+
+msgid "à traiter"
+msgstr "a traité"
+
+msgid "pour le"
+msgstr "pou"
+
+msgid "Traiter"
+msgstr "Traité"
+
+msgid "Aucune commande en attente : tout est traité ! Les nouvelles commandes des clients apparaîtront ici."
+msgstr "Pa gen okenn komann an atann : tout ka traité ! Nouvo komann klan yo ka parèt isit la."
+
+msgid "📝 Saisir une commande au marché"
+msgstr "📝 Antre on komann nan maché"
+
+msgid "en cours"
+msgstr "an kous"
+
+msgid "en préparation ou à livrer"
+msgstr "an pépasyon oswa pou livré"
+
+msgid "gérer les ventes"
+msgstr "jéré vant"
+
+msgid "✏️ Gérer"
+msgstr "✏️ Jéré"
+
+msgid "Vos"
+msgstr "A ou"
+
+msgid "personnalisés — importés des listes de référence ou créés par vos soins, avec leurs catégories — alimentent les publications saisonnières et la boutique fixe."
+msgstr "pésonalizé — enpòté soti nan lis referans oswa kréé pa ou, ak katégori yo — alimanté publikasyon anmèy ak boutik fiks la"
+
+msgid "Gérer le catalogue"
+msgstr "Jéré katalòg la"
+
+msgid "Importer des produits types"
+msgstr "Enpòté pwoidit tip"
+
+msgid "ligne de publication — cliquez pour replier/déplier"
+msgstr "liny publikasyon — klike pou plié/déplié"
+
+msgid "Fréquence de publication"
+msgstr "Frékans publikasyon"
+
+msgid "Hebdomadaire"
+msgstr "Chak semenn"
+
+msgid "Tous les quinze jours"
+msgstr "Chak kat zour"
+
+msgid "Mensuelle"
+msgstr "Chak mwa"
+
+msgid "Quinzaines"
+msgstr "Kat zour"
+
+msgid "début semaines impaires"
+msgstr "kòmansman semenn enpè"
+
+msgid "début semaines paires"
+msgstr "kòmansman semenn pè"
+
+msgid "Périodes précédentes"
+msgstr "Périod anvan"
+
+msgid "Périodes suivantes"
+msgstr "Périod aprè"
+
+msgid "publiée"
+msgstr "piblié"
+
+msgid "brouillon"
+msgstr "bwouyon"
+
+msgid "➕ créer"
+msgstr "➕ kréé"
+
+msgid "Cliquez sur une période pour l'éditer ci-dessous, ou"
+msgstr "Klike sou yon périod pou édité li anba, oswa"
+
+msgid "voir toutes les"
+msgstr "gadé tout"
+
+msgid "du"
+msgstr "soti"
+
+msgid "Nouvelle"
+msgstr "Nouvo"
+
+msgid "période du"
+msgstr "périod soti"
+
+msgid "Refermer"
+msgstr "Fèmen"
+
+msgid "Les valeurs marquées « reprise » viennent de la publication"
+msgstr "Valè ki maké « reprann » soti nan publikasyon an"
+
+msgid "modifiez uniquement ce qui change."
+msgstr "chanjé sèlman sa ki chanjé."
+
+msgid "produits fixes"
+msgstr "pwoidit fiks"
+
+msgid "version"
+msgstr "vèsyon"
+
+msgid "ligne"
+msgstr "liny"
+
+msgid "affichées en vitrine"
+msgstr "afiché an vitrin"
+
+msgid "Aucune version publiée : la vitrine affiche uniquement vos publications saisonnières pour l'instant."
+msgstr "Pa gen okenn vèsyon piblié : vitrin an afiché sèlman publikasyon anmèy ou pou kounye a."
+
+msgid "fixes (produits permanents, plats, menus) : composez des versions successives — brouillon, publication, archivage et republication — la vitrine affiche la version publiée"
+msgstr "fiks (pwoidit pemanan, pla, meni) : konpoze vèsyon konséktif — bwouyon, publikasyon, achivaj ak republikasyon — vitrin an afiché vèsyon piblié a"
+
+msgid "en plus"
+msgstr "anplis"
+
+msgid "de la saisonnière."
+msgstr "nan anmèy la."
+
+msgid "Gérer les versions"
+msgstr "Jéré vèsyon yo"
+
+msgid "gérer les points et créneaux"
+msgstr "jéré pwen ak kréno"
+
+msgid "Aucun"
+msgstr "Panyen"
+
+msgid "créez-en un (marché, exploitation, dépôt) pour que les clients choisissent où récupérer leurs"
+msgstr "kréyé anmwen (maché, eksplwatasyon, dépô) pou klan ka chwazi kote yo ka jwenn"
+
+msgid "➕ En ajouter"
+msgstr "➕ Ajouté anmwen"
+
+msgid "👁 Ma vitrine en direct"
+msgstr "👁 Vitrin mwen an direk"
+
+msgid "Ouvrir la page publique ↗"
+msgstr "Louvri paj piblik ↗"
+
+msgid "Aperçu de la vitrine publique"
+msgstr "Apèsou vitrin piblik"
+
+msgid "Publier la période"
+msgstr "Piblié périod-la"
+
+msgid "Gérer les catalogues"
+msgstr "Jéré katalòg"
+
+msgid "Points & créneaux"
+msgstr "Pwen & kréno"
+
+msgid "Voir ma vitrine"
+msgstr "Gadé vitrin mwen"
+
+msgid "⌨️ Raccourcis"
+msgstr "⌨️ Wakou"
+
+msgid "afficher / masquer cette aide"
+msgstr "afiché / kaché èd sa"
+
+msgid "cartes"
+msgstr "kat"
+
+msgid "Cartes"
+msgstr "Kat"
+
+msgid "➕ Nouvelle carte"
+msgstr "➕ Nouvo kat"
+
+msgid "carte de la semaine"
+msgstr "kat semenn an"
+
+msgid "plat"
+msgstr "pla"
+
+msgid "plats"
+msgstr "pla"
+
+msgid "commande"
+msgstr "kòmand"
+
+msgid "Commandes"
+msgstr "Kòmand"
+
+msgid "commandes"
+msgstr "kòmand"
+
+msgid "cuvée"
+msgstr "kivé"
+
+msgid "cuvées"
+msgstr "kivé"
+
+msgid "Cuvées"
+msgstr "Kivé"
+
+msgid "➕ Nouvelle cuvée"
+msgstr "➕ Nouvo kivé"
+
+msgid "cuvée du moment"
+msgstr "kivé moman an"
+
+msgid "produit"
+msgstr "pwodwi"
+
+msgid "produits"
+msgstr "pwodwi"
+
+msgid "récoltes"
+msgstr "rekòlt"
+
+msgid "➕ Nouvelle récolte"
+msgstr "➕ Nouvo wékòlt"
+
+msgid "récolte de la semaine"
+msgstr "wékòlt semenn an"
+
+msgid "panier"
+msgstr "panié"
+
+msgid "Paniers"
+msgstr "Panié"
+
+msgid "paniers"
+msgstr "panié"
+
+msgid "boutique"
+msgstr "boutik"
+
+msgid "boutiques"
+msgstr "boutik"
+
+msgid "Boutiques"
+msgstr "Boutik"
+
+msgid "➕ Nouvelle boutique"
+msgstr "➕ Nouvo boutik"
+
+msgid "boutique de la semaine"
+msgstr "boutik semenn an"
+
+msgid "article"
+msgstr "atik"
+
+msgid "point de vente"
+msgstr "pwen vant"
+
+msgid "Points de vente"
+msgstr "Pwen vann"
+
+msgid "Point de vente / retrait"
+msgstr "Pwen vann / retray"
+
+msgid "horaire d'ouverture"
+msgstr "lè ou ka vwè"
+
+msgid "horaires d'ouverture"
+msgstr "lè ouvèti"
+
+msgid "points de vente"
+msgstr "pwen vann"
+
+msgid "point de livraison"
+msgstr "pwen livrezon"
+
+msgid "Points de livraison"
+msgstr "Pwen livrezon"
+
+msgid "Point de livraison / retrait"
+msgstr "Pwen livrezon / retray"
+
+msgid "créneau de livraison"
+msgstr "kréno livrezon"
+
+msgid "créneaux de livraison"
+msgstr "kréno livrezon"
+
+msgid "points de livraison"
+msgstr "pwen livrezon"
+
+msgid "de la semaine"
+msgstr "a semenn nan"
+
+msgid "de la quinzaine"
+msgstr "a kenzen nan"
+
+msgid "du mois"
+msgstr "a mwa a"
+
+msgid "Publications {rythme}"
+msgstr "Piblikasyon {rythme}"
+
+msgid "Nos récoltes {rythme}"
+msgstr "Rékolt nou {rythme}"
+
+msgid "Récolte {rythme}"
+msgstr "Rékolt {rythme}"
+
+msgid "Nos produits {rythme}"
+msgstr "Pwodwi nou {rythme}"
+
+msgid "Mes produits {rythme}"
+msgstr "Pwodwi mwen {rythme}"
+
+msgid "Nos plats {rythme}"
+msgstr "Pla nou {rythme}"
+
+msgid "Mes plats {rythme}"
+msgstr "Pla mwen {rythme}"
+
+msgid "Nos cuvées {rythme}"
+msgstr "Kivé nou {rythme}"
+
+msgid "Mes cuvées {rythme}"
+msgstr "Kivé mwen {rythme}"
+
+msgid "Nos productions {rythme}"
+msgstr "Pwodiksyon nou {rythme}"
+
+msgid "Mes productions {rythme}"
+msgstr "Pwodiksyon mwen {rythme}"
+
+msgid "Notre carte"
+msgstr "Kart nou"
+
+msgid "Ma carte"
+msgstr "Kart mwen"
+
+msgid "Nos menus"
+msgstr "Meni nou"
+
+msgid "Mes menus"
+msgstr "Meni mwen"
+
+msgid "Notre boutique"
+msgstr "Boutik nou"
+
+msgid "Ma boutique"
+msgstr "Boutik mwen"
+
+msgid "Quinzaine (sem. n°{num})"
+msgstr "Kenzen (semenn n°{num})"
+
+msgid "Sem. n°{num}"
+msgstr "Semenn n°{num}"
+
+msgid "janvier"
+msgstr "janvye"
+
+msgid "février"
+msgstr "févriye"
+
+msgid "mars"
+msgstr "mas"
+
+msgid "avril"
+msgstr "avril"
+
+msgid "mai"
+msgstr "me"
+
+msgid "juin"
+msgstr "jen"
+
+msgid "juillet"
+msgstr "jiyè"
+
+msgid "août"
+msgstr "out"
+
+msgid "septembre"
+msgstr "séptanm"
+
+msgid "octobre"
+msgstr "oktòb"
+
+msgid "novembre"
+msgstr "novanm"
+
+msgid "décembre"
+msgstr "désanm"
+
+msgid "Max"
+msgstr "Max"
+
+msgid "min"
+msgstr "min"
+
+msgid "vent"
+msgstr "van"
+
+msgid "pluie du jour"
+msgstr "plui a jodi"
+
+msgid "météo en direct"
+msgstr "météo an direk"
+
+msgid "Date et heure du jour"
+msgstr "Dat é lè a jodi"
+
+msgid "Nous sommes le"
+msgstr "Nou ka"
+
+msgid "il est"
+msgstr "li ka"
+
+msgid "🗓️ Livraisons :"
+msgstr "🗓️ Livézon :"
+
+msgid "📍 Livraisons :"
+msgstr "📍 Livézon :"
+
+msgid "Semaine du"
+msgstr "Semenn nan"
+
+msgid "Publiée aux clients"
+msgstr "Piblié ba klian"
+
+msgid "Modifiez la date pour déplacer cette publication vers une autre période (impossible si une publication y existe déjà)."
+msgstr "Chanjé dat pou déplacé piblikasyon sa a nan yon lòt péyod (pa posib si yon piblikasyon ka déja la)."
+
+msgid "Note de la période"
+msgstr "Nòt péyod la"
+
+msgid "Ex : premières tomates de la saison !"
+msgstr "Egz : premyé tomat saison an !"
+
+msgid "Reprendre les valeurs d'une autre publication :"
+msgstr "Pran valè yo nan yon lòt piblikasyon :"
+
+msgid "↩️ Recharger"
+msgstr "↩️ Rechajé"
+
+msgid "Nouveau"
+msgstr "Nouvo"
+
+msgid "— absent du catalogue ? créez-le ici : ➕ l'ajoute au catalogue actif et à cette publication, sans rechargement"
+msgstr "— pa ka jwenn nan katalòg ? kréé li isit : ➕ li ka ajouté nan katalòg aktif é piblikasyon sa a, san rechajé"
+
+msgid "Rubrique"
+msgstr "Woubrik"
+
+msgid "— sans rubrique —"
+msgstr "— san woubrik —"
+
+msgid "✨ Nouvelle rubrique…"
+msgstr "✨ Nouvo woubrik…"
+
+msgid "Nom de la nouvelle rubrique"
+msgstr "Non nouvo woubrik la"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Facultatif : cliquez pour choisir, un emoji est deviné sinon"
+msgstr "Fakiltatif : kliké pou chwazi, yon emoji ka deviné sinon"
+
+msgid "Nom"
+msgstr "Non"
+
+msgid "Ex : Butternut"
+msgstr "Egz : Butternut"
+
+msgid "Quantité estimée (facultatif)"
+msgstr "Kantité estimé (fakiltatif)"
+
+msgid "Ex : 20"
+msgstr "Egz : 20"
+
+msgid "Prix €"
+msgstr "Pri €"
+
+msgid "Ex : 4,50"
+msgstr "Egz : 4,50"
+
+msgid "Devient son prix de référence au catalogue et son prix dans cette publication"
+msgstr "Li vin pri refrans katalòg la é pri li nan piblikasyon sa a"
+
+msgid "Unité"
+msgstr "Inité"
+
+msgid "le kg"
+msgstr "kg la"
+
+msgid "la pièce"
+msgstr "piès la"
+
+msgid "la botte"
+msgstr "bòt la"
+
+msgid "la barquette"
+msgstr "barèt la"
+
+msgid "✨ personnalisée…"
+msgstr "✨ personnalizé…"
+
+msgid "Ex : le panier"
+msgstr "Egz. Panié a"
+
+msgid "Libellé libre (16 caractères max)"
+msgstr "Libèl lib (16 karaktè maksi)"
+
+msgid "Créer l'article : ajouté au catalogue actif et à la publication en cours"
+msgstr "Kréyé atik la : ajouté an katolog aktif a épi an piblikasyon an kou"
+
+msgid "➕ crée l'article immédiatement ; ses quantité et prix sont retenus avec le reste au 💾."
+msgstr "➕ kreye atik la tout de suite ; kantité a épi pri a ka gardé anmèm avèk lòt yo an 💾."
+
+msgid "Rubriques restées sans"
+msgstr "Wobrik ki ka resté san"
+
+msgid "retenu"
+msgstr "retni"
+
+msgid "— repliées en bas de la publication : rien n'en apparaît sur la vitrine ni chez les clients tant qu'un article n'y est pas retenu"
+msgstr "— plié an ba piblikasyon an : pa ka parèt anyen sou vitrin an ni chè klanm tan ke yon atik pa retni anlè"
+
+msgid "➕ Nouvelle rubrique : glissez-déposez ici un article pour créer une rubrique"
+msgstr "➕ Nouvo wobrik : glisé-déposé yon atik isit pou kreye yon wobrik"
+
+msgid "Ctrl + Entrée (ou ⌘ + Entrée) enregistre aussi la publication"
+msgstr "Ctrl + Entrée (ou ⌘ + Entrée) ka anrejistré piblikasyon an tou"
+
+msgid "Enregistrer la"
+msgstr "Anrejistré"
+
+msgid "Annuler"
+msgstr "Anilé"
+
+msgid "retenues sur"
+msgstr "retni sou"
+
+msgid "retenue sur"
+msgstr "retni sou"
+
+msgid "au catalogue"
+msgstr "an katolog"
+
+msgid "Réordre des rubriques non enregistré"
+msgstr "Réodonn wobrik yo pa anrejistré"
+
+msgid "Rechargez la page et réessayez"
+msgstr "Rechajé paj la épi rééséyé"
+
+msgid "Déplacement non enregistré"
+msgstr "Déplasman pa anrejistré"
+
+msgid "Nom de la nouvelle rubrique où placer"
+msgstr "Non nouvo wobrik la pou mét"
+
+msgid "Nom vide : le déplacement est annulé, la ligne reste dans sa rubrique."
+msgstr "Non vid : déplasman an anilé, lin la ka resté an wobrik li"
+
+msgid "créée"
+msgstr "kreye"
+
+msgid "y est classé"
+msgstr "ka klasé anlè"
+
+msgid "Enregistrez vos saisies (💾) puis rechargez la page pour voir la rubrique."
+msgstr "Anrejistré sa ou té antre (💾) épi rechajé paj la pou wè wobrik la."
+
+msgid "Nouveau nom de la rubrique"
+msgstr "Nouvo non wobrik la"
+
+msgid "Renommage refusé : recharger la page."
+msgstr "Renomaj refizé : rechajé paj la."
+
+msgid "Renommage non enregistré. Recharger la page et réessayer."
+msgstr "Renomaj pa anrejistré. Rechajé paj la épi rééséyé."
+
+msgid "Donnez un nom à l'article."
+msgstr "Ba atik la yon non."
+
+msgid "Saisissez le libellé de l'unité personnalisée."
+msgstr "Antre libèl inité a personnalizé."
+
+msgid "Donnez le nom de la nouvelle rubrique."
+msgstr "Ba nouvo wobrik la yon non."
+
+msgid "Création refusée. Réessayez."
+msgstr "Kréyé refizé. Rééséyé."
+
+msgid "Création non enregistrée. Recharger la page et réessayer."
+msgstr "Kréyé pa anrejistré. Rechajé paj la épi rééséyé."
+
+msgid "Glissez le titre pour réordonner la rubrique"
+msgstr "Glisé tit la pou réodonn wobrik la"
+
+msgid "Renommer la rubrique (répercuté partout)"
+msgstr "Renomé wobrik la (apliké patout)"
+
+msgid "Produit"
+msgstr "Pwodwi"
+
+msgid "Prix unitaire (€)"
+msgstr "Pri inité (€)"
+
+msgid "Importer toute la rubrique"
+msgstr "Enpòté tout wobrik la"
+
+msgid "Chacun reprend son prix de référence et entre dans la publication."
+msgstr "Chak youn ka reprann pri a refrans li épi antre an piblikasyon an."
+
+msgid "Légumes"
+msgstr "Legim"
+
+msgid "Fruits"
+msgstr "Fwi"
+
+msgid "Crèmerie"
+msgstr "Kremri"
+
+msgid "Boulangerie & douceurs"
+msgstr "Boulanjri é doukè"
+
+msgid "Viandes & poissons"
+msgstr "Vyann é pwasong"
+
+msgid "Boissons"
+msgstr "Bwason"
+
+msgid "Ferme & élevage"
+msgstr "Fèm é elvaj"
+
+msgid "Divers"
+msgstr "Divès"
+
+msgid "Tous"
+msgstr "Tout"
+
+msgid "Filtrez par famille, ou tapez librement votre émoji dans le champ."
+msgstr "Filtre pa fanmi, ou tape émoji ou an chann la."
+
+msgid "retenues"
+msgstr "reteni"
+
+msgid "retenue"
+msgstr "reteni"
+
+msgid "rubriques"
+msgstr "wibrik"
+
+msgid "rubrique"
+msgstr "wibrik"
+
+msgid "Saisie d'une publication"
+msgstr "Sézi yon piblikasyon"
+
+msgid "enregistrer"
+msgstr "anrejistre"
+
+msgid "Un"
+msgstr "Yon"
+
+msgid "entre dans la publication dès que sa quantité OU son prix est saisi"
+msgstr "antre an piblikasyon deske kantité OU pri a ka sézi"
+
+msgid "➕ : importer du catalogue un article non affiché"
+msgstr "➕ : enpòte yon atik ki pa afiché an katolog"
+
+msgid "ouvrir / fermer cette aide"
+msgstr "ouvri / fèmen éd sa"
+
+msgid "Glissez le titre pour réordonner la rubrique (ordre enregistré au catalogue actif, suivi partout)"
+msgstr "Glisé tit la pou réordonnen wibrik la (òd anrejistre an katolog aktif, swivi patout)"
+
+msgid "Renommer la rubrique : répercuté sur le catalogue actif, toutes les publications et la vitrine"
+msgstr "Rebati wibrik la : aplike sou katolog aktif, tout piblikasyon é vitrin an"
+
+msgid "réf."
+msgstr "réf."
+
+msgid "quantité…"
+msgstr "kantité…"
+
+msgid "Prix de référence du catalogue"
+msgstr "Pri a réféans an katolog"
+
+msgid "cliquez ➕ ou saisissez pour retenir ce produit"
+msgstr "klike ➕ ou sézi pou reteni pwofit sa"
+
+msgid "Importer ce produit dans la publication (son prix de référence est repris)"
+msgstr "Enpòte pwofit sa an piblikasyon (pri a réféans a ka réutilisé)"
+
+msgid "Importe la rubrique entière : chaque produit reprend son prix de référence et entre dans la publication"
+msgstr "Enpòte wibrik anntyè : chak pwofit ka réutilisé pri a réféans é antre an piblikasyon"
+
+msgid "➕ Importer les"
+msgstr "➕ Enpòte"
+
+msgid "produits non affichés"
+msgstr "pwofit pa afiché"
+
+msgid "produit non affiché"
+msgstr "pwofit pa afiché"
+
+msgid "Glissez cette ligne pour la déplacer dans la rubrique ou vers une autre rubrique ;"
+msgstr "Glisé lig sa pou déplase l an wibrik la ou an lòt wibrik ;"
+
+msgid "⛔ la retire de la publication"
+msgstr "⛔ retre l an piblikasyon"
+
+msgid "Importé depuis la liste"
+msgstr "Enpòte depui lis la"
+
+msgid "Article créé par vous"
+msgstr "Atik kréé pa ou"
+
+msgid "Éditer l'article : libellé, prix de référence, illustration, descriptif"
+msgstr "Édité atik la : libèl, pri a réféans, ilistrasyon, deskripsyon"
+
+msgid "reprise"
+msgstr "réutilisé"
+
+msgid "Retirer de la publication : quantité et prix vidés, la ligne quittera la publication au prochain 💾"
+msgstr "Retire an piblikasyon : kantité é pri vidé, lig la ka kité piblikasyon an pwochenn 💾"
+
+msgid "le {jour}"
+msgstr "an {jour}"
+
+msgid "du {debut} au {fin}"
+msgstr "de {debut} a {fin}"
+
+msgid "le {jours} et le {dernier}"
+msgstr "an {jours} é an {dernier}"
+
+msgid "tous les {jour}s"
+msgstr "chak {jour}"
+
+msgid "les {jour}s"
+msgstr "nan {jour}"
+
+msgid "{precedents} et {dernier}"
+msgstr "{precedents} ak {dernier}"
+
+msgid "{texte} soir"
+msgstr "{texte} aswè"
+
+msgid "de {debut} à {fin}"
+msgstr "de {debut} a {fin}"
+
+msgid "📍 Retirez vos colis sur place {horaires}"
+msgstr "📍 Retire kolis ou anba {horaires}"
+
+msgid "🏪 {nom} ({ville}) : ouverte {horaires}"
+msgstr "🏪 {nom} ({ville}) : ouvè {horaires}"
+
+msgid "🎪 {nom} ({ville}) : {horaires}"
+msgstr "🎪 {nom} ({ville}) : {horaires}"
+
+msgid "🚚 Emplacement « {nom} » ({ville}) : installé {horaires}"
+msgstr "🚚 Endwit « {nom} » ({ville}) : instalé {horaires}"
+
+msgid "📍 Retirez vos colis à « {nom} » ({ville}) {horaires}"
+msgstr "📍 Retire kolis ou a « {nom} » ({ville}) {horaires}"
+
+msgid "Ciel dégagé"
+msgstr "Syèl klè"
+
+msgid "Plutôt dégagé"
+msgstr "Syèl plis klè"
+
+msgid "Partiellement nuageux"
+msgstr "Pati nij"
+
+msgid "Couvert"
+msgstr "Nijé"
+
+msgid "Brouillard"
+msgstr "Bwouya"
+
+msgid "Brouillard givrant"
+msgstr "Bwouya glase"
+
+msgid "Bruine légère"
+msgstr "Plui fèb"
+
+msgid "Bruine"
+msgstr "Plui"
+
+msgid "Bruine forte"
+msgstr "Plui fò"
+
+msgid "Pluie légère"
+msgstr "Plui fèb"
+
+msgid "Pluie"
+msgstr "Plui"
+
+msgid "Pluie forte"
+msgstr "Plui fò"
+
+msgid "Pluie verglaçante"
+msgstr "Plui glase"
+
+msgid "Pluie verglaçante forte"
+msgstr "Plui glase fò"
+
+msgid "Neige légère"
+msgstr "Nèj fèb"
+
+msgid "Neige"
+msgstr "Nèj"
+
+msgid "Neige forte"
+msgstr "Nèj fò"
+
+msgid "Grains de neige"
+msgstr "Gren nèj"
+
+msgid "Averses légères"
+msgstr "Plui fèb an avè"
+
+msgid "Averses"
+msgstr "Plui an avè"
+
+msgid "Averses fortes"
+msgstr "Plui fò an avè"
+
+msgid "Averses de neige"
+msgstr "Nèj an avè"
+
+msgid "Averses de neige fortes"
+msgstr "Nèj fò an avè"
+
+msgid "Orage"
+msgstr "Oraj"
+
+msgid "Orage avec grêle"
+msgstr "Oraj ak grèl"
+
+msgid "Orage violent avec grêle"
+msgstr "Oraj fò ak grèl"
+
+msgid "Météo"
+msgstr "Météo"
+
+msgid "Ajoutez d'abord des %(articles)s à votre catalogue (par exemple via « Importer des produits types »)."
+msgstr "Ajoute daprè %(articles)s nan katalog ou (an egzanp pa « Enpòte pwoidit tipik »)."
+
+msgid "lundi"
+msgstr "lendi"
+
+msgid "mardi"
+msgstr "madi"
+
+msgid "mercredi"
+msgstr "mèkredi"
+
+msgid "jeudi"
+msgstr "jedi"
+
+msgid "vendredi"
+msgstr "vandredi"
+
+msgid "samedi"
+msgstr "samdi"
+
+msgid "dimanche"
+msgstr "dimanch"
+
+msgid "Chaque semaine"
+msgstr "Chak semenn"
+
+msgid "Une semaine sur deux"
+msgstr "Yon semenn sou de"
+
+msgid "Une fois par mois"
+msgstr "Yon fwa pa mwa"
+
+msgid "erreur"
+msgstr "erè"
+
+msgid "Retenue retirée : elle quittera la publication au 💾 (re-cliquez pour annuler après avoir ressaisi)"
+msgstr "Sélection anlève : li ka kité publikasyon an nan 💾 (klike anpil pou annilé aprè ou resasi)"
+
+msgid "(ajout)"
+msgstr "(ajout)"
+
+msgid "(jour, horaires, fréquence, capacité) cadrent les dates proposées aux clients — en mode boutique, ils font office d'horaires d'ouverture de vos points de vente."
+msgstr "(jou, orè, frékans, kapasité) kadran dat yo ka ofri a kliyan — an mòd boutik, yo ka sèvi kòm orè ouvèti pou pon van ou a)"
+
+msgid "(le plus simple)"
+msgstr "(pi senp)"
+
+msgid "(libellés, unités, prix, descriptifs, médias de produits ou de catégories)"
+msgstr "(libèl, inité, pri, deskripsyon, médya pou pwodwi oswa katégori)"
+
+msgid "(une fois validées, elles passent en paniers), puis les paniers à préparer et livrer. Les filtres détaillés restent sur les pages « Commandes » et « Paniers »."
+msgstr "(yon fwa valide, yo ka pasé an panié), ansuit panié yo pou préparé épi livré. Filtre detayé ka resté sou paj « Komann » épi « Panié »."
+
+msgid "(à créer dans votre compte Google, pas votre mot de passe habituel)."
+msgstr "(a kreye an kont Google ou, pa mot de pas ou a)"
+
+msgid "(…/file/d/ID/view?usp=sharing) ne s'affiche pas dans une balise <img>."
+msgstr "(…/file/d/ID/view?usp=sharing) pa ka afiché an yon baliz <img>."
+
+msgid "ATTENTION : ACTIVATION DU MODE DÉMO"
+msgstr "ATANSYON : AKTIVASYON MÒD DÉMO"
+
+msgid "Acceptez-vous les commandes de dernière minute ? | Appelez-nous avant 18h."
+msgstr "Ou ka aksepté komann dènyè minit ? | Apèl nou anvan 6h PM."
+
+msgid "Activation du Mode Démo"
+msgstr "Aktivasyon Mòd Démo"
+
+msgid "Activer le mode édition et placer ce point sur la carte"
+msgstr "Aktive mòd édisyon épi plasé pon sa a sou kat la"
+
+msgid "Activez des blocs d'information sur votre vitrine publique : un champ laissé vide retire le bloc correspondant."
+msgstr "Aktive blòk enfòmasyon sou vitrin ou : yon chan vid ka anlève blòk korespondan an."
+
+msgid "Adresse"
+msgstr "Adrès"
+
+msgid "Adresse (déduite du clic)"
+msgstr "Adrès (dedwi an klik)"
+
+msgid "Adresse de récupération du compte : un message de réinitialisation y sera envoyé si vous perdez votre mot de passe."
+msgstr "Adrès pou rékupé kont la : yon mesaj pou réinisyalizé ka voyé la si ou pèdi mot de pas ou."
+
+msgid "Adresse postale et positionnement géographique sur la carte interactive."
+msgstr "Adrès postal épi pozisyon jéografik sou kat entèraktif la."
+
+msgid "Affiche une mini-carte de localisation sur la vitrine (position GPS renseignée ci-dessus)."
+msgstr "Afiché yon mini-kat lokalizasyon sou vitrin (pozisyon GPS ansèy la)."
+
+msgid "Afficher ce point sur la carte"
+msgstr "Afiché pon sa a sou kat la"
+
+msgid "Ajout d'une ligne depuis le catalogue : la sélection d'un produit précharge son descriptif et rappelle son prix de référence (le champ prix vide = prix du catalogue, affiché tel quel en vitrine)."
+msgstr "Ajout yon lin nan katolog la : sélection yon pwodwi ka chajé deskripsyon an épi rapèl pri référans an (chan pri vid = pri katolog la, afiché konsa sou vitrin)."
+
+msgid "Ajouter ce lien à la catégorie"
+msgstr "Ajouté liyen sa a nan katégori"
+
+msgid "Ajouter la ligne"
+msgstr "Ajouté lin la"
+
+msgid "Ajouter le créneau"
+msgstr "Ajouté kréno a"
+
+msgid "Ajouter le média"
+msgstr "Ajouté médya a"
+
+msgid "Ajouter un créneau général"
+msgstr "Ajouté yon kréno jeneral"
+
+msgid "Ajouter un créneau à"
+msgstr "Ajouté yon kréno a"
+
+msgid "Ajouter un produit :"
+msgstr "Ajouté yon pwodwi :"
+
+msgid "Ajouter une ligne ou importer une catégorie dans"
+msgstr "Ajouté yon lin oswa enpòté yon katégori an"
+
+msgid "Ajoutez ou retirez des lignes, puis enregistrez avec le 💾"
+msgstr "Ajouté oswa anlève lin, ansuit anregistré avèk 💾"
+
+msgid "Ajustez les quantités réellement mises dans le panier, côte à côte avec ce que le client avait souhaité."
+msgstr "Ajisté kantité yo ki ka met an panié a, kòt a kòt avèk sa kliyan an té mandé."
+
+msgid "Alternative à l'e-mail pour se connecter — unique sur tout le portail, disponibilité vérifiée en direct pendant la frappe."
+msgstr "Alternativ a imèl pou konnékté — inik sou tout pòtay la, disponibilité ka vérifié an direk pandan ou tape."
+
+msgid "AlwaysData"
+msgstr "AlwaysData"
+
+msgid "Annonces — MonPetitProducteurLocal"
+msgstr "Anons — MonPetitProducteurLocal"
+
+msgid "Annuler ce panier (motif visible par le client — la commande repasse « Annulée » et le client peut la recommander en repartant de ses quantités, date et point de livraison) :"
+msgstr "Anile panié sa a (motif ka monté an klan — komann an ka vin « Anile » é klan ka ka fè yon lot komann an repann nan kantité, dat é pwen livrezon li) :"
+
+msgid "Annuler le panier"
+msgstr "Anile panié"
+
+msgid "Annuler le panier n°"
+msgstr "Anile panié n°"
+
+msgid "Annulés"
+msgstr "Anile"
+
+msgid "Après chaque modification : 💾 enregistrez, puis testez avec le bouton ✉️ — le résultat s'affiche en haut de la page."
+msgstr "Apre chak modifikasyon : 💾 anrejistré, answit tèsé ak bouton ✉️ — rezilta ka afiché an wo a paj la."
+
+msgid "Archiver"
+msgstr "Archivé"
+
+msgid "Archiver «"
+msgstr "Archivé «"
+
+msgid "Archivée"
+msgstr "Archivé"
+
+msgid "Archivée : cliquez pour la consulter ou la republier"
+msgstr "Archivé : klike pou ka wè li osin ka repiblié li"
+
+msgid "Astuce : chaque catalogue est un"
+msgstr "Astis : chak katalòg se yon"
+
+msgid "Aucun autre compte rattaché pour l'instant."
+msgstr "Pa gen lot kont rakaché pou kou a."
+
+msgid "Aucun client pour l'instant. Deux façons d'alimenter ce suivi : reprenez vos contacts historiques en important une liste, ou laissez les commandes et paniers créés le remplir au fil du temps."
+msgstr "Pa gen klan pou kou a. De fason pou ranpli sa : reprann kontak istorik ou an enpòtan yon lis, osin lesé komann é panié ka ranpli li an tan an."
+
+msgid "Aucun créneau : les clients se voient proposer tous les jours. Créez vos créneaux sur un point ci-dessous pour cadrer vos livraisons et passages de marché."
+msgstr "Pa gen kréno : klan ka jwenn tout jou. Kreye kréno ou sou yon pwen an ba pou kadré livrezon ou é pasaj maché ou."
+
+msgid "Aucun créneau sur ce point."
+msgstr "Pa gen kréno sou pwen sa."
+
+msgid "Aucun panier pour l'instant. Validez une commande (ou saisissez-en une directement) et le panier numéroté sera créé automatiquement."
+msgstr "Pa gen panié pou kou a. Validé yon komann (osin antre yon direkteman) é panié an ka kreye otomatikman."
+
+msgid "Aucun point de livraison : créez-en un dans « Livraison » avant de valider cette commande."
+msgstr "Pa gen pwen livrezon : kreye yon nan « Livrezon » anvan validé komann sa."
+
+msgid "Aucun point de livraison : le panier ne peut pas être numéroté. Créez-en un d'abord dans"
+msgstr "Pa gen pwen livrezon : panié pa ka gen numérot. Kreye yon an premyé nan"
+
+msgid "Aucun point pour l'instant : ouvrez la carte ci-dessus, activez ✏️ Édition puis ➕ Nouveau point — marché, boutique, dépôt de paniers…"
+msgstr "Pa gen pwen pou kou a : louvri kat la an wo, aktivé ✏️ Édition answit ➕ Nouvo pwen — maché, boutik, depò panié…"
+
+msgid "Aucun point — voir « Livraison »"
+msgstr "Pa ni pwen — gade « Livrezon »"
+
+msgid "Aucun produit type pour cette activité pour l'instant : créez vos produits directement depuis votre page Catalogues."
+msgstr "Pa ni pwodwi tanpou sa a pou kounya a : kreye pwodwi ou anmèy anpilèk nan paj ou « Katalòg »"
+
+msgid "Aucune %(recolte)s passée."
+msgstr "Pa ni %(recolte)s pase"
+
+msgid "Aucune %(recolte)s planifiée. Anticipez en créant les semaines à venir : elles s'afficheront au bon moment sur la vitrine."
+msgstr "Pa ni %(recolte)s pwogramé. Antisipé pa kreye semenn ki vin an : yo ka afiché a bon moman sou vitrin ou"
+
+msgid "Aucune %(recolte)s pour la semaine en cours : votre vitrine n'affiche donc rien de nouveau. Les valeurs de la semaine précédente seront reprises automatiquement."
+msgstr "Pa ni %(recolte)s pou semenn sa a : vitrin ou pa ka afiché anyen nouvo. Valè semenn anvan an ka reprann otomatikman"
+
+msgid "Aucune annonce pour l'instant."
+msgstr "Pa ni anons pou kounya a"
+
+msgid "Aucune annonce pour l'instant. Une annonce est ponctuelle et courte (« paniers disponibles samedi », « fermeture exceptionnelle ») : rédigée ci-dessus, elle part vers vos clients en un clic."
+msgstr "Pa ni anons pou kounya a. Yon anons se ponktèl ak kout (« panié disponib samdi », « fèmen èkstraordinè ») : redijé anwo a, li ka voyé ba klan ou an yon klik"
+
+msgid "Aucune commande pour l'instant"
+msgstr "Pa ni komann pou kounya a"
+
+msgid "Aucune ligne pour l'instant — ajoutez vos produits ou des lignes libres ci-dessous."
+msgstr "Pa ni lin pou kounya a — ajouté pwodwi ou oswa lin lib anba a"
+
+msgid "Aucune newsletter pour l'instant."
+msgstr "Pa ni nèwsletè pou kounya a"
+
+msgid "Aucune newsletter pour l'instant. Une newsletter annonce vos %(recoltes)s de la semaine ou vos actualités à toutes les adresses e-mail connues de vos clients. Créez la première ci-dessus, puis diffusez-la quand elle est prête."
+msgstr "Pa ni nèwsletè pou kounya a. Yon nèwsletè anonsé %(recoltes)s ou pou semenn sa a oswa aktwalité ou ba tout adrès imèl konn klan ou. Kreye premyé an anwo a, epui difizé lè li parè"
+
+msgid "Autre (motif personnel) :"
+msgstr "Lòt (motif pesonèl) :"
+
+msgid "Autre…"
+msgstr "Lòt…"
+
+msgid "Bloc « Horaires » (un jour par ligne) :"
+msgstr "Blok « Orè » (yon jou pa lin) :"
+
+msgid "Bloc « Questions fréquentes » (une par ligne) :"
+msgstr "Blok « Kesyon frekans » (yon pa lin) :"
+
+msgid "Bloc « À propos » :"
+msgstr "Blok « A pwopò » :"
+
+msgid "Blocs optionnels de la vitrine"
+msgstr "Blok opsyonèl vitrin"
+
+msgid "Boutons 🅶 « lien Drive » : un lien de PARTAGE Google Drive"
+msgstr "Bouton 🅶 « lyen Drive » : yon lyen PATAZH Google Drive"
+
+msgid "Brouillon"
+msgstr "Bwouyon"
+
+msgid "Brouillon en préparation — ✅ pour le publier"
+msgstr "Bwouyon an prepasyon — ✅ pou piblié l"
+
+msgid "C'est ce contenu qui constitue le décompte de production et l'export comptable."
+msgstr "Sa a sé kontni an ki fè dékonp prodiksyon an e ekspò kontab la."
+
+msgid "CP"
+msgstr "CP"
+
+msgid "Calendrier"
+msgstr "Kalann"
+
+msgid "Canal préféré"
+msgstr "Kanal prefere"
+
+msgid "Capacité"
+msgstr "Kapasité"
+
+msgid "Capacité (paniers)"
+msgstr "Kapasité (panié)"
+
+msgid "Cartographie de mes points"
+msgstr "Kartografi pwen mwen"
+
+msgid "Catalogue actif : celui qui alimente les publications"
+msgstr "Katalòg aktif : sa ki alimante publikasyon yo"
+
+msgid "Catalogue de départ proposé selon votre activité — les autres restent accessibles par les onglets. Cochez les produits que vous vendez (toute une catégorie d'un clic), indiquez un prix si vous le connaissez, puis copiez-les : les catégories correspondantes sont créées automatiquement dans votre liste. Tout reste modifiable ensuite."
+msgstr "Katalòg depà pwopozé an fonksyon aktivite ou — lòt yo ka jwenn nan zong. Koké pwofit ou van (tout yon katégori an yon klik), antre yon pri si ou konn li, epi kopi yo : katégori korespondan an ka kréyé otomatikman nan lis ou. Tout ka chanjé aprè."
+
+msgid "Catalogue de produits types : compteur de sélection en direct (barre flottante, masquée sans sélection), bascule « tout cocher » par catégorie. Les produits déjà dans la liste active de l'exploitant ne portent pas de case (rien à recopier) et restent visibles (✅)."
+msgstr "Katalòg pwofit tipik : kontè séleksyon an direk (bar flòtan, ka kaché si pa séleksyon), baskil « tout koké » pa katégori. Pwofit déja nan lis aktif eksplwatè a pa gen kok (pa gen okenn bagay pou kopi) e ka wè (✅)."
+
+msgid "Catalogues : glisser-déposer des produits ET des catégories."
+msgstr "Katalòg : glisé-déposé pwofit EPI katégori."
+
+msgid "Catalogues par activité"
+msgstr "Katalòg pa aktivite"
+
+msgid "Catalogues — MonPetitProducteurLocal"
+msgstr "Katalòg — MonPetitProducteurLocal"
+
+msgid "Catégorie"
+msgstr "Katégori"
+
+msgid "Catégorie vers le bas"
+msgstr "Katégori an ba"
+
+msgid "Catégorie vers le haut"
+msgstr "Katégori an wo"
+
+msgid "Ce catalogue est vide pour l'instant. Ajoutez un premier"
+msgstr "Katalòg sa a vid pou kounya. Ajouté yon premyé"
+
+msgid "Ce mode est réservé à un usage temporaire d'essai."
+msgstr "Mod sa a sé pou yon itilizasyon temporè esèy."
+
+msgid "Ce produit est déjà dans votre liste active"
+msgstr "Pwofit sa a déja nan lis aktif ou"
+
+msgid "Ces informations sont affichées sur votre vitrine publique : activité, SIRET, logo (fichier ou lien externe), réseaux sociaux, position. Le département est déduit du code postal si vous le laissez vide."
+msgstr "Sé enfòmasyon sa yo ki ka wè sou vitrin piblik ou : aktivite, SIRET, logo (fichye oswa lyen èkstè), rézo sosyo, pozisyon. Dépatman an ka dédui a pati kod postal si ou lasé li vid."
+
+msgid "Ces informations sont affichées sur votre vitrine publique : activité, SIRET, logo (fichier ou lien externe), réseaux sociaux, position. Le département est déduit du code postal si vous le laissez vide. L'agencement reprend le formulaire d'inscription : nom + case démo, activité + spécialité (listes selon le métier), carte de position avec géocodage inverse, adresse et coordonnées."
+msgstr "Sé enfòmasyon sa yo ki ka wè sou vitrin piblik ou : aktivite, SIRET, logo (fichye oswa lyen èkstè), rézo sosyo, pozisyon. Dépatman an ka dédui a pati kod postal si ou lasé li vid. Agansman an reprann fòm inskripsyon an : Non + kok démo, aktivite + espesyalité (lis an fonksyon métye), kat pou pozisyon avèk jéokodaj èvès, adrès ak kontak."
+
+msgid "Ces jours cadrent les dates proposées aux clients."
+msgstr "Jou sa yo kadré dat yo pwopozé a kliyan yo."
+
+msgid "Cet espace sera marqué publiquement comme fictif (badge 🧪 DÉMO). L'ensemble des données (espace, récoltes, commandes, messages et clients liés) seront intégralement supprimés à l'issue de la phase de tests de version."
+msgstr "Espas sa a ka maké piblikman tankou fiktif (badj 🧪 DÉMO). Tout donné (espas, rekòlt, komann, mesaj ak kliyan yo) ka efasé anntyèman nan fin faz tès vèsyon an."
+
+msgid "Chacun se connecte avec son propre identifiant et garde ses infos personnelles ; la fiche de l'exploitation"
+msgstr "Chak moun konekte avèk idantifyan li e ka gadé enfòmasyon pèsonel li ; fich eksplwatè a"
+
+msgid "Changer de catégorie (sans glisser-déposer)"
+msgstr "Chanjé katégori (san glisé-déposé)"
+
+msgid "Chaque onglet est un"
+msgstr "Chak zong sé yon"
+
+msgid "Chaque onglet est une carte —"
+msgstr "Chak zong sé yon kat —"
+
+msgid "Chaque semaine publiée apparaît sur votre vitrine et devient commandable. Publiez à votre rythme : chaque semaine, une semaine sur deux, quand vous voulez."
+msgstr "Chak semenn ki publiké ka wè sou vitrin ou e vin komannab. Piblié an rit ou : chak semenn, yon semenn sou de, lè ou vlé."
+
+msgid "Client"
+msgstr "Kliyan"
+
+msgid "Cliquer pour éditer ce catalogue (brouillon éditable)"
+msgstr "Kliké pou édité katalòg sa a (bwouyon éditab)"
+
+msgid "Cliquez sur la carte pour choisir l'emplacement du nouveau point."
+msgstr "Kliké sou kat la pou chwazi pozisyon pwen nouvo a."
+
+msgid "Cliquez sur la carte pour positionner l'espace : latitude/longitude sont renseignées automatiquement."
+msgstr "Kliké sou kat la pou pozisyonné espas la : latitid/longitid ka antre otomatikman."
+
+msgid "Cocher / décocher tous les produits de cette catégorie"
+msgstr "Koké / dékoké tout pwofit katégori sa a"
+
+msgid "Cocher pour retirer du catalogue"
+msgstr "Koké pou retiré a katalòg"
+
+msgid "Cochez pour marquer cette exploitation comme fictive (test, formation, démo) : un badge 🧪 DÉMO la distingue sur le portail."
+msgstr "Koké pou maké eksplwatè sa a tankou fiktif (tès, fòmasyon, démo) : yon badj 🧪 DÉMO ka distenge li sou pòtay la."
+
+msgid "Cochez un ou plusieurs jours : un créneau sera créé pour chacun sur"
+msgstr "Koké yon oswa plis jou : yon kréno ka kréyé pou chak nan sou"
+
+msgid "Code postal"
+msgstr "Kod postal"
+
+msgid "Coller un lien (Drive, cloud, photo en ligne…)"
+msgstr "Kolé yon lyen (Drive, cloud, foto an lign…)"
+
+msgid "Coller un lien de PARTAGE Google Drive : converti automatiquement en lien d'affichage direct"
+msgstr "Kolé yon lyen PARTAGE Google Drive : konvèti otomatikman an lyen afichaj direk"
+
+msgid "Coller un lien de PARTAGE Google Drive : converti en lien d'affichage direct"
+msgstr "Kolé yon lyen PARTAGE Google Drive : konvèti an lyen afichaj direk"
+
+msgid "Coller un lien de partage Google Drive"
+msgstr "Kole yon lyen patajé Google Drive"
+
+msgid "Collez d'abord le lien du média ici"
+msgstr "Kole lyen médya a isit an premyé"
+
+msgid "Collez le lien de PARTAGE Google Drive de l'image (dans Drive : clic droit sur l'image > Partager > Copier le lien) :"
+msgstr "Kole lyen PATAAJ Google Drive a imaj la (nan Drive : klik dwat sou imaj la > Patajé > Kopi lyen) :"
+
+msgid "Colonnes « nom ; email ; téléphone », l'en-tête est optionnel — formats acceptés : CSV (point-virgule ou virgule), XLSX (Excel) et ODS (LibreOffice), première feuille lue. Un client dont l'e-mail correspond à un compte Localien est rattaché automatiquement (badge « compte ») ; les lignes sans nom ni contact et les doublons sont ignorés."
+msgstr "Kolonn « Non ; imèl ; télefòn », antèt a opsyonèl — fòma aksepté : CSV (pwen-virgil oswa virgil), XLSX (Excel) ak ODS (LibreOffice), premyé fèy a li. Yon kliyan ki imèl a maché ak yon kont Localien ka ataché otomatikman (badj « kont »); lin yo san Non oswa kontak ak doublo yo ka ignoré."
+
+msgid "Commande passée hors portail (téléphone, marché…) : elle est enregistrée comme validée et le panier numéroté est créé immédiatement. Les prix de référence du catalogue s'appliquent ; le contenu reste ajustable dans la préparation du panier."
+msgstr "Kòmand la pasé an deyo pòtay (télefòn, maché…) : li anrejistré kòm validé ak panié a numéroté ka kréyé inmedyatman. Pri a refrans katolog la aplike ; kontni a ka ajisté nan prepasyon panié a."
+
+msgid "Commande reçue trop tard"
+msgstr "Kòmand a resevwa twò ta"
+
+msgid "Commandes reçues — MonPetitProducteurLocal"
+msgstr "Kòmand yo resevwa — MonPetitProducteurLocal"
+
+msgid "Commentaire (visible par le client) :"
+msgstr "Kòmantè (vizib pa kliyan) :"
+
+msgid "Commentaire client :"
+msgstr "Kòmantè kliyan :"
+
+msgid "Commentaire visible par le client"
+msgstr "Kòmantè vizib pa kliyan"
+
+msgid "Composez plusieurs cartes (brouillons, versions archivées et republiables) : une seule est publiée à la fois."
+msgstr "Kòmpozé plis ka (bwouyon, vèsyon achivé ak repibliyab) : yon sèl ka a piblié an momen."
+
+msgid "Comprendre points et créneaux (2 min)"
+msgstr "Kòmprann pwen ak krenò (2 min)"
+
+msgid "Compte Instagram"
+msgstr "Kont Instagram"
+
+msgid "Compte admin à rattacher"
+msgstr "Kont admin a ataché"
+
+msgid "Compte du gérant : %(username)s — %(email)s (identifiants de connexion non modifiables ici)."
+msgstr "Kont jérant : %(username)s — %(email)s (idantifyan konneksyon pa ka chanjé isit)."
+
+msgid "Comptes rattachés"
+msgstr "Kont yo ataché"
+
+msgid "Confirmer ?"
+msgstr "Konfimé ?"
+
+msgid "Confirmer le refus"
+msgstr "Konfimé refiz"
+
+msgid "Contact"
+msgstr "Kontak"
+
+msgid "Contenu livré"
+msgstr "Kontni livré"
+
+msgid "Copier catégories, produits et médias dans un nouveau catalogue"
+msgstr "Kopié katégori, pwodwi ak médya nan yon katolog nouvo"
+
+msgid "Copier cette carte en BROUILLON « (copie) » : toutes les lignes reprises (produits, sections, prix, stocks), ajustez-la puis publiez-la"
+msgstr "Kopié ka sa a nan BWOUYON « (kopi) » : tout lin yo reprann (pwodwi, seksyon, pri, stok), ajisté l anpilé pibliké l"
+
+msgid "Copier cette carte en brouillon (lignes reprises) : ajustez-la puis publiez-la"
+msgstr "Kopié ka sa a nan bwouyon (lin yo reprann) : ajisté l anpilé pibliké l"
+
+msgid "Copier cette publication sur la prochaine période libre (brouillon à relire avant publication)"
+msgstr "Kopié piblikasyon sa a sou pwochenn périod lib (bwouyon a relire anvan piblikasyon)"
+
+msgid "Copier la sélection"
+msgstr "Kopié séleksyon an"
+
+msgid "Créer en brouillon"
+msgstr "Kréyé nan bwouyon"
+
+msgid "Créer la newsletter"
+msgstr "Kréyé newsletter la"
+
+msgid "Créer le point"
+msgstr "Kréyé pwen an"
+
+msgid "Créer un point à l'endroit choisi sur la carte"
+msgstr "Kréyé yon pwen nan endwit a chwazi sou kat la"
+
+msgid "Créer une nouvelle carte"
+msgstr "Kréyé yon ka nouvo"
+
+msgid "Créez votre première carte"
+msgstr "Kréyé premyé ka ou"
+
+msgid "Créez, dupliquez, activez, archivez : rien ne se perd."
+msgstr "Kréyé, duplike, aktivé, achivé : anyen pa pèdi."
+
+msgid "Créez-la en brouillon, ajoutez vos lignes, puis publiez-la quand elle est prête."
+msgstr "Kréyé l nan bwouyon, ajouté lin ou yo, pibliké l lè l ka prè."
+
+msgid "Créneau"
+msgstr "Krenò"
+
+msgid "Créneau / point de livraison complet"
+msgstr "Krenò / pwen livrezon an plenn"
+
+msgid "Créneaux généraux (sans point)"
+msgstr "Krenò jeneral (san pwen)"
+
+msgid "Date de livraison"
+msgstr "Dat livrezon"
+
+msgid "Dernière livraison"
+msgstr "Dènye livrezon"
+
+msgid "Descendre"
+msgstr "Desann"
+
+msgid "Descendre (vos saisies de la carte sont appliquées aussi)"
+msgstr "Desann (sézi ou nan ka a ka aplike tou)"
+
+msgid "Descendre la catégorie"
+msgstr "Desann katégori an"
+
+msgid "Descendre la ligne"
+msgstr "Desann lin an"
+
+msgid "Descriptif"
+msgstr "Deskripsyon"
+
+msgid "Descriptif (affiché en vitrine)"
+msgstr "Deskripsyon (afiché an vitrin)"
+
+msgid "Descriptif court pour la vitrine"
+msgstr "Deskripsyon kout pou vitrin"
+
+msgid "Description (optionnel)"
+msgstr "Deskripsyon (opsyonèl)"
+
+msgid "Deux rubriques : les commandes reçues"
+msgstr "De rubrik : komann yo resevwa"
+
+msgid "Diffuser"
+msgstr "Difize"
+
+msgid "Diffusion"
+msgstr "Difizyon"
+
+msgid "Données sensibles du compte : vos identifiants de connexion (e-mail — sert à la récupération en cas de mot de passe perdu — et identifiant alternatif) et votre mot de passe — l'actuel est demandé en confirmation. Vous resterez connecté après l'enregistrement."
+msgstr "Donné sensib kont la : zidentifyan konneksyon ou (imèl — sèvi pou rékupérasyon si mot depas pèdi — ak ID altènatif) ak mot depas ou — an aktyèl la mandé an konfimasyon. Ou ka resté konnékté aprè anregistreman."
+
+msgid "Drive"
+msgstr "Drive"
+
+msgid "Dupliquer"
+msgstr "Dubliye"
+
+msgid "Dupliquez la liste de l'été pour préparer celle de l'automne, renommez, puis ⚡ activez celui qui alimente vos publications."
+msgstr "Dubliye lis leté a pou préparé sa otònn an, renmenm li, answit ⚡ aktive sa ki alimante publikasyon ou."
+
+msgid "Dès qu'un client commande sur votre vitrine, elle apparaît ici."
+msgstr "Dè ke yon kliyan komann sou vitrin ou, li ka parèt isit."
+
+msgid "Début"
+msgstr "Début"
+
+msgid "Déjà dans votre liste active personnalisable"
+msgstr "Déjà an lis aktif ou ka personnalize"
+
+msgid "Département (auto) :"
+msgstr "Dépatman (oto) :"
+
+msgid "Déplacer dans la catégorie"
+msgstr "Déplase an katégori"
+
+msgid "Déplacer dans la catégorie choisie"
+msgstr "Déplase an katégori ou chwazi"
+
+msgid "Déplacer un point ou en créer un"
+msgstr "Déplase yon pwen oswa kréyé yon"
+
+msgid "E-mail"
+msgstr "Imèl"
+
+msgid "E-mail (identifiant de connexion)"
+msgstr "Imèl (ID konneksyon)"
+
+msgid "E-mail OU téléphone requis. Si l'e-mail correspond à un compte client, la commande est rattachée à son compte."
+msgstr "Imèl OU télefòn obligatwa. Si imèl la ka korésponn ak yon kont kliyan, komann an ka ataché a kont sa."
+
+msgid "E-mail ou identifiant du compte"
+msgstr "Imèl oswa ID kont la"
+
+msgid "Emoji de l'article (facultatif) : cliquez pour choisir, affiché dans les publications et la vitrine — enregistré par le 💾 Tout enregistrer"
+msgstr "Emoji atik la (fakiltatif) : klike pou chwazi, afiché an publikasyon ak vitrin — anregistré pa 💾 Tout anregistré"
+
+msgid "Emplacement :"
+msgstr "Kote :"
+
+msgid "En cas de besoin — paramétrage du compte, anomalie, aide à la prise en main — rattachez en un clic l'admin de l'instance à votre équipe : il obtient les mêmes droits que le gérant (sauf la propriété de l'espace) et vous pouvez le retirer à tout moment dans la liste ci-dessus. Le compte gérant, lui, ne peut jamais être retiré."
+msgstr "An ka bezwen — paramétrage kont la, anomali, èd pou priz an men — ataché an yon klik admin nanstans la a ekip ou : li ka jwenn menm dwa ke gérant (sauf propyété espas la) ak ou ka retiré li nènpòt lè an lis la anwo. Kont gérant la, li pa ka jamm retiré."
+
+msgid "En préparation"
+msgstr "An préparasyon"
+
+msgid "Enregistre en une fois : produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché"
+msgstr "Anregistré an yon kou : pwofit (libèl, inité, pri, deskripsyon, médya), katégori (libèl, médya) ak lòd afiché"
+
+msgid "Enregistrer"
+msgstr "Anregistré"
+
+msgid "Enregistrer ce nom"
+msgstr "Anregistré non sa"
+
+msgid "Enregistrer e-mail / mot de passe"
+msgstr "Anregistré imèl / mot depas"
+
+msgid "Enregistrer la carte"
+msgstr "Anregistré kat la"
+
+msgid "Enregistrer la commande"
+msgstr "Anregistré komann la"
+
+msgid "Enregistrer la messagerie"
+msgstr "Anregistré mesajri"
+
+msgid "Enregistrer le nouveau nom de la carte"
+msgstr "Anregistré non kat nouvo an"
+
+msgid "Enregistrer le panier"
+msgstr "Anregistré panié"
+
+msgid "Enregistrer le profil gérant"
+msgstr "Anregistré profil gérant"
+
+msgid "Enregistrer les modifications du panier"
+msgstr "Anregistré modifikasyon panié"
+
+msgid "Enregistrer ma fiche"
+msgstr "Anregistré fich mwen"
+
+msgid "Enregistrer mon profil"
+msgstr "Anrejistre profil mwen"
+
+msgid "Estimé"
+msgstr "Estimé"
+
+msgid "Ex : 12"
+msgstr "Ex : 12"
+
+msgid "Ex : 12,50"
+msgstr "Ex : 12,50"
+
+msgid "Ex : Carte d'été 2027, Produits fixes, Marché d'hiver…"
+msgstr "Ex : Kat la zété 2027, Pwodui fiks, Maché divé…"
+
+msgid "Ex : Carte du moment, Menu de fête, En boutique en ce moment…"
+msgstr "Ex : Kat an moman, Meni fèt, An boutik kounye a…"
+
+msgid "Ex : Entrées, Plats, Fromages au lait cru…"
+msgstr "Ex : Antre, Pla, Fwomaj a lè la krèy…"
+
+msgid "Ex : Fruits"
+msgstr "Ex : Fwi"
+
+msgid "Ex : Légumes d'hiver"
+msgstr "Ex : Legim divé"
+
+msgid "Ex : Marché couvert"
+msgstr "Ex : Maché kouvè"
+
+msgid "Ex : Menu du marché, Plat du jour…"
+msgstr "Ex : Meni maché, Pla a jou…"
+
+msgid "Ex : Radis rose"
+msgstr "Ex : Radis woz"
+
+msgid "Ex : récolte insuffisante, créneau impossible…"
+msgstr "Ex : rekòlt pa asé, kréno pa posib…"
+
+msgid "Ex : à côté de la fontaine"
+msgstr "Ex : a kote fontenn an"
+
+msgid "Ex. gros événement à la ferme ce jour-là…"
+msgstr "Ex. gwo evenman an ferm sa jou-la…"
+
+msgid "Exemple : https://mon-domaine.fr"
+msgstr "Exemple : https://mon-domaine.fr"
+
+msgid "Exemples de configuration SMTP"
+msgstr "Exemple konfigurasyon SMTP"
+
+msgid "Export CSV (détail)"
+msgstr "Eksport CSV (detay)"
+
+msgid "Export production"
+msgstr "Eksport pwodiksyon"
+
+msgid "Facultatif : cliquez pour choisir, affiché dans les publications et la vitrine, un emoji est deviné sinon"
+msgstr "Fakiltatif : klike pou chwazi, afiche nan publikasyon ak vitrin, yon emoji ka devine si pa sa"
+
+msgid "Faire de «"
+msgstr "Fè «"
+
+msgid "Fermer"
+msgstr "Fèmen"
+
+msgid "Filtrer"
+msgstr "Filtre"
+
+msgid "Fin"
+msgstr "Fin"
+
+msgid "Format « Jour : horaires ». Chaque ligne renseignée ajoute un jour au bloc."
+msgstr "Fòma « Jou : orè ». Chak lin anplis ajoute yon jou nan blòk la."
+
+msgid "Format « Question | Réponse ». Chaque ligne renseignée ajoute une question dépliable."
+msgstr "Fòma « Kesyon | Repons ». Chak lin anplis ajoute yon kesyon ki ka devlope."
+
+msgid "Forme du logo"
+msgstr "Fòm logo"
+
+msgid "Fréquence"
+msgstr "Frekans"
+
+msgid "Glissez pour réordonner les catégories (à la souris)"
+msgstr "Glise pou reodonne katégori (a souri)"
+
+msgid "Glissez pour réordonner ou changer de catégorie (à la souris)"
+msgstr "Glise pou reodonne oswa chanje katégori (a souri)"
+
+msgid "Gmail"
+msgstr "Gmail"
+
+msgid "Identifiant de connexion (facultatif)"
+msgstr "ID konneksyon (fakiltatif)"
+
+msgid "Identité légale et appellation de votre espace sur la vitrine publique."
+msgstr "Idantite legal ak non espas ou nan vitrin piblik la."
+
+msgid "Identité publique du gérant de cet espace, affichée sur la vitrine (rubrique « %(rubrique)s ») : nom affiché et photo. Page réservée au support : le gérant lui-même édite ces informations depuis son propre « Mon profil »."
+msgstr "Idantite piblik jere espas sa, afiche nan vitrin (rubrik « %(rubrique)s ») : non afiche ak foto. Paj pou sipòt sèlman : jere a edite enformasyon sa li mem nan « Mon profil » li."
+
+msgid "Illustration de %(nom)s"
+msgstr "Ilistrasyon %(nom)s"
+
+msgid "Illustration du produit"
+msgstr "Ilistrasyon pwodui"
+
+msgid "Image introuvable : lien direct requis (.jpg, .png, .webp…)."
+msgstr "Imaj pa jwenn : lyen direkt oblijé (.jpg, .png, .webp…)."
+
+msgid "Importer"
+msgstr "Enpòte"
+
+msgid "Importer la catégorie entière"
+msgstr "Enpòte katégori anntye"
+
+msgid "Importer ma liste de clients"
+msgstr "Enpòte lis kliyan mwen"
+
+msgid "Importer ma liste de clients (CSV, XLSX, ODS)"
+msgstr "Enpòté lis klian mwen (CSV, XLSX, ODS)"
+
+msgid "Importé depuis la liste des produits types : %(get_activite_display)s"
+msgstr "Enpòté soti nan lis pwodwi tipik : %(get_activite_display)s"
+
+msgid "Indicatif détecté automatiquement"
+msgstr "Kòd peyi detekte otomatikman"
+
+msgid "Indiquez le motif du refus (visible par le client) :"
+msgstr "Bay motif refiz la (vizib pa klian an) :"
+
+msgid "Itinéraire"
+msgstr "Wout"
+
+msgid "J'ai compris, activer le mode Démo"
+msgstr "Mwen konprann, aktive mod Démo"
+
+msgid "Jour"
+msgstr "Jou"
+
+msgid "Jours"
+msgstr "Jou"
+
+msgid "L'e-mail de test part vers l'adresse de « Mon profil ». Le SMS de test part vers votre numéro Free Mobile configuré dans l'admin (passerelle V1)."
+msgstr "Iméy tès anviyé a adrès « Pwofil mwen ». SMS tès anviyé a nimewo Free Mobile ou konfigiré nan admin (pòtay V1)."
+
+msgid "L'ordre sérialisé est envoyé avec le bouton 💾 Enregistrer, en même temps que les modifications de champs."
+msgstr "Òd sériyalizé anviyé avèk bouton 💾 Anrejistré, an menm tan ke modifikasyon chen yo."
+
+msgid "La commande d'origine est repassée « Annulée » : le client peut la recommander."
+msgstr "Kòmand la a baz anmès « Anilé » : kliyan ka ka mandé li anko."
+
+msgid "La commande d'origine repasse « Annulée » : le client pourra la recommander."
+msgstr "Kòmand la a baz anmès « Anilé » : kliyan ka ka mandé li anko."
+
+msgid "La fréquence de publication (hebdomadaire, quinzaine, mensuelle) se règle sur le"
+msgstr "Frékans publikasyon an (chak semenn, chak 15 jou, chak mwa) ka réglé sou"
+
+msgid "La personne doit d'abord créer son compte sur le portail (page « Devenir client »). Renseignez ensuite son e-mail ou son identifiant ci-dessous."
+msgstr "Pèsònn an dwe kréé kont li sou pòtay la an premyé (paj « Vin kliyan »). Ansuit, antre adrès imèl li oswa ID li anba a."
+
+msgid "La position se règle sur la carte en haut de page (mode édition ✏️ : déplacez le marqueur). Les paniers déjà livrés ne sont pas affectés : ils conservent le nom et la position transmis aux clients."
+msgstr "Pozisyon an ka réglé sou kat la an wo paj la (mòd édisyon ✏️ : déplase makè a). Panié yo ki déja livré pa ka chanjé : yo ka gadé Non an oswa pozisyon an ki té voyé ba kliyan yo."
+
+msgid "Latitude GPS"
+msgstr "Latitid GPS"
+
+msgid "Le badge ✅ marque le catalogue actif dans les onglets ;"
+msgstr "Badj ✅ ka maké katalòg aktif an nan zong la ;"
+
+msgid "Le bouton ouvre une fenêtre « collez le lien de partage »,"
+msgstr "Bouton an ouvri yon fènèt « kolé lyen pataj la »,"
+
+msgid "Le catalogue est géré par le propriétaire."
+msgstr "Katalòg la ka jéré pa pwopriétè a."
+
+msgid "Le drag n'est activé qu'au mousedown sur la poignée ⠿ (la sélection de texte dans les champs reste naturelle)."
+msgstr "Glisé a ka aktivé sèlman lè ou klik sou pòch ⠿ (séksyon tèks nan chann yo ka rès natural)."
+
+msgid "Le prix saisi est un"
+msgstr "Prix anntre a yé on"
+
+msgid "Les"
+msgstr "Yo"
+
+msgid "Les clients ne peuvent choisir que les dates tombant sur ces jours (et uniquement ceux du point sélectionné)."
+msgstr "Kliyan ka ka chwazi dat ki tonbe sou jounan sa yo (epi sélman yo nan pwen an chwazi a)."
+
+msgid "Les commandes à traiter, refusées et annulées sont regroupées par jour de livraison — l'en-tête de chaque jour les compte par statut (code couleur). Produits rangés par catégorie. Une fois validée, une commande devient un panier : son suivi se poursuit dans la rubrique"
+msgstr "Kòmand ki ka tann, ki refizé epi ki annilé yo gwoupé pa jou livrezon — antèt chak jou konte yo pa estat (kod koulè). Pwodwi ranje pa katégori. Lè yé validé, on kòmand vin on panié : siyiv la kontiniyé nan rubrik"
+
+msgid "Les espaces démo et données associées sont supprimés à l'issue des tests."
+msgstr "Espas démo epi doné yo ka effacé aprè tès la."
+
+msgid "Les lignes reprennent les produits du catalogue actif ou restent libres (plat du jour, menu…)."
+msgstr "Linyo yo reprann pwodwi nan katalòg aktif la oswa ka resté lib (plat jounen an, meni…)."
+
+msgid "Les lignes reprennent vos produits du catalogue actif"
+msgstr "Linyo yo reprann pwodwi ou nan katalòg aktif la"
+
+msgid "Les paniers sont regroupés par jour de livraison, du plus récent au plus ancien — l'en-tête de chaque jour compte les paniers par statut (code couleur : orange en préparation, vert prêt, jaune livré, vert foncé reçu). Produits rangés par catégorie. Le dernier jour est déplié."
+msgstr "Panié yo gwoupé pa jou livrezon, nan pi réyan jiska pi vié — antèt chak jou konte panié yo pa estat (kod koulè : oranj an pépare, vèt paré, jònn livré, vèt fonn resevwa). Pwodwi ranje pa katégori. Dènye jou a déployé."
+
+msgid "Les produits et catégories listés viennent du catalogue actif"
+msgstr "Pwodwi epi katégori ki listé yo soti nan katalòg aktif la"
+
+msgid "Les produits non retenus restent importables par le bouton ➕ de chaque catégorie ;"
+msgstr "Pwodwi pa chwazi ka ka enpòté anko pa bouton ➕ nan chak katégori ;"
+
+msgid "Les valeurs"
+msgstr "Valè yo"
+
+msgid "Libellé de la catégorie — enregistré par le 💾 Tout enregistrer en bas de page"
+msgstr "Libél katégori la — anrejistré pa 💾 Tout anrejistré an ba paj la"
+
+msgid "Lien Drive non reconnu : utilisez « Partager > Copier le lien » dans Google Drive."
+msgstr "Lyen Drive pa konnét : sèvi ak « Pajé > Kopi lyen » nan Google Drive."
+
+msgid "Lien de ce média (drive, cloud…)"
+msgstr "Lyen pou médya sa a (Drive, cloud…)"
+
+msgid "Lien direct (.jpg, .png, .webp) ou lien Google Drive. Rien n'est stocké sur le portail."
+msgstr "Lyen direkt (.jpg, .png, .webp) oswa lyen Google Drive. Anyen pa stoké sou pòtay la."
+
+msgid "Lien direct (.jpg/.png/.webp) ou lien de partage Drive — converti automatiquement."
+msgstr "Lyen direkt (.jpg/.png/.webp) oswa lyen pajé Drive — konvèti otomatikman."
+
+msgid "Lien direct (.jpg/.png/.webp) ou lien de partage Drive — converti automatiquement. Rien n'est hébergé sur le portail."
+msgstr "Lyen direkt (.jpg/.png/.webp) oswa lyen pajé Drive — konvèti otomatikman. Anyen pa ébèjé sou pòtay la."
+
+msgid "Lien image web ou Drive"
+msgstr "Lyen imaj web oswa Drive"
+
+msgid "Lien photo externe (drive, cloud…)"
+msgstr "Lyen foto ekstèrn (Drive, cloud…)"
+
+msgid "Lien vers votre page publique"
+msgstr "Lyen vès paj ou piblik"
+
+msgid "Lien vers votre profil public"
+msgstr "Lyen an ou pou profi piblik ou"
+
+msgid "Liste"
+msgstr "Lis"
+
+msgid "Livraison"
+msgstr "Livézon"
+
+msgid "Livraison le"
+msgstr "Livézon an"
+
+msgid "Livré"
+msgstr "Livré"
+
+msgid "Livrés"
+msgstr "Livré"
+
+msgid "Localisation & Coordonnées"
+msgstr "Lokalizasyon é Kòdonné"
+
+msgid "Longitude GPS"
+msgstr "Longitid GPS"
+
+msgid "Lundi : 17:00 – 22:00&#10;Mardi : 11:00 – 14:00&#10;Dimanche : fermé"
+msgstr "Lendi : 17:00 – 22:00&#10;Madi : 11:00 – 14:00&#10;Dimanch : fèmé"
+
+msgid "M'envoyer un SMS de test"
+msgstr "Voyé mwen yon SMS tès"
+
+msgid "M'envoyer un e-mail de test"
+msgstr "Voyé mwen yon imèl tès"
+
+msgid "Ma ferme"
+msgstr "Fèm mwen"
+
+msgid "Ma semaine type"
+msgstr "Semenn mwen an"
+
+msgid "Merci de corriger les champs indiqués ci-dessous."
+msgstr "Mèsi pou korijé zanm yo ki andika anba a."
+
+msgid "Mes Réseaux sociaux & Liens"
+msgstr "Réseau sosyo mwen & Lyen mwen"
+
+msgid "Mes cartes (✅ = publiée sur la vitrine)"
+msgstr "Kat mwen (✅ = piblié sou vitrin an)"
+
+msgid "Mes catalogues"
+msgstr "Katalòg mwen"
+
+msgid "Mes catalogues (✅ = actif, celui des publications)"
+msgstr "Katalòg mwen (✅ = aktif, sa pou piblikasyon yo)"
+
+msgid "Mes clients — MonPetitProducteurLocal"
+msgstr "Kliyan mwen — MonPetitProducteurLocal"
+
+msgid "Mes newsletters"
+msgstr "Nouvèl mwen"
+
+msgid "Mes points"
+msgstr "Pwen mwen"
+
+msgid "Mes récoltes"
+msgstr "Rekòlt mwen"
+
+msgid "Messagerie"
+msgstr "Mésaj"
+
+msgid "Messagerie (e-mails & SMS)"
+msgstr "Mésaj (imèl épi SMS)"
+
+msgid "Messagerie du menu Paramètres."
+msgstr "Mésaj nan meni Paramèt."
+
+msgid "Messagerie — MonPetitProducteurLocal"
+msgstr "Mésaj — MonPetitProducteurLocal"
+
+msgid "Mini-carte « Nous trouver »"
+msgstr "Mini-kat « Jwenn nou »"
+
+msgid "Mode Démo"
+msgstr "Mod Dèmo"
+
+msgid "Modifications non enregistrées"
+msgstr "Chanjman pa anrejistré"
+
+msgid "Modifier"
+msgstr "Chanjé"
+
+msgid "Modifier le point (nom / type / adresse)"
+msgstr "Chanjé pwen an (non / kalité / adrès)"
+
+msgid "Modèle CSV"
+msgstr "Modèl CSV"
+
+msgid "Modèle ODS"
+msgstr "Modèl ODS"
+
+msgid "Modèle XLSX"
+msgstr "Modèl XLSX"
+
+msgid "Mon foodtruck"
+msgstr "Foodtruck mwen"
+
+msgid "Mon profil — MonPetitProducteurLocal"
+msgstr "Pwofil mwen — MonPetitProducteurLocal"
+
+msgid "Mon équipe"
+msgstr "Ekip mwen"
+
+msgid "Mon équipe — MonPetitProducteurLocal"
+msgstr "Ekip mwen — MonPetitProducteurLocal"
+
+msgid "MonPetitProducteurLocal"
+msgstr "MonPetitProducteurLocal"
+
+msgid "Monter"
+msgstr "Monté"
+
+msgid "Monter (vos saisies de la carte sont appliquées aussi)"
+msgstr "Monté (sé sa ki antre nan kat la ka maché osi)"
+
+msgid "Monter la catégorie"
+msgstr "Monté katégori a"
+
+msgid "Monter la ligne"
+msgstr "Monté lin a"
+
+msgid "Motif de l'annulation (visible par le client)"
+msgstr "Rèzon anilasyon an (ka wè pa klan)"
+
+msgid "Média"
+msgstr "Médya"
+
+msgid "Média de %(nom)s"
+msgstr "Médya %(nom)s"
+
+msgid "Média de la catégorie %(nom)s"
+msgstr "Médya katégori %(nom)s"
+
+msgid "Médias"
+msgstr "Médya"
+
+msgid "Médias de catégorie : ajout et retrait UN PAR UN (un champ url par média) — plus de saisie multiligne."
+msgstr "Médya katégori : ajouté épi retiré YONN PA YONN (yon chan URL pa médya) — plis ka antre an plis lin."
+
+msgid "Ne saisissez aucune donnée de production réelle dans ce mode."
+msgstr "Pa antre okenn doné prodiksyon réyèl nan mod sa a."
+
+msgid "Newsletter"
+msgstr "Nouvèl"
+
+msgid "Newsletter — MonPetitProducteurLocal"
+msgstr "Nouvèl — MonPetitProducteurLocal"
+
+msgid "Newsletters (récoltes de la semaine, actualités) et annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les %(nb_destinataires)s adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail."
+msgstr "Nouvèl (rékolt semenn an, aktwalité) épi anons ponktwèl (anmèksanm : « panié disponib samdi »). Difizyon an ka alé sou %(nb_destinataires)s adrès(e) imèl konn klan yo — kont klan anmè kontman san kont ki té ka lasé yon imèl."
+
+msgid "Nom de la carte / boutique"
+msgstr "Non kat / boutik"
+
+msgid "Nom de la carte — modifiable à tout moment, même publiée"
+msgstr "Non kat la — ka chanjé nénpòt lè, menm si li ka publyé"
+
+msgid "Nom de la ligne libre"
+msgstr "Non lin lib"
+
+msgid "Nom de la nouvelle carte / boutique"
+msgstr "Non kat / boutik nouvo"
+
+msgid "Nom du catalogue"
+msgstr "Non katalòg"
+
+msgid "Nom du client"
+msgstr "Non klan"
+
+msgid "Nom du duplicata (obligatoire)"
+msgstr "Non kopi a (obligatwa)"
+
+msgid "Nos Réseaux sociaux & Liens"
+msgstr "Réseau sosyo épi Lyen nou"
+
+msgid "Note"
+msgstr "Nòt"
+
+msgid "Nouveau catalogue"
+msgstr "Katalòg nouvo"
+
+msgid "Nouvelle carte"
+msgstr "Kat nouvo"
+
+msgid "Nouvelle catégorie seule"
+msgstr "Katégori nouvo sèlman"
+
+msgid "Nouvelle newsletter"
+msgstr "Nouvèl nouvo"
+
+msgid "Nouvelle semaine"
+msgstr "Semenn nouvo"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "OVH"
+msgstr "OVH"
+
+msgid "Ordre modifié — cliquez sur 💾 Enregistrer"
+msgstr "Òd chanjé — klike sou 💾 Anrejistré"
+
+msgid "Ou importer TOUTE une catégorie du catalogue (un produit par ligne, tout préchargé)"
+msgstr "Oubyen enpòté YONN katégori antyé nan katalòg la (yon pwofit pa lin, tout préchajé)"
+
+msgid "Ou ligne libre (plat, menu…)"
+msgstr "Oubyen lin lib (plat, meni…)"
+
+msgid "Ouvrir la carte"
+msgstr "Louvri kat la"
+
+msgid "Ouvrir mon Google Drive dans un nouvel onglet"
+msgstr "Louvri Google Drive mwen nan yon nouvo zong"
+
+msgid "PLANNING DE PURGE & SUPPRESSION :"
+msgstr "PLANNING DE PURGE & SUPPRESSION :"
+
+msgid "Page Facebook"
+msgstr "Paj Facebook"
+
+msgid "Page réservée au gérant de l'espace (ou au support)."
+msgstr "Paj rézévé a jéran espas la (ou soupò)."
+
+msgid "Palette d'émojis v2 : familles filtrables, saisie libre conservée."
+msgstr "Palèt émoji v2 : fanmi ka filtre, antre lib ka konsévé."
+
+msgid "Panier"
+msgstr "Panié"
+
+msgid "Panier annulé"
+msgstr "Panié anilé"
+
+msgid "Panier n°"
+msgstr "Panié n°"
+
+msgid "Panier vide."
+msgstr "Panié vid."
+
+msgid "Paniers — MonPetitProducteurLocal"
+msgstr "Panié — MonPetitProducteurLocal"
+
+msgid "Paramètres — MonPetitProducteurLocal"
+msgstr "Paramèt — MonPetitProducteurLocal"
+
+msgid "Passer au statut"
+msgstr "Pase a statu"
+
+msgid "Permettez à vos clients de suivre vos actualités en direct sur le web et les réseaux sociaux."
+msgstr "Pèmèt klan yo swiv aktualité ou an direk sou wèb ak rézo sosyo."
+
+msgid "Photo de"
+msgstr "Foto a"
+
+msgid "Photo du client"
+msgstr "Foto klan an"
+
+msgid "Plusieurs comptes individuels peuvent gérer"
+msgstr "Plizyè kont endividyèl ka jéré"
+
+msgid "Point de livraison (requis pour valider — le panier est numéroté par jour et par point) :"
+msgstr "Pwen livrezon (obligatwa pou validé — panié an numéroté pa jou ak pwen) :"
+
+msgid "Point de livraison :"
+msgstr "Pwen livrezon :"
+
+msgid "Positionnez %(nom)s :"
+msgstr "Pozisyoné %(nom)s :"
+
+msgid "Pour :"
+msgstr "Pou :"
+
+msgid "Pour le modifier, repassez d'abord le statut à « Prêt » ou « En préparation » ci-dessous."
+msgstr "Pou modifiyé li, repase statu a « Prè » oswa « An prepasyon » anba a."
+
+msgid "Prix (€)"
+msgstr "Pri (€)"
+
+msgid "Prix de la ligne libre"
+msgstr "Pri a lin lib"
+
+msgid "Prix de référence"
+msgstr "Pri a refèrans"
+
+msgid "Prix de référence du catalogue : "
+msgstr "Pri a refèrans katolog la : "
+
+msgid "Prix de vente en euros par unité"
+msgstr "Pri a vant an zuro pa inité"
+
+msgid "Prix libre"
+msgstr "Pri lib"
+
+msgid "Prix € (vide = prix du produit lié)"
+msgstr "Pri € (vid = pri a pwoidui liye)"
+
+msgid "Prix/u"
+msgstr "Pri/inité"
+
+msgid "Produit / plat · section"
+msgstr "Pwodui / plat · seksyon"
+
+msgid "Produit(s) indisponible(s) à cette date"
+msgstr "Pwodui pa disponib a dat sa a"
+
+msgid "Produits commandés — %(nom)s"
+msgstr "Pwodui komanné — %(nom)s"
+
+msgid "Produits déjà présents dans votre liste active"
+msgstr "Pwodui déja an lis ou aktif"
+
+msgid "Produits types"
+msgstr "Pwodui tipik"
+
+msgid "Produits types par activité"
+msgstr "Pwodui tipik pa aktivité"
+
+msgid "Profil gérant — %(espace)s — MonPetitProducteurLocal"
+msgstr "Pwofil jéran — %(espace)s — MonPetitProducteurLocal"
+
+msgid "Précisions"
+msgstr "Présizyon"
+
+msgid "Précisions du client"
+msgstr "Présizyon klan an"
+
+msgid "Préparer / modifier"
+msgstr "Parep / modifiyé"
+
+msgid "Présentez votre établissement en quelques phrases…"
+msgstr "Pwézanté etablisman ou an kèk fraz…"
+
+msgid "Prêts"
+msgstr "Prè"
+
+msgid "Publications — MonPetitProducteurLocal"
+msgstr "Piblikasyon — MonPetitProducteurLocal"
+
+msgid "Publier la"
+msgstr "Piblié"
+
+msgid "Publier sur la vitrine"
+msgstr "Piblié sou vitrin an"
+
+msgid "Publiée"
+msgstr "Piblié"
+
+msgid "Publiée sur la vitrine publique"
+msgstr "Piblié sou vitrin piblik"
+
+msgid "Quantité"
+msgstr "Kantité"
+
+msgid "Quantité :"
+msgstr "Kantité :"
+
+msgid "Quantité livrée"
+msgstr "Kantité livré"
+
+msgid "Quantité mise en vente — vide = illimité. Le restant décompte les commandes validées."
+msgstr "Kantité pou van — vid = san limit. Sa ki ka resté, sé kantité an mwen sou komann validé."
+
+msgid "Quantité retenue pour"
+msgstr "Kantité retni pou"
+
+msgid "Quantité à ajouter"
+msgstr "Kantité pou ajouté"
+
+msgid "Quantité à retenir (0 = retirer la ligne)"
+msgstr "Kantité pou retni (0 = enlevé ligin)"
+
+msgid "Quantités ajustables en place, à côté de chaque produit (0 = retirer la ligne) :"
+msgstr "Kantité ka ajisté an plas, kòté chak pwodwi (0 = enlevé ligin) :"
+
+msgid "Quantités estimées de la %(recolte)s de la semaine du %(semaine_lundi)s : la colonne « Reste » est l'estimation moins ce qui est déjà commandé. Vous pouvez saisir plus : le panier reste ajustable à la préparation."
+msgstr "Kantité estimé pou %(recolte)s semenn nan ki kòmanse %(semaine_lundi)s : kolònn « Resté » sé estimasyon mwen sou sa ki déja komanné. Ou ka antre plis : panié ka resté ajistab pandan pépasyon."
+
+msgid "Quelques lignes de présentation pour vos visiteurs et clients."
+msgstr "Kèk lig pou prezanté zot vizitè ak kliyan ou."
+
+msgid "Raccourcis clavier : "
+msgstr "Rakousi klavyé : "
+
+msgid "Raccourcis clavier de la page Cartes : N crée une carte (ouvre le bloc replié et focus le nom), A ouvre l'ajout de ligne, « ? » ouvre l'aide. Inactifs pendant la saisie."
+msgstr "Rakousi klavyé paj Kat : N kreé yon kat (ouvri blok plié ak fòk non an), A ouvri ajout ligin, « ? » ouvri èd. Pa aktif pandan ou ka antre."
+
+msgid "Raccourcis clavier de la page Catalogues : N crée un nouvel article (focus dans le champ du bloc ➕), S enregistre tout le formulaire, « ? » ouvre l'aide. Inactifs pendant la saisie."
+msgstr "Rakousi klavyé paj Katalòg : N kreé yon nouvo atik (fòk an chann blok ➕), S anregistré tout fòmilè, « ? » ouvri èd. Pa aktif pandan ou ka antre."
+
+msgid "Raccourcis de la page"
+msgstr "Rakousi paj la"
+
+msgid "Ranger ce catalogue (réactivable)"
+msgstr "Ranjé katalòg sa (ka réaktivé)"
+
+msgid "Rattacher"
+msgstr "Raché"
+
+msgid "Rattacher le support choisi"
+msgstr "Raché sipò a ou chwazi"
+
+msgid "Rattacher un compte"
+msgstr "Raché yon kont"
+
+msgid "Rattacher à l'exploitation"
+msgstr "Raché a eksplwatasyon an"
+
+msgid "Rechercher"
+msgstr "Chèché"
+
+msgid "Rechercher un client…"
+msgstr "Chèché yon kliyan…"
+
+msgid "Refuser…"
+msgstr "Refizé…"
+
+msgid "Refusée — motif :"
+msgstr "Refizé — motif :"
+
+msgid "Refusées"
+msgstr "Refizé"
+
+msgid "Regroupés par identité de contact : compte client, ou nom + e-mail / téléphone pour les clients sans compte."
+msgstr "Gwoupé pa idantité kontak : kont kliyan, oswa Non + imèl / téléphon pou kliyan san kont."
+
+msgid "Renommer"
+msgstr "Rénonmé"
+
+msgid "Renseignez la"
+msgstr "Rempli"
+
+msgid "Repris du catalogue à l'import, ajustable ici"
+msgstr "Pran nan katalòg a lè ou impòté, ka ajisté isit"
+
+msgid "Reste (estimé)"
+msgstr "Resté (estimé)"
+
+msgid "Retapez le nouveau mot de passe pour vérifier."
+msgstr "Antre ankor nouvo modpas la pou vérifié."
+
+msgid "Retirer"
+msgstr "Retiré"
+
+msgid "Retirer (vos autres saisies sont appliquées aussi)"
+msgstr "Retiré (ot sa ou antre ka apliké tou)"
+
+msgid "Retirer ce média"
+msgstr "Retiré médya sa"
+
+msgid "Retirer ce produit du catalogue"
+msgstr "Retiré pwodwi sa nan katalòg"
+
+msgid "Retirer du catalogue"
+msgstr "Retiré nan katalòg"
+
+msgid "Retirer du catalogue les produits cochés ? Les commandes passées sont conservées."
+msgstr "Retiré nan katalòg pwodwi koché ? Komann ki déja pasé ka konsévé."
+
+msgid "Retirer la ligne"
+msgstr "Retiré ligin"
+
+msgid "Retirer les produits cochés"
+msgstr "Retiré pwodwi koché"
+
+msgid "Retirer « %(nom)s » du catalogue ? Les commandes passées sont conservées."
+msgstr "Retiré « %(nom)s » nan katalòg ? Komann ki déja pasé ka konsévé."
+
+msgid "Retirés"
+msgstr "Retiré"
+
+msgid "Retour au dashboard"
+msgstr "Retounen nan dashboard"
+
+msgid "Retour aux paniers"
+msgstr "Retounen nan panié yo"
+
+msgid "Retour à l'espace pro"
+msgstr "Retounen nan espas pwo"
+
+msgid "Retour à la liste des paniers"
+msgstr "Retounen nan lis panié yo"
+
+msgid "Retour à mes catalogues"
+msgstr "Retounen nan katolog mwen yo"
+
+msgid "Réactiver ce catalogue et en faire le catalogue actif"
+msgstr "Raktive katolog sa a é fè li katolog aktif"
+
+msgid "Récolte insuffisante cette semaine"
+msgstr "Rekolt pa asé semenn sa a"
+
+msgid "Rôle affiché sur la vitrine publique"
+msgstr "Wòl afiché sou vitrin piblik"
+
+msgid "Rôle public"
+msgstr "Wòl piblik"
+
+msgid "Saisir un commentaire..."
+msgstr "Antre yon komantè..."
+
+msgid "Saisir une commande directe"
+msgstr "Antre yon komann direkt"
+
+msgid "Saisir une commande — MonPetitProducteurLocal"
+msgstr "Antre yon komann — MonPetitProducteurLocal"
+
+msgid "Saisons types de ce produit"
+msgstr "Sézon tipik pou pwoidui sa a"
+
+msgid "Sans catégorie"
+msgstr "San katégori"
+
+msgid "Sans configuration e-mail (EMAIL_HOST), les messages sont journalisés au lieu d'être envoyés. Sur AlwaysData, ajoutez"
+msgstr "San konfigurasyon imèl (EMAIL_HOST), mesaj yo ka jounalize anplis pa voyé. Sou AlwaysData, ajoutez"
+
+msgid "Section (optionnel)"
+msgstr "Seksyon (opsyonèl)"
+
+msgid "Section de la ligne (Entrées, Plats, Fromages…), reprise du catalogue à l'import"
+msgstr "Seksyon nan lin (Antre, Pla, Fwomaj…), pwan nan katolog la lè ou enpòte"
+
+msgid "Sections des paramètres"
+msgstr "Seksyon nan paramèt"
+
+msgid "Selon métier"
+msgstr "Dapré métié"
+
+msgid "Semaine en cours"
+msgstr "Semenn an kou"
+
+msgid "Semaine prochaine"
+msgstr "Semenn pwòchenn"
+
+msgid "Semaine précédente"
+msgstr "Semenn anvan"
+
+msgid "Semaine suivante"
+msgstr "Semenn swivan"
+
+msgid "Semaine suivante ➡️"
+msgstr "Semenn swivan ➡️"
+
+msgid "Serveur SMTP d'envoi de vos publications (newsletters, annonces, notifications de panier) : renseignez-le ici pour que vos e-mails partent au nom de votre espace, sans dépendre de la configuration du serveur. Champs vides = paramètre retiré."
+msgstr "Sèvè SMTP pou voyé publikasyon ou (nèwsletè, anons, notifikasyon panié) : antre li isit pou imèl ou ka voyé an non espas ou, san depann de konfigurasyon sèvè a. Chanm vid = paramèt retiré."
+
+msgid "Serveur SMTP d'envoi de vos publications (newsletters, annonces, notifications de panier) : renseignez-le ici pour que vos e-mails partent au nom de votre ferme, sans dépendre de la configuration du serveur. Champs vides = paramètre retiré."
+msgstr "Sèvè SMTP pou voyé publikasyon ou (nèwsletè, anons, notifikasyon panié) : antre li isit pou imèl ou ka voyé an non fèm ou, san depann de konfigurasyon sèvè a. Chanm vid = paramèt retiré."
+
+msgid "Seul le propriétaire du compte peut ajouter ou retirer des membres."
+msgstr "Sèlman pwopritè kont la ka ajoute oswa retre manm."
+
+msgid "Site web officiel"
+msgstr "Sit wèb ofisyèl"
+
+msgid "Souhaité (client)"
+msgstr "Souhaite (kliyan)"
+
+msgid "Statut du panier"
+msgstr "Statit panié"
+
+msgid "Stock publié"
+msgstr "Stok piblié"
+
+msgid "Stock publié (vide = illimité, sans suivi)"
+msgstr "Stok piblié (vid = ilimité, san swiv)"
+
+msgid "Suivi des modifications : tout champ édité dans le bloc produits"
+msgstr "Swiv modifikasyon : tout chanm édité nan blòk pwoidui"
+
+msgid "Support de l'instance"
+msgstr "Sipò nan ensans la"
+
+msgid "Supprimer"
+msgstr "Sipwimé"
+
+msgid "Supprimer DÉFINITIVEMENT «"
+msgstr "Sipwimé DÉFINITIVEMENT «"
+
+msgid "Supprimer ce catalogue archivé"
+msgstr "Sipwimé katolog sa a archivé"
+
+msgid "Supprimer ce créneau"
+msgstr "Sipwimé kréno sa a"
+
+msgid "Supprimer définitivement ce catalogue archivé"
+msgstr "Sipwimé katolog sa a archivé definitivman"
+
+msgid "Supprimer définitivement ce préréglage et son contenu (les produits déjà commandés sont conservés hors catalogue : l'historique reste intact)"
+msgstr "Sipwimé definitivman préréglaj sa a é kontni li (pwoidui déja komann yo ka konsève oswa katolog : istwa a ka resté anntak)"
+
+msgid "Supprimer la %(recolte)s du %(lundi)s ?"
+msgstr "Sipwimé %(recolte)s nan %(lundi)s ?"
+
+msgid "Supprimer la catégorie"
+msgstr "Efase katégori a"
+
+msgid "Supprimer la catégorie (les produits sont conservés)"
+msgstr "Efase katégori a (pwodwi yo ka konsève)"
+
+msgid "Supprimer la catégorie « %(nom)s » ? Les produits deviennent « sans catégorie » (aucun produit supprimé)."
+msgstr "Efase katégori « %(nom)s » ? Pwodwi yo vin « san katégori » (pwodwi pa efase)."
+
+msgid "Supprimer le point"
+msgstr "Efase pwen an"
+
+msgid "Sélectionner un produit à ajouter"
+msgstr "Chwazi yon pwodwi pou ajoute"
+
+msgid "TLS"
+msgstr "TLS"
+
+msgid "Total (€)"
+msgstr "Total (€)"
+
+msgid "Total ligne"
+msgstr "Total lin"
+
+msgid "Tous les points"
+msgstr "Tout pwen yo"
+
+msgid "Tout ce qui concerne votre compte et votre espace (%(libelle_fiche)s), sur une seule page. Chaque section s'enregistre séparément — pensez à cliquer sur le bouton 💾 de la section modifiée."
+msgstr "Tout sa ki konsèné kont ou ak espas ou (%(libelle_fiche)s), sou yon sèl paj. Chak seksyon anregistre séparéman — sonje pou klike sou bouton 💾 seksyon ou modifye a."
+
+msgid "Tout cocher"
+msgstr "Koche tout"
+
+msgid "Tout enregistrer"
+msgstr "Anregistre tout"
+
+msgid "Tout producteur peut déclarer des créneaux récurrents sur un marché (stand hebdomadaire, une semaine sur deux, mensuel…). Les"
+msgstr "Tout pwoduktè ka deklaré kréno rékiran sou yon maché (stand chak semenn, yon semenn sou de, chak mwa…)."
+
+msgid "Tout voir"
+msgstr "Gade tout"
+
+msgid "Toutes"
+msgstr "Tout"
+
+msgid "Triés par heure, colonne du jour surlignée."
+msgstr "Tiye pa lè, kolonn jodi a souline."
+
+msgid "Trois façons d'alimenter la carte : un produit du catalogue actif (prix, unité et descriptif préchargés), toute une catégorie d'un coup, ou une ligne libre (plat du jour, menu…)."
+msgstr "Twa fason pou ranpli kat : yon pwodwi nan katalòg aktif (pri, inite ak deskripsyon chajé déja), yon katégori anntan, oswa yon lin lib (plat jodi a, meni…)."
+
+msgid "Type"
+msgstr "Tip"
+
+msgid "Téléphone"
+msgstr "Téléfòn"
+
+msgid "Téléphone (optionnel)"
+msgstr "Téléfòn (opsyonèl)"
+
+msgid "URL du logo"
+msgstr "URL logo a"
+
+msgid "Un ou plusieurs médias pour personnaliser la catégorie"
+msgstr "Yon oswa plis médya pou personnalisé katégori a"
+
+msgid "Un produit du catalogue actif"
+msgstr "Yon pwodwi nan katalòg aktif"
+
+msgid "Un seul"
+msgstr "Yon sèl"
+
+msgid "Un seul bouton 💾"
+msgstr "Yon sèl bouton 💾"
+
+msgid "Un seul catalogue est actif (✅)"
+msgstr "Yon sèl katalòg aktif (✅)"
+
+msgid "Un texte ici active le bloc « À propos » sur la vitrine."
+msgstr "Yon tèks isit la aktive blòk « A pwoch » sou vitrin an."
+
+msgid "Une fois créée, glissez-y des"
+msgstr "Yon fwa kreye, glise"
+
+msgid "Une « carte » est une liste publiée sur votre vitrine : carte de plats (restaurant, foodtruck), buffets (traiteur) ou articles en boutique (fromager, apiculteur, conserverie…)."
+msgstr "Yon « kat » se yon lis ki pibliye sou vitrin ou : kat plat (restoran, foodtruck), biffé (traitè) oswa atik nan boutik (fwomajé, apikiltè, konsèvri…)."
+
+msgid "Usage temporaire & essai de fonctionnalités"
+msgstr "Itilizasyon temporè ak tès fonksyonalité"
+
+msgid "Valider"
+msgstr "Valide"
+
+msgid "Ventes — MonPetitProducteurLocal"
+msgstr "Vant — MonPetitProducteurLocal"
+
+msgid "Vers le bas"
+msgstr "Anba"
+
+msgid "Vers le haut"
+msgstr "Anlè"
+
+msgid "Vide = prix de référence du catalogue, affiché tel quel en vitrine"
+msgstr "Vid = pri referans katalòg la, afiche konsa sou vitrin an"
+
+msgid "Ville"
+msgstr "Vil"
+
+msgid "Voir le catalogue pour"
+msgstr "Gade katalòg pou"
+
+msgid "Vos annonces ponctuelles (ex : « paniers disponibles samedi »). La diffusion part vers les"
+msgstr "Anons ou ponctuel (egzanp : « panié disponib samdi »). Difizyon an al vers"
+
+msgid "Vos bulletins d'actualité (récoltes de la semaine, actualités de la ferme). La diffusion part vers les %(nb_destinataires)s adresse(s) e-mail connues de vos clients — comptes clients comme commandes sans compte ayant laissé un e-mail."
+msgstr "Bilten ou (rékolt semenn an, aktualité ferm la). Difizyon an al vers %(nb_destinataires)s adrès (e)mail konn klian ou yo — kont klian an oswa komann san kont ki te kite yon e-mail."
+
+msgid "Vos commandes de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les commandes du jour."
+msgstr "Komann ou semenn an nan 7 kaz : navige semenn ap semenn, chak kaz lis komann jodi a."
+
+msgid "Vos identifiants de connexion (e-mail, identifiant) se modifient dans la section 🔐 Sécurité ci-dessous."
+msgstr "Zot identifian pou konekte (imèl, non) ka chanjé nan sektyon 🔐 Sekirite anba a."
+
+msgid "Vos lieux de mise en relation avec la clientèle et leurs"
+msgstr "Zot endwo pou met an relasyon ak klantèl la épi yo"
+
+msgid "Vos paniers de la semaine en 7 cases : naviguez de semaine en semaine, chaque case liste les paniers du jour."
+msgstr "Panié zot pou semenn nan 7 kaz : navige semenn apè semenn, chak kaz listé panié jounen an."
+
+msgid "Vos points sur une carte : recherche"
+msgstr "Pwen zot sou yon kat : chèché"
+
+msgid "Votre catalogue est vide."
+msgstr "Katolog zot vid."
+
+msgid "Votre identité de compte individuel : prénom, nom, e-mail, téléphone et photo (lien externe). Modifier votre nom met à jour toutes vos commandes et paniers passés."
+msgstr "Idantité kont ou : prénon, Non, imèl, télefòn épi foto (lien an deò). Chanjé Non ou met an jou tout komann ou épi panié ou anvan."
+
+msgid "Votre identité de compte individuel : prénom, nom, téléphone et photo (lien externe). Ces informations servent aux clients et aux autres producteurs pour vous identifier et vous contacter. Modifier votre nom met à jour toutes vos commandes et paniers passés — exactement comme sur le profil du compte client : seuls vos droits diffèrent. Votre e-mail, sensible (récupération de compte), se gère dans la section 🔐 Sécurité ci-dessous."
+msgstr "Idantité kont ou : prénon, Non, télefòn épi foto (lien an deò). Sé zotfòm sa yo ka sèvi klanm épi lòt pwofité pou idantifyé ou épi kontakté ou. Chanjé Non ou met an jou tout komann ou épi panié ou anvan — éksakteman konm sou profil kont klanm : sé sèlman drwa ou ki ka chanjé. Imèl ou, ki ka sibi (rèkoupé kont), ka jéré an ba section 🔐 Sékurité anba a."
+
+msgid "Votre vitrine affiche la carte"
+msgstr "Vitrin ou afiché kat"
+
+msgid "active"
+msgstr "active"
+
+msgid "adresse"
+msgstr "adrès"
+
+msgid "adresse(s) e-mail connues de vos clients."
+msgstr "adrès imèl konnè klan ou yo."
+
+msgid "aide"
+msgstr "éd"
+
+msgid "ajoute une ligne avec vignette,"
+msgstr "ajouté yon lin ak yon miniatir,"
+
+msgid "ajouter une ligne"
+msgstr "ajouté yon lin"
+
+msgid "ajouter une ligne · "
+msgstr "ajouté yon lin · "
+
+msgid "ajouté le"
+msgstr "ajouté an"
+
+msgid "ajusté"
+msgstr "ajisté"
+
+msgid "ajusté :"
+msgstr "ajisté :"
+
+msgid "appliquent aussi vos saisies en cours — rien n'est perdu."
+msgstr "apliké tou sa ou an kò a — anyen pa pèdi."
+
+msgid "archiver range sans rien supprimer,"
+msgstr "archivé rang san anyen pa efasé,"
+
+msgid "au"
+msgstr "a"
+
+msgid "aucun créneau"
+msgstr "okenn kréno"
+
+msgid "avec ce filtre"
+msgstr "ak èk filt la"
+
+msgid "avec le champ de recherche intégré."
+msgstr "ak chèch intègré a."
+
+msgid "boutiques / points de vente"
+msgstr "boutik / pwen van"
+
+msgid "brouillon éditable — ⚡ pour le publier"
+msgstr "bwouyon éditab — ⚡ pou piblié"
+
+msgid "c'est ce contenu qui constitue le décompte de production et l'export comptable."
+msgstr "sé kontni sa ki fòm dékonp prodiksyon an e ekspò kontab la."
+
+msgid "c'est lui qui alimente vos"
+msgstr "sé li ki alimanté"
+
+msgid "capacité"
+msgstr "kapasité"
+
+msgid "catalogue : "
+msgstr "katalòg : "
+
+msgid "catalogue préréglage"
+msgstr "katalòg préréglaj"
+
+msgid "changez de catalogue dans"
+msgstr "chanjé katalòg an nan"
+
+msgid "ci-dessous, ou partez d'une liste toute prête : les"
+msgstr "anba a, osin ka pati nan yon lis tout prè : lè"
+
+msgid "client avec compte"
+msgstr "kliyan ak kont"
+
+msgid "cliquez l'endroit sur la carte, le formulaire minimal s'ouvre avec l'adresse déduite automatiquement."
+msgstr "kliké pwen an sou kat la, fòm minimal la ouvè ak adrès a déduit otomatikman."
+
+msgid "cliquez ou déplacez le marqueur"
+msgstr "kliké osin boujé makè a"
+
+msgid "cliquez pour les afficher"
+msgstr "kliké pou afiché yo"
+
+msgid "commandes, paniers et"
+msgstr "kòmand, Panié ak"
+
+msgid "commandés"
+msgstr "kòmandé"
+
+msgid "complet"
+msgstr "konplè"
+
+msgid "compte"
+msgstr "kont"
+
+msgid "conserver la quantité actuelle."
+msgstr "konsève kantité aktiyèl la."
+
+msgid "contact préféré :"
+msgstr "kontak péféré :"
+
+msgid "créneau"
+msgid_plural "créneaux"
+msgstr[0] "kréno"
+msgstr[1] "kréno"
+
+msgid "créneaux au clic sur un marqueur."
+msgstr "kréno sou klik sou yon makè."
+
+msgid "dans le .env pour un envoi réel."
+msgstr "nan .env pou yon voyaj réyèl."
+
+msgid "dans le .env pour un envoi réel. Configurez votre serveur SMTP personnel depuis la page"
+msgstr "nan .env pou yon voyaj réyèl. Konfigire sèvè SMTP pésonel ou a depui paj la"
+
+msgid "dans le .env pour un envoi réel. Configurez votre serveur SMTP personnel depuis la page ✉️ Messagerie du menu Paramètres."
+msgstr "nan .env pou yon voyaj réyèl. Konfigire sèvè SMTP pésonel ou a depui paj ✉️ Mèsaj nan meni Paramèt."
+
+msgid "dans un champ média est aussi converti automatiquement."
+msgstr "nan yon chanm médya a ka konvèti otomatikman tou."
+
+msgid "dashboard"
+msgstr "dachbòd"
+
+msgid "demandé :"
+msgstr "mandé :"
+
+msgid "diffusée le"
+msgstr "difizé sou"
+
+msgid "diffusée le %(envoye_le)s"
+msgstr "difizé sou %(envoye_le)s"
+
+msgid "dispo estimée :"
+msgstr "disponibilité estimé :"
+
+msgid "déjà dans votre liste"
+msgstr "déjà nan lis ou"
+
+msgid "déjà pré-structurées par catégorie et illustrées par les médias héros."
+msgstr "déjà pré-striktiré pa katégori é ilistré pa médya éwo."
+
+msgid "déplacez un marqueur, une fenêtre propose l'adresse déduite (modifiable) — enregistrez ou annulez."
+msgstr "déplase yon makè, yon fènèt pwopoz adrès dédwi (modifiyab) — anrejistre osinon anile."
+
+msgid "elles ne bloquent ni ne décomptent aucune commande. Laissez vide un produit pour l'écarter de la publication."
+msgstr "yo pa bloke ni dékonte okenn komann. Lase yon pwodwi vid pou l'ekarte nan piblikasyon."
+
+msgid "email (si connu)"
+msgstr "imèl (si ou konn li)"
+
+msgid "emplacements / arrêts foodtruck"
+msgstr "kòd/arè foodtruck"
+
+msgid "en bas de page (commun aux produits, catégories et médias)."
+msgstr "an ba paj la (kòm pou pwodwi, katégori é médya)."
+
+msgid "en permanence, en plus de"
+msgstr "an pemanans, anplis de"
+
+msgid "enregistre"
+msgstr "anrejistre"
+
+msgid "est partagée."
+msgstr "ka pajé."
+
+msgid "estimations"
+msgstr "estimasyon"
+
+msgid "et ajoutez ses médias dans son en-tête."
+msgstr "é ajoute médya li nan tèt li."
+
+msgid "et le prix pour chaque produit retenu. Ces quantités sont des"
+msgstr "é pri pou chak pwodwi chwazi. Sa yo kantité la se"
+
+msgid "et remplit le champ média voisin ; un lien Drive collé à la main"
+msgstr "é ranpli chanm médya vwazen an ; yon lyen Drive kolé a la men"
+
+msgid "et vos"
+msgstr "é ou"
+
+msgid "ex : 2,50"
+msgstr "egzanp : 2,50"
+
+msgid "ex : pot 500 g"
+msgstr "egzanp : pot 500 g"
+
+msgid "hôte"
+msgstr "òt"
+
+msgid "identifiant = votre adresse Gmail, mot de passe = "
+msgstr "idantifian = adrès Gmail ou, mot de passe = "
+
+msgid "identifiant = votre adresse Gmail, mot de passe = mot de passe d'application (à créer dans votre compte Google, pas votre mot de passe habituel)."
+msgstr "idantifian = adrès Gmail ou, mot de passe = mot de passe aplikasyon (a kreye nan kont Google ou, pa mot de passe ou abityèl)."
+
+msgid "identifiants de votre adresse e-mail OVH."
+msgstr "idantifian adrès imèl OVH ou."
+
+msgid "illimité"
+msgstr "ilimité"
+
+msgid "importé"
+msgstr "enpòté"
+
+msgid "issu de la"
+msgstr "sòti nan"
+
+msgid "jours couverts"
+msgstr "jou kouvè"
+
+msgid "l'ensemble. Les liens vides sont ignorés côté serveur."
+msgstr "ansanm. Lyen vid yo ka ignore kote sèvè a."
+
+msgid "la publiée,"
+msgstr "sa ki pibliye,"
+
+msgid "la retire"
+msgstr "retire li"
+
+msgid "le catalogue actif est géré par le propriétaire de l'espace."
+msgstr "katalòg aktif la jere pa pwopriyetè espas la."
+
+msgid "le contenu est"
+msgstr "kontni a se"
+
+msgid "le convertit en lien d'affichage direct (uc?export=view&id=ID)"
+msgstr "konvèti an lyen afichaj direkt (uc?export=view&id=ID)"
+
+msgid "le plus simple"
+msgstr "pi senp"
+
+msgid "les archives."
+msgstr "achiv yo."
+
+msgid "les brouillons,"
+msgstr "bwouyon yo,"
+
+msgid "libre"
+msgstr "lib"
+
+msgid "listes de référence"
+msgstr "lis referans"
+
+msgid "livré"
+msgstr "livre"
+
+msgid "localisés sur la carte"
+msgstr "lokalize sou kat la"
+
+msgid "logo…"
+msgstr "logo…"
+
+msgid "marchés"
+msgstr "maché"
+
+msgid "marquées « reprise »"
+msgstr "make « reprann »"
+
+msgid "modifiez uniquement ce qui change, laissez le reste tel quel."
+msgstr "modifye sèlman sa ki chanje, kite res la anmèm."
+
+msgid "mot de passe d'application"
+msgstr "modpas aplikasyon"
+
+msgid "motif :"
+msgstr "motif :"
+
+msgid "non localisé — le placer sur la carte"
+msgstr "pa lokalize — mete l sou kat la"
+
+msgid "nouveau"
+msgstr "nouvo"
+
+msgid "nouvelle"
+msgstr "nouvel"
+
+msgid "nouvelle carte"
+msgstr "nouvel kat"
+
+msgid "nouvelle carte · "
+msgstr "nouvel kat · "
+
+msgid "n°"
+msgstr "n°"
+
+msgid "ou"
+msgstr "ou"
+
+msgid "ou créée ici, avec médias externes par produit et par catégorie."
+msgstr "ou kreye l isit, ak medya etranje pa pwodwi ak pa katégori."
+
+msgid "ou restent libres (plat du jour, menu…) : prix, unités, descriptifs et médias sont préchargés du catalogue, puis ajustables ligne à ligne, comme dans « Mes catalogues » : une seule sauvegarde"
+msgstr "ou ka rete lib (plat jounen, meni…) : pri, inite, deskripsyon ak medya yo chaje avèk katalòg la, answit ajistab lin pa lin, konsa nan « Kat mwen » : yon sèl sovgad"
+
+msgid "paniers de capacité / semaine"
+msgstr "panié kapasite / semenn"
+
+msgid "par carte."
+msgstr "pa kat."
+
+msgid "passe en surbrillance et le badge « ✏️ Modifications non enregistrées » apparaît dans la barre 💾 jusqu'à la sauvegarde — plus d'incertitude sur ce qui est appliqué."
+msgstr "pase an soubriyans ak badj « ✏️ Modifikasyon pa sovgade » ka parèt nan bar 💾 jiskaske ou sovgad — pi piti ensèrtid sou sa ki aplike."
+
+msgid "passées"
+msgstr "pase"
+
+msgid "point"
+msgstr "pwen"
+
+msgid "port"
+msgstr "pò"
+
+msgid "position"
+msgstr "pozisyon"
+
+msgid "pour calculer automatiquement adresse et coordonnées GPS"
+msgstr "pou kalkile adrès ak kodinè GPS otomatikman"
+
+msgid "pour toute la carte : prix, stocks, sections, descriptifs et noms libres. Les boutons"
+msgstr "pou tout kat la : pri, stok, seksyon, deskripsyon ak non lib. Bouton yo"
+
+msgid "prenom.nom@exemple.fr"
+msgstr "prenon.non@egzanp.fr"
+
+msgid "prix"
+msgstr "pri"
+
+msgid "prix de référence"
+msgstr "pri referans"
+
+msgid "prix à définir"
+msgstr "pri a defini"
+
+msgid "prix, unités, descriptifs et médias préchargés"
+msgstr "prix, inité, deskripsyon anpilé épi médya chajé anvan"
+
+msgid "produit(s) sélectionné(s) — copiés dans votre liste active (catégories créées automatiquement)"
+msgstr "pwodwi séleksyonné — kopié nan lis ou aktif (katégori kréyé otomatikman)"
+
+msgid "produits (libellés, unités, prix, descriptifs, médias), catégories (libellés, médias) et l'ordre affiché, en une fois. Tout champ modifié passe en surbrillance orange et le badge « ✏️ Modifications non enregistrées » apparaît jusqu'à la sauvegarde. Glisser-déposer : saisissez la poignée ⠿ d'un produit pour le déplacer (au sein d'une catégorie ou vers une autre), ou celle d'une catégorie pour réordonner. « Autre… » ouvre une unité personnalisée. Prix ou descriptif vide = effacé."
+msgstr "pwodwi (étikèt, inité, prix, deskripsyon, médya), katégori (étikèt, médya) épi lòd afiché, tout an menm kou. Tout chanp ou modifiyé vin an kouleur oranj épi badj « ✏️ Modifikasyon pa anrejistré » ka parèt jiskas ou sovgadé. Glisé-déposé : prann pwen ⠿ an pwodwi pou déplacé li (nan yon katégori oswa nan yon lòt), oswa pwen an yon katégori pou réordonné. « Lòt… » ouvè yon inité pèsonalizé. Prix oswa deskripsyon vid = efasé."
+
+msgid "propriétaire"
+msgstr "propriétaire"
+
+msgid "préréglage"
+msgstr "préréglaj"
+
+msgid "publications saisonnières"
+msgstr "piblikasyon saisonniè"
+
+msgid "publications vitrines"
+msgstr "piblikasyon vitrin"
+
+msgid "publications."
+msgstr "piblikasyon."
+
+msgid "quantité estimée"
+msgstr "kantité estimé"
+
+msgid "recadrage"
+msgstr "rekadraj"
+
+msgid "recherchez une commune"
+msgstr "chèché yon komin"
+
+msgid "reprendre mes contacts historiques"
+msgstr "reprann kontak istorik mwen"
+
+msgid "reprises"
+msgstr "reprann"
+
+msgid "requis — le panier est numéroté par jour et par point"
+msgstr "obligatwa — panié a gen yon niméwo pa jou épi pa pwen"
+
+msgid "retirer la ligne"
+msgstr "retire liy la"
+
+msgid "retiré à la validation"
+msgstr "retire a validasyon an"
+
+msgid "récolte du"
+msgstr "rekòlt di"
+
+msgid "récurrents — visibles sur votre vitrine et proposés à la commande."
+msgstr "rèkiran — ka wè sou vitrin ou épi ka mandé"
+
+msgid "saisonnière ou fixe, importée des"
+msgstr "sézonnié oswa fiks, enpòté di"
+
+msgid "sans catégorie"
+msgstr "san katégori"
+
+msgid "sans identifiant"
+msgstr "san ID"
+
+msgid "sans point"
+msgstr "san pwen"
+
+msgid "sem."
+msgstr "sem."
+
+msgid "si besoin."
+msgstr "si beswen."
+
+msgid "si votre offre inclut le service e-mail."
+msgstr "si of èk sèvis imèl."
+
+msgid "signale un écart avec la commande."
+msgstr "sinyalé yon difé ansanm komann an."
+
+msgid "sont vos lieux de mise en relation :"
+msgstr "se kote ou ka jwenn an :"
+
+msgid "suggéré"
+msgstr "sijere"
+
+msgid "support — jamais affiché sur la vitrine"
+msgstr "sipò — pa ka afiché sou vitrin an"
+
+msgid "supprime définitivement le préréglage (les produits déjà commandés sont conservés hors catalogue : l'historique des commandes reste intact)."
+msgstr "sipimé préréglaj la pou bon (pwodwi déja komann yo ka konsève osi vitrin : istorik komann yo ka rèsé anmèm)"
+
+msgid "sur la vitrine"
+msgstr "sou vitrin an"
+
+msgid "sur-commandé"
+msgstr "sou-komann"
+
+msgid "sur-commandé cette semaine"
+msgstr "sou-komann semenn sa"
+
+msgid "tout enregistrer"
+msgstr "tout anrejistré"
+
+msgid "types"
+msgstr "tip"
+
+msgid "types de votre métier sont importés en un clic, puis libres d'être modifiés."
+msgstr "tip metyé ou ka impòté an yon klik, épi lib pou ka chanjé."
+
+msgid "téléphone (si pas d'e-mail)"
+msgstr "téléfòn (si pa ni imèl)"
+
+msgid "un catalogue par saison ou par usage."
+msgstr "yon katalòg pa zotazòn oswa pa itilizasyon."
+
+msgid "une liste de catégories et de"
+msgstr "yon lis katégori épi"
+
+msgid "verrouillé en lecture seule"
+msgstr "vèwouyé an mod lektil sèlman"
+
+msgid "vide"
+msgstr "vid"
+
+msgid "viennent de la semaine du"
+msgstr "ka vini nan semenn an"
+
+msgid "visible en édition uniquement"
+msgstr "vizib sèlman an mod édisyon"
+
+msgid "voir sur la carte"
+msgstr "gadé sou kat"
+
+msgid "vos créneaux « une semaine sur deux » ou mensuels qui ne tombent pas cette semaine :"
+msgstr "kréno ou « yon semenn sou de » oswa chak mwa ki pa tonbe semenn sa a :"
+
+msgid "votre accès actuel"
+msgstr "aksè ou aktyèl"
+
+msgid "vous l'ajusterez chaque semaine dans votre récolte si nécessaire."
+msgstr "ou ka ajisté li chak semenn an nan rékolt ou si beswen."
+
+msgid "«"
+msgstr "«"
+
+msgid "« Livraison »"
+msgstr "« Livrezon »"
+
+msgid "« Une semaine sur deux » suit les semaines ISO : paires ou impaires, indiqué sur chaque créneau avec sa date."
+msgstr "« Yon semenn sou de » ka swiv semenn ISO : pè oswa enpè, ki ka wè sou chak kréno ak dat li."
+
+msgid "»"
+msgstr "»"
+
+msgid "» ? Rien n'est supprimé : il reste réactivable ci-dessous."
+msgstr "» ? Anyen pa efasé : li ka réaktivé anba a."
+
+msgid "» avec ses catégories et produits ? Cette action est irréversible."
+msgstr "» ak katégori li ak pwodwi li ? Aksyon sa a pa ka annilé."
+
+msgid "» le catalogue actif (celui des publications)"
+msgstr "» katolog aktif la (sa ki ka soti an piblikasyon)"
+
+msgid "À traiter"
+msgstr "A traité"
+
+msgid "Éditer en détail"
+msgstr "Édité an détay"
+
+msgid "Éditer l'article"
+msgstr "Édité atik la"
+
+msgid "Édition détaillée : photo, descriptif complet"
+msgstr "Édisyon an détay : foto, deskripsyon anntan"
+
+msgid "à"
+msgstr "a"
+
+msgid "à définir à la validation"
+msgstr "a ka défini lè ou validé"
+
+msgid "à venir"
+msgstr "a vini"
+
+msgid "—"
+msgstr "—"
+
+msgid "— MonPetitMaraicher"
+msgstr "— MonPetitMaraicher"
+
+msgid "— MonPetitProducteurLocal"
+msgstr "— MonPetitProducteurLocal"
+
+msgid "— aucun —"
+msgstr "— anyen —"
+
+msgid "— choisir un point —"
+msgstr "— chwazi yon pwen —"
+
+msgid "— dispo estimée :"
+msgstr "— dispo estimé :"
+
+msgid "— ou ligne libre ci-dessous —"
+msgstr "— oswa yon lin lib anba a —"
+
+msgid "— récolte du"
+msgstr "— rékolt an"
+
+msgid "— sans catégorie —"
+msgstr "— san katégori —"
+
+msgid "… ou nouvelle catégorie"
+msgstr "… oswa yon katégori nouvo"
+
+msgid "ℹ️ Diffusion"
+msgstr "ℹ️ Difizyon"
+
+msgid "⌨️ Raccourcis clavier :"
+msgstr "⌨️ Rakous klavyé :"
+
+msgid "☁️ Drive"
+msgstr "☁️ Drive"
+
+msgid "♻️ Réactiver"
+msgstr "♻️ Réaktivé"
+
+msgid "⚡ Activer"
+msgstr "⚡ Aktivé"
+
+msgid "✅ actif — alimente les publications"
+msgstr "✅ aktif — alimanté piblikasyon yo"
+
+msgid "✉️ M'envoyer un e-mail de test"
+msgstr "✉️ Voyé mwen yon imèl tès"
+
+msgid "✉️ Mes newsletters"
+msgstr "✉️ Nouvèl mwen an"
+
+msgid "✉️ Messagerie (e-mails &amp; SMS)"
+msgstr "✉️ Mésajri (imèl & SMS)"
+
+msgid "✉️ Nouvelle newsletter"
+msgstr "✉️ Nouvèl noutis"
+
+msgid "✍️"
+msgstr "✍️"
+
+msgid "✏️ Mode édition"
+msgstr "✏️ Mod èditasyon"
+
+msgid "✏️ Renommer"
+msgstr "✏️ Rebati"
+
+msgid "✖ Supprimer"
+msgstr "✖ Efase"
+
+msgid "❌ Annulées client"
+msgstr "❌ Anile pa kliyan"
+
+msgid "❌ Image introuvable : lien direct requis (.jpg, .png, .webp…)."
+msgstr "❌ Imaj pa jwenn : lyen direkt obliga (.jpg, .png, .webp…)."
+
+msgid "➕ Ajouter au catalogue «"
+msgstr "➕ Ajouté an katolog «"
+
+msgid "➕ Ajouter un"
+msgstr "➕ Ajouté in"
+
+msgid "➕ Créer"
+msgstr "➕ Kreye"
+
+msgid "➕ Créer l'"
+msgstr "➕ Kreye l’"
+
+msgid "➕ Nouveau point"
+msgstr "➕ Nouvèl pwen"
+
+msgid "⬅️ Semaine précédente"
+msgstr "⬅️ Semenn anvan"
+
+msgid "🏷 Créer la catégorie"
+msgstr "🏷 Kreye katégori"
+
+msgid "👤 Aucune photo"
+msgstr "👤 Pa ni foto"
+
+msgid "👤 Photo de profil"
+msgstr "👤 Foto pwofil"
+
+msgid "👤 Photo du gérant"
+msgstr "👤 Foto jérant"
+
+msgid "💡 Exemples de configuration SMTP"
+msgstr "💡 Egzanp konfigirasyon SMTP"
+
+msgid "💾 Créer l'annonce"
+msgstr "💾 Kreye anons"
+
+msgid "💾 Créer la newsletter"
+msgstr "💾 Kreye noutis"
+
+msgid "💾 Enregistrer la messagerie"
+msgstr "💾 Anrejistré mesajri"
+
+msgid "📋 Liste"
+msgstr "📋 Lis"
+
+msgid "📌 Annonces"
+msgstr "📌 Anons"
+
+msgid "📌 Mes annonces"
+msgstr "📌 Anons mwen"
+
+msgid "📌 Nouvelle annonce"
+msgstr "📌 Nouvèl anons"
+
+msgid "📍 Point :"
+msgstr "📍 Pwen :"
+
+msgid "📑 Dupliquer"
+msgstr "📑 Dubliqué"
+
+msgid "📚 Importer des produits types"
+msgstr "📚 Enpòté pwoidit tip"
+
+msgid "📚 Mes catalogues"
+msgstr "📚 Katolog mwen"
+
+msgid "📝 Saisir une commande"
+msgstr "📝 Antre in komann"
+
+msgid "📣 Mes publications"
+msgstr "📣 Piblikasyon mwen"
+
+msgid "📤 Diffuser"
+msgstr "📤 Difize"
+
+msgid "📥 Archiver"
+msgstr "📥 Achivé"
+
+msgid "📥 Archivés ("
+msgstr "📥 Achivé ("
+
+msgid "📥 Commandes reçues"
+msgstr "📥 Komann resevwa"
+
+msgid "📦"
+msgstr "📦"
+
+msgid "📦 Importer des"
+msgstr "📦 Enpòté des"
+
+msgid "📱 M'envoyer un SMS de test"
+msgstr "📱 Voyé mwen in SMS tès"
+
+msgid "🔐 Sécurité — identifiants de connexion et mot de passe (cliquer pour déplier)"
+msgstr "🔐 Sekirité — idantifyan konneksyon ak mot depas (kliké pou devwouyé)"
+
+msgid "🖼️ Ma photo Google"
+msgstr "🖼️ Foto Google mwen"
+
+msgid "🗂 Catalogue «"
+msgstr "🗂 Katalòg «"
+
+msgid "🗑 Supprimer"
+msgstr "🗑 Efase"
+
+msgid "🗓️ Calendrier"
+msgstr "🗓️ Kalannye"
+
+msgid "🚫 Annulées par moi"
+msgstr "🚫 Anile pa mwen"
+
+msgid "🧑‍🌾 Profil gérant de %(espace)s"
+msgstr "🧑‍🌾 Pwofil jere %(espace)s"
+
+msgid "🧺 Paniers"
+msgstr "🧺 Panié"
+
+msgid "🧺 Paniers &amp; livraisons"
+msgstr "🧺 Panié &amp; livraison"
+
+msgid "🧺 Validées → Paniers &amp; livraisons"
+msgstr "🧺 Valide → Panié &amp; livraison"
+
+msgid "Drapeaux animés :"
+msgstr "Drapò anmime :"
+
+msgid "usage libre"
+msgstr "lib pou itilize"
+
+msgid "Au moins 8 caractères. Évitez les mots de passe trop courants."
+msgstr "Anmway 8 karaktè. Evite mot de pas tro konnen."
+
+msgid "Retapez le mot de passe pour vérifier."
+msgstr "Tape mot de pas anko pou verifye."
+
+msgid "Nom de l'espace pro"
+msgstr "Non an espas pwofesyonèl"
+
+msgid "Le nom affiché sur votre vitrine (modifiable ensuite)."
+msgstr "Non ki afiche sou vitrin ou an (ka chanje aprè)."
+
+msgid "Espace de démonstration"
+msgstr "Espas demonsyasyon"
+
+msgid "Cochez pour marquer cet espace comme fictif (test, formation, démo) : un badge 🧪 DÉMO la distingue sur le portail. ⚠️ Attention : une exploitation de démonstration peut être supprimée sans préavis lors des purges des jeux de démo."
+msgstr "Koche pou maké espas sa a tankou fiktif (tes, fòmasyon, demonsyasyon) : yon badj 🧪 DEMO ka distenge li sou pòtay la. ⚠️ Atansyon : yon espas demonsyasyon ka efase san preavis pandan netwayaj doné demonsyasyon."
+
+msgid "Activité"
+msgstr "Aktivite"
+
+msgid "Le symbole de votre métier apparaît sur votre fiche publique et les vignettes de recherche."
+msgstr "Simbòl metye ou a parèt sou fich ou an epi sou miniati chèch la."
+
+msgid "Spécialité (selon le métier)"
+msgstr "Spesyalite (selon metye)"
+
+msgid "— Précisez la spécialité —"
+msgstr "— Presize spesyalite —"
+
+msgid "OPTIONNELLE, liste propre à chaque métier : foodtruck, traiteur, restaurant, éleveur. Elle s'affiche sur les pages publiques. Autre métier : laisser vide."
+msgstr "OPSYONÈL, lis espesifik pou chak metye : foodtruck, traiteur, restoran, elevè. Li afiche sou paj piblik. Lòt metye : kite vid."
+
+msgid "Positionne votre exploitation sur la carte et sert à la recherche par département."
+msgstr "Pozisyon espas ou an sou kat epi sèvi pou chèch pa depatman."
+
+msgid "Département (auto si vide : 2 premiers chiffres du code postal)"
+msgstr "Depatman (otomatik si vid : 2 premye chif kod postal)"
+
+msgid "Latitude (optionnel, pour la carte)"
+msgstr "Latitid (opsyonèl, pou kat)"
+
+msgid "Position sur la carte (optionnel)"
+msgstr "Pozisyon sou kat (opsyonèl)"
+
+msgid "Longitude (optionnel, pour la carte)"
+msgstr "Longitid (opsyonèl, pou kat)"
+
+msgid "Photo de profil externe (drive, cloud, réseau — rien n'est hébergé sur le portail)"
+msgstr "Foto pwofil ekstènen (drive, cloud, rezo — anyen pa estoke sou pòtay la)"
+
+msgid "Prénom"
+msgstr "Prenon"
+
+msgid "Sert d'identifiant de connexion : pas de nom d'utilisateur à inventer."
+msgstr "Sèvi tankou ID konneksyon : pa gen non itilizatè pou kreye."
+
+msgid "Bienvenue ! Votre compte client est prêt : commandez vos producteurs locaux."
+msgstr "Byenveni ! Kont ou a klanm prè : komann pòdiktè lokal ou yo."
+
+msgid "Un compte existe déjà avec cet e-mail. Essayez de vous connecter, ou demandez un nouveau mot de passe via « Mot de passe oublié ? »."
+msgstr "Yon kont ka egziste deja avèk imèl sa a. Eseye ou konnekte, oswa mandé yon nouvo mot de pas via « Mot de pas bliye ? »."
+
+msgid "Formulaire invalide."
+msgstr "Fòmilè pa valab."
+
+msgid "Vous continuez en Localien : vos commandes sont passées à votre nom."
+msgstr "Ou kontini an Localien : komann ou yo pase an non ou."
+
+msgid "Espace introuvable : choisissez dans la liste."
+msgstr "Espas pa jwenn : chwazi nan lis la."
+
+msgid "Gérant·e / propriétaire"
+msgstr "Jere / pwopritè"
+
+msgid "Compte rattaché"
+msgstr "Kont atache"
+
+msgid "Récoltes hebdomadaires (paniers)"
+msgstr "Rekòt ebdomada (panié)"
+
+msgid "Boutique / stock à date"
+msgstr "Boutik / stok a dat"
+
+msgid "Adresse publique"
+msgstr "Adrès piblik"
+
+msgid "Espace actif : {0}."
+msgstr "Espas aktif : {0}."
+
+msgid "SIRET"
+msgstr "SIRET"
+
+msgid "Espace introuvable."
+msgstr "Espas pa jwenn."
+
+msgid "Mode de production"
+msgstr "Manniè a prodiksyon"
+
+msgid "Les pros déjà enregistrés sont typés maraîcher ; d'autres activités (élevage, fromagerie, arboriculture…) arriveront avec leurs listes de produits dédiées."
+msgstr "Pwofesyonnal ki anmèsman anrejistre se maréchajè ; lòt aktivité (elvaj, fwomaj, aborikiltir…) ka vin avèk lis pwoidui konsakre yo."
+
+msgid "Spécialité"
+msgstr "Spésyalité"
+
+msgid "Affine l'activité, listes propres à chaque métier : foodtrucks (pizza, burger, tacos…), traiteurs (buffets, pièces cocktail…), restaurants (cuisine du marché, bistronomie…), éleveurs (bovine, volailles…) et viticulteurs (rouges, blancs, effervescents…). OPTIONNELLE pour tous, vide pour les autres activités."
+msgstr "Afin aktivité a, lis konsakre pou chak métié : foodtrucks (pizza, burger, tacos…), traiteur (bifé, piès koktel…), restoran (kizin maché, bistronomi…), elvè (bovin, volay…) anpi vitikiltè (wouj, blan, efèvesan…). OPSYONÈL pou tout moun, vid pou lòt aktivité."
+
+msgid "Retour en grand public : vos commandes sont passées à votre nom (alias)."
+msgstr "Retou an gran piblik : zòd ou ka pasé an non ou (alias)."
+
+msgid "Logo miniature"
+msgstr "Logo mini"
+
+msgid "Présentation de l'exploitation"
+msgstr "Pwézentasyon eksplwatasyon an"
+
+msgid "Département"
+msgstr "Dépatman"
+
+msgid "Latitude"
+msgstr "Latitid"
+
+msgid "Longitude"
+msgstr "Longitid"
+
+msgid "Visible publiquement"
+msgstr "Vizib piblikman"
+
+msgid "Mode de fonctionnement"
+msgstr "Manniè a fonksyonman"
+
+msgid "Récoltes : la semaine se publie et se commande en paniers. Boutique : un stock de produits à date est vendu en direct aux points de vente."
+msgstr "Rékolt : semenn an ka pibliyé anpi komanné an panié. Boutik : yon stok pwoidui an dat ka vann direkt an pwen a vann."
+
+msgid "Cadence des publications saisonnières diffusées aux clients : la ligne de publication du dashboard suit cette fréquence."
+msgstr "Ritm piblikasyon saisonyè ki voye a kliyan : lin piblikasyon an tablo a swiv ritm sa a."
+
+msgid "Quinzaines en semaines paires"
+msgstr "Kenzenn an semenn pè"
+
+msgid "Quand la fréquence est « tous les quinze jours » : les quinzaines démarrent sur les semaines ISO paires au lieu d'impaires."
+msgstr "Lè frékans la se « chak kenzenn » : kenzenn yo ka komansé sou semenn ISO pè anvié sou semenn enpè."
+
+msgid "Espace pro"
+msgstr "Espas pwo"
+
+msgid "Espaces pro"
+msgstr "Espas pwo"
+
+msgid "Optionnel — utile pour être prévenu d'un souci de livraison."
+msgstr "Opsyonèl — itil pou ka sèvi an avèti si gen pwoblèm livrezon."
+
+msgid "Export XLSX indisponible : openpyxl absent."
+msgstr "Export XLSX pa disponib : openpyxl pa la."
+
+msgid "Sert d'identifiant de connexion."
+msgstr "Ka sèvi kòm ID konneksyon."
+
+msgid "Export ODS indisponible : odfpy absent."
+msgstr "Export ODS pa disponib : odfpy pa la."
+
+msgid "Votre compte gère un espace pro : contactez l'admin de l'instance pour sa suppression (les clients de l'espace doivent rester informés)."
+msgstr "Kont ou a jere yon espas pro : kontakte admin an nan instans la pou efase a (kliyan espas la dwe ka rèsse anfòme)."
+
+msgid "Tapez SUPPRIMER dans le champ de confirmation pour valider."
+msgstr "Tape SUPPRIMER nan cham konfimasyon an pou valide."
+
+msgid "Nom d'utilisateur ou e-mail"
+msgstr "Non itilizatè oswa imèl"
+
+msgid "🧺 Commande direct récolte"
+msgstr "🧺 Kòmand direkt rekòlt"
+
+msgid "🍽️ Commander au restaurant"
+msgstr "🍽️ Kòmand nan restoran"
+
+msgid "🚚 Commander au truck"
+msgstr "🚚 Kòmand nan truck"
+
+msgid "🍷 Commander au domaine"
+msgstr "🍷 Kòmand nan domèn"
+
+msgid "🧺 Commander nos produits"
+msgstr "🧺 Kòmand pwofit nou yo"
+
+msgid "Votre compte est supprimé. Vos commandes passées sont conservées chez les producteurs, anonymisées. À bientôt !"
+msgstr "Kont ou a efase. Kòmand ou a te fè yo ka konsève chè pwofitè yo, anonimize. A revwa !"
+
+msgid "Ce compte se connecte uniquement via Google : utilisez le bouton « Continuer avec Google »."
+msgstr "Kont sa a ka konnek sèlman pa Google : itilize bouton « Kontinye ak Google »."
+
+msgid "Mon espace"
+msgstr "Espas mwen"
+
+msgid "Ma fromagerie"
+msgstr "Fromajri mwen"
+
+msgid "Ma miellerie"
+msgstr "Myèyri mwen"
+
+msgid "Lien photo externe (drive, cloud, réseau — rien n'est hébergé sur le portail)"
+msgstr "Lyen foto ekstènen (drive, cloud, rezo — anyen pa heberje sou pòtay la)"
+
+msgid "Mon restaurant"
+msgstr "Restoran mwen"
+
+msgid "Mon traiteur"
+msgstr "Tretè mwen"
+
+msgid "Mon domaine"
+msgstr "Domènn mwen"
+
+msgid "Unité personnalisée"
+msgstr "Inité pesonnalizé"
+
+msgid "À renseigner si vous choisissez « Autre » ci-dessus (ex : « pot 500 g », « bûche 300 g »)."
+msgstr "A rempli si ou chwazi « Lòt » anwo a (egzanp : « pot 500 g », « bich 300 g »)."
+
+msgid "Description"
+msgstr "Deskripsyon"
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Unité de vente"
+msgstr "Inité a vann"
+
+msgid "Prix de référence (€)"
+msgstr "Pri a refèrans (€)"
+
+msgid "Actif"
+msgstr "Aktif"
+
+msgid "Ex : « Tomates anciennes », « Œufs plein air »…"
+msgstr "Egzanp : « Tomat ansyen », « Zèf an lè »…"
+
+msgid "Quelques mots suffisent : variété, goût, préparation…"
+msgstr "Kèk mo ka sufir : variéti, gou, preparasyon…"
+
+msgid "2 Mo max — optionnelle."
+msgstr "2 Mo maksimòm — opsyonèl."
+
+msgid "Prix indicatif affiché aux clients ; vous l'ajustez chaque semaine dans la récolte si besoin."
+msgstr "Pri a indiké ki afiché a kliyan ; ou ka ajisté li chak semenn nan rekòlt si beswen."
+
+msgid "Décochez pour masquer le produit sans le supprimer."
+msgstr "Déséyé pou kaché pwofit san efasé li."
+
+msgid "L'équipe de maraîchers"
+msgstr "Ekip a maraché"
+
+msgid "L'équipe d'arboriculteurs"
+msgstr "Ekip a arborikiltè"
+
+msgid "L'équipe d'éleveurs"
+msgstr "Ekip a elevè"
+
+msgid "L'équipe de fromagers"
+msgstr "Ekip a fomajè"
+
+msgid "L'équipe d'apiculteurs"
+msgstr "Ekip a apikiltè"
+
+msgid "L'équipe de brasseurs"
+msgstr "Ekip a brasè"
+
+msgid "L'équipe de la conserverie"
+msgstr "Ekip a konsèvri"
+
+msgid "L'équipe du foodtruck"
+msgstr "Ekip a foodtruck"
+
+msgid "L'équipe de traiteurs"
+msgstr "Ekip a traité"
+
+msgid "L'équipe du restaurant"
+msgstr "Ekip a restoran"
+
+msgid "L'équipe de l'espace"
+msgstr "Ekip a espas"
+
+msgid "Autre (préciser)"
+msgstr "Lòt (précisé)"
+
+msgid "Précisez l'unité personnalisée (ou choisissez dans la liste)."
+msgstr "Précisé inité pesonnalizé (ou chwazi nan lis la)."
+
+msgid "Lien logo externe"
+msgstr "Lyen logo a ekstènen"
+
+msgid "⭕ Cercle (défaut)"
+msgstr "⭕ Sèk (défò)"
+
+msgid "⬛ Carré"
+msgstr "⬛ Karé"
+
+msgid "🔲 Coins arrondis"
+msgstr "🔲 Kwen arondi"
+
+msgid "Affichage du logo sur les vignettes de recherche et la vitrine publique."
+msgstr "Afichaj logo a sou vinèt rechèch ak vitrin piblik."
+
+msgid "Site web de l'exploitation"
+msgstr "Sit wèb a eksplwatasyon"
+
+msgid "SIRET (14 chiffres)"
+msgstr "SIRET (14 chif)"
+
+msgid "Présentation"
+msgstr "Pwézentasyon"
+
+msgid "Département (auto si vide)"
+msgstr "Dépatman (otomatik si vid)"
+
+msgid "Latitude (optionnel)"
+msgstr "Latitid (opsyonèl)"
+
+msgid "Longitude (optionnel)"
+msgstr "Longitid (opsyonèl)"
+
+msgid "Exploitation de démonstration"
+msgstr "Eksplwatasyon a demonsyasyon"
+
+msgid "Récoltes à venir"
+msgstr "Rekòlt a vin an"
+
+msgid "Arrêts & marchés à venir"
+msgstr "Arè ak maché a vin an"
+
+msgid "Plats à venir"
+msgstr "Manjé ka vini"
+
+msgid "L'adresse doit être un lien vers une page ou profil Facebook (ex : https://www.facebook.com/votrepage)."
+msgstr "Adrès la dwe sé yon lyen anba yon paj oswa yon profil Facebook (an egzanp : https://www.facebook.com/votrepage)."
+
+msgid "Productions à venir"
+msgstr "Pwodiksyon ka vini"
+
+msgid "Produits à venir"
+msgstr "Pwodwi ka vini"
+
+msgid "L'adresse doit être un lien vers un compte Instagram (ex : https://www.instagram.com/votrecompte)."
+msgstr "Adrès la dwe sé yon lyen anba yon kont Instagram (an egzanp : https://www.instagram.com/votrecompte)."
+
+msgid "Photo de profil (lien externe — rien n'est hébergé sur le portail)"
+msgstr "Foto profil (lyen an deò — anyen pa ébergé sou pòtay la)"
+
+msgid "Alias affiché"
+msgstr "Sobriy ka afiché"
+
+msgid "S'il est renseigné, cet alias remplace votre nom partout où il apparaît (salutation, commandes passées en votre nom propre) — laissez vide pour garder votre nom complet."
+msgstr "Si ou met sa, sobriy sa ka ranplase Non ou toupatou li ka parét (salitasyon, kòmand ka fè an Non ou) — kité vid pou gardé Non ou anntiyé."
+
+msgid "Emplacements & marchés"
+msgstr "Endwit & maché"
+
+msgid "Boutiques, marchés & points de vente"
+msgstr "Boutik, maché & pwen van"
+
+msgid "Boutiques, marchés & points de livraison"
+msgstr "Boutik, maché & pwen livrezon"
+
+msgid "Photo du gérant (lien externe — rien n'est hébergé sur le portail)"
+msgstr "Foto jérant (lyen an deò — anyen pa ébergé sou pòtay la)"
+
+msgid "Récolte liée (optionnel)"
+msgstr "Rékolt liye (fakiltatif)"
+
+msgid "Objet du message"
+msgstr "Sijé mesaj la"
+
+msgid "Message"
+msgstr "Mesaj"
+
+msgid "Objet de l'annonce"
+msgstr "Sijé anons la"
+
+msgid "Annonce"
+msgstr "Anons"
+
+msgid "Serveur SMTP (ex : smtp.alwaysdata.com)"
+msgstr "Sèvè SMTP (an egzanp : smtp.alwaysdata.com)"
+
+msgid "Port SMTP (25 par défaut)"
+msgstr "Pò SMTP (25 pa defo)"
+
+msgid "Utilisateur SMTP"
+msgstr "Itilizatè SMTP"
+
+msgid "Mot de passe SMTP"
+msgstr "Modpas SMTP"
+
+msgid "Connexion chiffrée (STARTTLS)"
+msgstr "Koneksyon chifré (STARTTLS)"
+
+msgid "Adresse d'expédition (« From »)"
+msgstr "Adrès anvoye (« From »)"
+
+msgid "Passerelle SMS — URL de l'API (ex : https://api…/messages)"
+msgstr "Pòtay SMS — URL API (an egzanp : https://api…/messages)"
+
+msgid "Passerelle SMS — clé / jeton d'API"
+msgstr "Pòtay SMS — klé / jeton API"
+
+msgid "Passerelle SMS — nom d'expéditeur (11 caractères max)"
+msgstr "Pòtay SMS — Non anvoye (11 karaktè maksimom)"
+
+msgid "Envoyer chaque semaine la disponibilité des produits par SMS"
+msgstr "Voyé chak semenn disponibilité pwodwi pa SMS"
+
+msgid "Photo externe"
+msgstr "Foto an deò"
+
+msgid "Vous êtes"
+msgstr "Ou sé"
+
+msgid "Lien vers une photo hébergée ailleurs (drive, cloud, réseau) : rien n'est hébergé par le portail."
+msgstr "Lyen anba yon foto ébergé aille (drive, cloud, rézo) : anyen pa ébergé pa pòtay la."
+
+msgid "Votre activité"
+msgstr "Aktivité ou"
+
+msgid "Sujet de votre retour"
+msgstr "Sijé retou ou"
+
+msgid "Votre retour"
+msgstr "Retou ou"
+
+msgid "E-mail si vous souhaitez une réponse (facultatif)"
+msgstr "Mèl si ou ka vlé yon repons (fakiltatif)"
+
+msgid "S'il est renseigné, l'alias remplace le nom du compte partout où il apparaît (salutation, commandes passées en nom propre) — personnalisable dans « Mon profil »."
+msgstr "Si ou met sa, sobriy sa ka ranplase Non kont la toupatou li ka parét (salitasyon, kòmand ka fè an Non ou) — ou ka chanjé sa an « Mon profil »."
+
+msgid "Page concernée (facultatif)"
+msgstr "Paj konséné (fakiltatif)"
+
+msgid "Client : {0}"
+msgstr "Kliyan : {0}"
+
+msgid "Ce qui vous a gêné, manqué ou plu…"
+msgstr "Sa ki ka jenn ou, manké ou oswa plé ou…"
+
+msgid "Ex : recherche, commande, dashboard…"
+msgstr "An egzanp : chèch, kòmand, dashboard…"
+
+msgid "Indiquez votre activité pour orienter votre retour."
+msgstr "Mantyon aktivité ou pou oryanté retou ou."
+
+msgid "Catalogue"
+msgstr "Katalòg"
+
+msgid "Position"
+msgstr "Pozisyon"
+
+msgid "Attributs libres"
+msgstr "Atribis lib"
+
+msgid "Ex : {\"medias\": [\"https://…\"]}"
+msgstr "Ex : {\"medias\": [\"https://…\"]}"
+
+msgid "Catalogue actif"
+msgstr "Katalòg aktif"
+
+msgid "Un seul catalogue actif à la fois par espace pro : c'est lui qui permet l'édition rapide des listes de publications saisonnières ou fixes."
+msgstr "Yon sèl katalòg aktif an mèm tan pou chak espas pwofesyonèl : se li ki pèmet edit rapid lis publikasyon an sònn oubyen fiks."
+
+msgid "Archivé"
+msgstr "Achivé"
+
+msgid "Catalogue rangé : plus proposé à l'édition ni aux publications, réactivable à tout moment."
+msgstr "Katalòg ranje : pa pwopozé pou edit ni publikasyon ankò, ka réaktivé nènpòt lè."
+
+msgid "Créé le"
+msgstr "Kréé le"
+
+msgid "Catalogues"
+msgstr "Katalòg"
+
+msgid "Catégorie standard"
+msgstr "Katégori standa"
+
+msgid "Saisons"
+msgstr "Sònn"
+
+msgid "Ex : [\"printemps\", \"été\"]"
+msgstr "Ex : [\"pwentanm\", \"été\"]"
+
+msgid "SVG inline"
+msgstr "SVG inline"
+
+msgid "Prix indicatif (€)"
+msgstr "Prix indicatif (€)"
+
+msgid "Prix unitaire réaliste suggéré par défaut lors de la copie."
+msgstr "Prix unitaire réaliste pwopozé pa defo lè ou kopi."
+
+msgid "Produit standard"
+msgstr "Pwodwi standa"
+
+msgid "Produits standard (catalogue embarqué)"
+msgstr "Pwodwi standa (katalòg anba)"
+
+msgid "Ex : {\"variété\": \"Butternut\", \"label\": \"AB\"}"
+msgstr "Ex : {\"variété\": \"Butternut\", \"label\": \"AB\"}"
+
+msgid "Créé pour mon usage propre"
+msgstr "Kréé pou mwen menm"
+
+msgid "Symbole affiché dans toutes les listes : hérité du produit type d'origine, ou deviné par mot-clé (commande charger_catalogues_activites)."
+msgstr "Senbòl afiché nan tout lis : erité di pwodwi tip orijinal, oubyen deviné pa mo-kle (kòmand charger_catalogues_activites)."
+
+msgid "kg"
+msgstr "kg"
+
+msgid "pièce(s)"
+msgstr "piès"
+
+msgid "botte(s)"
+msgstr "bòt"
+
+msgid "barquette(s)"
+msgstr "barkèt"
+
+msgid "pièce"
+msgstr "piès"
+
+msgid "pièces"
+msgstr "piès"
+
+msgid "botte"
+msgstr "bòt"
+
+msgid "bottes"
+msgstr "bòt"
+
+msgid "barquette"
+msgstr "barkèt"
+
+msgid "barquettes"
+msgstr "barkèt"
+
+msgid "Lundi de la semaine"
+msgstr "Lendi semenn nan"
+
+msgid "Note / actualité de la semaine"
+msgstr "Nòt / aktualité semenn nan"
+
+msgid "Semaine de récolte"
+msgstr "Semenn rekòlt"
+
+msgid "Semaines de récolte"
+msgstr "Semenn rekòlt"
+
+msgid "Récolte du {0} — {1}"
+msgstr "Rekòlt di {0} — {1}"
+
+msgid "Quantité estimée"
+msgstr "Kantité estimé"
+
+msgid "Ligne de récolte (estimation)"
+msgstr "Liny rekòlt (estimasyon)"
+
+msgid "Boutique / point de vente"
+msgstr "Boutik / pwen van"
+
+msgid "Emplacement / arrêt foodtruck"
+msgstr "Kote / arè foodtruck"
+
+msgid "Type de mise en relation"
+msgstr "Kalité mis an relasyon"
+
+msgid "Livraison de paniers, vente en boutique ou stand de marché : les créneaux récurrents se rattachent à n'importe lequel de ces points."
+msgstr "Livézon panié, vant an boutik osinon stand an maché : kréno rékiran ka ataché a nénpòt ki pwen anmenm."
+
+msgid "Point de livraison"
+msgstr "Pwen livézon"
+
+msgid "Lundi"
+msgstr "Lendi"
+
+msgid "Mardi"
+msgstr "Madi"
+
+msgid "Mercredi"
+msgstr "Mèkredi"
+
+msgid "Jeudi"
+msgstr "Jedi"
+
+msgid "Vendredi"
+msgstr "Vandredi"
+
+msgid "Samedi"
+msgstr "Sanmdi"
+
+msgid "Dimanche"
+msgstr "Dimanch"
+
+msgid "Capacité (paniers/commandes)"
+msgstr "Kapasité (panié/komann)"
+
+msgid "Créneau de livraison"
+msgstr "Kréno livézon"
+
+msgid "Marché ou boutique de producteurs inconnu."
+msgstr "Maché osinon boutik pwofesyonnel pa jwenn."
+
+msgid "Publiée (active)"
+msgstr "Piblié (aktif)"
+
+msgid "Nom de la carte"
+msgstr "Non an kat"
+
+msgid "Ex : « Carte du moment », « Menu de fête », « En boutique en ce moment »."
+msgstr "Egzamp : « Kat an moman », « Meni an fèt », « An boutik kounye a »."
+
+msgid "Statut"
+msgstr "Stat"
+
+msgid "du {0} au {1}"
+msgstr "du {0} au {1}"
+
+msgid "semaine du {0}"
+msgstr "semenn an {0}"
+
+msgid "Créée le"
+msgstr "Kréé le"
+
+msgid "Mise à jour"
+msgstr "Mizajou"
+
+msgid "Carte / boutique"
+msgstr "Kart / boutik"
+
+msgid "Cartes / boutiques"
+msgstr "Kat / boutik"
+
+msgid "ce soir"
+msgstr "aswè a"
+
+msgid "aujourd'hui"
+msgstr "jodi a"
+
+msgid "demain"
+msgstr "demen"
+
+msgid "Nom (ligne libre)"
+msgstr "Non (lini lib)"
+
+msgid "Si la ligne ne reprend pas un produit du catalogue."
+msgstr "Si lalini pa ka wè yon pwodwi nan katalòg la."
+
+msgid "ce {jour}"
+msgstr "sa {jour}"
+
+msgid "Section"
+msgstr "Seksyon"
+
+msgid "Ex : « Entrées », « Plats », « Fromages au lait cru »…"
+msgstr "Anmè : « Antre », « Pla », « Fwomaj o lè kou »…"
+
+msgid "au restaurant"
+msgstr "nan restoran"
+
+msgid "au caveau et sur les marchés"
+msgstr "nan kavo a epi nan maché"
+
+msgid "au caveau"
+msgstr "nan kavo a"
+
+msgid "Vide : prix du produit lié."
+msgstr "Vid : pri a pwofit liyé a."
+
+msgid "sur les marchés"
+msgstr "nan maché"
+
+msgid "au domaine"
+msgstr "nan domèn"
+
+msgid "en boutique et sur les marchés"
+msgstr "nan boutik epi nan maché"
+
+msgid "en boutique"
+msgstr "nan boutik"
+
+msgid "Quantité mise en vente : vide = illimité."
+msgstr "Kantité pou van : vid = san limit."
+
+msgid "sur l'exploitation"
+msgstr "nan zotabitasion"
+
+msgid "Ligne de carte"
+msgstr "Liny kart"
+
+msgid "Lignes de carte"
+msgstr "Liny kart"
+
+msgid "Autres produits"
+msgstr "Lòt pwodwi"
+
+msgid "À valider"
+msgstr "A validé"
+
+msgid "Validée"
+msgstr "Valide"
+
+msgid "Refusée"
+msgstr "Refize"
+
+msgid "Annulée"
+msgstr "Anile"
+
+msgid "Producteur"
+msgstr "Pwodiktè"
+
+msgid "Gérant"
+msgstr "Jéran"
+
+msgid "Null si client sans compte"
+msgstr "Nul si klian san kont"
+
+msgid "E-mail du client"
+msgstr "Imèl klian"
+
+msgid "Téléphone du client"
+msgstr "Téléfòn klian"
+
+msgid "E-mail OU téléphone requis"
+msgstr "Imèl OU téléfòn obligatwa"
+
+msgid "Date de livraison souhaitée"
+msgstr "Dat livrezon souhaite"
+
+msgid "Annulée par"
+msgstr "Anile pa"
+
+msgid "Discerne l'annulation client de l'annulation producteur (panier annulé en préparation)."
+msgstr "Distingue anilasyon klian anpil anilasyon pwofesyonèl (panié anile an prepasyon)."
+
+msgid "Motif d'annulation"
+msgstr "Rèzon anilasyon"
+
+msgid "Motif optionnel : saisi par le client à l'annulation, ou repris du panier pour une annulation producteur."
+msgstr "Rèzon opsyonèl : antre pa klian lè i anile, osin pwofesyonèl ka reprann nan panié pou yon anilasyon pwofesyonèl."
+
+msgid "Message du client"
+msgstr "Mésaj klian"
+
+msgid "Motif du refus"
+msgstr "Rèzon refiz"
+
+msgid "Raison visible par le client quand le producteur refuse la commande."
+msgstr "Rèzon ki ka afiché a kliyan lè pwofité a refiz komann"
+
+msgid "Saisie directe de l'exploitant"
+msgstr "Sézi direkt pa pwofité a"
+
+msgid "Commande #{0} — {1} → {2}"
+msgstr "Komann #{0} — {1} → {2}"
+
+msgid "Annulée (producteur)"
+msgstr "Anilé (pwofité)"
+
+msgid "Annulée (client)"
+msgstr "Anilé (kliyan)"
+
+msgid "Ligne de commande"
+msgstr "Liny komann"
+
+msgid "Prêt"
+msgstr "Pwè"
+
+msgid "Reçu / retiré"
+msgstr "Resevwa / retiré"
+
+msgid "Annulé"
+msgstr "Anilé"
+
+msgid "N° de panier"
+msgstr "N° a panié"
+
+msgid "Jour de livraison"
+msgstr "Jou livrezon"
+
+msgid "Commentaire du producteur"
+msgstr "Kòmantè a pwofesè"
+
+msgid "Visible par le client (ajustements, remplacements éventuels)"
+msgstr "Vizib pa kliyan (ajistman, chanjman posib)"
+
+msgid "Raison visible par le client quand un panier en préparation est annulé ; la commande repasse alors « Annulée » et peut être recommandée."
+msgstr "Rèzon vizib pa kliyan lè yon panié an pweparasyon ka annilé ; la komann an vin « Annilé » épi ka komann anpil"
+
+msgid "{0} retiré de vos favoris."
+msgstr "{0} retiré a favori ou."
+
+msgid "Nom du point (figé)"
+msgstr "Non a pwen (fijé)"
+
+msgid "Adresse du point (figée)"
+msgstr "Adrès a pwen (fijé)"
+
+msgid "{0} ajouté à vos favoris ⭐ ({1})"
+msgstr "{0} ajouté a favori ou ⭐ ({1})"
+
+msgid "CP du point (figé)"
+msgstr "Kòd postal a pwen (fijé)"
+
+msgid "Ville du point (figée)"
+msgstr "Vil point (fiks)"
+
+msgid "Latitude du point (figée)"
+msgstr "Latitid point (fiks)"
+
+msgid "Longitude du point (figée)"
+msgstr "Longitid point (fiks)"
+
+msgid "Panier n°{0} — {1} le {2}"
+msgstr "Panié n°{0} — {1} an {2}"
+
+msgid "Ligne de panier (livré)"
+msgstr "Liny panié (livré)"
+
+msgid "Confirmation de commande"
+msgstr "Konfimasyon komann"
+
+msgid "Panier prêt"
+msgstr "Panié paré"
+
+msgid "Livraison faite"
+msgstr "Livraison fèt"
+
+msgid "Bulletin (newsletter)"
+msgstr "Bilten (newsletter)"
+
+msgid "SMS"
+msgstr "SMS"
+
+msgid "Canal"
+msgstr "Kanal"
+
+msgid "Objet"
+msgstr "Sijè"
+
+msgid "Bienvenue ! Votre espace producteur est prêt. Complétez votre fiche (SIRET, logo, description, points de livraison) depuis la page ⚙️ Paramètres, puis importez vos produits depuis le catalogue de votre activité."
+msgstr "Byenvni ! Espas ou a pwofité a paré. Konplété fich ou (SIRET, logo, deskripsyon, point livraison) depui paj ⚙️ Paramèt, answit enpòté pwofwi ou depui katalòg aktivité ou."
+
+msgid "Corps"
+msgstr "Kò"
+
+msgid "Modèle de message"
+msgstr "Modèl mesaj"
+
+msgid "Bulletin"
+msgstr "Bilten"
+
+msgid "Bulletin — {0}"
+msgstr "Bilten — {0}"
+
+msgid "Annonce — {0}"
+msgstr "Anons — {0}"
+
+msgid "📬 Un e-mail de vérification vous attend : un clic sur le lien confirme votre adresse (utile pour la récupération de mot de passe et pour la connexion Google)."
+msgstr "📬 Yon imèl vérifikasyon ka tann ou : yon klik sou lyen ka konfimé adrès ou (itil pou rékupérasyon modpas épi konneksyon Google)."
+
+msgid "Recevoir le bulletin"
+msgstr "Resevwa bilten"
+
+msgid "Recevoir les annonces"
+msgstr "Resevwa anons"
+
+msgid "Compte client créé. À vous de commander !"
+msgstr "Kont klian kreye. A ou pou komann !"
+
+msgid "Préférence de contact"
+msgstr "Péférans kontak"
+
+msgid "📬 E-mail de vérification renvoyé : regardez votre boîte de réception (et vos spams)."
+msgstr "📬 Imèl vérifikasyon voye anko : gadé boit résepsyon ou (épi spam)."
+
+msgid "Free Mobile"
+msgstr "Free Mobile"
+
+msgid "Envoi impossible pour le moment : réessayez plus tard."
+msgstr "Enviyé pa posib pou kou a : eseye anko plis ta"
+
+msgid "Twilio"
+msgstr "Twilio"
+
+msgid "HTTP personnalisée"
+msgstr "HTTP pesonalizé"
+
+msgid "Serveur SMTP"
+msgstr "Sèvè SMTP"
+
+msgid "Port SMTP"
+msgstr "Pò SMTP"
+
+msgid "Adresse d'expédition"
+msgstr "Adrès envwayè"
+
+msgid "Passerelle SMS"
+msgstr "Pòtay SMS"
+
+msgid "Configuration passerelle"
+msgstr "Konfigirasyon pòtay"
+
+msgid "Quota d'envois / jour"
+msgstr "Kota envwayé / jou"
+
+msgid "Heures calmes"
+msgstr "Zè kalm"
+
+msgid "Ex : 21:00-08:00 — pas d'envoi dans cette plage"
+msgstr "Egz : 21:00-08:00 — pa envwayé nan plaj sa"
+
+msgid "Configuration messagerie"
+msgstr "Konfigirasyon mesajri"
+
+msgid "Messagerie de {0}"
+msgstr "Mesajri pou {0}"
+
+msgid "Action réservée au gestionnaire principal de l'exploitation (fiche espace, SIRET, équipe, catalogue)."
+msgstr "Aksyon rézévé pou jérans prensipal eksploitasyon (fich espas, SIRET, ekip, katalòg)."
+
+msgid "Titre d'accroche"
+msgstr "Tit akwòch"
+
+msgid "Texte d'accroche"
+msgstr "Tèks akòch"
+
+msgid "Couleur d'accent"
+msgstr "Koulè aksan"
+
+msgid "Bannière"
+msgstr "Baniyè"
+
+msgid "Afficher la récolte"
+msgstr "Montre rékòlt"
+
+msgid "Afficher le catalogue"
+msgstr "Montre katalòg"
+
+msgid "Afficher les créneaux"
+msgstr "Montre kréno"
+
+msgid "Réseaux sociaux"
+msgstr "Réseaux sociaux"
+
+msgid "Ex : {\"facebook\": \"https://…\"}"
+msgstr "Ex : {\"facebook\": \"https://…\"}"
+
+msgid "Ex : {\"email_host\": \"smtp…\"}"
+msgstr "Ex : {\"email_host\": \"smtp…\"}"
+
+msgid "Modules vitrine"
+msgstr "Modil vitrin"
+
+msgid "Paramètres de vitrine"
+msgstr "Paramèt vitrin"
+
+msgid "Vitrine de {0}"
+msgstr "Vitrin {0}"
+
+msgid "Associé·e"
+msgstr "Asosye"
+
+msgid "Collaborateur·rice"
+msgstr "Kolaboratè"
+
+msgid "Salarié·e"
+msgstr "Salarye"
+
+msgid "Stagiaire"
+msgstr "Stajè"
+
+msgid "Rôle affiché publiquement"
+msgstr "Wòl afiché an piblik"
+
+msgid "Statut visible sur la vitrine, choisi par le gérant."
+msgstr "Statü ki ka wè sou vitrin, chwazi pa jéran"
+
+msgid "Ajouté le"
+msgstr "Ajouté an"
+
+msgid "Membre de l'espace"
+msgstr "Mannb espas"
+
+msgid "Membres de l'espace"
+msgstr "Mannb espas"
+
+msgid "Producteur suivi"
+msgstr "Pwodiktè swivi"
+
+msgid "Fournisseur"
+msgstr "Fournisè"
+
+msgid "Client pro"
+msgstr "Kliyan pwo"
+
+msgid "Nature du favori"
+msgstr "Natir favori"
+
+msgid "Producteur favori"
+msgstr "Pwodiktè favori"
+
+msgid "Producteurs favoris"
+msgstr "Pwodiktè favori"
+
+msgid "Compte Localien rattaché"
+msgstr "Kont Localien ataché"
+
+msgid "Renseigné automatiquement à l'import si un compte utilise cet e-mail."
+msgstr "Ransé otomatikman lè ou impòt si yon kont ka sèvi avèk imèl sa"
+
+msgid "Importé le"
+msgstr "Impòt an"
+
+msgid "Client importé"
+msgstr "Kliyan impòt"
+
+msgid "Clients importés"
+msgstr "Kliyan impòt"
+
+msgid "{0} (importé — {1})"
+msgstr "{0} (impòt — {1})"
+
+msgid "Clé de session"
+msgstr "Klé sesyon"
+
+msgid "Première visite"
+msgstr "Premyé vizit"
+
+msgid "Dernière visite"
+msgstr "Dènye vizit"
+
+msgid "Visiteur"
+msgstr "Vizitè"
+
+msgid "👀 Visiteur {0}…"
+msgstr "👀 Vizitè {0}…"
+
+msgid "Clients"
+msgstr "Kliyan"
+
+msgid "Pros réels"
+msgstr "Pwo réyèl"
+
+msgid "Producteurs locaux"
+msgstr "Pwodiktè lokal"
+
+msgid "Producteurs locaux réels"
+msgstr "Pwodiktè lokal vré"
+
+msgid "Pros restauration"
+msgstr "Pwofesyonèl restorasyon"
+
+msgid "Pros restauration réels"
+msgstr "Pwofesyonèl restorasyon vré"
+
+msgid "Marchés réels"
+msgstr "Maché vré"
+
+msgid "Boutiques réelles"
+msgstr "Boutik vré"
+
+msgid "Statistique quotidienne"
+msgstr "Statistik jounen an"
+
+msgid "Statistiques quotidiennes"
+msgstr "Statistik jounen an yo"
+
+msgid "Visiteur sans compte"
+msgstr "Vizitè san kont"
+
+msgid "Client Localien"
+msgstr "Kliyan Lokalyen"
+
+msgid "Gérant d'un espace pro"
+msgstr "Jérant yon espas pwo"
+
+msgid "Développeur / contributeur"
+msgstr "Développeur / kontribyé"
+
+msgid "Clarté des objectifs du portail"
+msgstr "Klarte objektif pòtay la"
+
+msgid "Accès aux informations des producteurs locaux"
+msgstr "Aksè a enfòmasyon pwodiktè lokal"
+
+msgid "Facilité de création de compte"
+msgstr "Fasilité pou kreye kont"
+
+msgid "Ergonomie générale"
+msgstr "Ergonomi jeneral"
+
+msgid "Bug"
+msgstr "Bog"
+
+msgid "Inscription d'un espace pro"
+msgstr "Enskripsyon yon espas pwo"
+
+msgid "Gestion des commandes et des clients"
+msgstr "Jestion kòmand ak kliyan"
+
+msgid "Communication client (newsletter, annonces, SMS)"
+msgstr "Kominikasyon kliyan (nèwsletè, anons, SMS)"
+
+msgid "Vocabulaire adapté à mon métier"
+msgstr "Vokabilè adapte a métié mwen"
+
+msgid "Ergonomie du dashboard et des paramètres"
+msgstr "Ergonomi tablo a bord ak paramèt"
+
+msgid "Autre sujet"
+msgstr "Lòt sijè"
+
+msgid "Profil"
+msgstr "Pwofil"
+
+msgid "Sujet"
+msgstr "Sijè"
+
+msgid "E-mail de réponse"
+msgstr "Mèl pou répons"
+
+msgid "Page concernée"
+msgstr "Paj konsèné"
+
+msgid "Traité"
+msgstr "Treté"
+
+msgid "Retour d'usage"
+msgstr "Retou itilizasyon"
+
+msgid "Retours d'usage"
+msgstr "Retou itilizasyon"
+
+msgid "Fréquence de publication mise à jour."
+msgstr "Frékans publikasyon an mis a jou."
+
+msgid "Fréquence inconnue."
+msgstr "Frékans enkonnu."
+
+msgid "Produit mis à jour."
+msgstr "Pwodwi a mis a jou."
+
+msgid "Modifier le produit"
+msgstr "Modifiyé pwodwi"
+
+msgid "Nom de catalogue vide."
+msgstr "Non katalòg vid."
+
+msgid "Un catalogue nommé « {0} » existe déjà : choisissez un autre nom."
+msgstr "Yon katalòg ki ni non « {0} » ka déja ekzisté : chwazi yon lòt non."
+
+msgid "Catalogue « {0} » créé (inactif) : vous l'éditez ; ⚡ pour en faire le catalogue des publications."
+msgstr "Katalòg « {0} » kreye (enaktif) : ou ka édité li ; ⚡ pou fè li katalòg publikasyon an."
+
+msgid "Catalogue introuvable."
+msgstr "Katalòg pa jwenn."
+
+msgid "Catalogue renommé « {0} »."
+msgstr "Katalòg rebatizé « {0} »."
+
+msgid "Indiquez un nom pour le duplicata (champ prévu à côté du bouton)."
+msgstr "Antre yon non pou kopi a (champ ki ka wè a kote bouton an)."
+
+msgid "Catalogue « {0} » dupliqué en « {1} » ({2} produit(s), catégories et médias compris) — il est inactif : ⚡ pour l'activer."
+msgstr "Katalòg « {0} » doubli an « {1} » ({2} pwodwi(s), katégori épi médya anklè) — li pa aktif : ⚡ pou aktivé li."
+
+msgid "Catalogue actif : « {0} » — il alimente maintenant vos publications."
+msgstr "Katalòg aktif : « {0} » — li alimanté zot piblikasyon an."
+
+msgid "Impossible d'archiver votre seul catalogue : créez-en un autre (ou dupliquez celui-ci) d'abord, puis archivez celui-ci."
+msgstr "Pa ka archivé zot sèl katalòg : kreye an lòt (ou doubli sa a) an premyé, épi archivé sa a."
+
+msgid "Catalogue « {0} » archivé (réactivable à tout moment, rien n'est supprimé)."
+msgstr "Katalòg « {0} » archivé (ka ka réaktivé nènpòt lè, pa gen anyen ki ka efasé)."
+
+msgid "Activez un autre catalogue avant de supprimer celui-ci."
+msgstr "Aktivé an lòt katalòg anvan efasé sa a."
+
+msgid "Catalogue « {0} » supprimé définitivement ({1} produit(s), catégories comprises)."
+msgstr "Katalòg « {0} » efasé difinitivman ({1} pwodwi(s), katégori anklè)."
+
+msgid " {0} produit(s) déjà commandés conservé(s) hors catalogue pour l'historique."
+msgstr "{0} pwodwi déjà komandé konsévé osi katalòg pou istwa a."
+
+msgid "Catégorie introuvable."
+msgstr "Katégori pa jwenn."
+
+msgid "Médias de « {0} » enregistrés."
+msgstr "Médya « {0} » anrejistré."
+
+msgid "Catégorie renommée « {0} »."
+msgstr "Katégori rebatizé « {0} »."
+
+msgid "Nom de catégorie vide."
+msgstr "Non katégori vid."
+
+msgid "Catégorie « {0} » supprimée"
+msgstr "Katégori « {0} » efasé"
+
+msgid " — {0} produit(s) désormais sans catégorie (reclassez-les dans la colonne Catégorie)."
+msgstr " — {0} pwodwi ki pa gen katégori anko (reklasé yo an kolònn Katégori)."
+
+msgid "La catégorie « {0} » existe déjà."
+msgstr "Katégori « {0} » déjà ka ekzisté."
+
+msgid "Catégorie « {0} » créée."
+msgstr "Katégori « {0} » kreye."
+
+msgid "Produit introuvable."
+msgstr "Pwodwi pa jwenn."
+
+msgid "« {0} » retiré du catalogue (l'historique des commandes passées est conservé)."
+msgstr "« {0} » retiré di katalòg (istwa komand yo konsévé)."
+
+msgid "{0} produit(s) retiré(s) du catalogue (l'historique des commandes est conservé)."
+msgstr "{0} pwodwi retiré di katalòg (istwa komand konsévé)."
+
+msgid "Cochez d'abord les produits à retirer."
+msgstr "Koche premyé pwodwi yo pou retiré."
+
+msgid "Requête de reclassement invalide."
+msgstr "Demann reklasman pa valab."
+
+msgid "Catégorie déplacée."
+msgstr "Katégori déplacé."
+
+msgid "« {0} » déplacé."
+msgstr "« {0} » déplacé."
+
+msgid "« {0} » placé hors catégorie."
+msgstr "« {0} » mis an deò katégori."
+
+msgid "« {0} » déplacé dans « {1} »."
+msgstr "« {0} » déplacé an « {1} »."
+
+msgid "Nom du produit requis."
+msgstr "Non pwodwi obligatwa."
+
+msgid "Unité inconnue."
+msgstr "Inité enkonni."
+
+msgid "Prix invalide."
+msgstr "Pwi envalide."
+
+msgid "Produit « {0} » ajouté."
+msgstr "Pwodwi « {0} » ajouté."
+
+msgid "{0} catégorie(s) mise(s) à jour (libellés, médias)."
+msgstr "{0} katégori mis a jou (libé, médya)."
+
+msgid "Ordre du catalogue enregistré."
+msgstr "Òd katalòg anregistré."
+
+msgid "« {0} » : nom vide, non modifié."
+msgstr "« {0} » : non vid, pa modifié."
+
+msgid "« {0} » : unité inconnue, non modifié."
+msgstr "« {0} » : inité enkonni, pa modifié."
+
+msgid "« {0} » : prix invalide, non modifié."
+msgstr "« {0} » : pwi envalide, pa modifié."
+
+msgid "{0} produit(s) mis à jour."
+msgstr "{0} pwodwi mis a jou."
+
+msgid "Aucune modification à enregistrer."
+msgstr "Pa gen okenn modifikasyon pou anregistré."
+
+msgid "Articles introuvables : rafraîchissez la page."
+msgstr "Atik pa jwenn : rafraîchi paj la."
+
+msgid "sans rubrique"
+msgstr "san rubrik"
+
+msgid "{0} article(s) classé(s) dans « {1} » (catalogue mis à jour, affichage suivi partout)."
+msgstr "{0} atik klasé an « {1} » (katalòg mis a jou, afichaj swivi patout)."
+
+msgid "Rubriques introuvables : rafraîchissez la page."
+msgstr "Rubrik pa jwenn : rafraîchi paj la."
+
+msgid "Rubriques réordonnées : l'ordre est suivi partout (catalogue, publications, vitrine)."
+msgstr "Rubrik réordonné : òd swivi patout (katalòg, piblikasyon, vitrin)."
+
+msgid "Rubrique introuvable : rafraîchissez la page."
+msgstr "Ribik pa jwenn : rafraîchis paj la."
+
+msgid "Nom vide : renommage annulé."
+msgstr "Non vid : renomaj annulé."
+
+msgid "Une rubrique « {0} » existe déjà dans ce catalogue."
+msgstr "Yon ribik « {0} » ka déja ekzisté dan katolog sa a."
+
+msgid "Nom vide : article non créé."
+msgstr "Non vid : atik pa kreye."
+
+msgid "Unité inconnue : choisissez dans la liste ou saisissez un libellé personnalisé."
+msgstr "Inité pa konnét : chwazi dan lis la osin antre yon libél perso."
+
+msgid "Quantité invalide."
+msgstr "Kantité pa valab."
+
+msgid "Article introuvable : rafraîchissez la page."
+msgstr "Atik pa jwenn : rafraîchis paj la."
+
+msgid "Rubrique inconnue : indiquez une rubrique existante ou un nouveau nom."
+msgstr "Ribik pa konnét : antre yon ribik ki ka ekzisté osin yon non nouvo."
+
+msgid "« {0} » est déjà dans la rubrique « {1} »."
+msgstr "« {0} » ka déja dan ribik « {1} »."
+
+msgid "« {0} » déplacé vers la rubrique « {1} »."
+msgstr "« {0} » déplacé vès ribik « {1} »."
+
+msgid "Récolte du {0} publiée : visible sur la vitrine."
+msgstr "Rékolt pou {0} piblié : vizib sou vitrin an."
+
+msgid "Récolte du {0} masquée de la vitrine."
+msgstr "Rékolt pou {0} kaché di vitrin an."
+
+msgid "Récolte du {0} supprimée."
+msgstr "Rékolt pou {0} efasé."
+
+msgid "📑 Brouillon créé pour le {0} à partir de la publication du {1} : relisez-le puis publiez quand c'est prêt."
+msgstr "📑 Bwouyon kreye pou {0} a pati di piblikasyon an pou {1} : relis li anpi piblié lè sa ka prêt."
+
+msgid "Une récolte existe déjà pour la semaine du {0} : elle a été ouverte à la place."
+msgstr "Yon rékolt ka déja ekzisté pou semenn nan {0} : li te ouvè anplis."
+
+msgid "Unité inconnue : choisissez dans la liste."
+msgstr "Inité pa konnét : chwazi dan lis la."
+
+msgid " et à la publication (relu dans la liste de sa rubrique)"
+msgstr " et a piblikasyon (reli dan lis ribik li)"
+
+msgid " ; il vous attend ci-dessous parmi les produits disponibles à la rubrique « {0} »)"
+msgstr " ; li ka tann ou anba anmè prodwi disponib dan ribik « {0} »)"
+
+msgid "✨ « {0} » ajouté au catalogue actif{1}."
+msgstr "✨ « {0} » ajouté dan katolog aktif{1}."
+
+msgid "Publication publiée SANS article : elle apparaît vide sur la vitrine (rubrique « publiée · 0 » du dashboard)."
+msgstr "Piblikasyon piblié SANS atik : li parèt vid sou vitrin an (ribik « piblié · 0 » nan dashbòd la)."
+
+msgid "Récolte du {0} enregistrée : {1} articles retenus."
+msgstr "Rékolt pou {0} anrejistré : {1} atik retni."
+
+msgid "Récolte du {0} enregistrée : {1} article retenu."
+msgstr "Rékolt pou {0} anrejistré : {1} atik retni."
+
+msgid "Récolte du {0} enregistrée — AUCUN article retenu (les valeurs « reprise » affichées ne sont pas encore enregistrées)."
+msgstr "Rékolt pou {0} anrejistré — PA YON atik retni (valè « reprann » ki afiché pa ka anrejistré ankò)."
+
+msgid "ℹ️ Notification client non envoyée ({0}). L'action, elle, est bien enregistrée — rien n'est perdu."
+msgstr "ℹ️ Notifikasyon kliyan pa voyé ({0}). Aksyon an, li ka bien anrejistré — pa anyen pa pédi."
+
+msgid "« {0} » : quantité invalide."
+msgstr "« {0} » : kantité pa valab."
+
+msgid "« {0} » se vend à la pièce : quantité entière requise."
+msgstr "« {0} » ka vann pa piès : kantité anntyè obligatwa."
+
+msgid "Nom du client requis."
+msgstr "Non kliyan obligatwa."
+
+msgid "E-mail ou téléphone requis (identité contact)."
+msgstr "Imèl osin télefòn obligatwa (idantité kontak)."
+
+msgid "Date de livraison invalide (aujourd'hui ou plus tard)."
+msgstr "Dat livrezon pa valab (jodi osin pi ta)."
+
+msgid "Point de livraison requis : choisissez un point pour cette commande."
+msgstr "Pwen livrezon obligatwa : chwazi yon pwen pou komann sa a."
+
+msgid "Aucun point de livraison : créez-en un d'abord dans « Livraison » (Points & créneaux)."
+msgstr "Pa anyen pwen livrezon : kreye yon an premyé dan « Livrezon » (Pwen & kréno)."
+
+msgid "« {0} » : aucun prix de référence dans le catalogue."
+msgstr "« {0} » : pa anyen pri refrans dan katolog la."
+
+msgid "Aucun produit commandé."
+msgstr "Pa anyen prodwi komann."
+
+msgid "Commande de {0} enregistrée → panier n°{1} créé."
+msgstr "Komann pou {0} anrejistré → panié n°{1} kreye."
+
+msgid "Un point de livraison est requis pour valider : choisissez-en un puis validez à nouveau."
+msgstr "Yon pwen livrezon obligatwa pou validé : chwazi yon anpi validé anplis."
+
+msgid "Impossible de valider : toutes les lignes auraient été retirées."
+msgstr "Pa ka validé : tout lin yo ta ka retiré."
+
+msgid "Commande #{0} validée → panier n°{1} créé pour {2}."
+msgstr "Komann #{0} validé → panié #{1} kreye pou {2}."
+
+msgid "Indiquez un motif de refus (phrase proposée ou motif libre) : il est visible par le client."
+msgstr "Antre yon motif pou refiz (fraz pwopozé osin motif lib) : li ka vizib pa kliyan an."
+
+msgid "Commande #{0} refusée."
+msgstr "Komann #{0} refizé."
+
+msgid "Unite"
+msgstr "Inité"
+
+msgid "Quantite livree"
+msgstr "Kantité livré"
+
+msgid "Total (EUR)"
+msgstr "Total (EUR)"
+
+msgid "Nb paniers"
+msgstr "Panié"
+
+msgid "Date"
+msgstr "Dat"
+
+msgid "Telephone"
+msgstr "Téléfòn"
+
+msgid "Prix unitaire (EUR)"
+msgstr "Pri anité (EUR)"
+
+msgid "Total ligne (EUR)"
+msgstr "Total lign (EUR)"
+
+msgid "Total panier (EUR)"
+msgstr "Total panié (EUR)"
+
+msgid "n°{0}"
+msgstr "n°{0}"
+
+msgid "🔒 Panier n°%d livré : le contenu livré est verrouillé (lecture seule). Repassez le statut à « Prêt » ou « En préparation » pour le modifier."
+msgstr "🔒 Panié n°%d livré : kontni livré a verouyé (sé pou li sèlman). Chanjé statu a an « Prè » osinon « An prepasyon » pou modifiyé li."
+
+msgid "Panier n°{0} mis à jour ({1} €)."
+msgstr "Panié n°{0} mis a jou ({1} €)."
+
+msgid "Panier n°{0} : {1}."
+msgstr "Panié n°{0} : {1}."
+
+msgid "Seul un panier en préparation peut être annulé."
+msgstr "Sé sèlman an panié an prepasyon ki ka annulé."
+
+msgid "Panier n°{0} annulé : la commande repasse « Annulée » — le client peut la recommander depuis « Mes commandes » (quantités, date et point de livraison repris)."
+msgstr "Panié n°{0} annulé : komann a retounen « Annulé » — kliyan an ka rekomanndé li depui « Komann mwen » (kantité, dat é pi pwen livrezon reprann)."
+
+msgid "Panier n°{0} annulé (commande saisie directement, sans compte client)."
+msgstr "Panié n°{0} annulé (komann antré direktman, san kont kliyan)."
+
+msgid "Aucun fichier reçu : choisissez un fichier CSV, XLSX ou ODS (le modèle est téléchargeable)."
+msgstr "Pa ni okenn fichye resevwa : chwazi an fichye CSV, XLSX osinon ODS (modèl la ka téléchargé)."
+
+msgid "Fichier illisible : formats acceptés — CSV, XLSX et ODS (le modèle est téléchargeable)."
+msgstr "Fichye pa ka li : fòma aksepté — CSV, XLSX épi ODS (modèl la ka téléchargé)."
+
+msgid "Le fichier est vide."
+msgstr "Fichye a vid."
+
+msgid "ligne {0}"
+msgstr "lign {0}"
+
+msgid "📥 Import terminé : {0} client(s) ajouté(s), {1} rattaché(s) à un compte Localien, {2} déjà connu(s), {3} ignoré(s)."
+msgstr "📥 Enpòt fini : {0} kliyan (s) ajouté, {1} ataché (s) a an kont Localien, {2} déja konnét, {3} ignoré (s)."
+
+msgid " E-mails invalides : {0}."
+msgstr " Mèl pa valid : {0}."
+
+msgid "Les cartes / boutiques concernent les traiteurs, restaurants, foodtrucks et producteurs en mode boutique (fromager, apiculteur, conserverie, micro-brasseur, éleveur)."
+msgstr "Kat / boutik konsèné a pou traiteur, restoran, foodtruck épi pwofesyonnèl an mòd boutik (fwomajé, apikiltè, konsèvri, mikwobrasè, èlevè)."
+
+msgid "Carte « {0} » créée en brouillon : ajoutez vos lignes, puis publiez-la."
+msgstr "Kat « {0} » kréyé an brouyon : ajouté lign ou, answit piblié li."
+
+msgid "Donnez un nom à la carte."
+msgstr "Donné an non a kat la."
+
+msgid "📑 Carte dupliquée en brouillon (« {0} ») : ajustez-la puis publiez-la."
+msgstr "📑 Kat dupliqué an brouyon (« {0} ») : ajisté li answit piblié li."
+
+msgid "Carte introuvable."
+msgstr "Kat pa jwenn."
+
+msgid "Carte renommée en « {0} »."
+msgstr "Kat renonmen an « {0} »."
+
+msgid "Le nom de la carte ne peut pas être vide."
+msgstr "Non an kat la pa ka vid."
+
+msgid "Carte « {0} » enregistrée : {1} ligne(s) modifiée(s) — prix, stocks, sections, descriptifs."
+msgstr "Kat « {0} » anregistré : {1} lign modifiyé — pri, stok, seksyon, deskripsyon."
+
+msgid "Ligne introuvable sur la carte."
+msgstr "Lign pa jwenn sou kat la."
+
+msgid "Ligne « {0} » retirée de la carte (vos autres saisies ont été appliquées)."
+msgstr "Lign « {0} » retiré di kat la (lot sa ou antré yo te apliqué)."
+
+msgid "Carte « {0} » publiée : elle s'affiche sur votre vitrine (la précédente est archivée)."
+msgstr "Kat « {0} » piblié : li afiché sou vitrin ou (lòt la an archivé)."
+
+msgid "Carte « {0} » archivée — republiez-la quand vous voulez."
+msgstr "Kat « {0} » archivé — repiblié li lè ou vlé."
+
+msgid "Copie créée en brouillon : modifiez-la puis publiez-la."
+msgstr "Kopi kréyé an brouyon : modifiyé li answit piblié li."
+
+msgid "Carte « {0} » supprimée."
+msgstr "Kat « {0} » efacé."
+
+msgid "Choisissez un produit du catalogue OU saisissez un nom libre."
+msgstr "Chwazi an pwofit di katalòg OU antré an non lib."
+
+msgid "Ligne ajoutée à la carte « {0} »."
+msgstr "Lign ajouté a kat « {0} »."
+
+msgid "Catégorie introuvable dans le catalogue actif."
+msgstr "Katégori pa jwenn nan katalòg aktif la."
+
+msgid "{0} produit(s) de la catégorie « {1} » importé(s) dans la carte « {2} » : prix, unités et descriptifs repris du catalogue, ajustez-les librement ensuite."
+msgstr "{0} pwofit di katégori « {1} » enpòté nan kat « {2} » : pri, inité épi deskripsyon reprann di katalòg, ajisté zòt lib après."
+
+msgid "Tous les produits de la catégorie « {0} » sont déjà sur la carte."
+msgstr "Tout pwofit di katégori « {0} » déja sou kat la."
+
+msgid "Ligne retirée de la carte."
+msgstr "Liny retiré an ka."
+
+msgid "Ligne introuvable."
+msgstr "Liny pa jwenn."
+
+msgid "Stock retiré : « {0} » est vendu sans limite."
+msgstr "Stok retiré : « {0} » ka vann san limit."
+
+msgid "Stock de « {0} » mis à jour : {1}."
+msgstr "Stok pou « {0} » mis a jou : {1}."
+
+msgid "Stock invalide : {0}."
+msgstr "Stok pa valab : {0}."
+
+msgid "Nom et ville du point requis."
+msgstr "Non an pwen an e vil la obligatwa."
+
+msgid "{0} « {1} » créé.{2}"
+msgstr "{0} « {1} » kreye.{2}"
+
+msgid " Position géocodée automatiquement depuis l'adresse."
+msgstr " Pozisyon jéokodé otomatikman a pati adrès la."
+
+msgid "Position de « {0} » enregistrée.{1}"
+msgstr "Pozisyon pou « {0} » anrejistré.{1}"
+
+msgid " Adresse mise à jour."
+msgstr " Adrès mis a jou."
+
+msgid "Le nom du point est requis."
+msgstr "Non an pwen an obligatwa."
+
+msgid " Type mis à jour."
+msgstr " Tip mis a jou."
+
+msgid "Point « {0} » mis à jour (les paniers déjà livrés conservent les infos transmises aux clients).{1}{2}"
+msgstr "Pwen « {0} » mis a jou (panié déja livré ka gadé enfòmasyon anvoye a kliyan yo).{1}{2}"
+
+msgid "Point « {0} » supprimé"
+msgstr "Pwen « {0} » efasé"
+
+msgid " (et {0} créneau(x) rattaché(s))"
+msgstr " (e {0} kréno ataché)"
+
+msgid "Créneau invalide (jours, horaires ou capacité)."
+msgstr "Kréno pa valab (jou, lè ou kapasité)."
+
+msgid "Cochez au moins un jour de la semaine pour ce créneau."
+msgstr "Kochez anmwen yon jou an semenn pou kréno sa."
+
+msgid "Créneau invalide : jour entre lundi et dimanche."
+msgstr "Kréno pa valab : jou dwe ant lendi e dimanch."
+
+msgid "Créneau invalide : la fin doit arriver après le début."
+msgstr "Kréno pa valab : fin an dwe vini aprè kòmansman an."
+
+msgid "Créneau ajouté : {0} {1}–{2}."
+msgstr "Kréno ajouté : {0} {1}–{2}."
+
+msgid "Créneau invalide (jour, horaires ou capacité)."
+msgstr "Kréno pa valab (jou, lè ou kapasité)."
+
+msgid "Jour inconnu."
+msgstr "Jou pa konnét."
+
+msgid "Créneau mis à jour : {0} {1}–{2}."
+msgstr "Kréno mis a jou : {0} {1}–{2}."
+
+msgid "Créneau supprimé."
+msgstr "Kréno efasé."
+
+msgid "{0} produit(s) copié(s) dans votre catalogue — complétez les prix si besoin."
+msgstr "{0} pwofit kopié an katolog ou — konplété pri si beswen."
+
+msgid "Aucun nouveau produit copié."
+msgstr "Pa gen okenn pwofit nouvo kopié."
+
+msgid "lun."
+msgstr "lenn."
+
+msgid "mar."
+msgstr "maw."
+
+msgid "mer."
+msgstr "mèk."
+
+msgid "jeu."
+msgstr "jédi."
+
+msgid "ven."
+msgstr "vann."
+
+msgid "sam."
+msgstr "sam."
+
+msgid "dim."
+msgstr "dim."
+
+msgid "Maintenant : {0} ({1}) jusqu'à {2}"
+msgstr "Kounyé a : {0} ({1}) jiskas {2}"
+
+msgid "Prochain arrêt : {0} {1} {2} — {3} ({4})"
+msgstr "Pwochenn arè : {0} {1} {2} — {3} ({4})"
+
+msgid "Vous êtes le producteur de cet espace : utilisez « Saisir une commande » dans votre espace pro pour enregistrer une commande (la vôtre par exemple)."
+msgstr "Ou se pwofitèk espas sa : sèvi avèk « Antre yon kòmand » an espas pwo ou pou anrejistré yon kòmand (pa ou an egzanp)."
+
+msgid "« {0} » se vend à la pièce : merci de commander un nombre entier."
+msgstr "« {0} » ka vann pa piès : mèsi kòmande yon kantité antyè."
+
+msgid "Merci de choisir un point de livraison pour votre commande."
+msgstr "Mèsi chwazi yon pwen livrezon pou kòmand ou."
+
+msgid "Commande invalide : vérifiez les quantités et la date."
+msgstr "Kòmand pa valab : chèché kantité yo e dat la."
+
+msgid "Merci d'indiquer votre nom."
+msgstr "Mèsi bay non ou."
+
+msgid "Merci d'indiquer un numéro de téléphone valide (ex : 06 12 34 56 78) : c'est le moyen de contact du producteur pour valider votre commande."
+msgstr "Mèsi pou bay on niméro téléphon valab (an egzanp : 06 12 34 56 78) : sé sa ki ka sèvi pou kontakte pwofité a pou valide komann ou."
+
+msgid "Commande envoyée ! Le producteur va la valider, vous la retrouverez dans « Mes commandes »."
+msgstr "Komann anvoye ! Pwofité a ka valide li, ou ka jwenn li nan « Komann mwen »."
+
+msgid "Commande envoyée ! Le producteur vous recontactera via {0} pour valider votre commande."
+msgstr "Komann anvoye ! Pwofité a ka kontakte ou via {0} pou valide komann ou."
+
+msgid "🔄 Commandes et paniers en cours"
+msgstr "🔄 Komann é panié an kou"
+
+msgid "Aucune commande en cours : trouvez un producteur et passez votre première commande !"
+msgstr "Pa gen okenn komann an kou : jwenn on pwofité é pase premye komann ou !"
+
+msgid "🗄️ Historique des commandes et paniers"
+msgstr "🗄️ Istorik komann ak panié"
+
+msgid "Pas encore d'historique : vos commandes livrées, paniers retirés et commandes clôturées apparaîtront ici."
+msgstr "Pa gen istorik ankò : komann livré, panié retiré ak komann klotire ka aparèt la a."
+
+msgid "Commande #{0} annulée."
+msgstr "Kòmand #{0} anilé."
+
+msgid "Panier n°{0} marqué comme reçu — merci, et bon appétit ! 🧺"
+msgstr "Panié n°{0} maké konsa wésévi — mèsi, é bon apéti ! 🧺"
+
+msgid "Cette commande a déjà été traitée par le producteur : elle n'est plus modifiable. Utilisez « 🔁 Recommander » si besoin."
+msgstr "Kòmand sa a déja té trété pa pwofité a yo : ou ka pa chanjé li anko. Sèvi ak « 🔁 Rekòmandé » si ou bézwen."
+
+msgid "« {0} » se vend à la pièce : nombre entier attendu."
+msgstr "« {0} » ka vanni an piès : an nòm antye ka atann."
+
+msgid "« {0} » : disponibilité limitée à {1} {2} pour cette semaine (votre commande incluse)."
+msgstr "« {0} » : disponibilité limité a {1} {2} pou semenn sa a (kòmand ou anklis)."
+
+msgid "Impossible : toutes les lignes seraient supprimées (utilisez plutôt « Annuler »)."
+msgstr "Pa posib : tout lig yo ka efase (sèvi avèk « Anile » anvan)."
+
+msgid "Commande #{0} mise à jour : le producteur validera les quantités finales."
+msgstr "Kòmand #{0} ka mis a jou : pwofité a ka valide kantité final yo."
+
+msgid "Vos informations personnelles ont été mises à jour (commandes et paniers inclus)."
+msgstr "Enfòmasyon pesonèl ou yo ka mis a jou (kòmand ak panié anklis)."
+
+msgid "Mot de passe actuel"
+msgstr "Modpas aktyèl"
+
+msgid "Nouveau mot de passe"
+msgstr "Nouvo modpas"
+
+msgid "Nouveau mot de passe (retapez-le)"
+msgstr "Nouvo modpas (retap li)"
+
+msgid "E-mail non enregistré : adresse invalide."
+msgstr "E-mail pa anrejistre : adrès pa valab."
+
+msgid "E-mail non enregistré : un autre compte utilise déjà cette adresse."
+msgstr "E-mail pa anrejistre : yon lòt kont ka sèvi avèk adrès sa a déja."
+
+msgid "Identifiant non enregistré : lettres, chiffres et @/./+/-/_ uniquement."
+msgstr "Non anmèsyé pa anrejistré : sèlman lèt, chif èk @/./+/-/_ ka itilize."
+
+msgid "Identifiant non enregistré : cet identifiant est déjà utilisé par un autre compte."
+msgstr "Non anmèsyé pa anrejistré : non sa a déja itilize pa yon lòt kont."
+
+msgid "Votre mot de passe a été modifié.{0}{1}"
+msgstr "Modpas ou a chanjé.{0}{1}"
+
+msgid " E-mail mis à jour."
+msgstr "Mèl a mise ajou."
+
+msgid " Identifiant mis à jour."
+msgstr "Non anmèsyé a mise ajou."
+
+msgid "Lettres, chiffres et @/./+/-/_ uniquement."
+msgstr "Sèlman lèt, chif èk @/./+/-/_ ka itilize."
+
+msgid "Identifiant disponible."
+msgstr "Non anmèsyé a disponib."
+
+msgid "Cet identifiant est déjà utilisé par un autre compte."
+msgstr "Non sa a déja itilize pa yon lòt kont."
+
+msgid "Renseignez l'e-mail ou l'identifiant du compte à rattacher."
+msgstr "Antre mèl la oswa non anmèsyé kont la pou ratache."
+
+msgid "Aucun compte « {0} » : la personne doit d'abord créer un compte sur le portail."
+msgstr "Pa gen kont « {0} » : moun sa a dwe kreye yon kont sou pòtay la an premyé."
+
+msgid "« {0} » est déjà membre de cette exploitation."
+msgstr "« {0} » déja manm nan eksplwatasyon sa a."
+
+msgid "{0} rattaché(e) à l'exploitation."
+msgstr "{0} ratache nan eksplwatasyon an."
+
+msgid "{0} n'est plus membre de l'exploitation."
+msgstr "{0} pa manm eksplwatasyon an ankò."
+
+msgid "Rôle public mis à jour."
+msgstr "Wòl piblik a mise ajou."
+
+msgid "Membre ou rôle inconnu."
+msgstr "Manm oswa wòl enkonnu."
+
+msgid "Choisissez le compte support à rattacher."
+msgstr "Chwazi kont sipò a pou ratache."
+
+msgid "Le support est déjà le gérant de cette exploitation."
+msgstr "Kont sipò a déja jere eksplwatasyon sa a."
+
+msgid "Le support est déjà rattaché à cette exploitation."
+msgstr "Kont sipò a déja ratache nan eksplwatasyon sa a."
+
+msgid "🛟 {0} rattaché(e) au support : mêmes droits que le gérant, retirable à tout moment dans l'équipe."
+msgstr "🛟 {0} ratache an sipò : menm dwa kòm jere a, ka retre anyè nan ekip an."
+
+msgid "Fiche enregistrée, mais le numéro SIRET n'est pas valide (14 chiffres attendus) : votre vitrine affichera « Producteur particulier »."
+msgstr "Fich la anrejistré, men niméro SIRET a pa valab (14 chif atann) : vitrin ou a ka afiche « Pwodiktè patikilyé »."
+
+msgid "Votre fiche a été mise à jour."
+msgstr "Fich ou an ou ka édité."
+
+msgid "Profil du gérant mis à jour — la vitrine affiche ces informations immédiatement."
+msgstr "Fich gérant ka édité — vitrin ka afiché sa tout de suite."
+
+msgid "Paramètres de messagerie enregistrés."
+msgstr "Paramèt mèsaj anregistré."
+
+msgid "Paramètres de messagerie effacés."
+msgstr "Paramèt mèsaj efasé."
+
+msgid "Votre compte n'a pas d'adresse e-mail : renseignez-la d'abord dans « Mon profil », puis revenez tester ici."
+msgstr "Kont ou pa ni adrès mèl : antre yon an « Non profil mwen » an premyé, anpilé vin tès la."
+
+msgid "[Test] Votre messagerie — {0}"
+msgstr "[Tès] Mèsaj ou — {0}"
+
+msgid "Ceci est un e-mail de test envoyé depuis la page Messagerie. Si vous le lisez, votre configuration SMTP fonctionne : newsletters et annonces partiront au nom de votre espace."
+msgstr "Sa se yon mèl tès ki ka voyé depui paj Mèsaj. Si ou ka li y, konfigirasyon SMTP ou ka maché : newsletter épi anons ka voyé an non espas ou."
+
+msgid "✉️ E-mail de test envoyé à {0} : vérifiez votre boîte de réception (et les indésirables)."
+msgstr "✉️ Mèl tès ka voyé ba {0} : vérifiyé bwat ou (épi indésirabl)."
+
+msgid "❌ Échec de l'envoi de test : {0}"
+msgstr "❌ Mèl tès pa ka voyé : {0}"
+
+msgid "Test SMS {0} : votre passerelle SMS fonctionne."
+msgstr "Tès SMS {0} : passerèl SMS ou ka maché."
+
+msgid "📱 SMS de test envoyé ({0}) : il part vers VOTRE numéro Free Mobile configuré dans l'admin."
+msgstr "📱 SMS tès ka voyé ({0}) : li ka al ba NOMBWO Free Mobile ou ki konfiguré an admin."
+
+msgid "❌ SMS de test non envoyé ({0})."
+msgstr "❌ SMS tès pa ka voyé ({0})."
+
+msgid "  - {0} × {1} ({2} €/u)"
+msgstr "  - {0} × {1} ({2} €/u)"
+
+msgid "Bonjour {0},\n\nVotre commande pour {1} est bien enregistrée (n° {2}).\nLe producteur va la valider et vous recontactera en cas de besoin.\n\nRécapitulatif :\n{3}\n\nTotal : {4} €\n"
+msgstr "Bonjou {0},\n\nKòmand ou pou {1} ka anregistré (n° {2}).\nPwoduktè a ka validé li épi li ka kontakté ou si beswen.\n\nRekap :\n{3}\n\nTotal : {4} €\n"
+
+msgid "Livraison souhaitée le : {0:%d/%m/%Y}\n"
+msgstr "Livraison souhaite an : {0:%d/%m/%Y}\n"
+
+msgid "Point de retrait : {0}{1}\n"
+msgstr "Pwen retray : {0}{1}\n"
+
+msgid " — {0}"
+msgstr " — {0}"
+
+msgid "Votre note : {0}\n"
+msgstr "Nòt ou : {0}\n"
+
+msgid "\nMerci de votre confiance !\n{0}"
+msgstr "\nMèsi pou konfyans ou !\n{0}"
+
+msgid "[{0}] Votre commande est enregistrée"
+msgstr "[{0}] Kòmand ou ka anregistré"
+
+msgid "✉️ Un e-mail de confirmation vous a été envoyé."
+msgstr "✉️ Yon mèl konfirmasyon ka voyé ba ou."
+
+msgid "Newsletter « {0} » créée."
+msgstr "Newsletter « {0} » kréyé."
+
+msgid "Annonce « {0} » créée."
+msgstr "Anons « {0} » kréyé."
+
+msgid "Publication introuvable ou déjà diffusée."
+msgstr "Piblikasyon pa jwenn oswa déja difizé."
+
+msgid "Diffusion terminée : {0} envoi(s) vers les clients ayant un e-mail."
+msgstr "Difizyon fini : {0} voyé ba kliyan ki ni adrès mèl."
+
+msgid " Échecs : {0}."
+msgstr " Echek : {0}."
+
+msgid "Publication supprimée."
+msgstr "Piblikasyon efasé."
+
+msgid "✅ Merci ! Votre retour est enregistré — il oriente directement la feuille de route."
+msgstr "✅ Mèsi ! Retou ou ka anregistré — li ka dirijé fèy rout la."
+
+msgid "Votre retour n'a pas pu être enregistré : vérifiez la fenêtre « Donner mon avis »."
+msgstr "Retou ou pa ka ka anregistré : vérifiyé fenèt « Ba mwen avèk »."
+
+msgid "🎃 Comptes de démonstration AFFICHÉS — cliquer pour ne voir que les vrais producteurs (bascule temporaire, phase bêta-test v1)"
+msgstr "🎃 Kont démo AFICHÉ — klike pou ka wè sèlman pwoduktè vré (baskil temporè, fèz bèta-tès v1)"
+
+msgid "🧡 Résultats réels — cliquer pour afficher AUSSI les comptes de démonstration (bascule temporaire, phase bêta-test v1)"
+msgstr "🧡 Rezilta vré — klike pou ka afiché AUSSI kont démo (baskil temporè, fèz bèta-tès v1)"
+
+msgid "Bascule Démo / Réel : afficher ou masquer les comptes de démonstration (temporaire, bêta-test v1)"
+msgstr "Baskil Démo / Vré : afiché oswa kaché kont démo (temporè, bèta-tès v1)"
+
+msgid "Logo MonPetitProducteurLocal"
+msgstr "Logo MonPetitProducteurLocal"
+
+msgid "Instance de démonstration"
+msgstr "Instans démo"
+
+msgid "Basculer en mode sombre"
+msgstr "Baskil an mòd foncé"
+
+msgid "rattaché"
+msgstr "rattaché"
+
+msgid "Revenir en grand public : commander au nom propre (alias)"
+msgstr "Retounen an mòd gran piblik : kòmandé an non ou (alias)"
+
+msgid "Revenir en grand public"
+msgstr "Retounen an mòd gran piblik"
+
+msgid "Accéder à mon espace pro"
+msgstr "Aksedé a espas pro mwen"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Gestion : clients, ventes, modalités, favoris"
+msgstr "Jestyon : kliyan, vant, modalité, favori"
+
+msgid "Gestion"
+msgstr "Jestyon"
+
+msgid "Modalités"
+msgstr "Modalité"
+
+msgid "Publications : catalogue, récoltes, newsletter, annonces"
+msgstr "Piblikasyon : katalòg, rekòlt, nèwsletè, anons"
+
+msgid "Publications"
+msgstr "Piblikasyon"
+
+msgid "Paramètres : profil, espace, équipe, messagerie"
+msgstr "Paramèt : pwofil, espas, ekip, mesajri"
+
+msgid "Profil gérant"
+msgstr "Pwofil jere"
+
+msgid "Fermer le menu"
+msgstr "Fèmen meni"
+
+msgid "Revenir en mode clair"
+msgstr "Retounen an mòd klè"
+
+msgid "Drapeaux :"
+msgstr "Drapyo :"
