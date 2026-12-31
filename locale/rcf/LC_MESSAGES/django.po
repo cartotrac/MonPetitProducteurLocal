@@ -1,0 +1,1662 @@
+# MonPetitProducteurLocal — catalogue rcf (domaine django).
+# Copyright (C) 2026 CartOtraC
+# This file is distributed under the same license as the MonPetitProducteurLocal
+# software (AGPL-3.0).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 00:30+0100\n"
+"PO-Revision-Date: 2026-12-30 00:30+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: rcf\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# V5.7 — traduction créole réunionnais (rcf) (2290 entrées), lots contrôlés
+
+msgid "Producteurs locaux, marchés, restauration &amp; foodtrucks — MonPetitProducteurLocal"
+msgstr "Productèr lokal, marché, restorasion épi foodtruck — MonPetitProducteurLocal"
+
+msgid "Portail libre &amp; circuits courts du terroir"
+msgstr "Pòrtay lib épi sirkit kort dann terwar"
+
+msgid "Du champ à votre table, le meilleur de vos"
+msgstr "D’champ a ta tabl, lo mié dann zot"
+
+msgid "producteurs &amp; artisans locaux"
+msgstr "productèr épi artizan lokal"
+
+msgid "MonPetitProducteurLocal réunit les maraîchers, éleveurs, fromagers, apiculteurs, foodtrucks, traiteurs et restaurants de votre région. Commandez vos récoltes de la semaine, repérez les emplacements du soir et retrouvez tous les marchés locaux —"
+msgstr "MonPetitProducteurLocal rassanbl marécher, elevèr, fromazèr, apikiltèr, foodtruck, tratèr épi restoran dann zot région. Komand zot rekolt dann semenn, repèr lo zendrwa dann soar épi trouv tout marché lokal —"
+
+msgid "en direct, sans intermédiaire et sans commission"
+msgstr "an dirèk, san intermedyer épi san komisyon"
+
+msgid "Trouver mes producteurs"
+msgstr "Trouv mi productèr"
+
+msgid "Devenir Localien"
+msgstr "Devin Localien"
+
+msgid "Rejoindre en tant que Pro"
+msgstr "Ranjon koman Pro"
+
+msgid "Accès direct :"
+msgstr "Aksè dirèk :"
+
+msgid "Producteurs &amp; Éleveurs"
+msgstr "Productèr épi Elevèr"
+
+msgid "Foodtrucks &amp; Restauration"
+msgstr "Foodtruck épi Restorasion"
+
+msgid "Marchés &amp; Boutiques"
+msgstr "Marché épi Boutik"
+
+msgid "Vignerons &amp; Brasseurs"
+msgstr "Vinier épi Brasser"
+
+msgid "Restauration & Foodtrucks"
+msgstr "Restorasion épi Foodtruck"
+
+msgid "All-in-1"
+msgstr "Tout-an-1"
+
+msgid "Recherche"
+msgstr "Recherch"
+
+msgid "Mode restaurants, traiteurs &amp; foodtrucks"
+msgstr "Mod restoran, tratèr épi foodtruck"
+
+msgid "Mode marchés &amp; boutiques de producteurs — identifiés à partir des points et créneaux déclarés"
+msgstr "Mod marché épi boutik productèr — identifiyé a parti dann poin épi kréno deklaré"
+
+msgid "Mode vignerons récoltants &amp; micro-brasseurs — domaines, caveaux et brasseries à proximité"
+msgstr "Mod vinier rekoltan épi mikro-brasser — domenn, kavo épi brasseri a koté"
+
+msgid "Mode producteurs, restauration, marchés &amp; boutiques réunis sur la même carte"
+msgstr "Mod productèr, restorasion, marché épi boutik rassanblé lor mem kart"
+
+msgid "Mode exploitations &amp; producteurs locaux"
+msgstr "Mod eksplwatasion épi productèr lokal"
+
+msgid "Restauration &amp; foodtrucks à proximité"
+msgstr "Restorasion épi foodtruck a koté"
+
+msgid "Marchés &amp; boutiques de producteurs"
+msgstr "Marché épi boutik productèr"
+
+msgid "Trouver mes vignerons et brasseurs"
+msgstr "Trouv mi vinier épi brasser"
+
+msgid "Tout l'univers locavore réuni"
+msgstr "Tout l’univers locavor rassanblé"
+
+msgid "Trouver mon producteur local"
+msgstr "Trouv mi productèr lokal"
+
+msgid "Marchés"
+msgstr "Marché"
+
+msgid "Boutiques de producteurs"
+msgstr "Boutik productèr"
+
+msgid "Activités"
+msgstr "Aktivité"
+
+msgid "Producteurs"
+msgstr "Prodiktèr"
+
+msgid "Restauration"
+msgstr "Restorasion"
+
+msgid "Marché, boutique…"
+msgstr "Marché, boutik…"
+
+msgid "Plat, carte, nom…"
+msgstr "Pla, kart, Non…"
+
+msgid "Vin, bière, cuvée, domaine…"
+msgstr "Vin, bièr, kouvé, domenn…"
+
+msgid "Produit, exploitation, plat, marché…"
+msgstr "Produi, eksplwatasion, pla, marché…"
+
+msgid "Produit, exploitation…"
+msgstr "Produi, eksplwatasion…"
+
+msgid "Où ? Département, région ou code postal…"
+msgstr "Ousa ? Départman, région ou kod postal…"
+
+msgid "Bio (AB)"
+msgstr "Bio (AB)"
+
+msgid "Permaculture"
+msgstr "Permakiltir"
+
+msgid "Agriculture paysanne"
+msgstr "Agrikiltir paysan"
+
+msgid "Raisonnée"
+msgstr "Rasoné"
+
+msgid "Conventionnelle"
+msgstr "Konvansyonèl"
+
+msgid "Retirer les filtres"
+msgstr "Anlèv filtr"
+
+msgid "Retirer les filtres et voir tous les marchés &amp; boutiques"
+msgstr "Anlèv filtr é pi gagn tout marché &amp; boutik"
+
+msgid "Retirer les filtres et voir tous les producteurs"
+msgstr "Anlèv filtr é pi gagn tout prodiktèr"
+
+msgid "Restaurants, traiteurs &amp; foodtrucks trouvés"
+msgstr "Restoran, traiteur &amp; foodtruck trouv"
+
+msgid "Marchés &amp; boutiques identifiés"
+msgstr "Marché &amp; boutik identifiyé"
+
+msgid "Vignerons/Brasseurs trouvés"
+msgstr "Vinikultèr/Brasèr trouv"
+
+msgid "Tous les professionnels, marchés &amp; boutiques trouvés"
+msgstr "Tout profésionèl, marché &amp; boutik trouv"
+
+msgid "Producteurs trouvés"
+msgstr "Prodiktèr trouv"
+
+msgid "Aucun producteur ne correspond à votre recherche."
+msgstr "Aokun prodiktèr pa korésponn a vot rechèrch."
+
+msgid "Le portail libre des circuits courts : producteurs, artisans, marchés et restauration locale."
+msgstr "Pòrtay lib a sirkit kort : prodiktèr, artizan, marché é restorasyon lokal."
+
+msgid "Consommateurs"
+msgstr "Konsomatèr"
+
+msgid "Professionnels"
+msgstr "Profésionèl"
+
+msgid "Bien Commun &amp; Légal"
+msgstr "Byen komin &amp; légal"
+
+msgid "Accueil"
+msgstr "Akèy"
+
+msgid "Tous les producteurs"
+msgstr "Tout prodiktèr"
+
+msgid "Mes commandes"
+msgstr "Més komand"
+
+msgid "Mes producteurs favoris"
+msgstr "Més prodiktèr préféré"
+
+msgid "Mon profil"
+msgstr "Mon profil"
+
+msgid "Mentions légales &amp; RGPD"
+msgstr "Mansyon légal &amp; RGPD"
+
+msgid "Conditions d'utilisation (CGU)"
+msgstr "Kondisyon d'outilizasion (CGU)"
+
+msgid "Confidentialité des données"
+msgstr "Konfidansialité dés doné"
+
+msgid "Charte graphique &amp; Logos"
+msgstr "Chart grafik &amp; Logo"
+
+msgid "Code source (AGPL-3.0)"
+msgstr "Kod sorc (AGPL-3.0)"
+
+msgid "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée."
+msgstr "Lojisiel lib, désantralizé, san komisyon é ki respèk la vi privé."
+
+msgid "Choisir la langue de l'interface"
+msgstr "Chwazi langaz a l'interfas"
+
+msgid "Ouvrir le menu"
+msgstr "Ouvri meni"
+
+msgid "Trouver"
+msgstr "Trouv"
+
+msgid "Trouver mes producteurs locaux"
+msgstr "Trouv més prodiktèr lokal"
+
+msgid "Changer d'espace pro"
+msgstr "Chanj a espas pro"
+
+msgid "Espace client"
+msgstr "Espas kliyan"
+
+msgid "Créez votre compte Localien, c'est gratuit : commandez vos paniers, gardez vos producteurs favoris et suivez vos commandes"
+msgstr "Kréy vot kont Localien, sa gratis : komand vot paniè, gard vot prodiktèr préféré é suiv vot komand"
+
+msgid "Devenir Localien : créer un compte client gratuit"
+msgstr "Devin Localien : kréy in kont kliyan gratis"
+
+msgid "Créez votre espace producteur : exploitation, boutique, traiteur ou foodtruck"
+msgstr "Kréy vot espas prodiktèr : eksplwatasyon, boutik, traiteur ou foodtruck"
+
+msgid "Créer mon espace pro"
+msgstr "Kréy mon espas pro"
+
+msgid "Créer mon espace pro : exploitation, boutique, traiteur ou foodtruck — votre identité de compte est reprise"
+msgstr "Kréy mon espas pro : eksplwatasyon, boutik, traiteur ou foodtruck — vot identité kont é reprann"
+
+msgid "Espace Pro"
+msgstr "Espas Pro"
+
+msgid "Se connecter"
+msgstr "Konekt"
+
+msgid "Se déconnecter"
+msgstr "Dékonékté"
+
+msgid "Mes producteurs"
+msgstr "Mo prodiktèr"
+
+msgid "Navigation rapide dans la page"
+msgstr "Navigasyon rapid dan la paj"
+
+msgid "Revenir au bandeau"
+msgstr "Retourn na bandan"
+
+msgid "Aller au pied de page"
+msgstr "Al na pié paj"
+
+msgid "Entrées Métiers"
+msgstr "Pòrt dantré métiè"
+
+msgid "Toutes les saveurs locales au même endroit"
+msgstr "Tou savèr lokal dan in mem endrwa"
+
+msgid "Que vous cherchiez des légumes frais cueillis à maturité, un plat gourmand au restaurant, un foodtruck, sa carte et ses emplacements ou des boutiques et marchés producteurs :"
+msgstr "Si ou chèrsh in légim fré kolté a maturité, in plat gourmand na restoran, in foodtruck, sa kart épi so endrwa, ou bin des boutik épi marché prodiktèr :"
+
+msgid "Circuits courts"
+msgstr "Sirkit kourt"
+
+msgid "Petits producteurs locaux"
+msgstr "Ti prodiktèr lokal"
+
+msgid "Légumes et fruits de saison, viandes fermières, fromages affinés, œufs, miels, conserves ou breuvages locaux."
+msgstr "Légim épi frwi d saison, viand ferm, fromaz afiné, zœf, miél, konserv épi breuvaj lokal."
+
+msgid "Récoltes et disponibilités de la semaine"
+msgstr "Rekolt épi disponibilité d la semenn"
+
+msgid "Commande en direct, paiement sans frais"
+msgstr "Komand direkt, paimant san fré"
+
+msgid "Retrait à la ferme ou en point relais"
+msgstr "Retir na ferm ou na point relé"
+
+msgid "Explorer les producteurs"
+msgstr "Eksplor prodiktèr"
+
+msgid "Fait maison"
+msgstr "Fè la kaz"
+
+msgid "Restaurants &amp; Traiteurs"
+msgstr "Restoran &amp; Traiteur"
+
+msgid "Tables paysannes, bistronomiques engagés et traiteurs valorisant les produits du coin."
+msgstr "Tab payzan, bistronomi angazé épi traiteur ki valorié prodwi d coin."
+
+msgid "Ingrédients sourcés chez nos producteurs locaux"
+msgstr "Ingrédian soursé ché no prodiktèr lokal"
+
+msgid "Menus de saison et formules traiteur"
+msgstr "Meni d saison épi formil traiteur"
+
+msgid "Avis et coordonnées directes des chefs"
+msgstr "Avi épi koordiné direkt d chéf"
+
+msgid "Découvrir les bonnes tables"
+msgstr "Dékouvr bon tab"
+
+msgid "Itinérance"
+msgstr "Itinérans"
+
+msgid "Foodtrucks"
+msgstr "Foodtrucks"
+
+msgid "Pizzas au feu de bois, burgers du terroir, rôtisserie artisanale et cuisines du monde."
+msgstr "Pitsa o fè d bo, burger d terwar, rôtisri artizanal épi kizinn d mond."
+
+msgid "Emplacements du soir géolocalisés jour par jour"
+msgstr "Endrwa d swar zéolokalizé zour par zour"
+
+msgid "Carte du jour &amp; précommande rapide"
+msgstr "Kart d zour &amp; prékomand rapid"
+
+msgid "Retrait express sur place sans file d'attente"
+msgstr "Retir eksprèss sur plas san fil d atant"
+
+msgid "Localiser les foodtrucks"
+msgstr "Lokaliz foodtrucks"
+
+msgid "Caveaux &amp; brasseries"
+msgstr "Kavo &amp; brasseri"
+
+msgid "Domaines récoltants, caveaux de dégustation et micro-brasseries du coin."
+msgstr "Domenn rekoltan, kavo d dégustasion épi mikro-brasseri d coin."
+
+msgid "Cuvées et brasseurs du moment mis en avant"
+msgstr "Kuvé épi brasseur d moman mi an avant"
+
+msgid "Caveaux, marchés et points de vente géolocalisés"
+msgstr "Kavo, marché épi point d vant zéolokalizé"
+
+msgid "Commande directe au domaine ou à la brasserie"
+msgstr "Komand direkt na domenn ou na brasseri"
+
+msgid "Découvrir les vignerons &amp; brasseurs"
+msgstr "Dékouvr vigneron &amp; brasseur"
+
+msgid "Lieux de vente"
+msgstr "Lié d vant"
+
+msgid "Marchés de village, halles couvertes et boutiques de producteurs."
+msgstr "Marché d vilaz, hal kovèrt épi boutik d prodiktèr."
+
+msgid "Horaires consolidés et jours de présence"
+msgstr "Orèr konsolidé épi zour d prezans"
+
+msgid "Tous les producteurs d'un même marché réunis"
+msgstr "Tou prodiktèr d in mem marché réuni"
+
+msgid "Plusieurs paniers retirés en un seul arrêt"
+msgstr "Plisir paniè retiré dan in sel arè"
+
+msgid "Voir les marchés &amp; boutiques"
+msgstr "Vwar zot marché é boutik"
+
+msgid "Fonctionnement"
+msgstr "Koman sa mars"
+
+msgid "Un portail pensé pour tous"
+msgstr "Inn portal pou tou le mond"
+
+msgid "Simple, transparent et respectueux de l'indépendance de chacun."
+msgstr "Simpl, klèr é respekté l'indépandans dann tou son"
+
+msgid "Pour les consommateurs"
+msgstr "Pou zot konsomatèr"
+
+msgid "Particuliers, familles et amateurs de bon sens"
+msgstr "Partikilyé, famiy é zot ki am le bon sans"
+
+msgid "Localisez près de vous"
+msgstr "Trouv près dann ou"
+
+msgid "Explorez la carte interactive ou tapez votre code postal pour afficher les pros de votre bassin de vie."
+msgstr "Eksplor la kart interaktif ou tap ou kod postal pou afich zot pro dann ou zon"
+
+msgid "Commandez en direct"
+msgstr "Komand dirèkt"
+
+msgid "Parcourez les récoltes fraîches ou la carte, commandez avec ou sans compte en quelques clics."
+msgstr "Parkouri zot rekolt frèsh ou la kart, komand avèk ou san kont an kelk klik"
+
+msgid "Récupérez vos paniers"
+msgstr "Rekipèr ou paniè"
+
+msgid "Retirez votre commande préparée et numérotée sur votre marché ou point de livraison habituel."
+msgstr "Pren ou komand preparé é numéroté dann ou marché ou pon dann ou livrezon"
+
+msgid "Pour les producteurs &amp; pros"
+msgstr "Pou zot prodiktèr é pro"
+
+msgid "Maraîchers, éleveurs, foodtrucks, restaurateurs"
+msgstr "Maréshèr, elevèr, foodtruck, restorater"
+
+msgid "Votre vitrine personnalisée"
+msgstr "Ou vitrin personnalisé"
+
+msgid "Créez votre page avec vos produits, votre équipe, vos points de retrait et vos créneaux réguliers."
+msgstr "Kré ou paj avèk ou prodwi, ou ekip, ou pon dann ou retre é ou kréno régilyé"
+
+msgid "Gestion simplifiée des ventes"
+msgstr "Zestion simplifié dann vant"
+
+msgid "Publiez vos récoltes estimées, préparez vos paniers numérotés par jour et exportez vos ventes en CSV."
+msgstr "Piblié ou rekolt estimé, prepar ou paniè numéroté par zour é eksport ou vant an CSV"
+
+msgid "Lien direct &amp; indépendance"
+msgstr "Lyen dirèkt é indépandans"
+
+msgid "Communiquez avec vos clients par newsletter et SMS avec votre propre messagerie, sans commission."
+msgstr "Kominiqué avèk ou kliyan par newsletter é SMS avèk ou propre messazri, san komisyon"
+
+msgid "Dynamique Locale"
+msgstr "Dinamik Lokal"
+
+msgid "Le portail en chiffres"
+msgstr "Lo portay an sif"
+
+msgid "producteurs locaux"
+msgstr "prodiktèr lokal"
+
+msgid "producteur local"
+msgstr "prodiktèr lokal"
+
+msgid "foodtrucks"
+msgstr "foodtrucks"
+
+msgid "foodtruck"
+msgstr "foodtruck"
+
+msgid "restaurants"
+msgstr "restoran"
+
+msgid "restaurant"
+msgstr "restoran"
+
+msgid "traiteurs"
+msgstr "traitèr"
+
+msgid "traiteur"
+msgstr "traytèr"
+
+msgid "marchés identifiés"
+msgstr "marché identifié"
+
+msgid "marché identifié"
+msgstr "marché identifié"
+
+msgid "boutiques paysannes"
+msgstr "boutik payzan"
+
+msgid "boutique paysanne"
+msgstr "boutik payzan"
+
+msgid "Pros inscrits"
+msgstr "Pros enrégistré"
+
+msgid "Clients inscrits"
+msgstr "Kliyan enrégistré"
+
+msgid "Visiteurs"
+msgstr "Vizité"
+
+msgid "stable"
+msgstr "stabl"
+
+msgid "Un bien commun numérique au service du territoire"
+msgstr "In bien komin numérik osèrvis lo téritwar"
+
+msgid "Conçu pour préserver l'autonomie des producteurs et la transparence pour les consommateurs."
+msgstr "Kréé pou préserv l'otonomi dé prodiktèr é la transparans pou konsomatèr."
+
+msgid "Code Ouvert &amp; Libre"
+msgstr "Kod Ouvèr &amp; Lib"
+
+msgid "Bien commun numérique sous AGPL-3.0, décentralisé et réplicable par chaque collectivité ou association."
+msgstr "Bin komin numérik so AGPL-3.0, désantralizé é réplikab par chak kollektivité ou asosiasyon."
+
+msgid "0% de commission"
+msgstr "0% komision"
+
+msgid "Pas d'intermédiaire financier : le producteur fixe son prix et perçoit 100% de la valeur."
+msgstr "Pa d'intermédiaire financié : le prodiktèr fiks son pri é resev 100% la valèr."
+
+msgid "Données souveraines &amp; RGPD"
+msgstr "Doné sovren &amp; RGPD"
+
+msgid "Hébergé en Europe, sans revente de données, sans traqueur publicitaire ni profilage."
+msgstr "Eberzé an Europe, san revant doné, san trakeur publicité ni profilaz."
+
+msgid "Double licence &amp; pérennité"
+msgstr "Dubl lisans &amp; pérennité"
+
+msgid "Voie libre AGPL-3.0 pour auto-héberger votre instance ; offre SaaS managée et licence commerciale pour les réseaux et collectivités, et un tarif premium à venir pour financer la route du bien commun."
+msgstr "Voie lib AGPL-3.0 pou oto-ebezé zot instans ; ofr SaaS zéré é lisans komersyal pou le rézo é kollektivité, é in tarif premium pou financé la rot bin komin."
+
+msgid "Un hub qui évolue ensemble."
+msgstr "In hub ki évoli ansanm."
+
+msgid "L'instance principale est animée et maintenue par"
+msgstr "L'instans principal la animé é mantni par"
+
+msgid "les fonctionnalités du portail avancent de façon collaborative (retours d'usage,"
+msgstr "le fonksionalité portal la avanc kolaborativman (retour d'izaz,"
+
+msgid "contributions, feuille de route publique) et chaque territoire peut répliquer l'outil —"
+msgstr "kontribision, fèy rot publik) é chak téritor la kapav réplik l'outil —"
+
+msgid "voir le modèle de double licence"
+msgstr "voir le modèl dubl lisans"
+
+msgid "Transparence"
+msgstr "Transparans"
+
+msgid "Une feuille de route réaliste et publique"
+msgstr "In fèy rot réalist é publik"
+
+msgid "Le hub avance par petites itérations, guidé par les retours terrain des producteurs et des utilisateurs — rien de promis qui ne soit déjà en chantier."
+msgstr "Le hub la avanc par ti itérasion, guidé par le retour terin le prodiktèr é le zotilizatèr — rien promi ki pa dézà an chantié."
+
+msgid "V1 — En ligne"
+msgstr "V1 — An lin"
+
+msgid "Vitrines publiques, catalogue et récoltes hebdo"
+msgstr "Vitrin publik, katalòg é rékolt semenn"
+
+msgid "Commandes et paniers numérotés par jour de livraison"
+msgstr "Komand é paniè numéroté par zour livraison"
+
+msgid "Communication e-mail via le SMTP du producteur"
+msgstr "Komunikasion imèl via SMTP le prodiktèr"
+
+msgid "Export comptable des paniers livrés"
+msgstr "Eksport kontab le paniè livré"
+
+msgid "V2 — En chantier"
+msgstr "V2 — An chantié"
+
+msgid "Annonce SMS des paniers prêts (passerelle au choix du producteur)"
+msgstr "Anons SMS le paniè prè (passerèl o chwa le prodiktèr)"
+
+msgid "Géocodage automatique des adresses et clustering de la carte"
+msgstr "Zéokodaz otomatik le adrès é klastering la kart"
+
+msgid "Vitrines personnalisables et catalogue standard par métier"
+msgstr "Vitrin personnalizab é katalòg standar par métiè"
+
+msgid "V3 — Horizon"
+msgstr "V3 — Orizon"
+
+msgid "Panier multi-producteurs en une commande"
+msgstr "Paniè multi-prodiktèr an in komand"
+
+msgid "Instances mutualisées par département / région"
+msgstr "Instans mutualizé par dépatman / rézion"
+
+msgid "Offre premium SaaS managée et déploiement automatisé"
+msgstr "Ofr premium SaaS zéré é déploi otomatik"
+
+msgid "Suivre l'avancement détaillé et le backlog public sur GitHub"
+msgstr "Suiv l'avansman détayé é le backlog publik so GitHub"
+
+msgid "Prêt à passer au circuit court ?"
+msgstr "Prè pou pass an sirkit kort ?"
+
+msgid "Trouvez dès aujourd'hui les artisans et producteurs à côté de chez vous ou rejoignez le réseau gratuitement."
+msgstr "Trouv désor le zartizan é le prodiktèr a koté zot ou rezon le rézo gratis."
+
+msgid "Inscrire mon activité pro"
+msgstr "Anskri mon aktivité pro"
+
+msgid "Tableau de bord"
+msgstr "Tablo bord"
+
+msgid "Ventes"
+msgstr "Vant"
+
+msgid "Points &amp; créneaux"
+msgstr "Pwen &amp; kréno"
+
+msgid "Mes clients"
+msgstr "Mo klian"
+
+msgid "Paramètres"
+msgstr "Paramètr"
+
+msgid "Rejoindre le réseau Pro"
+msgstr "Rezon le rézo Pro"
+
+msgid "Connexion à mon espace"
+msgstr "Koneksion an mon espas"
+
+msgid "Récoltes"
+msgstr "Rekolt"
+
+msgid "<strong>%(n)s professionnel</strong> fait vivre le réseau sur le terrain"
+msgid_plural "<strong>%(n)s professionnels</strong> font vivre le réseau sur le terrain"
+msgstr[0] "<strong>%(n)s profesionè</strong> la fè viv lo rézo dan lo terin"
+msgstr[1] "<strong>%(n)s profesionè</strong> la fè viv lo rézo dan lo terin"
+
+msgid "Dernier jour : %(n)s professionnel"
+msgid_plural "Dernier jour : %(n)s professionnels"
+msgstr[0] "Dernier zour : %(n)s profesionè"
+msgstr[1] "Dernier zour : %(n)s profesionè"
+
+msgid "Dernier jour : %(n)s inscrit"
+msgid_plural "Dernier jour : %(n)s inscrits"
+msgstr[0] "Dernier zour : %(n)s ansri"
+msgstr[1] "Dernier zour : %(n)s ansri"
+
+msgid "Dernier jour : %(n)s visiteur"
+msgid_plural "Dernier jour : %(n)s visiteurs"
+msgstr[0] "Dernier zour : %(n)s vizité"
+msgstr[1] "Dernier zour : %(n)s vizité"
+
+msgid "Restauration &amp; Foodtrucks"
+msgstr "Restorasion é Foodtruck"
+
+msgid "Maraîcher·ère"
+msgstr "Maréshè"
+
+msgid "Arboriculteur·rice"
+msgstr "Arborikiltè"
+
+msgid "Éleveur·euse"
+msgstr "Elévatè"
+
+msgid "Fromager·ère"
+msgstr "Fromazè"
+
+msgid "Apiculteur·rice"
+msgstr "Apikiltè"
+
+msgid "Micro-brasseur·euse"
+msgstr "Mikro-brasè"
+
+msgid "Conserverie"
+msgstr "Konservri"
+
+msgid "Foodtruck"
+msgstr "Foodtruck"
+
+msgid "Traiteur·e"
+msgstr "Tretè"
+
+msgid "Restaurant"
+msgstr "Restoran"
+
+msgid "Viticulteur·rice"
+msgstr "Vitikiltè"
+
+msgid "Autre production locale"
+msgstr "Lot prodiksion lokal"
+
+msgid "Tout décocher"
+msgstr "Tout dékoshé"
+
+msgid "Appliquer"
+msgstr "Apliqué"
+
+msgid "Sélectionner au moins un item pour appliquer le filtre !"
+msgstr "Sélectionn au moin in artikl pou apliké lo filtre !"
+
+msgid "Au moins un choix doit rester coché (les deux ensemble affichent tout)."
+msgstr "Au moin in shwa do resté koshé (si tou lé deux i koshé, sa afish tout)."
+
+msgid "Plusieurs choix possibles — au moins une activité doit rester cochée."
+msgstr "Plizir shwa posib — au moin in aktivité do resté koshé."
+
+msgid "Plusieurs choix possibles — au moins un mode doit rester coché."
+msgstr "Plizir shwa posib — au moin in mod do resté koshé."
+
+msgid "Modes de production"
+msgstr "Mod prodiksion"
+
+msgid "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise"
+msgstr "Zom la kart sou in dépatman (non ou numéro), in rézion ou in kod postal — lé kart suiv la zot empriz"
+
+msgid "Retirer tous les filtres actifs"
+msgstr "Retir tout lé filtre aktif"
+
+msgid "Voir ces résultats autour de vous ?"
+msgstr "Vwar sa rézulta otour ou ?"
+
+msgid "Rayon de 30 km, aucune donnée enregistrée."
+msgstr "Rayon 30 km, okenn doné anrejistré."
+
+msgid "Me localiser"
+msgstr "Lokaliz mwin"
+
+msgid "Utiliser mon adresse"
+msgstr "Sérvi mwin adrès"
+
+msgid "Non merci"
+msgstr "Non mersi"
+
+msgid "Aucun marché ou boutique identifié dans ces résultats : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé."
+msgstr "Okenn marché ou boutik identifié dan sa rézulta : lé prodiktè pa ankor deklaré in stand marché ou in point vant géolokalizé."
+
+msgid "Aucun producteur géolocalisé dans ces résultats : les espaces concernés n'ont pas renseigné de position sur la carte."
+msgstr "Okenn prodiktè géolokalizé dan sa rézulta : lé espas konserné pa ankor doné in pozision sou la kart."
+
+msgid "Pages de résultats (haut de liste)"
+msgstr "Paz rézulta (ot dé la list)"
+
+msgid "Pages de résultats"
+msgstr "Paz rézulta"
+
+msgid "Marché de producteurs"
+msgstr "Marché prodiktè"
+
+msgid "Boutique de producteurs"
+msgstr "Boutik prodiktè"
+
+msgid "Marché"
+msgstr "Marché"
+
+msgid "Boutique"
+msgstr "Boutik"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s prodiktè"
+msgstr[1] "%(n)s prodiktèr"
+
+msgid "Jours &amp; horaires déduits :"
+msgstr "Zour é orèr dédwi :"
+
+msgid "Aucun créneau déclaré pour l'instant."
+msgstr "Pa in kréno deklaré pou l'moman."
+
+msgid "Identifié d'après les saisies de %(n)s producteur"
+msgid_plural "Identifié d'après les saisies de %(n)s producteurs"
+msgstr[0] "Idantifié d'aprè saizi %(n)s prodiktè"
+msgstr[1] "Idantifié d'aprè saizi %(n)s prodiktèr"
+
+msgid "Aucun marché ou boutique de producteurs identifié pour l'instant : les producteurs n'ont pas encore déclaré de stand de marché ou de point de vente géolocalisé sur leur fiche."
+msgstr "Pa in marché osin boutik prodiktèr idantifié pou l'moman : prodiktèr pa inkor déklaré in stand marché osin in poin vant zéolokalizé lor lor fiche."
+
+msgid "Voir la fiche"
+msgstr "Vwar la fiche"
+
+msgid "Retirer des favoris"
+msgstr "Retir dann favoris"
+
+msgid "Ajouter aux favoris"
+msgstr "Mèt dann favoris"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Retir %(nom)s dann favoris"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Mèt %(nom)s dann favoris"
+
+msgid "Voir la vitrine de %(nom)s"
+msgstr "Vwar la vitrin %(nom)s"
+
+msgid "Agriculture Biologique (AB)"
+msgstr "Agrikiltir Biolozik (AB)"
+
+msgid "Logo AB — Agriculture Biologique"
+msgstr "Logo AB — Agrikiltir Biolozik"
+
+msgid "Perma."
+msgstr "Perma."
+
+msgid "Paysanne"
+msgstr "Péizan"
+
+msgid "Conv."
+msgstr "Konv."
+
+msgid "Commander"
+msgstr "Komanndé"
+
+msgid "Emplacements &amp; horaires"
+msgstr "Emplasman é orèr"
+
+msgid "Horaires boutiques, marchés, points relais"
+msgstr "Orèr boutik, marché, poin relè"
+
+msgid "Itinéraire google maps"
+msgstr "Itinérèr Google Maps"
+
+msgid "Horaires non renseignés — voir la fiche de l'espace."
+msgstr "Orèr pa indiké — vwar la fiche l'espas"
+
+msgid "vérifié"
+msgstr "vérifié"
+
+msgid "DÉMO"
+msgstr "DÉMO"
+
+msgid "SIRET vérifié"
+msgstr "SIRET vérifié"
+
+msgid "Vignettes par page :"
+msgstr "Vinyèt par paj :"
+
+msgid "Page précédente"
+msgstr "Paj précedan"
+
+msgid "Retirer tous les filtres actifs (combinaison complète)"
+msgstr "Retir tout filtr aktif (kombinéson komplet)"
+
+msgid "Sandwichs & plats"
+msgstr "Sandwich é pla"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza a feu d'bo"
+
+msgid "Burger gourmet"
+msgstr "Burger gourmet"
+
+msgid "Traiteur"
+msgstr "Traytèr"
+
+msgid "Rôtisseur"
+msgstr "Rôtisseur"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos é mexikain"
+
+msgid "Kebab & grec"
+msgstr "Kebab é grèk"
+
+msgid "Crêpes & galettes"
+msgstr "Crèp é galèt"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — fritir"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns é bao"
+
+msgid "Glaces & desserts"
+msgstr "Glass é désèr"
+
+msgid "Buffets & réceptions"
+msgstr "Buffé é résépsion"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Piès koktail é verin"
+
+msgid "Repas de fête & banquets"
+msgstr "Manzé fèt é banké"
+
+msgid "Traiteur maritime"
+msgstr "Traytèr marin"
+
+msgid "Charcutier-traiteur"
+msgstr "Sosisé-traytèr"
+
+msgid "Cuisine du marché"
+msgstr "Kizin marché"
+
+msgid "Bistronomie"
+msgstr "Bistronomi"
+
+msgid "Gastronomique"
+msgstr "Gastronomik"
+
+msgid "Grillades & viandes"
+msgstr "Griyad é viand"
+
+msgid "Poissons & fruits de mer"
+msgstr "Pwason é früt dmer"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Kizin terwar"
+
+msgid "Végétal & végétarien"
+msgstr "Végétal é végétarien"
+
+msgid "Viande bovine"
+msgstr "Viand bœf"
+
+msgid "Volailles & œufs"
+msgstr "Volay é zœf"
+
+msgid "Porc & charcuterie"
+msgstr "Pork é sosis"
+
+msgid "Agneau & mouton"
+msgstr "Agnö é mouton"
+
+msgid "Lapins"
+msgstr "Lapin"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piskikoltir é akwikoltir"
+
+msgid "Héliciculture — escargots"
+msgstr "Élikikoltir — eskargot"
+
+msgid "Vins rouges"
+msgstr "Vin rouz"
+
+msgid "Vins blancs"
+msgstr "Vin blan"
+
+msgid "Vins rosés"
+msgstr "Vin rosé"
+
+msgid "Effervescents"
+msgstr "Pétillant"
+
+msgid "Raisins de table"
+msgstr "Rèz de tab"
+
+msgid "Agriculture raisonnée"
+msgstr "Agrikiltir raisonné"
+
+msgid "Mentions légales — MonPetitProducteurLocal"
+msgstr "Mension légal — MonPetitProducteurLocal"
+
+msgid "l'admin de l'instance"
+msgstr "l'admin de l'instance"
+
+msgid "admin de l'instance"
+msgstr "admin de l'instance"
+
+msgid "⚖️ Mentions légales"
+msgstr "⚖️ Mension légal"
+
+msgid "Le portail en deux mots"
+msgstr "Lo portal an deux mot"
+
+msgid "MonPetitProducteurLocal met en relation les pros locaux — maraîchers, arboriculteurs, éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries, foodtrucks, traiteurs, restaurants — et leurs clients."
+msgstr "MonPetitProducteurLocal met an relation lo pro lokal — marécher, arborikiltèr, élevèr, fromazèr, apikiltèr, micro-brasseur, konservri, foodtruck, traiteur, restoran — ek lor klian."
+
+msgid "Chaque pro tient sa vitrine (productions, prix, points de livraison, créneaux), reçoit et gère ses commandes, et communique directement avec ses clients par e-mail ou SMS. Chaque client trouve les pros près de chez lui, commande ses paniers et suit ses livraisons."
+msgstr "Chak pro zot zot gère son vitrin (produksion, pri, poin livrezon, kréno), resevwa e zère son komann, e komunik direktaman avèk son kliyan par imèl ou SMS. Chak kliyan trouv pro près son kaz, komann son paniè e suiv son livrezon."
+
+msgid "L'application est"
+msgstr "Laplikasion la"
+
+msgid "en cours de développement"
+msgstr "an travan devlopman"
+
+msgid "cette instance de démonstration sert à constituer la communauté et à recueillir les retours d'usage (voir « Vos retours » ci-dessous), pour construire un outil au plus près des besoins de chaque métier. Les fonctionnalités évoluent régulièrement : merci de votre patience — et de vos remarques."
+msgstr "sa instans demonsrasion la sèrvi a konstri kominoté e resevwa retou d'izaz (voir « Zot retou » anba), pou konstri in zoutil ki korespòn a bzoin chak metié. Fonksionalité i évoli régulièrman : mersi pou zot pasians — e zot remark."
+
+msgid "Instance et éditeur"
+msgstr "Instans e éditèr"
+
+msgid "Cette instance du portail est exploitée par"
+msgstr "Sa instans portal la zot zot zère par"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid ", responsable de son contenu et de l'animation des pros et clients qui y sont référencés."
+msgstr ", responsab son kontni e animasion pro e kliyan ki an list la."
+
+msgid "Hébergement"
+msgstr "Eberzman"
+
+msgid "L'application est hébergée par"
+msgstr "Laplikasion la eberz par"
+
+msgid "(infrastructure située dans l'Union européenne), sur un serveur mutualisé avec base de données PostgreSQL."
+msgstr "(infrastructure sitoué dann l'Union européenne), sor in serveur partazé ak in base de données PostgreSQL."
+
+msgid "Responsabilité des contenus"
+msgstr "Responsabilité dann kontni"
+
+msgid "Les informations publiées sur les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisies par chaque pro : elles relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+msgstr "Les informations publié sor les vitrines — productions, prix, disponibilités, points et créneaux de livraison — sont saisi par chaque pro : zot relèvent de sa seule responsabilité. L'éditeur veille au bon fonctionnement de la plateforme mais ne garantit pas l'exactitude des informations de chaque vitrine."
+
+msgid "🔒 Données personnelles (RGPD)"
+msgstr "🔒 Données personnelles (RGPD)"
+
+msgid "Le portail applique les principes du Règlement (UE) 2016/679 :"
+msgstr "Lo portal aplik princip dann Règlement (UE) 2016/679 :"
+
+msgid "minimisation"
+msgstr "minimisation"
+
+msgid "— seuls les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisie au moment de la commande sinon) ;"
+msgstr "— seul les éléments strictement nécessaires à la mise en relation pro / client sont enregistrés (identité, coordonnées de contact, historique des commandes pour les comptes ; identité de contact saisi au moment de la commande sinon) ;"
+
+msgid "finalité déterminée"
+msgstr "finalité déterminée"
+
+msgid "— ces données servent exclusivement à traiter les commandes et la communication pro ↔ client (confirmations, annonces de paniers prêts) ;"
+msgstr "— sa danné sirt eksklizivman pou traité komann dann la kominikasyon pro ↔ kliyan (konfirmasion, anons paniè prè) ;"
+
+msgid "ni cession à des tiers, ni revente"
+msgstr "ni sesyon a tier, ni revant"
+
+msgid ", ni profilage, ni publicité."
+msgstr ", ni profilage, ni publicité."
+
+msgid "Les photos et visuels sont hébergés par les pros eux-mêmes (liens externes) : le portail n'héberge aucun fichier envoyé par les clients. Les paramètres de messagerie (SMTP, passerelle SMS) appartiennent à chaque espace pro : l'admin de l'instance n'a pas accès à ces secrets."
+msgstr "Foto dann vizyèl é zot ébergé par pros zot mem (lien ekstern) : lo portal pa éberg aokun fiché anvoi par kliyan. Paramètr mesazri (SMTP, pasarel SMS) apartien a chak espas pro : ladmin dann instans pa a aksè a sa sekrè."
+
+msgid "Vos droits"
+msgstr "Vos droits"
+
+msgid "(accès, rectification, effacement, limitation, portabilité, opposition) s'exercent auprès de l'admin de l'instance et, pour les données d'une commande, auprès du pro concerné. Les commandes non validées puis livrées sont purgées : la conservation se limite à l'activité du service et aux obligations comptables des pros. Le détail complet figure dans la"
+msgstr "(aksè, rektilifikasion, efasman, limitasion, portabilité, opozision) sersis aupè ladmin dann instans dann, pou danné aokun komann, aupè lo pro konserné. Komann pa validé pi livré i ét purzé : konservasion i limit a aktivité dann sersis dann obligasion kontabl pros. Detay komplè i na dann la"
+
+msgid "politique de confidentialité"
+msgstr "politique de confidentialité"
+
+msgid "📣 Vos retours : bugs, avis et suggestions"
+msgstr "📣 Vos retours : bugs, avis et suggestions"
+
+msgid "Le portail est conçu"
+msgstr "Lo portal i konsepsionné"
+
+msgid "avec ses utilisateurs"
+msgstr "avek zot utilisatèr"
+
+msgid "chaque retour — bug, maladresse, idée — oriente la feuille de route. Rien n'est trop petit : ce qui vous fait perdre une minute nous intéresse."
+msgstr "chak retou — bog, maladres, idé — oryant la fèy dann rot. Rien pa tro piti : sa ki fè zot perd aokun minit, sa ki nterès nou."
+
+msgid "Formulaire intégré"
+msgstr "Formulaire intégré"
+
+msgid "la fenêtre « Donner mon avis », disponible en tête de chaque page, propose automatiquement les sujets adaptés à votre profil (visiteur, client, gérant d'espace pro) et, pour les gérants, à votre activité :"
+msgstr "la fenètr « Donn mon avis », disponib an tèt dann chak paj, propos otomatikman suzé adapt a zot profil (vizitèr, kliyan, zérant espas pro) dann, pou zérant, a zot aktivité :"
+
+msgid "📣 Donner mon avis"
+msgstr "📣 Donner mon avis"
+
+msgid "Deux canaux, selon le sujet"
+msgstr "De kan, selon sujé a"
+
+msgid "Sujet « portail »"
+msgstr "Sujet « portail »"
+
+msgid "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+msgstr "— bug, ergonomie, création de compte, information manquante : écrivez à l'admin de l'instance,"
+
+msgid "Sujet « vitrine ou commande »"
+msgstr "Sujet « vitrine ou commande »"
+
+msgid "— prix, horaires, créneaux, contenu d'une fiche : contactez directement le pro via les coordonnées affichées sur sa vitrine."
+msgstr "— pri, orèr, kren, kontni aokun fich : kontakté direkteman lo pro via koordiné afiché sor son vitrin."
+
+msgid "Signaler un bug"
+msgstr "Signaler un bug"
+
+msgid "Précisez la page concernée, votre navigateur, les étapes qui reproduisent le problème et le résultat attendu : c'est ce qui nous fait gagner le plus de temps."
+msgstr "Présisé la paj konserné, zot navigatèr, etap ki reprodui lo problèm dann reziltat atand : sa ki fè nou gagn plis dann tan."
+
+msgid "Votre avis, selon votre profil"
+msgstr "Zot aviz, selon zot profil"
+
+msgid "Pour tous"
+msgstr "Pou tou"
+
+msgid "la clarté des objectifs : comprend-on d'un coup d'œil ce que le portail propose et pour qui ?"
+msgstr "la klarité dann objektif : komprann d'aokun kou d'œy sa ki lo portal propos dann pou ki ?"
+
+msgid "Visiteurs et clients"
+msgstr "Visiteurs et clients"
+
+msgid "la facilité d'accès aux informations des producteurs locaux — recherche, carte, vitrines ;"
+msgstr "la fasilité aksè a linfomasion pros lokal — rechèrch, kart, vitrin ;"
+
+msgid "la facilité de création de compte ;"
+msgstr "la fasilité kreasion kont ;"
+
+msgid "l'ergonomie : commander, suivre une commande, gérer ses favoris."
+msgstr "L'ergonomi : komandé, swiv in komand, gjér favori."
+
+msgid "Gérants d'espaces pro"
+msgstr "Gérants d'espaces pro"
+
+msgid "dites-nous ce qui coince, pensé pour votre métier :"
+msgstr "Dis nou sa ki bloque, pansé pou zot métié :"
+
+msgid "Maraîchers et arboriculteurs"
+msgstr "Maraîchers et arboriculteurs"
+
+msgid "récoltes hebdo, paniers, estimation des quantités ;"
+msgstr "rékolt semenn, paniè, estimasion dann kantité ;"
+
+msgid "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+msgstr "Éleveurs, fromagers, apiculteurs, micro-brasseurs, conserveries"
+
+msgid "vocabulaire et listes de produits dédiés à votre production ;"
+msgstr "vocabulaire dann liste de produits konsakré a ou production ;"
+
+msgid "carte du jour, créneaux et lieux ;"
+msgstr "kart du zour, kréno dann lora ;"
+
+msgid "Traiteurs et restaurants"
+msgstr "Traiteurs dann restoran"
+
+msgid "buffets, cartes, mise en avant de votre cuisine ;"
+msgstr "bifé, kart, mi an avant ou kizin ;"
+
+msgid "…et pour tous les métiers : l'inscription, la gestion des commandes et des clients, la communication (newsletter, annonces, SMS), la cohérence du vocabulaire avec votre métier, l'ergonomie du dashboard et des paramètres."
+msgstr "… dann pou tou métièr : l’inskripsion, la zestion de komand dann de kliyan, la kominikasyon (newsletter, anons, SMS), la kohérans du vocabulaire avèk ou métièr, l’ergonomi du dashboard dann de paramètr."
+
+msgid "🌱 Philosophie et gouvernance"
+msgstr "🌱 Filozofi dann gouvernans"
+
+msgid "Le portail renforce les circuits courts et l'indépendance des petits pros — il ne vise pas à s'interposer entre eux et leurs clients : chaque professionnel reste maître de ses prix, de ses produits et de sa clientèle, et les données de production et de clientèle lui appartiennent."
+msgstr "Lo portal renfors sirkit kort dann l’indépandans de ti pro — i pa vizé a s’interposé antre zot dann zot kliyan : chak pro rest mètr de so pri, de so produits dann de so kliyan, dann doné de production dann de kliyan i apartien a li."
+
+msgid "La conception est"
+msgstr "La konsépsion i"
+
+msgid "contributive"
+msgstr "kontributiv"
+
+msgid "les retours terrain des professionnels alimentent les choix d'évolution, et chaque instance reste sous le contrôle de son admin local."
+msgstr "le retou terin de pro alimant la choi d’évolisyon, dann chak instans rest sous kontrole de son admin lokal."
+
+msgid "👨‍💻 Développeurs et contributeurs"
+msgstr "👨‍💻 Développeurs dann kontributeurs"
+
+msgid "MonPetitProducteurLocal est un"
+msgstr "MonPetitProducteurLocal i in"
+
+msgid "logiciel libre"
+msgstr "lojisiel lib"
+
+msgid "(double licence : voie libre AGPL-3.0 pour l'auto-hébergement et voie SaaS éthique), pensé comme un bien commun : chaque collectivité, AMAP ou association peut déployer son instance pour son territoire. Le code est public — le cloner, lire la documentation, corriger un bug, proposer une fonctionnalité : chaque contribution, quel que soit son niveau, est bienvenue."
+msgstr "(doubl lisans : voie lib AGPL-3.0 pou l’auto-ébergemant dann voie SaaS étik), pansé kom in bién komin : chak kolektivité, AMAP ou asosiasion pe déploé son instans pou son teritwar. Lo kod i publik — klon li, li la dokumentasion, korijé in bog, proposé in fonksionalité : chak kontribision, kel ke son nivé, i bienvenü."
+
+msgid "Envie de contribuer — code, design, tests, documentation ou retours terrain ? Prenez contact avec l'admin de l'instance,"
+msgstr "Anvi kontribié — kod, dizain, test, dokumentasion ou retou terin ? Pren kontak avèk l’admin de l’instans,"
+
+msgid "qui vous orientera vers les chantiers ouverts, ou ouvrez une issue directement sur le"
+msgstr "ki va oriant ou vers le chantié ouvèr, ou ouvri in issue direktemant sur lo"
+
+msgid "dépôt GitHub"
+msgstr "dépôt GitHub"
+
+msgid "Consultez notre politique de contribution et de licence dans les fichiers"
+msgstr "Konsilté not politik de kontribision dann de lisans dann le fichiers"
+
+msgid "et"
+msgstr "é"
+
+msgid "👨‍💻 Donner un retour développeur"
+msgstr "👨‍💻 Donné in retou développeur"
+
+msgid "📄 Documents associés"
+msgstr "📄 Dokiman asosié"
+
+msgid "Politique de confidentialité"
+msgstr "Politik de konfidansialité"
+
+msgid "Conditions d'utilisation"
+msgstr "Kondision d’utilisation"
+
+msgid "Conditions d'utilisation — MonPetitProducteurLocal"
+msgstr "Kondision d’utilisation — MonPetitProducteurLocal"
+
+msgid "📋 Conditions d'utilisation"
+msgstr "📋 Kondision d’utilisation"
+
+msgid "Ces conditions régissent l'accès et l'utilisation du portail. Elles s'ajoutent aux"
+msgstr "Sé kondision i régis l’aksé dann l’utilisation du portal. Zot s’ajout a le"
+
+msgid "mentions légales"
+msgstr "mansion légal"
+
+msgid "et à la"
+msgstr "é a la"
+
+msgid "🎯 Objet du service"
+msgstr "🎯 Obzé du servis"
+
+msgid "Le portail met en relation des producteurs locaux et leurs clients : vitrines publiques, commandes de produits, points et créneaux de retrait. Le portail"
+msgstr "Lo portal mi an relasion de producteurs lokal dann zot kliyan : vitrin publik, komand de produits, point dann kréno de retrait. Lo portal"
+
+msgid "n'est jamais partie au contrat de vente"
+msgstr "pa jamais parti a kontré de vant"
+
+msgid "la commande est passée et conclue directement entre le client et le producteur, qui reste seul responsable de ses prix, de ses produits, de leurs qualités et des modalités de remise."
+msgstr "la komand i pasé dann konklü direktemant antre le kliyan dann le producteur, ki rest sol responssab de so pri, de so produits, de zot kalité dann de modalité de remiz."
+
+msgid "👤 Comptes"
+msgstr "👤 Kont"
+
+msgid "La création d'un compte (e-mail et mot de passe, ou « Continuer avec Google ») suppose des informations exactes et à jour. Vous êtes responsable de la confidentialité de vos identifiants. Les comptes et contenus manifestement frauduleux ou abusifs peuvent être suspendus par l'admin de l'instance."
+msgstr "La kréasion d’in kont (e-mail dann mot de pass, ou « Kontinié avèk Google ») supos des informasion zist dann a zour. Ou i responssab de la konfidansialité de ou identifiant. Le kont dann kontenü manifestemant frauduleux ou abuzif pe èt suspendu par l’admin de l’instans."
+
+msgid "🚜 Engagements des producteurs"
+msgstr "🚜 Angazman de pro"
+
+msgid "Chaque professionnel garantit l'exactitude des informations de sa vitrine (productions, prix, disponibilités, horaires, points de retrait) et le respect des obligations qui lui sont propres (réglementation de son activité, fiscalité, hygiène). Les exploitations de démonstration sont signalées par un badge 🧪 DÉMO et peuvent être supprimées lors des purges des jeux de démonstration."
+msgstr "Chak pro garanti l’zaktitüd de informasion de sa vitrin (production, pri, disponibilité, orèr, point de retrait) dann le respekt de obligasion ki li a (règlemantasion de son aktivité, fiskalité, ijyèn). Le eksploitasion de démonstration i signalé par in badj 🧪 DÉMO dann pe èt suprimé lor de purj de doné de démonstration."
+
+msgid "🛒 Commandes"
+msgstr "🛒 Komand"
+
+msgid "La disponibilité réelle des produits dépend des récoltes : le producteur peut ajuster les quantités avant validation, et une commande reste modifiable ou annulable selon les règles affichées sur le portail jusqu'à sa validation."
+msgstr "La disponibilité réèl de produits i dépend de rékolt : le producteur pe ajisté le kantité avant validasion, dann in komand rest modifiabl ou anülabl selons le règl afiché sur lo portal jusk’a sa validasion."
+
+msgid "🧪 Service en cours de développement"
+msgstr "🧪 Servis an kor de dévelopemant"
+
+msgid "Cette instance est une plateforme en cours de construction (voir"
+msgstr "Sa instance la i èn plateforme an construction (voir"
+
+msgid "le service est fourni « en l'état », sans garantie de disponibilité ininterrompue ; des interruptions pourront avoir lieu pour maintenance et évolution. Les évolutions sont annoncées aux utilisateurs du service."
+msgstr "le service la i fourni « tel kel », san garantie de disponibilité sans coupure ; des coupures pouva arivé pour maintenance et évolution. Les évolutions la i annoncé a zot utilisateur."
+
+msgid "©️ Propriété intellectuelle"
+msgstr "©️ Propriété intellectuelle"
+
+msgid "Le portail est une"
+msgstr "Le portail la i èn"
+
+msgid "application libre"
+msgstr "application libre"
+
+msgid "(dépôt GitHub public). Les contenus publiés par les producteurs (descriptions, visuels, prix) leur appartiennent ; toute revente ou extraction massive des données du portail est interdite sans accord de l'admin de l'instance."
+msgstr "(dépôt GitHub public). Les contenus publié par les producteurs (descriptions, visuels, prix) la i a zot ; toute revente ou extraction massive des données du portail la i interdit san accord de l'admin de l'instance."
+
+msgid "⚖️ Droit applicable"
+msgstr "⚖️ Droit applicable"
+
+msgid "Les présentes conditions sont soumises au droit français. En cas de litige, une solution amiable sera recherchée en priorité auprès de l'admin de l'instance."
+msgstr "Les présentes conditions la i soumis a droit français. En cas de litige, on va chèrché èn solution amiable en priorité a l'admin de l'instance."
+
+msgid "Mentions légales"
+msgstr "Mentions légales"
+
+msgid "Politique de confidentialité — MonPetitProducteurLocal"
+msgstr "Politique de confidentialité — MonPetitProducteurLocal"
+
+msgid "🔒 Politique de confidentialité"
+msgstr "🔒 Politique de confidentialité"
+
+msgid "Cette page décrit quelles données sont collectées par le portail, pourquoi, et comment exercer vos droits. Elle complète les"
+msgstr "Sa page la i décrit quelles données la i collecté par le portail, pourquoi, et comment exercer vos droits. Li complète les"
+
+msgid "Responsable du traitement"
+msgstr "Responsable du traitement"
+
+msgid "Le responsable du traitement est l'exploitant de cette instance du portail (voir"
+msgstr "Le responsable du traitement la i l'exploitant de sa instance du portail (voir"
+
+msgid "Les données de vos commandes relèvent conjointement de chaque producteur concerné."
+msgstr "Les données de vos commandes la i relevant conjointement de chaque producteur concerné."
+
+msgid "👤 Données collectées sur les comptes"
+msgstr "👤 Danné kolékté sor kont"
+
+msgid "Lors de la création de votre compte (client ou producteur) : prénom, nom,"
+msgstr "Lors de la création de votre compte (client ou producteur) : prénom, Non,"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "(identifiant de connexion), téléphone (optionnel),"
+msgstr "(identifiant de connexion), téléphone (optionnel),"
+
+msgid "photo de profil"
+msgstr "photo de profil"
+
+msgid "(lien externe hébergé par vous — Google Drive, cloud, réseau — le portail n'héberge aucune image envoyée par les clients)."
+msgstr "(lien ekstern ébergé par zot — Google Drive, cloud, rézo — lo portal pa éberg aokun imaz anvoi par kliyan)."
+
+msgid "Au fil de l'usage : historique des commandes et paniers, favoris (producteurs suivis). Pour une commande"
+msgstr "O fil dann zotilisation : istorik komann dann paniè, favori (prodiktèr suvi). Pou aokun komann"
+
+msgid "sans compte"
+msgstr "sans compte"
+
+msgid "uniquement le nom, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+msgstr "uniquement le Non, e-mail et téléphone saisis au moment de la commande, pour permettre sa remise et son suivi."
+
+msgid "🌐 Connexion « Continuer avec Google »"
+msgstr "🌐 Koneksion « Kontinue avèk Google »"
+
+msgid "Si vous utilisez le bouton « Continuer avec Google », le portail reçoit de Google votre"
+msgstr "Si zot zotiliz bouton « Kontini avek Google », lo portal resev dann Google zot"
+
+msgid "adresse e-mail, votre nom et la photo publique de votre profil Google"
+msgstr "adresse e-mail, votre Non et la photo publique de votre profil Google"
+
+msgid "uniquement pour créer votre compte ou vous connecter. Ces informations ne sont ni vendues, ni cédées, ni utilisées à d'autres fins ; le portail ne demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+msgstr "uniquement pour créer votre compte ou vous connecter. Ces informations la i ni vendu, ni cédé, ni utilisé a d'autres fins ; le portail la i demande pas d'autres données Google et n'utilise aucune API sensible. Vous pouvez à tout moment supprimer la connexion Google ou revenir à la connexion par e-mail et mot de passe."
+
+msgid "🎯 Finalités et bases légales"
+msgstr "🎯 Finalités et bases légales"
+
+msgid "Les données servent exclusivement à : la mise en relation producteur ↔ client, le traitement des commandes et leur retrait, et la communication liée à ces commandes (confirmation, panier prêt, newsletters auxquelles vous avez commandé). Bases légales : exécution du contrat de commande, et intérêt légitime pour l'exploitation technique du service. Aucune donnée n'est utilisée à des fins publicitaires ou de profilage."
+msgstr "Danné i sirt eksklizivman a : la mis an relasion prodiktèr ↔ kliyan, traité komann dann son retiraison, dann la kominikasyon liyé a sa komann (konfirmasion, paniè prè, newsletter ki zot komanné). Baz legal : ekzekision kontra komann, dann nterè légitim pou zotilisation teknik dann sersis. Aokun danné pa zotilizé pou fin piblisité o profila."
+
+msgid "💾 Hébergement et conservation"
+msgstr "💾 Hébergement et conservation"
+
+msgid "Les données sont hébergées par"
+msgstr "Danné i ébergé par"
+
+msgid "(Union européenne). Les commandes livrées puis purgées ne sont pas conservées au-delà des besoins du service et des obligations comptables des producteurs. Les paramètres de messagerie des producteurs (SMTP, passerelle SMS) sont chiffrés côté serveur et ne sont pas accessibles à l'admin de l'instance."
+msgstr "(Union européenne). Komann livré pi purzé pa konservé plis lo tan ki nesesèr dann sersis dann obligasion kontabl prodiktèr. Paramètr mesazri prodiktèr (SMTP, pasarel SMS) i kripté koté srvèr dann pa aksesib a ladmin dann instans."
+
+msgid "🍪 Cookies et traceurs"
+msgstr "🍪 Cookies et traceurs"
+
+msgid "Le portail utilise uniquement le"
+msgstr "Lo portal zotiliz eksklizivman lo"
+
+msgid "cookie de session"
+msgstr "cookie de session"
+
+msgid "Django (maintien de la connexion, panier en cours) et le cookie de protection CSRF. Pas de cookie publicitaire, pas de mesure d'audience tierce, pas de revente de données de navigation."
+msgstr "Django (mantien dann konneksion, paniè an kors) dann cookie dann proteksion CSRF. Pa cookie piblisité, pa mesir odians tiers, pa revant danné navigasion."
+
+msgid "✅ Vos droits"
+msgstr "✅ Vos droits"
+
+msgid "Conformément au RGPD, vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition. Ils s'exercent auprès de l'admin de l'instance (voir page de contact sur les"
+msgstr "Konformeman a RGPD, zot dispoz dann drwa aksè, rektilifikasion, efasman, limitasion, portabilité dann opozision. I sersis aupè ladmin dann instans (voir paj kontak sor lo"
+
+msgid "et auprès de chaque producteur pour les données de commande le concernant. Vous pouvez également modifier ou supprimer vos informations depuis votre page « Mon profil »."
+msgstr "E auprè chak prodiktèr pou dann danné komand ki li konsern. Zot kapav osi modifiye osinon effase zot informasion dann zot paj « Mon profil »."
+
+msgid "📦 Exporter mes données :"
+msgstr "📦 Exporter mi données :"
+
+msgid "Excel (XLSX)"
+msgstr "Excel (XLSX)"
+
+msgid "ODS (LibreOffice)"
+msgstr "ODS (LibreOffice)"
+
+msgid "🗑️ Supprimer mon compte (auto-service)"
+msgstr "🗑️ Supprim mi compte (auto-service)"
+
+msgid "Efface votre compte, votre profil, vos favoris et vos préférences ; vos commandes passées restent chez les producteurs,"
+msgstr "Efface to compte, to profil, to favoris dann to préférences ; to command la passé reste dann les producteurs,"
+
+msgid "anonymisées"
+msgstr "anonymisé"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "irréversible"
+msgstr "irréversible"
+
+msgid "tapez"
+msgstr "tappe"
+
+msgid "SUPPRIMER"
+msgstr "SUPPRIM"
+
+msgid "pour confirmer."
+msgstr "pou konfirmé."
+
+msgid "Supprimer définitivement"
+msgstr "Supprim définitivement"
+
+msgid "Charte &amp; logo — MonPetitProducteurLocal"
+msgstr "Charte & logo — MonPetitProducteurLocal"
+
+msgid "🌱 Charte &amp; logo — « la Pousse &amp; la Boucle »"
+msgstr "🌱 Charte & logo — « la Pousse & la Boucle »"
+
+msgid "Le logo du portail : un"
+msgstr "Le logo du portail : in"
+
+msgid "anneau ouvert"
+msgstr "anneau ouvert"
+
+msgid "— la boucle du circuit court, où producteur et consommateur se retrouvent — d'où jaillit une"
+msgstr "— la boucle du circuit court, où producteur et consommateur se retrouve — d'où jaillit in"
+
+msgid "pousse lancée vers l'avant"
+msgstr "pousse lancé vers l'avant"
+
+msgid ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donnent le dynamisme : le circuit n'est pas fermé sur lui-même, il avance. Une forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+msgstr ": le produit vivant, la croissance. L'ouverture en haut à droite et la feuille projetée donne le dynamisme : le circuit est pas fermé sur lui-même, il avance. In forme inédite : ni flèche de recyclage, ni épingle de carte, ni feuille seule."
+
+msgid "📥 Fichiers à télécharger"
+msgstr "📥 Fichiers à télécharger"
+
+msgid "Le SVG est le"
+msgstr "Le SVG c'est le"
+
+msgid "fichier maître"
+msgstr "fichier maître"
+
+msgid ": agrandissable sans limite, idéal pour le web, la papeterie et les supports imprimés. Les PNG sont générés à la demande depuis le logo couleurs (fond blanc) — le 120×120 convient pour le logo de l'écran de consentement Google."
+msgstr ": agrandissabl san limit, idéal pou web, papeteri dann sipor imprimé. PNG i zénéré a la demand dann logo kolèr (fon blan) — lo 120×120 i konvin pou logo dann ekran konsantman Google."
+
+msgid "⬇️ SVG couleurs pleines"
+msgstr "⬇️ SVG couleurs pleines"
+
+msgid "⬇️ SVG noir"
+msgstr "⬇️ SVG noir"
+
+msgid "⬇️ SVG gris"
+msgstr "⬇️ SVG gris"
+
+msgid "⬇️ SVG trait N&amp;B"
+msgstr "⬇️ SVG trait N&B"
+
+msgid "⬇️ SVG blanc sur sombre"
+msgstr "⬇️ SVG blanc sur sombre"
+
+msgid "⬇️ PNG 120×120 (logo Google)"
+msgstr "⬇️ PNG 120×120 (logo Google)"
+
+msgid "⬇️ PNG 512×512"
+msgstr "⬇️ PNG 512×512"
+
+msgid "🎨 Déclinaisons"
+msgstr "🎨 Déclinaisons"
+
+msgid "Une seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette ne compte que deux aplats, indexables sans perte."
+msgstr "In seule construction, plusieurs habillages : chaque version est superposable à l'autre (même géométrie). La version « 256 couleurs » est strictement identique aux couleurs pleines — la palette compte que deux aplats, indexables sans perte."
+
+msgid "Couleurs pleines (maître)"
+msgstr "Couleurs pleines (maître)"
+
+msgid "2 aplats verts — version de référence"
+msgstr "2 aplats verts — version de référence"
+
+msgid "Niveau de gris"
+msgstr "Niveau de gris"
+
+msgid "2 gris, mêmes contrastes"
+msgstr "2 gris, mêmes contrastes"
+
+msgid "Noir plein"
+msgstr "Noir plein"
+
+msgid "une seule couleur, très petites tailles"
+msgstr "In sel lako, trè piti tay"
+
+msgid "Trait N&amp;B"
+msgstr "Trait N&B"
+
+msgid "aucun aplat : gravure, tampon"
+msgstr "aucun aplat : gravure, tampon"
+
+msgid "Blanc sur fond sombre"
+msgstr "Blan so fon foncé"
+
+msgid "mode nuit, textiles sombres"
+msgstr "mod nui, textil foncé"
+
+msgid "Blanc pur sur sombre"
+msgstr "Blan pur so fon foncé"
+
+msgid "monochrome absolu"
+msgstr "monokrom absoli"
+
+msgid "🌈 Charte de couleurs"
+msgstr "🌈 Kart kouleur"
+
+msgid "Élément"
+msgstr "Éléman"
+
+msgid "Couleurs pleines (hex)"
+msgstr "Kouleur plin (hex)"
+
+msgid "Quadrichromie (CMJN, approx.)"
+msgstr "Kadrikromi (CMJN, aprox.)"
+
+msgid "Boucle (anneau)"
+msgstr "Boukl (anno)"
+
+msgid "Vert profond"
+msgstr "Ver foncé"
+
+msgid "Pousse &amp; feuille"
+msgstr "Pouss &amp; fey"
+
+msgid "Vert vif"
+msgstr "Ver vif"
+
+msgid "Pas de dégradé, pas d'ombre, pas de contour : chaque aplat se convertit proprement en offset, en textile ou en gravure."
+msgstr "Pa dégradé, pa l'ombr, pa kontour : chak aplat konverti propman an ofsè, an textil ou an gravir."
+
+msgid "📏 Règles d'usage"
+msgstr "📏 Règ d'izaj"
+
+msgid "Marge de protection"
+msgstr "Marj d'protèksion"
+
+msgid ": réserver autour du symbole un vide égal à 25&nbsp;% de son diamètre."
+msgstr ": gardé otour simbòl in vid egal a 25&nbsp;% so diamètr."
+
+msgid "Versions autorisées"
+msgstr "Vèrsion otorizé"
+
+msgid ": couleurs pleines, 256 couleurs, quadrichromie, gris, trait N&amp;B, blanc sur fond sombre, noir plein."
+msgstr ": kouleur plin, 256 kouleur, kadrikromi, gri, trè N&amp;B, blan so fon foncé, nwar plin."
+
+msgid "Interdits"
+msgstr "Intèrdi"
+
+msgid ": dégradés, ombres, rotation, déformation, nouveau découpage de la boucle, ajout d'éléments dans l'anneau."
+msgstr ": dégradé, l'ombr, rotasion, déformasion, novèl koupir boukl, zout element dan l'anno."
+
+msgid "Taille minimale"
+msgstr "Tay minimal"
+
+msgid ": 24&nbsp;px en écran, 8&nbsp;mm en imprimé ; en dessous, utiliser la version noir plein."
+msgstr ": 24&nbsp;px an ekran, 8&nbsp;mm an imprimé ; an bas, izil la vèrsion nwar plin."
+
+msgid "🔎 Écran de consentement Google"
+msgstr "🔎 Ekran konsantman Google"
+
+msgid "Pour le branding de l'écran de consentement OAuth (Google Cloud Console), utiliser le bouton"
+msgstr "Pou brandin ekran konsantman OAuth (Google Cloud Console), izil bouton"
+
+msgid "« ⬇️ PNG 120×120 (logo Google) »"
+msgstr "« ⬇️ PNG 120×120 (logo Google) »"
+
+msgid ": image carrée sur fond blanc, dans la limite des 200×200&nbsp;px et 1&nbsp;Mo exigées par Google."
+msgstr ": imaj karé so fon blan, dan limit 200×200&nbsp;px et 1&nbsp;Mo ekijé par Google."
+
+msgid "Mentions légales — Instance et éditeur"
+msgstr "Mansion legal — Instan et éditèr"
+
+msgid "récolte"
+msgstr "rékolt"
+
+msgid "Ma fiche"
+msgstr "Ma fich"
+
+msgid "carte"
+msgstr "kart"
+
+msgid "🥕 Produits"
+msgstr "🥕 Produi"
+
+msgid "Créer, modifier, <strong>édition rapide</strong> en ligne"
+msgstr "Kréé, modifi, <strong>édision rapid</strong> an lin"
+
+msgid "<strong>Catalogue standard</strong> à copier pour démarrer ; catégories et unités (kg, pièce, botte…)"
+msgstr "<strong>Katalog standar</strong> a kopié pou komansé ; katégori et unit (kg, piès, bot…)"
+
+msgid "Semaines selon le rythme choisi (quotidien, hebdo…) : constitution et publication"
+msgstr "Semenn selon ritm chwazi (kotidien, ebdo…) : konstriksion et publikasion"
+
+msgid "🧾 Ventes"
+msgstr "🧾 Vant"
+
+msgid "Commandes &amp; paniers — vues <strong>🗓️ calendrier</strong> / <strong>📋 liste</strong>"
+msgstr "Komand &amp; paniè — vi <strong>🗓️ kalannrièr</strong> / <strong>📋 list</strong>"
+
+msgid "Valider / refuser une commande, <strong>commande directe</strong> saisie pour un client, export CSV des paniers"
+msgstr "Valid / refiz in komand, <strong>komand dirèk</strong> antre pou in kliyan, èkspòr CSV d'paniè"
+
+msgid "👤 Mes clients"
+msgstr "👤 Mo kliyan"
+
+msgid "Suivi des clients et de leurs commandes"
+msgstr "Swivi d'kliyan et d'lor komand"
+
+msgid "📍 Modalités"
+msgstr "📍 Modalité"
+
+msgid "Points de livraison et créneaux : sur place ou lieux géolocalisés (jour, heure)"
+msgstr "Pwin livrezon é kréno : anplas osinon endro zéolokalizé (zour, lér)"
+
+msgid "✉️ Publications"
+msgstr "✉️ Piblikasion"
+
+msgid "⚙️ Paramètres"
+msgstr "⚙️ Paramètr"
+
+msgid "👥 Équipe : membres de l'exploitation"
+msgstr "👥 Ekip : manm l’eksplwatasyon"
+
+msgid "👤 <strong>Mon profil</strong> : coordonnées, photo, e-mail et mot de passe"
+msgstr "👤 <strong>Mon profil</strong> : koordiné, foto, imèl é mot de pas"
+
+msgid "🔄 Cycle d'un panier"
+msgstr "🔄 Siklo in paniè"
+
+msgid "NOUVELLE → VALIDEE → PREPARATION → PRET → LIVRÉ (marqué par vous) → RECU (confirmé par le client)"
+msgstr "NOUVEL → VALIDÉ → PRÉPARASYON → PRÊ → LIVRÉ (marké par ou) → REÇU (konfirmé par klian)"
+
+msgid "💡 Votre métier sur le portail"
+msgstr "💡 Ou métièr sor lo portal"
+
+msgid "🚚 Votre <strong>spécialité</strong> s'affiche sur la fiche publique ; pensez à déclarer vos <strong>emplacements &amp; horaires</strong> pour apparaître sur la carte du mode restauration"
+msgstr "🚚 Ou <strong>spésialité</strong> afich sor la fich piblik ; sonzé a deklaré ou <strong>endro é orèr</strong> pou aparètr sor la kart mod restorasyon"
+
+msgid "🍽️ Votre <strong>carte</strong> et vos <strong>horaires</strong> s'affichent sur la fiche publique ; pensez à géolocaliser vos points pour apparaître sur la carte du mode restauration"
+msgstr "🍽️ Ou <strong>kart</strong> é ou <strong>orèr</strong> afich sor la fich piblik ; sonzé a zéolokalizé ou pwin pou aparètr sor la kart mod restorasyon"
+
+msgid "%(emoji)s Votre espace %(nom)s en bref"
+msgstr "%(emoji)s Ou espas %(nom)s an brèf"
+
+msgid "Aide adaptée à votre métier : %(a)s"
+msgstr "Éd pou ou métièr : %(a)s"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients (messagerie SMTP propre configurable)"
+msgstr "Newsletter de %(r)s, anons ponktuel — difizion imèl a klian (mesazri SMTP propre konfigirabl)"
+
+msgid "Newsletter de %(r)s, annonces ponctuelles — diffusion e-mail aux clients avec la messagerie de l'espace"
+msgstr "Newsletter de %(r)s, anons ponktuel — difizion imèl a klian avèk la mesazri l’espas"
+
+msgid "<strong>%(t)s</strong> selon votre métier, profil, messagerie, visibilité, rythme de publication"
+msgstr "<strong>%(t)s</strong> an fonksyon ou métièr, profil, mesazri, vizibilité, ritm piblikasion"
+
+msgid "🧾 Votre <strong>%(c)s</strong> se gère dans Publications"
+msgstr "🧾 Ou <strong>%(c)s</strong> zér an Piblikasion"
+
+msgid "🚜 Vocabulaire et paniers adaptés à la %(r)s ; pensez à déclarer vos stands de <strong>marchés 🎪</strong> et <strong>boutiques 🏪</strong> pour apparaître sur la carte du mode marchés &amp; boutiques"
+msgstr "🚜 Vokabilèr é panièr adapté a %(r)s ; sonzé a deklaré ou stand de <strong>marché 🎪</strong> é <strong>boutik 🏪</strong> pou aparètr sor la kart mod marché é boutik"
+
+msgid "🧺 Le portail en bref"
+msgstr "🧺 Lo portal an brèf"
+
+msgid "🔍 Trouver"
+msgstr "🔍 Trouv"
+
+msgid "3 modes : 🥬 producteurs locaux · 🍽️ traiteurs &amp; foodtrucks · 🎪 marchés &amp; boutiques"
+msgstr "3 mod : 🥬 prodiktèr lokal · 🍽️ tratèr é foodtruck · 🎪 marché é boutik"
+
+msgid "Filtres (bio, permaculture…), département / code postal, carte, météo"
+msgstr "Filtr (bio, permakiltir…), dépatman / kod postal, kart, méteo"
+
+msgid "🏠 Fiches"
+msgstr "🏠 Fich"
+
+msgid "Fiche producteur : vitrine, récoltes de la semaine, paniers, horaires, contact"
+msgstr "Fich prodiktèr : vitrin, rekolt la semenn, panièr, orèr, kontak"
+
+msgid "Fiches marchés &amp; boutiques de producteurs ; liens itinéraire OSM / Google Maps"
