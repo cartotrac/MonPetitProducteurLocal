@@ -10,6 +10,8 @@ import time
 import urllib.parse
 import urllib.request
 
+from django.utils.translation import gettext
+
 DUREE_CACHE = 1800          # secondes
 DUREE_CACHE_GEO = 86400     # géocodage : 24 h
 
@@ -78,6 +80,15 @@ def _coordonnees(exploitant):
     return coords
 
 
+def _traduit(synthese):
+    """Traduit le libellé à la lecture, sans figer la langue dans le cache."""
+    if synthese is None:
+        return None
+    resultat = dict(synthese)
+    resultat["libelle"] = gettext(resultat["libelle"])
+    return resultat
+
+
 def meteo_synthese(exploitant):
     """Météo en direct à l'exploitation : température, min/max du jour,
     vent, pluie. None si indisponible (pas de localisation / réseau)."""
@@ -88,7 +99,7 @@ def meteo_synthese(exploitant):
     maintenant = time.time()
     cle = ("meteo", latitude, longitude)
     if cle in _cache and maintenant - _cache[cle][0] < DUREE_CACHE:
-        return _cache[cle][1]
+        return _traduit(_cache[cle][1])
     parametres = urllib.parse.urlencode({
         "latitude": latitude, "longitude": longitude,
         "current": "temperature_2m,weather_code,wind_speed_10m",
@@ -98,11 +109,11 @@ def meteo_synthese(exploitant):
         donnees = _charger(
             "https://api.open-meteo.com/v1/forecast?" + parametres)
     except Exception:
-        return _cache[cle][1] if cle in _cache else None
+        return _traduit(_cache[cle][1] if cle in _cache else None)
     actuel = donnees.get("current") or {}
     jour = donnees.get("daily") or {}
     if "weather_code" not in actuel or not jour.get("temperature_2m_max"):
-        return _cache[cle][1] if cle in _cache else None
+        return _traduit(_cache[cle][1] if cle in _cache else None)
     emoji, libelle = CODES_METEO.get(actuel["weather_code"], ("🌡", "Météo"))
     synthese = {
         "emoji": emoji,
@@ -115,4 +126,4 @@ def meteo_synthese(exploitant):
         "lieu": exploitant.ville or exploitant.nom_espace,
     }
     _cache[cle] = (maintenant, synthese)
-    return synthese
+    return _traduit(synthese)

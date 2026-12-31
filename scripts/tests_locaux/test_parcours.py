@@ -1414,6 +1414,75 @@ check("i18n pro : dashboard FR inchangé",
       and "Mes clients" in r43fr.content.decode())
 
 
+# ------------- 44. livraison, météo et publication : i18n FR/EN (V5.2)
+import time  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+from django.utils.translation import gettext  # noqa: E402
+from portal import meteo as meteo_v52  # noqa: E402
+from portal.views import _phrase_jours, _phrase_jours_pluriel  # noqa: E402
+
+# Le cache météo doit conserver le libellé source et traduire à chaque lecture.
+exploitant_meteo_v52 = SimpleNamespace(
+    latitude=12.3456, longitude=98.7654, ville="Test", nom_espace="Test")
+cle_meteo_v52 = ("meteo", 12.3456, 98.7654)
+meteo_v52._cache[cle_meteo_v52] = (
+    time.time(), {"libelle": "Ciel dégagé"})
+try:
+    with override("en"):
+        check("i18n pro V5.2 : cache météo EN — libellé traduit à la lecture",
+              meteo_v52.meteo_synthese(exploitant_meteo_v52)["libelle"]
+              == "Clear sky")
+    with override("fr"):
+        check("i18n pro V5.2 : cache météo FR — même cache, libellé source",
+              meteo_v52.meteo_synthese(exploitant_meteo_v52)["libelle"]
+              == "Ciel dégagé")
+finally:
+    meteo_v52._cache.pop(cle_meteo_v52, None)
+
+with override("en"):
+    check("i18n pro V5.2 : phrase de livraison EN — le jeudi",
+          _phrase_jours([4]) == "on Thursday", _phrase_jours([4]))
+    check("i18n pro V5.2 : phrase de marché EN — tous les jeudis",
+          _phrase_jours_pluriel([4]) == "every Thursday",
+          _phrase_jours_pluriel([4]))
+    check("i18n pro V5.2 : météo EN — Ciel dégagé",
+          gettext("Ciel dégagé") == "Clear sky", gettext("Ciel dégagé"))
+with override("fr"):
+    check("i18n pro V5.2 : phrase de livraison FR inchangée",
+          _phrase_jours([4]) == "le jeudi", _phrase_jours([4]))
+    check("i18n pro V5.2 : phrase de marché FR inchangée",
+          _phrase_jours_pluriel([4]) == "tous les jeudis",
+          _phrase_jours_pluriel([4]))
+    check("i18n pro V5.2 : météo FR inchangée",
+          gettext("Ciel dégagé") == "Ciel dégagé")
+
+r44 = c39p.get("/en/espace-pro/")
+html44 = r44.content.decode()
+check("i18n pro V5.2 : dashboard EN — livraisons et créneau du marché traduits",
+      r44.status_code == 200 and "Deliveries" in html44
+      and "every Wednesday" in html44 and "tous les mercredis" not in html44,
+      r44.status_code)
+r44fr = c39p.get("/espace-pro/")
+html44fr = r44fr.content.decode()
+check("i18n pro V5.2 : dashboard FR inchangé — livraisons et marché",
+      r44fr.status_code == 200 and "Livraisons" in html44fr
+      and "tous les mercredis" in html44fr, r44fr.status_code)
+
+r44form = c39p.get("/en/espace-pro/?lundi=2026-12-28")
+html44form = r44form.content.decode()
+check("i18n pro V5.2 : formulaire de publication EN traduit",
+      r44form.status_code == 200 and "Week of" in html44form
+      and "Visible to customers" in html44form
+      and "Publiée aux clients" not in html44form, r44form.status_code)
+r44formfr = c39p.get("/espace-pro/?lundi=2026-12-28")
+check("i18n pro V5.2 : formulaire de publication FR inchangé",
+      r44formfr.status_code == 200
+      and "Semaine du" in r44formfr.content.decode()
+      and "Publiée aux clients" in r44formfr.content.decode(),
+      r44formfr.status_code)
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

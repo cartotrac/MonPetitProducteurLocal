@@ -2202,3 +2202,504 @@ msgstr "November"
 
 msgid "décembre"
 msgstr "December"
+
+# V5.2 — phrases de livraison, météo et saisie de récolte
+msgid "Max"
+msgstr "Max"
+
+msgid "min"
+msgstr "min"
+
+msgid "vent"
+msgstr "wind"
+
+msgid "pluie du jour"
+msgstr "rain today"
+
+msgid "météo en direct"
+msgstr "live weather"
+
+msgid "Date et heure du jour"
+msgstr "Today's date and time"
+
+msgid "Nous sommes le"
+msgstr "Today is"
+
+msgid "il est"
+msgstr "It is"
+
+msgid "🗓️ Livraisons :"
+msgstr "🗓️ Deliveries:"
+
+msgid "📍 Livraisons :"
+msgstr "📍 Deliveries:"
+
+msgid "Semaine du"
+msgstr "Week of"
+
+msgid "Publiée aux clients"
+msgstr "Visible to customers"
+
+msgid "Modifiez la date pour déplacer cette publication vers une autre période (impossible si une publication y existe déjà)."
+msgstr "Change the date to move this publication to another period (not possible if a publication already exists there)."
+
+msgid "Note de la période"
+msgstr "Period note"
+
+msgid "Ex : premières tomates de la saison !"
+msgstr "E.g. first tomatoes of the season!"
+
+msgid "Reprendre les valeurs d'une autre publication :"
+msgstr "Reuse values from another publication:"
+
+msgid "↩️ Recharger"
+msgstr "↩️ Reload"
+
+msgid "Nouveau"
+msgstr "New"
+
+msgid "— absent du catalogue ? créez-le ici : ➕ l'ajoute au catalogue actif et à cette publication, sans rechargement"
+msgstr "— missing from the catalogue? create it here: ➕ adds it to the active catalogue and this publication, without reloading"
+
+msgid "Rubrique"
+msgstr "Section"
+
+msgid "— sans rubrique —"
+msgstr "— no section —"
+
+msgid "✨ Nouvelle rubrique…"
+msgstr "✨ New section…"
+
+msgid "Nom de la nouvelle rubrique"
+msgstr "Name of the new section"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Facultatif : cliquez pour choisir, un emoji est deviné sinon"
+msgstr "Optional: click to choose, an emoji is guessed otherwise"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Ex : Butternut"
+msgstr "E.g. Butternut"
+
+msgid "Quantité estimée (facultatif)"
+msgstr "Estimated quantity (optional)"
+
+msgid "Ex : 20"
+msgstr "E.g. 20"
+
+msgid "Prix €"
+msgstr "Price €"
+
+msgid "Ex : 4,50"
+msgstr "E.g. 4.50"
+
+msgid "Devient son prix de référence au catalogue et son prix dans cette publication"
+msgstr "Becomes its reference price in the catalogue and its price in this publication"
+
+msgid "Unité"
+msgstr "Unit"
+
+msgid "le kg"
+msgstr "kg"
+
+msgid "la pièce"
+msgstr "piece"
+
+msgid "la botte"
+msgstr "bunch"
+
+msgid "la barquette"
+msgstr "punnet"
+
+msgid "✨ personnalisée…"
+msgstr "✨ custom…"
+
+msgid "Ex : le panier"
+msgstr "E.g. the basket"
+
+msgid "Libellé libre (16 caractères max)"
+msgstr "Free label (16 characters max)"
+
+msgid "Créer l'article : ajouté au catalogue actif et à la publication en cours"
+msgstr "Create the item: added to the active catalogue and the current publication"
+
+msgid "➕ crée l'article immédiatement ; ses quantité et prix sont retenus avec le reste au 💾."
+msgstr "➕ creates the item immediately; its quantity and price are kept with the rest on 💾."
+
+msgid "Rubriques restées sans"
+msgstr "Sections left without"
+
+msgid "retenu"
+msgstr "selected"
+
+msgid "— repliées en bas de la publication : rien n'en apparaît sur la vitrine ni chez les clients tant qu'un article n'y est pas retenu"
+msgstr "— collapsed at the bottom of the publication: nothing appears on the storefront or to customers until an item is selected"
+
+msgid "➕ Nouvelle rubrique : glissez-déposez ici un article pour créer une rubrique"
+msgstr "➕ New section: drag and drop an item here to create a section"
+
+msgid "Ctrl + Entrée (ou ⌘ + Entrée) enregistre aussi la publication"
+msgstr "Ctrl + Enter (or ⌘ + Enter) also saves the publication"
+
+msgid "Enregistrer la"
+msgstr "Save the"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "retenues sur"
+msgstr "selected on"
+
+msgid "retenue sur"
+msgstr "selected on"
+
+msgid "au catalogue"
+msgstr "in the catalogue"
+
+msgid "Réordre des rubriques non enregistré"
+msgstr "Section reordering not saved"
+
+msgid "Rechargez la page et réessayez"
+msgstr "Reload the page and try again"
+
+msgid "Déplacement non enregistré"
+msgstr "Move not saved"
+
+msgid "Nom de la nouvelle rubrique où placer"
+msgstr "Name of the new section to move to"
+
+msgid "Nom vide : le déplacement est annulé, la ligne reste dans sa rubrique."
+msgstr "Empty name: the move is cancelled, the line stays in its section."
+
+msgid "créée"
+msgstr "created"
+
+msgid "y est classé"
+msgstr "is classified there"
+
+msgid "Enregistrez vos saisies (💾) puis rechargez la page pour voir la rubrique."
+msgstr "Save your entries (💾) then reload the page to see the section."
+
+msgid "Nouveau nom de la rubrique"
+msgstr "New section name"
+
+msgid "Renommage refusé : recharger la page."
+msgstr "Rename refused: reload the page."
+
+msgid "Renommage non enregistré. Recharger la page et réessayer."
+msgstr "Rename not saved. Reload the page and try again."
+
+msgid "Donnez un nom à l'article."
+msgstr "Give the item a name."
+
+msgid "Saisissez le libellé de l'unité personnalisée."
+msgstr "Enter the custom unit label."
+
+msgid "Donnez le nom de la nouvelle rubrique."
+msgstr "Give the new section a name."
+
+msgid "Création refusée. Réessayez."
+msgstr "Creation refused. Try again."
+
+msgid "Création non enregistrée. Recharger la page et réessayer."
+msgstr "Creation not saved. Reload the page and try again."
+
+msgid "Glissez le titre pour réordonner la rubrique"
+msgstr "Drag the title to reorder the section"
+
+msgid "Renommer la rubrique (répercuté partout)"
+msgstr "Rename the section (applied everywhere)"
+
+msgid "Produit"
+msgstr "Product"
+
+msgid "Prix unitaire (€)"
+msgstr "Unit price (€)"
+
+msgid "Importer toute la rubrique"
+msgstr "Import the whole section"
+
+msgid "Chacun reprend son prix de référence et entre dans la publication."
+msgstr "Each one keeps its reference price and is added to the publication."
+
+msgid "Légumes"
+msgstr "Vegetables"
+
+msgid "Fruits"
+msgstr "Fruit"
+
+msgid "Crèmerie"
+msgstr "Dairy"
+
+msgid "Boulangerie & douceurs"
+msgstr "Bakery & sweets"
+
+msgid "Viandes & poissons"
+msgstr "Meat & fish"
+
+msgid "Boissons"
+msgstr "Drinks"
+
+msgid "Ferme & élevage"
+msgstr "Farm & livestock"
+
+msgid "Divers"
+msgstr "Miscellaneous"
+
+msgid "Tous"
+msgstr "All"
+
+msgid "Filtrez par famille, ou tapez librement votre émoji dans le champ."
+msgstr "Filter by family, or freely type your emoji in the field."
+
+msgid "retenues"
+msgstr "selected"
+
+msgid "retenue"
+msgstr "selected"
+
+msgid "rubriques"
+msgstr "sections"
+
+msgid "rubrique"
+msgstr "section"
+
+msgid "Saisie d'une publication"
+msgstr "Publication entry"
+
+msgid "enregistrer"
+msgstr "save"
+
+msgid "Un"
+msgstr "One"
+
+msgid "entre dans la publication dès que sa quantité OU son prix est saisi"
+msgstr "is added to the publication as soon as its quantity OR price is entered"
+
+msgid "➕ : importer du catalogue un article non affiché"
+msgstr "➕: import an unlisted item from the catalogue"
+
+msgid "ouvrir / fermer cette aide"
+msgstr "open / close this help"
+
+msgid "Glissez le titre pour réordonner la rubrique (ordre enregistré au catalogue actif, suivi partout)"
+msgstr "Drag the title to reorder the section (order saved in the active catalogue, followed everywhere)"
+
+msgid "Renommer la rubrique : répercuté sur le catalogue actif, toutes les publications et la vitrine"
+msgstr "Rename the section: applied to the active catalogue, all publications and the storefront"
+
+msgid "réf."
+msgstr "ref."
+
+msgid "quantité…"
+msgstr "quantity…"
+
+msgid "Prix de référence du catalogue"
+msgstr "Catalogue reference price"
+
+msgid "cliquez ➕ ou saisissez pour retenir ce produit"
+msgstr "click ➕ or enter a value to select this product"
+
+msgid "Importer ce produit dans la publication (son prix de référence est repris)"
+msgstr "Import this product into the publication (its reference price is reused)"
+
+msgid "Importe la rubrique entière : chaque produit reprend son prix de référence et entre dans la publication"
+msgstr "Import the whole section: each product keeps its reference price and is added to the publication"
+
+msgid "➕ Importer les"
+msgstr "➕ Import the"
+
+msgid "produits non affichés"
+msgstr "unlisted products"
+
+msgid "produit non affiché"
+msgstr "unlisted product"
+
+msgid "Glissez cette ligne pour la déplacer dans la rubrique ou vers une autre rubrique ;"
+msgstr "Drag this line to move it within the section or to another section;"
+
+msgid "⛔ la retire de la publication"
+msgstr "⛔ removes it from the publication"
+
+msgid "Importé depuis la liste"
+msgstr "Imported from the list"
+
+msgid "Article créé par vous"
+msgstr "Item created by you"
+
+msgid "Éditer l'article : libellé, prix de référence, illustration, descriptif"
+msgstr "Edit the item: label, reference price, illustration, description"
+
+msgid "reprise"
+msgstr "reused"
+
+msgid "Retirer de la publication : quantité et prix vidés, la ligne quittera la publication au prochain 💾"
+msgstr "Remove from the publication: quantity and price cleared, the line will leave the publication at the next 💾"
+
+msgid "le {jour}"
+msgstr "on {jour}"
+
+msgid "du {debut} au {fin}"
+msgstr "from {debut} to {fin}"
+
+msgid "le {jours} et le {dernier}"
+msgstr "on {jours} and {dernier}"
+
+msgid "tous les {jour}s"
+msgstr "every {jour}"
+
+msgid "les {jour}s"
+msgstr "on {jour}s"
+
+msgid "{precedents} et {dernier}"
+msgstr "{precedents} and {dernier}"
+
+msgid "{texte} soir"
+msgstr "{texte} in the evening"
+
+msgid "de {debut} à {fin}"
+msgstr "from {debut} to {fin}"
+
+msgid "📍 Retirez vos colis sur place {horaires}"
+msgstr "📍 Collect your parcels on site {horaires}"
+
+msgid "🏪 {nom} ({ville}) : ouverte {horaires}"
+msgstr "🏪 {nom} ({ville}): open {horaires}"
+
+msgid "🎪 {nom} ({ville}) : {horaires}"
+msgstr "🎪 {nom} ({ville}): {horaires}"
+
+msgid "🚚 Emplacement « {nom} » ({ville}) : installé {horaires}"
+msgstr "🚚 {nom} ({ville}): available {horaires}"
+
+msgid "📍 Retirez vos colis à « {nom} » ({ville}) {horaires}"
+msgstr "📍 Collect your parcels at ‘{nom}’ ({ville}) {horaires}"
+
+msgid "Ciel dégagé"
+msgstr "Clear sky"
+
+msgid "Plutôt dégagé"
+msgstr "Mostly clear"
+
+msgid "Partiellement nuageux"
+msgstr "Partly cloudy"
+
+msgid "Couvert"
+msgstr "Overcast"
+
+msgid "Brouillard"
+msgstr "Fog"
+
+msgid "Brouillard givrant"
+msgstr "Freezing fog"
+
+msgid "Bruine légère"
+msgstr "Light drizzle"
+
+msgid "Bruine"
+msgstr "Drizzle"
+
+msgid "Bruine forte"
+msgstr "Heavy drizzle"
+
+msgid "Pluie légère"
+msgstr "Light rain"
+
+msgid "Pluie"
+msgstr "Rain"
+
+msgid "Pluie forte"
+msgstr "Heavy rain"
+
+msgid "Pluie verglaçante"
+msgstr "Freezing rain"
+
+msgid "Pluie verglaçante forte"
+msgstr "Heavy freezing rain"
+
+msgid "Neige légère"
+msgstr "Light snow"
+
+msgid "Neige"
+msgstr "Snow"
+
+msgid "Neige forte"
+msgstr "Heavy snow"
+
+msgid "Grains de neige"
+msgstr "Snow grains"
+
+msgid "Averses légères"
+msgstr "Light showers"
+
+msgid "Averses"
+msgstr "Showers"
+
+msgid "Averses fortes"
+msgstr "Heavy showers"
+
+msgid "Averses de neige"
+msgstr "Snow showers"
+
+msgid "Averses de neige fortes"
+msgstr "Heavy snow showers"
+
+msgid "Orage"
+msgstr "Thunderstorm"
+
+msgid "Orage avec grêle"
+msgstr "Thunderstorm with hail"
+
+msgid "Orage violent avec grêle"
+msgstr "Severe thunderstorm with hail"
+
+msgid "Météo"
+msgstr "Weather"
+
+msgid "Ajoutez d'abord des %(articles)s à votre catalogue (par exemple via « Importer des produits types »)."
+msgstr "First add some %(articles)s to your catalogue (for example via ‘Import standard products’)."
+
+
+# V5.2 — jours et fréquences dynamiques des créneaux
+msgid "lundi"
+msgstr "Monday"
+
+msgid "mardi"
+msgstr "Tuesday"
+
+msgid "mercredi"
+msgstr "Wednesday"
+
+msgid "jeudi"
+msgstr "Thursday"
+
+msgid "vendredi"
+msgstr "Friday"
+
+msgid "samedi"
+msgstr "Saturday"
+
+msgid "dimanche"
+msgstr "Sunday"
+
+msgid "Chaque semaine"
+msgstr "Every week"
+
+msgid "Une semaine sur deux"
+msgstr "Every two weeks"
+
+msgid "Une fois par mois"
+msgstr "Once a month"
+
+
+# V5.2 — messages JavaScript du formulaire
+msgid "erreur"
+msgstr "error"
+
+msgid "Retenue retirée : elle quittera la publication au 💾 (re-cliquez pour annuler après avoir ressaisi)"
+msgstr "Selection removed: it will leave the publication at 💾 (click again to cancel after re-entering values)"
+
