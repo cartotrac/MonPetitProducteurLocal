@@ -259,3 +259,51 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - V5.2 : phrases de livraison, météo et gabarit `_saisie_recolte.html`.
 - Extensions aux autres pages pros et aux autres langues après validation
   du rendu anglais.
+
+## Journal d’itération — V5.2, livraison, météo et publication i18n FR/EN
+
+### Périmètre validé
+
+- Seconde passe de traduction des pages pros, en français et anglais.
+- Phrases de livraison du dashboard : jours, périodes, horaires, soir et
+  libellés des points de retrait ou de vente.
+- Météo : libellés des codes et titres du bloc dashboard.
+- Formulaire de publication `_saisie_recolte.html` et ses gabarits inclus
+  `_saisie_groupe.html` et `_saisie_ligne.html`, y compris les libellés
+  JavaScript et les compteurs conditionnels.
+
+### Fichiers modifiés
+
+- `portal/views.py` : `gettext` sur les motifs de phrases avec
+  placeholders, afin de conserver la grammaire française et permettre
+  leur réordonnancement en anglais.
+- `portal/meteo.py` : traduction du libellé retourné par
+  `meteo_synthese`, à la lecture du cache pour ne pas figer la langue de la
+  première requête.
+- `templates/portal/pro/dashboard.html` : titres « Livraisons », bloc
+  météo et libellés associés.
+- `templates/portal/pro/_saisie_recolte.html`, `_saisie_groupe.html` et
+  `_saisie_ligne.html` : `{% load i18n %}`, `{% trans %}` et un
+  `{% blocktrans %}` pour le message d’invite au catalogue.
+- `locale/en/LC_MESSAGES/django.po` : msgids et traductions anglaises
+  V5.2, sans doublons, y compris les jours et fréquences passés
+  dynamiquement par `gettext`.
+- `scripts/tests_locaux/test_parcours.py` : section 44 (phrases FR/EN,
+  météo, dashboard et formulaire de publication).
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` de `portal/meteo.py`, `portal/views.py` et du script de
+  tests.
+- Audit statique des balises `trans` et `blocktrans` des gabarits modifiés.
+- Compilation locale avec `scripts/compacter_catalogues.py` : 891 entrées,
+  contrôle `.mo` OK ; simulation des phrases « every Wednesday »,
+  « on Thursday », « from Monday to Friday » et « Clear sky » validée.
+- La CI compile les catalogues `.po` vers `.mo` avant la suite « parcours » ;
+  le check « parcours » reste à valider sur la PR V5.2.
+
+### Reste à faire
+
+- Valider le rendu anglais sur préproduction, puis étendre la traduction
+  aux autres pages pros et aux autres langues.

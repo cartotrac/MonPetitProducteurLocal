@@ -1558,6 +1558,11 @@ JOURS_NOMS = {1: "lundi", 2: "mardi", 3: "mercredi", 4: "jeudi",
               5: "vendredi", 6: "samedi", 7: "dimanche"}
 
 
+def _jour_nom(jour):
+    """Nom du jour traduit (lundi -> Monday en anglais)."""
+    return gettext(JOURS_NOMS[jour])
+
+
 def _heure_courte(t):
     """18:30 -> « 18h30 », 08:00 -> « 8h »."""
     return t.strftime("%Hh%M").replace("h00", "h").lstrip("0")
@@ -1570,12 +1575,13 @@ def _phrase_jours(jours):
     if not jours:
         return ""
     if len(jours) == 1:
-        return "le " + JOURS_NOMS[jours[0]]
+        return gettext("le {jour}").format(jour=_jour_nom(jours[0]))
     if jours == list(range(jours[0], jours[-1] + 1)):
-        return (f"du {JOURS_NOMS[jours[0]]} au "
-                f"{JOURS_NOMS[jours[-1]]}")
-    return ("le " + ", ".join(JOURS_NOMS[j] for j in jours[:-1])
-            + " et le " + JOURS_NOMS[jours[-1]])
+        return gettext("du {debut} au {fin}").format(
+            debut=_jour_nom(jours[0]), fin=_jour_nom(jours[-1]))
+    return gettext("le {jours} et le {dernier}").format(
+        jours=", ".join(_jour_nom(j) for j in jours[:-1]),
+        dernier=_jour_nom(jours[-1]))
 
 
 def _phrase_jours_pluriel(jours):
@@ -1583,12 +1589,14 @@ def _phrase_jours_pluriel(jours):
     [2, 4] -> « les mardis et les jeudis »."""
     jours = sorted(jours)
     if len(jours) == 1:
-        return "tous les " + JOURS_NOMS[jours[0]] + "s"
+        return gettext("tous les {jour}s").format(jour=_jour_nom(jours[0]))
     if jours == list(range(jours[0], jours[-1] + 1)):
-        return (f"du {JOURS_NOMS[jours[0]]} au "
-                f"{JOURS_NOMS[jours[-1]]}")
-    return ("les " + "s, les ".join(JOURS_NOMS[j] for j in jours[:-1])
-            + "s et les " + JOURS_NOMS[jours[-1]] + "s")
+        return gettext("du {debut} au {fin}").format(
+            debut=_jour_nom(jours[0]), fin=_jour_nom(jours[-1]))
+    jetons = [gettext("les {jour}s").format(jour=_jour_nom(j))
+              for j in jours]
+    return gettext("{precedents} et {dernier}").format(
+        precedents=", ".join(jetons[:-1]), dernier=jetons[-1])
 
 
 def _phrases_point(point, creneaux):
@@ -1617,29 +1625,35 @@ def _phrases_point(point, creneaux):
                  else _phrase_jours(groupe["jours"]))
         # « soir » si toutes les plages commencent à 17h ou plus tard
         if all(d.hour >= 17 for d, _ in signature):
-            texte += " soir"
-        plages_txt = " et ".join(
-            f"de {_heure_courte(d)} à {_heure_courte(f)}"
+            texte = gettext("{texte} soir").format(texte=texte)
+        sep_et = " " + gettext("et") + " "
+        plages_txt = sep_et.join(
+            gettext("de {debut} à {fin}").format(
+                debut=_heure_courte(d), fin=_heure_courte(f))
             for d, f in signature)
         partie = f"{texte} {plages_txt}"
         freqs = set(groupe["freqs"])
         if freqs and freqs != {CreneauLivraison.Frequence.HEBDO}:
-            libelles = [dict(CreneauLivraison.Frequence.choices)[fr]
-                        .lower() for fr in freqs]
+            libelles = [gettext(dict(CreneauLivraison.Frequence.choices)[fr]).lower()
+                        for fr in freqs]
             partie += " (" + ", ".join(libelles) + ")"
         parties.append(partie)
     horaires = ", ".join(parties)
     if point is None:
-        return f"📍 Retirez vos colis sur place {horaires}"
+        return gettext("📍 Retirez vos colis sur place {horaires}").format(
+            horaires=horaires)
     if point.type_point == PointLivraison.Type.BOUTIQUE:
-        return (f"🏪 {point.nom} ({point.ville}) : ouverte {horaires}")
+        return gettext("🏪 {nom} ({ville}) : ouverte {horaires}").format(
+            nom=point.nom, ville=point.ville, horaires=horaires)
     if est_marche:
-        return f"🎪 {point.nom} ({point.ville}) : {horaires}"
+        return gettext("🎪 {nom} ({ville}) : {horaires}").format(
+            nom=point.nom, ville=point.ville, horaires=horaires)
     if (point.type_point
             == PointLivraison.Type.EMPLACEMENT):
-        return (f"🚚 Emplacement « {point.nom} » ({point.ville}) : "
-                f"installé {horaires}")
-    return f"📍 Retirez vos colis à « {point.nom} » ({point.ville}) {horaires}"
+        return gettext("🚚 Emplacement « {nom} » ({ville}) : installé {horaires}").format(
+            nom=point.nom, ville=point.ville, horaires=horaires)
+    return gettext("📍 Retirez vos colis à « {nom} » ({ville}) {horaires}").format(
+        nom=point.nom, ville=point.ville, horaires=horaires)
 
 
 def _phrases_livraison(exploitant):

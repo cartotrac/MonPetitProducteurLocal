@@ -19,19 +19,19 @@
   <span class="meteo-emoji">{{ meteo.emoji }}</span>
   <div>
     <strong>{{ meteo.temperature }} °C — {{ meteo.libelle }}</strong>
-    <div class="muted">Max {{ meteo.max }} °C / min {{ meteo.min }} °C ·
-      vent {{ meteo.vent }} km/h · pluie du jour : {{ meteo.pluie }} mm</div>
-    <div class="muted meteo-lieu">📍 {{ meteo.lieu }} — météo en direct</div>
+    <div class="muted">{% trans "Max" %} {{ meteo.max }} °C / {% trans "min" %} {{ meteo.min }} °C ·
+      {% trans "vent" %} {{ meteo.vent }} km/h · {% trans "pluie du jour" %} : {{ meteo.pluie }} mm</div>
+    <div class="muted meteo-lieu">📍 {{ meteo.lieu }} — {% trans "météo en direct" %}</div>
   </div>
-  <div class="meteo-date muted" title="Date et heure du jour">
-    Nous sommes le {% now "l j F Y" %},<br>il est {% now "H:i" %}
+  <div class="meteo-date muted" title="{% trans 'Date et heure du jour' %}">
+    {% trans "Nous sommes le" %} {% now "l j F Y" %},<br>{% trans "il est" %} {% now "H:i" %}
   </div>
 </div>
 {% endif %}
 
 {% if phrases_livraison %}
 <div class="points-defile-bande">
-  <span class="points-defile-titre">🗓️ Livraisons :</span>
+  <span class="points-defile-titre">{% trans "🗓️ Livraisons :" %}</span>
   <div class="points-defile">
     <div class="points-defile-piste">
       {% for phrase in phrases_livraison %}<span class="point-puce">{{ phrase }}</span>{% endfor %}
@@ -41,7 +41,7 @@
 </div>
 {% elif points %}
 <div class="points-defile-bande">
-  <span class="points-defile-titre">📍 Livraisons :</span>
+  <span class="points-defile-titre">{% trans "📍 Livraisons :" %}</span>
   <div class="points-defile">
     <div class="points-defile-piste">
       {% for p in points %}<span class="point-puce">{{ p.emoji_type }} {{ p.nom }} — {{ p.ville }}{% if p.code_postal %} ({{ p.code_postal }}){% endif %}</span>{% endfor %}
