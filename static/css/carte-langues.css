@@ -193,3 +193,105 @@ html.dark .label-langue {
 .legende-sous-carte .map-legend .legend-titre {
   grid-column: 1 / -1;
 }
+
+/* ===== V5.13 — outils de localisation au-dessus de la carte ===== */
+.map-outils {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0 0 0.65rem;
+}
+.map-outil-recherche {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+.map-outil-recherche.ctrl-recherche,
+.map-outil-recherche .ctrl-recherche,
+.map-outil-recherche .recherche-boite {
+  width: 100%;
+}
+.map-outil-recherche .recherche-boite {
+  padding: 0;
+}
+.map-outil-recherche input.recherche-input {
+  width: 100%;
+  max-width: none;
+  min-height: 2.65rem;
+}
+.map-outil-recherche .recherche-liste {
+  left: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.map-outil-navigation {
+  flex: none;
+}
+.map-outil-navigation.ctrl-geoloc,
+.map-outil-navigation .ctrl-geoloc {
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+}
+.map-outil-navigation .btn-geoloc-cible {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--bord, #c9d6bd);
+  border-radius: 8px;
+  background: var(--accent-light, #f1f8e9);
+}
+html.dark .map-outil-navigation .btn-geoloc-cible {
+  color: #e6e4da;
+  background: #26301f;
+  border-color: #55624a;
+}
+
+/* Les modes restant sur la carte forment une barre horizontale en bas
+   à gauche ; les filtres actifs conservent le coin supérieur droit. */
+#carte-recherche .mode-carte {
+  flex-direction: row;
+  flex-wrap: wrap;
+  max-width: 24rem;
+  max-width: min(100%, 24rem);
+}
+#carte-recherche .mode-carte a {
+  margin: 0;
+}
+.langues-legende[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .map-outils {
+    gap: 0.5rem;
+  }
+  .map-outil-recherche {
+    flex-basis: 10rem;
+  }
+  .map-outil-navigation .btn-geoloc-cible {
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    padding: 0.3rem 0.4rem;
+  }
+  #carte-recherche .mode-carte {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .map-outils {
+    flex-wrap: wrap;
+  }
+  .map-outil-recherche {
+    flex: 1 1 100%;
+  }
+  .map-outil-navigation {
+    align-self: flex-end;
+  }
+}
