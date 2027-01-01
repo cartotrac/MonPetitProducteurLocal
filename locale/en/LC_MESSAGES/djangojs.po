@@ -289,5 +289,5 @@ msgstr[1] "%(n)s producers"
 msgid "Monde (OSM)"
 msgstr "World (OSM)"
 
-msgid "Zones de langues (13)"
-msgstr "Language zones (13)"
+msgid "Zone de langue"
+msgstr "Language zone"

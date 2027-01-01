@@ -120,11 +120,15 @@
       </div>
       {{ adresse_moi|json_script:"adresse-moi" }}
       {% endif %}
+      <div class="map-outils">
+        <div id="recherche-localisation-carte" class="map-outil-recherche"></div>
+        <div id="navigation-carte" class="map-outil-navigation"></div>
+      </div>
       <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}"></div>
       <div id="legende-recherche" class="legende-sous-carte" aria-label="{% trans "Légende" %}"></div>
       <div class="langues-controles">
-        <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 {% trans "Langues" %} (officielles + régionales)</label>
-        <span class="muted">Langues officielles CLDR, co-officialités regroupées ; (nd) = langue non prise en charge. Contours progressifs et étiquettes calligraphiées selon le zoom. Sources : <a href="https://github.com/datasets/unicode-cldr" target="_blank" rel="noopener">CLDR</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public).</span>
+        <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 <span id="libelle-couche-langues">Zone de langue</span></label>
+        <span class="muted">Langues officielles CLDR, co-officialités regroupées. La légende suit les langues prises en charge visibles dans l’emprise. Contours progressifs et étiquettes calligraphiées selon le zoom. Sources : <a href="https://github.com/datasets/unicode-cldr" target="_blank" rel="noopener">CLDR</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public).</span>
         <div id="langues-legende" class="langues-legende"></div>
       </div>
       {{ carte_data|json_script:"donnees-carte" }}
@@ -602,7 +606,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=14"></script>
+  <script src="{% static 'js/search-map.js' %}?v=15"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la
