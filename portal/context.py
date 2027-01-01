@@ -74,6 +74,7 @@ DRAPEAUX_LANGUES = {
     "oc": "🏴", "ca": "🏴",
     # pas d'emoji drapeau pour la Galice ni le Pays basque : drapeau noir générique
     "gl": "🏴", "pt": "🇵🇹", "eu": "🏴", "de": "🇩🇪", "nl": "🇳🇱",
+    "gcf": "🇬🇵", "rcf": "🇷🇪",
 }
 
 # Drapeaux Wikimedia pour le badge de langue du bandeau et le sélecteur.
@@ -92,6 +93,8 @@ DRAPEAUX_LANGUES_IMAGES = {
     "eu": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Flag_of_the_Basque_Country.svg",
     "de": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Animated-Flag-Germany.gif",
     "nl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Animated-Flag-Netherlands.gif",
+    "gcf": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Flag_of_Guadeloupe_(Local).svg",
+    "rcf": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Proposed_flag_of_R%C3%A9union_(VAR).svg",
 }
 
 
