@@ -1896,7 +1896,7 @@ check("V5.12 : Brésil uniquement portugais et langues non cataloguées marquée
                       for code in f["properties"].get("codes", []))))
 check("V5.8 : sources et avertissement d'approximation documentés",
       any("Natural Earth" in s for s in geo58.get("metadata", {}).get("sources", []))
-      and "approx" in geo58.get("metadata", {}).get("avertissement", ""))
+      and "approch" in geo58.get("metadata", {}).get("avertissement", ""))
 
 
 # ------------- 51. guides utilisateur public et pro (V5.10)
