@@ -291,3 +291,7 @@ msgstr "World (OSM)"
 
 msgid "Zone de langue"
 msgstr "Language zone"
+
+# V5.14 — nom de la couche bioclimatique
+msgid "Zones bioclimatiques"
+msgstr "Bioclimatic zones"

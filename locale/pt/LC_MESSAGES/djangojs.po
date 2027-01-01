@@ -288,3 +288,7 @@ msgstr[1] "%(n)s produtores"
 # V5.13 — nom de la couche linguistique
 msgid "Zone de langue"
 msgstr "Zona de língua"
+
+# V5.14 — nom de la couche bioclimatique
+msgid "Zones bioclimatiques"
+msgstr "Zonas bioclimáticas"
