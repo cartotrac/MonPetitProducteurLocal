@@ -101,7 +101,7 @@ Object.keys(COUCHES_ADMIN).forEach(function (nom) {
    les contours ne se chargent qu'à la demande et les étiquettes ont leur
    propre seuil de zoom (zones mondiales puis zones régionales/insulaires). */
 var coucheLangues = L.layerGroup();
-var NOM_LAYER_LANGUES = "Zones de langues (13)";
+var NOM_LAYER_LANGUES = "Zones de langues";
 var SEUIL_LANGUES = 2;
 var languesChargees = false;
 var languesEnChargement = false;
@@ -233,20 +233,32 @@ function langueEstInsulaire(props) {
 }
 
 function langueEstRegionale(props) {
-  return props.approximatif === true && !langueEstInsulaire(props);
+  return props.type_zone === "langue_regionale" ||
+    (props.approximatif === true && !langueEstInsulaire(props));
+}
+
+function langueEstOfficielle(props) {
+  return props.type_zone === "langue_officielle_cldr" ||
+    (props.codes && props.codes.length > 0);
 }
 
 function configLangue(props) {
   if (langueEstInsulaire(props)) {
     return { geoMin: 5, labelMin: 6, extraZoom: 7, maxLabels: 2,
-      minArea: 0.01, distance: 0.25, regionale: false };
+      minArea: 0.01, distance: 0.25, regionale: false, officielle: false };
   }
   if (langueEstRegionale(props)) {
     return { geoMin: 3, labelMin: 4, extraZoom: 5, maxLabels: 3,
-      minArea: 0.08, distance: 0.65, regionale: true };
+      minArea: 0.08, distance: 0.65, regionale: true, officielle: false };
+  }
+  if (langueEstOfficielle(props)) {
+    // Les groupes off_* contiennent un tableau pays : leurs étiquettes sont
+    // créées par territoire, pas une seule étiquette pour tout le groupe.
+    return { geoMin: 2, labelMin: 3, extraZoom: 5, maxLabels: 100,
+      minArea: 2, distance: 2, regionale: false, officielle: true };
   }
   return { geoMin: 2, labelMin: props.zoom_label || 3, extraZoom: 4,
-    maxLabels: 4, minArea: 2, distance: 2, regionale: false };
+    maxLabels: 4, minArea: 2, distance: 2, regionale: false, officielle: false };
 }
 
 function styleLangue(feature) {
@@ -392,11 +404,15 @@ function zoomPolygone(props, config, metric) {
 
 function popupLangue(feature) {
   var p = feature.properties || {};
-  return "<strong>" + esc(p.natif || p.nom) + "</strong><br>" +
-    esc(p.nom) + "<br><span class=\"muted\">" +
+  var pays = Array.isArray(p.pays) ? p.pays.map(function (pays) {
+    return pays.nom;
+  }).join(", ") : "";
+  return "<strong>" + esc(p.label || p.natif || p.nom) + "</strong><br>" +
+    esc(p.nom) + (pays ? "<br><span class=\"muted\">" + esc(pays) + "</span>" : "") +
+    "<br><span class=\"muted\">" +
     esc(p.approximatif
       ? "Contour simplifié et approximatif"
-      : "Territoires CLDR, contours Natural Earth") + "</span>";
+      : "Langues officielles CLDR, contours Natural Earth") + "</span>";
 }
 
 // Un layer-group par langue, avec un layer par polygone : Leaflet peut ainsi
@@ -441,16 +457,73 @@ function angleLabel(feature, lat, lon) {
   return plusProche ? plusProche.angle : 0;
 }
 
+function nomLabelLangue(props) {
+  return props.label || props.natif || props.nom || props.code;
+}
+
+function metriqueProche(feature, lat, lon) {
+  var plusProche = null;
+  var distanceMin = Infinity;
+  polygonesAvecMetrics(feature).forEach(function (item) {
+    var distance = distanceLangue(lat, lon, item.metric.lat, item.metric.lon);
+    if (distance < distanceMin) {
+      distanceMin = distance;
+      plusProche = item.metric;
+    }
+  });
+  return plusProche;
+}
+
+function zoomLabelPays(metric, config) {
+  if (!metric) { return config.labelMin; }
+  if (!config.officielle) { return config.labelMin; }
+  // Les grands pays sont nommés plus tôt ; les micro-territoires attendent
+  // un zoom où leur contour est lisible.
+  if (metric.area >= 2) { return 3; }
+  if (metric.area >= 0.5) { return 4; }
+  if (metric.area >= 0.05) { return 5; }
+  return 6;
+}
+
 function specsLabels(feature, config, order) {
   var props = feature.properties || {};
   var metrics = metricsFeature(feature);
   var specs = [];
+  var nom = nomLabelLangue(props);
+
+  if (config.officielle && Array.isArray(props.pays)) {
+    // Une ancre par territoire évite qu'un groupe de plusieurs pays
+    // produise une étiquette unique au mauvais endroit (ex. Brésil).
+    props.pays.forEach(function (pays) {
+      if (pays.label_lat == null || pays.label_lon == null) { return; }
+      var lat = Number(pays.label_lat);
+      var lon = Number(pays.label_lon);
+      var metric = metriqueProche(feature, lat, lon);
+      specs.push({
+        code: props.code,
+        pays: pays.code,
+        nom: nom,
+        lat: lat,
+        lon: lon,
+        minZoom: zoomLabelPays(metric, config),
+        angle: metric ? metric.angle : 0,
+        principal: true,
+        priorite: 1,
+        order: order
+      });
+    });
+    // Les ancres pays suffisent pour les groupes multi-territoires : pas de
+    // second label calculé sur le centroïde du groupe, qui pourrait atterrir
+    // dans un pays voisin.
+    return specs;
+  }
+
   var mainZoom = config.regionale || langueEstInsulaire(props)
     ? config.labelMin : (props.zoom_label || config.labelMin);
   if (props.label_lat != null && props.label_lon != null) {
     specs.push({
       code: props.code,
-      nom: props.natif || props.nom || props.code,
+      nom: nom,
       lat: Number(props.label_lat),
       lon: Number(props.label_lon),
       minZoom: mainZoom,
@@ -460,8 +533,8 @@ function specsLabels(feature, config, order) {
       order: order
     });
   }
-  // Les grandes parties discontinues reçoivent un second label seulement à
-  // zoom élevé. Les petites communes et les micro-polygones sont ignorés.
+  // Les grandes parties discontinues régionales reçoivent un second label
+  // seulement à zoom élevé. Les micro-polygones sont ignorés.
   for (var i = 0; i < metrics.length && specs.length < config.maxLabels; i++) {
     var metric = metrics[i];
     if (metric.area < config.minArea) { continue; }
@@ -471,7 +544,7 @@ function specsLabels(feature, config, order) {
     if (proche) { continue; }
     specs.push({
       code: props.code,
-      nom: props.natif || props.nom || props.code,
+      nom: nom,
       lat: metric.lat,
       lon: metric.lon,
       minZoom: config.extraZoom,
@@ -632,8 +705,22 @@ function construireLegendeLangues(data) {
   var conteneur = document.getElementById("langues-legende");
   if (!conteneur) { return; }
   conteneur.innerHTML = "";
+  var catalogue = data.metadata && Array.isArray(data.metadata.langues_prises_en_charge)
+    ? data.metadata.langues_prises_en_charge : [];
+  var groupesMasques = 0;
   data.features.forEach(function (feature) {
     var p = feature.properties || {};
+    var codes = Array.isArray(p.codes) && p.codes.length ? p.codes : [p.code];
+    var regionale = p.type_zone === "langue_regionale" || p.regionale === true;
+    var dansCatalogue = !catalogue.length || codes.some(function (code) {
+      return catalogue.indexOf(code) >= 0;
+    });
+    // Les groupes ne contenant que des langues non prises en charge restent
+    // visibles sur la carte, mais ne polluent pas la légende du catalogue.
+    if (!regionale && !dansCatalogue) {
+      groupesMasques++;
+      return;
+    }
     var puce = document.createElement("span");
     puce.className = "langue-puce";
     puce.style.setProperty("--langue-couleur", p.couleur || "#1565c0");
@@ -641,9 +728,15 @@ function construireLegendeLangues(data) {
     var pastille = document.createElement("i");
     pastille.setAttribute("aria-hidden", "true");
     puce.appendChild(pastille);
-    puce.appendChild(document.createTextNode(p.natif || p.nom || p.code));
+    puce.appendChild(document.createTextNode(nomLabelLangue(p)));
     conteneur.appendChild(puce);
   });
+  if (groupesMasques) {
+    var note = document.createElement("span");
+    note.className = "muted";
+    note.textContent = "Les autres langues sont marquées (nd) dans les étiquettes.";
+    conteneur.appendChild(note);
+  }
 }
 
 function fetchJsonLangues(url) {

@@ -731,3 +731,65 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   `dev`, puis attendre le check « parcours » vert avant toute nouvelle
   validation de merge. Ne pas modifier la PR V5.10 #215. Aucun déploiement
   sans validation distincte.
+
+## Journal d’itération : V5.12, correction des langues officielles
+
+### Périmètre du lot
+
+- Corriger le doublon du Brésil entre les zones « Anglais » et « Portugais » :
+  le territoire `BR` appartient uniquement au groupe `off_pt`.
+- Remplacer les zones de locuteurs probables des pays par les statuts CLDR
+  `officialStatus` et `de_facto_official`.
+- Regrouper les territoires ayant exactement le même ensemble de langues
+  officielles dans des features `off_*` ; chaque territoire n'appartient qu'à
+  un seul groupe.
+- Conserver les co-officialités dans le libellé et les ancres `pays`, et
+  marquer les langues absentes du catalogue du site avec `(nd)`.
+- Conserver les six couches régionales détaillées `ca`, `gl`, `eu`, `oc`,
+  `gcf` et `rcf` au-dessus des langues officielles.
+- Adapter les étiquettes aux groupes `off_*` : une ancre par territoire,
+  collision à l'écran et seuils de zoom selon la taille du polygone.
+
+### Fichiers modifiés ou ajoutés
+
+- `static/js/search-map.js` : prise en charge des groupes `off_*`, du tableau
+  `pays`, des libellés `(nd)` et de la légende adaptée ; nom de couche sans
+  le nombre fixe de 13.
+- `static/css/carte-langues.css` : légende défilante pour les groupes et
+  conservation de la calligraphie sans cadre.
+- `static/data/langues-zones-detaille-manifest.json` et
+  `static/data/langues-zones-detaille-1.geojson` à `-4.geojson` : 128 features,
+  122 groupes officiels et six couches régionales.
+- `templates/portal/search_results.html` : version de cache `v=14` et texte
+  des sources CLDR/Natural Earth.
+- `scripts/tests_locaux/test_parcours.py` : assertions V5.12 et non-régression
+  spécifique du Brésil.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `node --check` du JavaScript.
+- Simulation Leaflet des zooms 2 à 7 : 128 entités, 249 anchors candidats,
+  aucun chevauchement de rectangles visibles dans la simulation.
+- Fusion du manifeste : quatre requêtes, 128 features, ordre préservé et
+  Brésil uniquement dans `off_pt`.
+- Validation GeoJSON : 237 territoires uniques, 3 493 polygones, 127 783
+  positions, anneaux officiels uniques et géométries fermées.
+- `py_compile` du script de tests.
+
+### Limites et suite
+
+- Les contours Natural Earth sont simplifiés séparément : de très petits
+  artefacts de frontière peuvent subsister, notamment avec le repli 1:110m
+  pour la Russie, le Canada et les États-Unis. Ils sont documentés dans les
+  métadonnées et ne correspondent pas à un double affectation de territoire.
+- La suite Django complète, le check « parcours » et le rendu navigateur
+  restent à valider en CI/revue.
+- La couche climats Köppen-Geiger n'est pas incluse dans ce correctif de
+  non-régression ; elle fera l'objet d'un lot séparé validé.
+
+### Reste à faire
+
+- Créer une branche depuis `dev`, pousser ce lot et ouvrir une PR vers `dev`.
+- Attendre le check « parcours » vert et redemander une validation explicite
+  avant merge ; aucun déploiement AlwaysData/WSGI sans validation distincte.
