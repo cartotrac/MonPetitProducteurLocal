@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v16)",
-      "search-map.js?v=16" in html, "bump de version attendu")
+check("autour : script carte à jour (v17)",
+      "search-map.js?v=17" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=16" in html_vins)
+      and "search-map.js?v=17" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=16"))
+      < html_recherche.find("search-map.js?v=17"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=16"))
+      < html_re_en.find("search-map.js?v=17"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1956,7 +1956,7 @@ check("V5.12 : manifeste détaillé, fusion et version de cache",
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
       and len(manifest58.get("parts", [])) == 4
       and len(manifest58.get("order", [])) == 128
-      and "search-map.js' %}?v=16" in template58)
+      and "search-map.js' %}?v=17" in template58)
 check("V5.12 : ancres pays, légende et sources documentées",
       len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
@@ -1983,7 +1983,7 @@ check("V5.13 : couche Zone de langue traduite et outils hors canvas",
       and 'id="navigation-carte"' in template58
       and 'class="map-outils"' in template58
       and 'L.control.zoom({ position: "bottomright" })' in js58
-      and "search-map.js' %}?v=16" in template58)
+      and "search-map.js' %}?v=17" in template58)
 check("V5.13 : nom de couche present dans tous les catalogues JS",
       all('msgid "Zone de langue"' in open(os.path.join(
           RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
@@ -2014,7 +2014,7 @@ check("V5.14 : couche bioclimatique traduite dans le template",
       all(x in template58 for x in (
           "data-bioclim-url", "toggle-zones-bioclim",
           "libelle-couche-bioclim", "bioclim-legende",
-          "Zones bioclimatiques", "search-map.js' %}?v=16")))
+          "Zones bioclimatiques", "search-map.js' %}?v=17")))
 check("V5.14 : styles responsives de la barre et légende bioclimatique",
       all(x in css58 for x in (
           "#carte-recherche .mode-carte", "overflow-x: auto",
@@ -2026,6 +2026,40 @@ check("V5.14 : nom bioclimatique present dans tous les catalogues JS",
           encoding="utf-8").read()
           for langue in ("ca", "de", "en", "es", "eu", "gcf", "gl",
                          "it", "nl", "oc", "pt", "rcf")))
+
+
+# ------------- 55. ergonomie mobile de la carte et du pied de page (V5.15)
+base55 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+css_append55 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                    encoding="utf-8").read()
+check("V5.15 : les deux filtres texte restent côte à côte",
+      'class="filtres-texte"' in template58
+      and ".filtres-texte" in css_append55
+      and ".search-bar .filtres-texte input" in css_append55
+      and "min-width:0" in css_append55)
+check("V5.15 : outils mobile sur une ligne et couches en haut à gauche",
+      "flex-wrap: nowrap" in css58
+      and "{ position: \"topleft\" }" in js58
+      and "#carte-recherche .leaflet-control-layers" in css58
+      and "max-height: calc(100% - 4.3rem)" in css58)
+check("V5.15 : mode actif centré au clic et fond limité à la vue active",
+      "centrerModeActif(\"smooth\", btn)" in js58
+      and "window.setTimeout" in js58
+      and "#carte-recherche .mode-carte .mode-btn.mode-actif" in css58
+      and "background: transparent" in css58)
+check("V5.15 : pied de page mobile replié et boutons flottants masqués",
+      'class="drapeau-attribution-block"' in base55
+      and "footer-visible" in base55
+      and "body.footer-visible .scroll-nav" in css_append55
+      and "body.footer-visible .btn-aide-flottant" in css_append55
+      and ".form-langue" in css_append55
+      and "overflow-x:auto" in css_append55)
+check("V5.15 : liens du bas de page lisibles en clair et en sombre",
+      ".site-footer .footer-bottom-bar a" in css_append55
+      and "html.dark .site-footer .footer-bottom-bar a" in css_append55
+      and "color:#2f4d28!important" in css_append55
+      and "color:#c5e1a5!important" in css_append55)
 
 
 # ---------------------------------------------------------------- bilan

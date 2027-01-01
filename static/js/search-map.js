@@ -139,7 +139,7 @@ L.control.layers(
     "Plan": fondPlan,
     [traduire("Ortho (vue aérienne)")]: fondOrtho },
   couchesAdminAff,
-  { position: "bottomleft" }
+  { position: "topleft" }
 ).addTo(carte);
 
 // Disponibilité d'une couche selon le zoom courant
@@ -1430,6 +1430,7 @@ modeBarre.setAttribute("aria-label", traduire("Modes de visualisation"));
     { cle: "marches", icone: "🎪", titre: traduire("Marchés & boutiques") },
     { cle: "tout", icone: "🌍", titre: traduire("All-in-1 — tout afficher") }
   ];
+  var soumissionMode = false;
   MODES.forEach(function (m) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -1441,8 +1442,19 @@ modeBarre.setAttribute("aria-label", traduire("Modes de visualisation"));
     if (modeCarte === m.cle) { btn.classList.add("mode-actif"); }
     btn.addEventListener("click", function (evenement) {
       evenement.preventDefault();
+      if (soumissionMode) { return; }
       var form = document.querySelector(".search-bar");
       if (!form) { return; }
+      soumissionMode = true;
+      /* Le clic fait d'abord tourner la roue jusqu'au symbole choisi :
+         le fond vert suit la vue active pendant ce court déplacement. */
+      modeBarre.querySelectorAll(".mode-btn").forEach(function (autre) {
+        autre.classList.remove("mode-actif");
+        autre.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("mode-actif");
+      btn.setAttribute("aria-pressed", "true");
+      centrerModeActif("smooth", btn);
       var cache = form.querySelector('input[name="visu"]');
       if (!cache) {
         cache = document.createElement("input");
@@ -1457,15 +1469,17 @@ modeBarre.setAttribute("aria-label", traduire("Modes de visualisation"));
       form.querySelectorAll(
         'input[name="activite"], input[name="mode"], input[name="type_marche"]').forEach(
         function (caseFiltre) { caseFiltre.checked = false; });
-      window.mpplSoumettre ? window.mpplSoumettre(form, false) : form.submit();
+      window.setTimeout(function () {
+        window.mpplSoumettre ? window.mpplSoumettre(form, false) : form.submit();
+      }, 300);
     });
     modeBarre.appendChild(btn);
   });
   carte.getContainer().appendChild(modeBarre);
   L.DomEvent.disableClickPropagation(modeBarre);
   L.DomEvent.disableScrollPropagation(modeBarre);
-  function centrerModeActif(behavior) {
-    var actif = modeBarre.querySelector(".mode-actif");
+  function centrerModeActif(behavior, bouton) {
+    var actif = bouton || modeBarre.querySelector(".mode-actif");
     if (!actif) { return; }
     var cible = actif.offsetLeft - (modeBarre.clientWidth - actif.clientWidth) / 2;
     modeBarre.scrollTo({

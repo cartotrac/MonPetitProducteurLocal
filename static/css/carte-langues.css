@@ -401,3 +401,81 @@ html.dark #carte-recherche .mode-carte .mode-btn.mode-actif {
     font-size: 1.5rem;
   }
 }
+
+/* ===== V5.15 — ergonomie mobile de la carte ===== */
+/* Les outils de localisation restent sur UNE ligne, même sur les
+   écrans de 320 px : la recherche se compresse, les trois boutons
+   🎯 🏠 🌍 conservent leur largeur naturelle. */
+.map-outils {
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.map-outil-recherche {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.map-outil-recherche input.recherche-input {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+}
+.map-outil-navigation {
+  flex: 0 0 auto;
+  align-self: center;
+}
+.map-outil-navigation.ctrl-geoloc,
+.map-outil-navigation .ctrl-geoloc {
+  flex-wrap: nowrap;
+}
+
+/* Le contrôle des couches ne descend plus vers le pied de page. Sur
+   mobile il passe SOUS la barre des modes pour ne pas la masquer. */
+#carte-recherche .leaflet-control-layers,
+#carte-recherche .leaflet-control-layers-expanded {
+  max-height: calc(100% - 1.5rem);
+  overflow-y: auto;
+}
+@media (max-width: 600px) {
+  #carte-recherche .leaflet-control-layers {
+    margin-top: 3.6rem;
+    max-height: calc(100% - 4.3rem);
+  }
+}
+
+/* La roue des modes n'a pas de fond : seule la vue active est
+   surlignée. Les icônes inactives restent lisibles grâce à leur
+   couleur et à un léger halo, sans pastille. */
+#carte-recherche .mode-carte {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#carte-recherche .mode-carte .mode-btn {
+  color: #263238;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+#carte-recherche .mode-carte .mode-btn.mode-actif {
+  color: #ffffff;
+  background: #1b5e20;
+  border-color: #ffca28;
+  box-shadow: 0 0 0 3px rgba(255, 202, 40, 0.35), 0 3px 8px rgba(0, 0, 0, 0.25);
+  text-shadow: none;
+}
+html.dark #carte-recherche .mode-carte {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html.dark #carte-recherche .mode-carte .mode-btn {
+  color: #e6e4da;
+  text-shadow: 0 1px 2px #000000;
+}
+html.dark #carte-recherche .mode-carte .mode-btn.mode-actif {
+  color: #1d2617;
+  background: #c5e1a5;
+  border-color: #ffca28;
+  text-shadow: none;
+}
