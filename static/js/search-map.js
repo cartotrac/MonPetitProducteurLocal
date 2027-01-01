@@ -101,7 +101,7 @@ Object.keys(COUCHES_ADMIN).forEach(function (nom) {
    les contours ne se chargent qu'à la demande et les étiquettes ont leur
    propre seuil de zoom (zones mondiales puis zones régionales/insulaires). */
 var coucheLangues = L.layerGroup();
-var NOM_LAYER_LANGUES = "Zones de langues (13)";
+var NOM_LAYER_LANGUES = "Zones de langues";
 var SEUIL_LANGUES = 2;
 var languesChargees = false;
 var languesEnChargement = false;
@@ -233,20 +233,32 @@ function langueEstInsulaire(props) {
 }
 
 function langueEstRegionale(props) {
-  return props.approximatif === true && !langueEstInsulaire(props);
+  return props.type_zone === "langue_regionale" ||
+    (props.approximatif === true && !langueEstInsulaire(props));
+}
+
+function langueEstOfficielle(props) {
+  return props.type_zone === "langue_officielle_cldr" ||
+    (props.codes && props.codes.length > 0);
 }
 
 function configLangue(props) {
   if (langueEstInsulaire(props)) {
     return { geoMin: 5, labelMin: 6, extraZoom: 7, maxLabels: 2,
-      minArea: 0.01, distance: 0.25, regionale: false };
+      minArea: 0.01, distance: 0.25, regionale: false, officielle: false };
   }
   if (langueEstRegionale(props)) {
     return { geoMin: 3, labelMin: 4, extraZoom: 5, maxLabels: 3,
-      minArea: 0.08, distance: 0.65, regionale: true };
+      minArea: 0.08, distance: 0.65, regionale: true, officielle: false };
+  }
+  if (langueEstOfficielle(props)) {
+    // Les groupes off_* contiennent un tableau pays : leurs étiquettes sont
+    // créées par territoire, pas une seule étiquette pour tout le groupe.
+    return { geoMin: 2, labelMin: 3, extraZoom: 5, maxLabels: 100,
+      minArea: 2, distance: 2, regionale: false, officielle: true };
   }
   return { geoMin: 2, labelMin: props.zoom_label || 3, extraZoom: 4,
-    maxLabels: 4, minArea: 2, distance: 2, regionale: false };
+    maxLabels: 4, minArea: 2, distance: 2, regionale: false, officielle: false };
 }
 
 function styleLangue(feature) {
@@ -392,11 +404,15 @@ function zoomPolygone(props, config, metric) {
 
 function popupLangue(feature) {
   var p = feature.properties || {};
-  return "<strong>" + esc(p.natif || p.nom) + "</strong><br>" +
-    esc(p.nom) + "<br><span class=\"muted\">" +
+  var pays = Array.isArray(p.pays) ? p.pays.map(function (pays) {
+    return pays.nom;
+  }).join(", ") : "";
+  return "<strong>" + esc(p.label || p.natif || p.nom) + "</strong><br>" +
+    esc(p.nom) + (pays ? "<br><span class=\"muted\">" + esc(pays) + "</span>" : "") +
+    "<br><span class=\"muted\">" +
     esc(p.approximatif
       ? "Contour simplifié et approximatif"
-      : "Territoires CLDR, contours Natural Earth") + "</span>";
+      : "Langues officielles CLDR, contours Natural Earth") + "</span>";
 }
 
 // Un layer-group par langue, avec un layer par polygone : Leaflet peut ainsi
@@ -441,16 +457,73 @@ function angleLabel(feature, lat, lon) {
   return plusProche ? plusProche.angle : 0;
 }
 
+function nomLabelLangue(props) {
+  return props.label || props.natif || props.nom || props.code;
+}
+
+function metriqueProche(feature, lat, lon) {
+  var plusProche = null;
+  var distanceMin = Infinity;
+  polygonesAvecMetrics(feature).forEach(function (item) {
+    var distance = distanceLangue(lat, lon, item.metric.lat, item.metric.lon);
+    if (distance < distanceMin) {
+      distanceMin = distance;
+      plusProche = item.metric;
+    }
+  });
+  return plusProche;
+}
+
+function zoomLabelPays(metric, config) {
+  if (!metric) { return config.labelMin; }
+  if (!config.officielle) { return config.labelMin; }
+  // Les grands pays sont nommés plus tôt ; les micro-territoires attendent
+  // un zoom où leur contour est lisible.
+  if (metric.area >= 2) { return 3; }
+  if (metric.area >= 0.5) { return 4; }
+  if (metric.area >= 0.05) { return 5; }
+  return 6;
+}
+
 function specsLabels(feature, config, order) {
   var props = feature.properties || {};
   var metrics = metricsFeature(feature);
   var specs = [];
+  var nom = nomLabelLangue(props);
+
+  if (config.officielle && Array.isArray(props.pays)) {
+    // Une ancre par territoire évite qu'un groupe de plusieurs pays
+    // produise une étiquette unique au mauvais endroit (ex. Brésil).
+    props.pays.forEach(function (pays) {
+      if (pays.label_lat == null || pays.label_lon == null) { return; }
+      var lat = Number(pays.label_lat);
+      var lon = Number(pays.label_lon);
+      var metric = metriqueProche(feature, lat, lon);
+      specs.push({
+        code: props.code,
+        pays: pays.code,
+        nom: nom,
+        lat: lat,
+        lon: lon,
+        minZoom: zoomLabelPays(metric, config),
+        angle: metric ? metric.angle : 0,
+        principal: true,
+        priorite: 1,
+        order: order
+      });
+    });
+    // Les ancres pays suffisent pour les groupes multi-territoires : pas de
+    // second label calculé sur le centroïde du groupe, qui pourrait atterrir
+    // dans un pays voisin.
+    return specs;
+  }
+
   var mainZoom = config.regionale || langueEstInsulaire(props)
     ? config.labelMin : (props.zoom_label || config.labelMin);
   if (props.label_lat != null && props.label_lon != null) {
     specs.push({
       code: props.code,
-      nom: props.natif || props.nom || props.code,
+      nom: nom,
       lat: Number(props.label_lat),
       lon: Number(props.label_lon),
       minZoom: mainZoom,
@@ -460,8 +533,8 @@ function specsLabels(feature, config, order) {
       order: order
     });
   }
-  // Les grandes parties discontinues reçoivent un second label seulement à
-  // zoom élevé. Les petites communes et les micro-polygones sont ignorés.
+  // Les grandes parties discontinues régionales reçoivent un second label
+  // seulement à zoom élevé. Les micro-polygones sont ignorés.
   for (var i = 0; i < metrics.length && specs.length < config.maxLabels; i++) {
     var metric = metrics[i];
     if (metric.area < config.minArea) { continue; }
@@ -471,7 +544,7 @@ function specsLabels(feature, config, order) {
     if (proche) { continue; }
     specs.push({
       code: props.code,
-      nom: props.natif || props.nom || props.code,
+      nom: nom,
       lat: metric.lat,
       lon: metric.lon,
       minZoom: config.extraZoom,
@@ -632,8 +705,22 @@ function construireLegendeLangues(data) {
   var conteneur = document.getElementById("langues-legende");
   if (!conteneur) { return; }
   conteneur.innerHTML = "";
+  var catalogue = data.metadata && Array.isArray(data.metadata.langues_prises_en_charge)
+    ? data.metadata.langues_prises_en_charge : [];
+  var groupesMasques = 0;
   data.features.forEach(function (feature) {
     var p = feature.properties || {};
+    var codes = Array.isArray(p.codes) && p.codes.length ? p.codes : [p.code];
+    var regionale = p.type_zone === "langue_regionale" || p.regionale === true;
+    var dansCatalogue = !catalogue.length || codes.some(function (code) {
+      return catalogue.indexOf(code) >= 0;
+    });
+    // Les groupes ne contenant que des langues non prises en charge restent
+    // visibles sur la carte, mais ne polluent pas la légende du catalogue.
+    if (!regionale && !dansCatalogue) {
+      groupesMasques++;
+      return;
+    }
     var puce = document.createElement("span");
     puce.className = "langue-puce";
     puce.style.setProperty("--langue-couleur", p.couleur || "#1565c0");
@@ -641,9 +728,15 @@ function construireLegendeLangues(data) {
     var pastille = document.createElement("i");
     pastille.setAttribute("aria-hidden", "true");
     puce.appendChild(pastille);
-    puce.appendChild(document.createTextNode(p.natif || p.nom || p.code));
+    puce.appendChild(document.createTextNode(nomLabelLangue(p)));
     conteneur.appendChild(puce);
   });
+  if (groupesMasques) {
+    var note = document.createElement("span");
+    note.className = "muted";
+    note.textContent = "Les autres langues sont marquées (nd) dans les étiquettes.";
+    conteneur.appendChild(note);
+  }
 }
 
 function fetchJsonLangues(url) {
@@ -1159,332 +1252,4 @@ modeCtrl.onAdd = function () {
         form.appendChild(cache);
       }
       cache.value = m.cle === "producteurs" ? "" : m.cle;
-      /* Changement de mode : les filtres attributaires du mode
-         précédent (activités, MODES DE PRODUCTION, types de marché)
-         ne sont pas transposables — on les RÉINITIALISE TOUS pour
-         repartir d'une carte propre ; sinon les modes tout-cochés
-         de la vue producteurs persisteraient dans l'URL et la
-         logique hybride du mode All-in-1 viderait les marchés
-         (« filtres pro actifs + aucun type de marché »).
-         L'emprise (recherche libre, zone) est conservée. */
-      form.querySelectorAll(
-        'input[name="activite"], input[name="mode"], input[name="type_marche"]').forEach(
-        function (caseFiltre) { caseFiltre.checked = false; });
-      window.mpplSoumettre ? window.mpplSoumettre(form, false) : form.submit();
-    });
-    div.appendChild(btn);
-  });
-  L.DomEvent.disableClickPropagation(div);
-  return div;
-};
-
-var geolocCtrl = L.control({ position: "topright" });
-geolocCtrl.onAdd = function () {
-  var div = L.DomUtil.create("div",
-    "leaflet-bar leaflet-control ctrl-geoloc");
-  var btn = L.DomUtil.create("button", "btn-geoloc-cible", div);
-  btn.type = "button";
-  btn.title = traduire("Me géolocaliser");
-  btn.setAttribute("aria-label", traduire("Me géolocaliser"));
-  btn.textContent = "🎯";
-  L.DomEvent.disableClickPropagation(div);
-  btn.addEventListener("click", function () {
-    if (!navigator.geolocation) {
-      alert(traduire("La géolocalisation n'est pas supportée par votre navigateur."));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        carte.setView([pos.coords.latitude, pos.coords.longitude], 11);
-        L.circleMarker([pos.coords.latitude, pos.coords.longitude], {
-          radius: 6, color: "#c62828", fillColor: "#ef5350", fillOpacity: 0.9
-        }).addTo(carte).bindPopup(traduire("Vous êtes ici")).openPopup();
-      },
-      function () { alert(traduire("Position non disponible.")); },
-      { timeout: 10000 }
-    );
-  });
-  /* 🏠 « Chez moi » : pro connecté → son exploitation (coordonnées
-     passées par le serveur) ; client connecté → géolocalisation ;
-     visiteur anonyme → pas de bouton. */
-  var chezMoi = null;
-  var blocMaison = document.getElementById("home-carte");
-  if (blocMaison) {
-    try { chezMoi = JSON.parse(blocMaison.textContent); } catch (e) {}
-  }
-  if (chezMoi) {
-    var maison = L.DomUtil.create("button", "btn-geoloc-cible", div);
-    maison.type = "button";
-    maison.title = traduire("Chez moi");
-    maison.setAttribute("aria-label", traduire("Centrer sur mon adresse"));
-    maison.textContent = "🏠";
-    maison.addEventListener("click", function () {
-      if (chezMoi.lat !== null && chezMoi.lat !== undefined) {
-        carte.setView([chezMoi.lat, chezMoi.lon], 12);
-        L.circleMarker([chezMoi.lat, chezMoi.lon], {
-          radius: 6, color: "#1565c0", fillColor: "#64b5f6",
-          fillOpacity: 0.9
-        }).addTo(carte).bindPopup(traduire("🏠 Mon exploitation")).openPopup();
-      } else if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(function (pos) {
-          carte.setView([pos.coords.latitude, pos.coords.longitude], 11);
-        }, function () { alert(traduire("Position non disponible.")); },
-        { timeout: 10000 });
-      }
-    });
-  }
-  /* 🌍 Recadrage global : tous les marqueurs visibles à l'écran. */
-  var monde = L.DomUtil.create("button", "btn-geoloc-cible", div);
-  monde.type = "button";
-  monde.title = traduire("Revoir tous les résultats");
-  monde.setAttribute("aria-label", traduire("Recadrer sur tous les résultats"));
-  monde.textContent = "🌍";
-  monde.addEventListener("click", function () {
-    if (exploitants.length) {
-      var bornes = [];
-      exploitants.forEach(function (e) {
-        bornes.push([e.latitude, e.longitude]);
-      });
-      carte.fitBounds(bornes, { padding: [30, 30], maxZoom: 12 });
-    }
-  });
-  return div;
-};
-geolocCtrl.addTo(carte);
-/* Colonne des modes SOUS le bouton de géolocalisation. */
-modeCtrl.addTo(carte);
-
-/* --------------------------- « Autour de moi » (accueil ?autour=1) */
-/* Cadrage commun : rayon de 30 km autour d'un centre (position
-   géolocalisée ou adresse du profil), cercle pointillé pour rendre
-   l'emprise lisible. Utilisé par le bandeau d'accueil ET, à l'avenir,
-   par tout nouveau déclencheur « autour ». */
-var RAYON_AUTOUR_M = 30000;
-function mpplCadreAutour(lat, lon, libelle) {
-  var centre = L.latLng(lat, lon);
-  carte.fitBounds(centre.toBounds(RAYON_AUTOUR_M), { padding: [20, 20] });
-  L.circle(centre, {
-    radius: RAYON_AUTOUR_M, weight: 1.5, color: "#1565c0",
-    dashArray: "6 6", fill: false, opacity: 0.7
-  }).addTo(carte).bindPopup(libelle).openPopup();
-}
-(function () {
-  var panneau = document.getElementById("bandeau-autour");
-  if (!panneau) { return; }
-  var adresseMoi = null;
-  var blocAdresse = document.getElementById("adresse-moi");
-  if (blocAdresse) {
-    try { adresseMoi = JSON.parse(blocAdresse.textContent); } catch (e) {}
-  }
-  var CLE_CHOIX = "mppl_autour", CLE_POS = "mppl_autour_pos";
-  function stocke(cle, val) {
-    try { sessionStorage.setItem(cle, val); } catch (e) {}
-  }
-  function lit(cle) {
-    try { return sessionStorage.getItem(cle); } catch (e) { return null; }
-  }
-  function cadreEtFerme(lat, lon, libelle) {
-    mpplCadreAutour(lat, lon, libelle);
-    panneau.hidden = true;
-  }
-  function viaAdresse() {
-    cadreEtFerme(adresseMoi.lat, adresseMoi.lon, traduire("🏠 Mon adresse"));
-  }
-  function viaGeoloc() {
-    if (!navigator.geolocation) {
-      alert(traduire("La géolocalisation n'est pas supportée par votre navigateur."));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      stocke(CLE_CHOIX, "oui");
-      stocke(CLE_POS, pos.coords.latitude + "," + pos.coords.longitude);
-      cadreEtFerme(pos.coords.latitude, pos.coords.longitude,
-                   traduire("📍 Vous (géolocalalisé)"));
-    }, function () {
-      /* Refus ou échec : repli sur l'adresse du profil si présente,
-         sinon la carte garde son cadrage par défaut. */
-      panneau.hidden = true;
-      if (adresseMoi) { viaAdresse(); }
-    }, { timeout: 10000 });
-  }
-  /* Choix DÉJÀ fait cette session : on recadre sans redemander
-     (position mémorisée pour la géoloc, adresse du profil sinon). */
-  var choix = lit(CLE_CHOIX);
-  if (choix === "oui" || choix === "adresse") {
-    var pos = (lit(CLE_POS) || "").split(",");
-    var lat = parseFloat(pos[0]), lon = parseFloat(pos[1]);
-    if (!isNaN(lat) && !isNaN(lon)) {
-      cadreEtFerme(lat, lon, traduire("📍 Vous"));
-    } else if (adresseMoi) {
-      viaAdresse();
-    }
-    return;
-  }
-  if (choix === "non") { return; }  /* refus de la session : plus rien */
-  panneau.hidden = false;
-  document.getElementById("autour-geoloc")
-    .addEventListener("click", viaGeoloc);
-  var btnAdresse = document.getElementById("autour-adresse");
-  if (btnAdresse) {
-    btnAdresse.addEventListener("click", function () {
-      stocke(CLE_CHOIX, "adresse");
-      viaAdresse();
-    });
-  }
-  document.getElementById("autour-non")
-    .addEventListener("click", function () {
-      stocke(CLE_CHOIX, "non");
-      panneau.hidden = true;
-    });
-})();
-
-/* ------------------------------------------- zone spatiale (dept/région/CP) */
-/* Saisie intelligente : nom ou numéro de département, nom de région
-   ou code postal (les 2 premiers chiffres suffisent) — la carte
-   zoome directement dessus au chargement. Le champ ne filtre PAS
-   le jeu de résultats côté serveur : ce sont l'emprise de la carte
-   et majEmprise() qui masquent les vignettes hors zone. */
-(function () {
-  /* Emprise enregistrée avant re-soumission (filtres, bascule
-     Démo/Réel) : on la RESTAURE et on saute le cadrage sur la
-     zone saisie — l'utilisateur n'a pas demandé à recadrer. */
-  try {
-    var vue = sessionStorage.getItem("mppl_vue_carte");
-    if (vue) {
-      sessionStorage.removeItem("mppl_vue_carte");
-      var compo = vue.split(",");
-      carte.setView([parseFloat(compo[0]), parseFloat(compo[1])],
-                    parseInt(compo[2], 10) || 6);
-      return;
-    }
-  } catch (e) {}
-  var zone = ((blocCarte.getAttribute("data-zone") || "")).trim();
-  if (!zone) { return; }
-  function normalise(t) {
-    return (t || "").toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]/g, "");
-  }
-  var chiffres = (zone.match(/\d/g) || []).join("");
-  var code = chiffres.length >= 2 ? chiffres.slice(0, 2) : "";
-  var nom = normalise(zone.replace(/\d+/g, ""));
-  function cherche(features) {
-    return features.filter(function (f) {
-      var p = f.properties || {};
-      if (code && String(p.code).replace(/^0+/, "") ===
-          code.replace(/^0+/, "")) { return true; }
-      return !!(nom && normalise(p.nom) === nom);
-    });
-  }
-  function cadreSiTrouve(features) {
-    var trouves = cherche(features);
-    if (!trouves.length) { return false; }
-    var bornes = L.latLngBounds();
-    trouves.forEach(function (f) {
-      bornes.extend(L.geoJSON(f).getBounds());
-    });
-    carte.fitBounds(bornes, { padding: [30, 30] });
-    return true;
-  }
-  function essai(url, ensuite) {
-    fetch(url).then(function (r) { return r.json(); })
-      .then(function (gj) { ensuite(gj.features || []); })
-      .catch(function () { /* réseau indisponible : cadrage par défaut */ });
-  }
-  essai(FOND_ADMIN + "departements-version-simplifiee.geojson", function (feats) {
-    if (!cadreSiTrouve(feats)) {
-      essai(FOND_ADMIN + "regions-version-simplifiee.geojson", cadreSiTrouve);
-    }
-  });
-})();
-
-/* ---- Boîte 🔎 de saisie d'adresse intelligente (page recherche) :
-   mêmes suggestions Nominatim que la page Paramètres (pick-map.js) —
-   la carte zoome sur le lieu choisi, sans marqueur ni champs à
-   remplir. Placée AU-DESSUS des boutons de zoom. ---- */
-(function () {
-  var conteneur = null;
-  var ctrl = L.control({ position: "topleft" });
-  ctrl.onAdd = function () {
-    var div = L.DomUtil.create("div",
-      "leaflet-bar leaflet-control ctrl-recherche");
-    var boite = L.DomUtil.create("div", "recherche-boite", div);
-    var input = L.DomUtil.create("input", "recherche-input", boite);
-    var liste = L.DomUtil.create("ul", "recherche-liste", boite);
-    input.type = "search";
-    input.placeholder = traduire("🔎 Commune, adresse, département…");
-    input.setAttribute("aria-label",
-      traduire("Rechercher un lieu : la carte zoome dessus"));
-    liste.hidden = true;
-    L.DomEvent.disableClickPropagation(div);
-    L.DomEvent.disableScrollPropagation(div);
-
-    var minuteur = null, sequence = 0;
-    function cacher() { liste.hidden = true; liste.innerHTML = ""; }
-    function chercher(q, cb) {
-      var n = ++sequence;
-      fetch("https://nominatim.openstreetmap.org/search" +
-            "?format=json&limit=6&addressdetails=0&q=" +
-            encodeURIComponent(q))
-        .then(function (r) { return r.json(); })
-        .then(function (res) { if (n === sequence) { cb(res || []); } })
-        .catch(function () { if (n === sequence) { cb([]); } });
-    }
-    function choisir(res) {
-      cacher();
-      var libelle = (res.display_name || "").split(",")[0];
-      if (libelle) { input.value = libelle; }
-      var lat = parseFloat(res.lat), lon = parseFloat(res.lon);
-      if (isNaN(lat) || isNaN(lon)) { return; }
-      if (res.boundingbox && res.boundingbox.length === 4) {
-        carte.fitBounds(L.latLngBounds(
-          [[+res.boundingbox[0], +res.boundingbox[2]],
-           [+res.boundingbox[1], +res.boundingbox[3]]]),
-          { padding: [20, 20] });
-      } else {
-        carte.setView([lat, lon], 12);
-      }
-    }
-    function suggestions(res) {
-      liste.innerHTML = "";
-      res.forEach(function (r) {
-        var li = document.createElement("li");
-        li.textContent = r.display_name || "";
-        li.addEventListener("click", function () { choisir(r); });
-        liste.appendChild(li);
-      });
-      liste.hidden = !res.length;
-    }
-    input.addEventListener("input", function () {
-      var q = input.value.trim();
-      clearTimeout(minuteur);
-      if (q.length < 3) { cacher(); return; }
-      minuteur = setTimeout(function () { chercher(q, suggestions); }, 350);
-    });
-    input.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { cacher(); input.blur(); return; }
-      if (e.key !== "Enter") { return; }
-      e.preventDefault();
-      var q = input.value.trim();
-      if (!q) { return; }
-      clearTimeout(minuteur);
-      var premier = !liste.hidden && liste.querySelector("li");
-      if (premier) { premier.click(); }
-      else { chercher(q, function (res) {
-        if (res.length) { choisir(res[0]); } else { cacher(); }
-      }); }
-    });
-    document.addEventListener("click", function (e) {
-      if (!boite.contains(e.target)) { cacher(); }
-    });
-    conteneur = div;
-    return div;
-  };
-  ctrl.addTo(carte);
-  /* En tête de colonne : la boîte passe au-dessus des boutons de
-     zoom et du contrôle de couches. */
-  var coin = document.querySelector("#carte-recherche .leaflet-top.leaflet-left");
-  if (coin && conteneur && conteneur.parentNode === coin) {
-    coin.insertBefore(conteneur, coin.firstChild);
-  }
-})();
+      /* Changement de mode : les filtres attributaires du 
