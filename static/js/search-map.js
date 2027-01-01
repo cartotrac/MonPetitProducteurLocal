@@ -3,7 +3,7 @@
 
    Fonds de carte (sans cle, conformes aux conditions d'utilisation — les
    tuiles OpenStreetMap directes renvoient 403 aux serveurs benevoles) :
-   - Monde   : CARTO Voyager (basemap mondiale CARTO/OSM, pays, régions, villes)
+   - Monde   : OpenStreetMap standard (tuiles officielles sans clé, pays, régions, villes)
    - Plan    : Plan IGN V2 (Géoplateforme IGN)
    - Ortho   : Esri World Imagery (photographies aeriennes)
 
@@ -53,13 +53,13 @@ var fondOrtho = L.tileLayer(
     attribution: "Esri, Maxar, Earthstar Geographics"
   });
 
-/* Fond mondial : CARTO Voyager s'appuie sur OpenStreetMap et fait
-   apparaître successivement les pays, les régions puis les grandes villes
-   selon le zoom. Il sert de base par défaut pour la couche des langues. */
+/* Fond mondial : tuiles raster OpenStreetMap standard, sans clé API.
+   Les noms de pays, régions et grandes villes apparaissent selon le zoom.
+   URL officielle, attribution et lien fixthemap conformes à la policy OSM. */
 var fondMonde = L.tileLayer(
-  "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-    maxZoom: 20,
-    attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> &copy; <a href=\"https://carto.com/attributions\">CARTO</a>"
+  "https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors · <a href=\"https://www.openstreetmap.org/fixthemap\" target=\"_blank\" rel=\"noopener\">Signaler une erreur</a>"
   });
 
 fondMonde.addTo(carte);
@@ -111,7 +111,7 @@ var couchesAdminAff = {};
 for (var cleCouche in couchesAdmin) { couchesAdminAff[traduire(cleCouche)] = couchesAdmin[cleCouche]; }
 couchesAdminAff[traduire(NOM_LAYER_LANGUES)] = coucheLangues;
 L.control.layers(
-  { [traduire("Monde (OSM/CARTO)")]: fondMonde,
+  { [traduire("Monde (OSM)")]: fondMonde,
     "Plan": fondPlan,
     [traduire("Ortho (vue aérienne)")]: fondOrtho },
   couchesAdminAff,
@@ -746,13 +746,13 @@ var modeCtrl = L.control({ position: "topright" });
 modeCtrl.onAdd = function () {
   var div = L.DomUtil.create("div", "leaflet-bar mode-carte");
   var MODES = [
-    { cle: "producteurs", icone: "🚜🥬",
+    { cle: "producteurs", icone: "🚜",
       titre: traduire("Producteurs & exploitations locales") },
-    { cle: "restauration", icone: "🍽️🚚",
+    { cle: "restauration", icone: "🍽️",
       titre: traduire("Restauration & foodtrucks") },
-    { cle: "vins", icone: "🍾🍺",
+    { cle: "vins", icone: "🍾",
       titre: traduire("Vignerons & brasseurs") },
-    { cle: "marches", icone: "🎪🏪", titre: traduire("Marchés & boutiques") },
+    { cle: "marches", icone: "🎪", titre: traduire("Marchés & boutiques") },
     { cle: "tout", icone: "🌍", titre: traduire("All-in-1 — tout afficher") }
   ];
   MODES.forEach(function (m) {
