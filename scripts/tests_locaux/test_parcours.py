@@ -513,7 +513,7 @@ check("autour : bandeau présent",
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
 check("autour : script carte à jour (v10)",
-      "search-map.js?v=11" in html, "bump de version attendu")
+      "search-map.js?v=12" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=11" in html_vins)
+      and "search-map.js?v=12" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=11"))
+      < html_recherche.find("search-map.js?v=12"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=11"))
+      < html_re_en.find("search-map.js?v=12"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1824,7 +1824,7 @@ for langue57, libelles57 in catalogues57.items():
           reponse57.status_code)
 
 
-# ------------- 50. carte de recherche et zones de langues (V5.8)
+# ------------- 50. carte de recherche et zones de langues (V5.8/V5.9)
 import json as json58  # noqa: E402
 
 js58 = open(os.path.join(RACINE, "static", "js", "search-map.js"),
@@ -1837,10 +1837,21 @@ with open(os.path.join(RACINE, "static", "data", "langues-zones.geojson"),
           encoding="utf-8") as f58:
     geo58 = json58.load(f58)
 
-check("V5.8 : fond mondial CARTO/OSM avec attribution",
-      "basemaps.cartocdn.com/rastertiles/voyager" in js58
+check("V5.9 : fond mondial OSM sans clé API avec attribution",
+      "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in js58
+      and "basemaps.cartocdn.com" not in js58
       and "fondMonde.addTo(carte)" in js58
-      and "openstreetmap.org/copyright" in js58 and "carto.com/attributions" in js58)
+      and "openstreetmap.org/copyright" in js58
+      and "openstreetmap.org/fixthemap" in js58)
+check("V5.9 : boutons de mode avec un seul symbole",
+      'icone: "🚜"' in js58 and 'icone: "🍽️"' in js58
+      and 'icone: "🍾"' in js58 and 'icone: "🎪"' in js58
+      and 'icone: "🚜🥬"' not in js58 and 'icone: "🍽️🚚"' not in js58
+      and 'icone: "🍾🍺"' not in js58 and 'icone: "🎪🏪"' not in js58)
+check("V5.9 : légende All-in-1 sur toute la largeur",
+      ".legende-sous-carte .map-legend:has(.legend-titre) .legend-symbole" in css58
+      and "grid-template-columns: repeat(auto-fit" in css58
+      and "max-width: none" in css58 and "width: 100%" in css58)
 check("V5.8 : légende déplacée sous la carte",
       'id="legende-recherche"' in template58
       and 'getElementById("legende-recherche")' in js58

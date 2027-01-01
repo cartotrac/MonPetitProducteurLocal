@@ -157,3 +157,23 @@ html.dark .label-langue {
     font-size: 0.85rem;
   }
 }
+
+/* ===== V5.9 — légende All-in-1 sur toute la largeur ===== */
+/* La règle historique de append.css limitait ce bloc à 360 px et à deux
+   colonnes. La grille ci-dessous utilise toute la largeur disponible et
+   adapte automatiquement le nombre de colonnes à l'écran. */
+.legende-sous-carte .map-legend:has(.legend-titre) .legend-symbole {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  column-gap: 0.9rem;
+  width: 100%;
+  max-width: none;
+}
+.legende-sous-carte .map-legend:has(.legend-titre) .legend-symbole span {
+  display: block;
+  margin-right: 0;
+  white-space: normal;
+}
+.legende-sous-carte .map-legend .legend-titre {
+  grid-column: 1 / -1;
+}
