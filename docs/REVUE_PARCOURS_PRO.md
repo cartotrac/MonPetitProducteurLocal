@@ -544,3 +544,50 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   `revue/v57-creoles-gcf-rcf`, puis créer la PR vers `dev`.
 - Attendre le check « parcours » vert et redemander une validation explicite
   avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation distincte.
+
+## Journal d’itération : V5.8, carte de recherche et zones de langues
+
+### Périmètre du lot
+
+- Légende de la carte de recherche déplacée dans un bloc HTML sous la carte,
+  au lieu d’un contrôle Leaflet superposé au canvas.
+- Mode de visualisation actif agrandi, avec bordure et contraste renforcés.
+- Fond mondial CARTO Voyager/OSM ajouté et utilisé par défaut : les étiquettes
+  de pays, régions et grandes villes suivent les niveaux de zoom.
+- Couche optionnelle « Zones de langues (13) » pour les langues du catalogue,
+  avec visibilité synchronisée entre le contrôle Leaflet et la case sous la
+  carte, contours dès le zoom 2 et étiquettes calligraphiées selon leur taille.
+- GeoJSON local allégé : territories CLDR et Natural Earth pour les zones
+  mondiales ; contours simplifiés et explicitement approximatifs pour les
+  langues régionales et insulaires (oc, ca, gl, eu, gcf, rcf).
+
+### Fichiers modifiés ou ajoutés
+
+- `templates/portal/search_results.html` : bloc de légende, contrôle de
+  visibilité, URL du GeoJSON et version du script portée à `v=11`.
+- `static/js/search-map.js` : fond mondial, couche linguistique, seuils de
+  zoom, étiquettes et déplacement de la légende.
+- `static/css/carte-langues.css` : nouveau fichier de styles dédié, chargé
+  uniquement par la page de recherche.
+- `static/data/langues-zones.geojson` : 13 entités GeoJSON avec métadonnées,
+  couleurs, positions d’étiquettes et avertissement d’approximation.
+- `scripts/tests_locaux/test_parcours.py` : section 50 et mise à jour de la
+  version du script dans les tests existants.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `node --check` sur `static/js/search-map.js`.
+- Validation JSON du GeoJSON : 13 fonctionnalités, géométries Polygon ou
+  MultiPolygon, codes exactement `fr, en, es, oc, ca, it, gl, pt, eu, de, nl,
+  gcf, rcf`.
+- `py_compile` du script de tests.
+- La suite Django complète et le rendu Leaflet restent à valider par le check
+  « parcours » en CI et une revue visuelle sur préproduction.
+
+### Reste à faire
+
+- Pousser la branche `revue/v58-carte-langues` depuis `dev`, créer la PR vers
+  `dev`, attendre le check « parcours » vert et redemander une validation
+  explicite avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation
+  distincte.
