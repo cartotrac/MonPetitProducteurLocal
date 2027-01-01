@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v13)",
-      "search-map.js?v=13" in html, "bump de version attendu")
+check("autour : script carte à jour (v14)",
+      "search-map.js?v=14" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=13" in html_vins)
+      and "search-map.js?v=14" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=13"))
+      < html_recherche.find("search-map.js?v=14"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=13"))
+      < html_re_en.find("search-map.js?v=14"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1868,21 +1868,35 @@ check("V5.8 : légende déplacée sous la carte",
 check("V5.8 : mode actif plus grand et contrasté",
       ".mode-carte a.mode-actif" in css58
       and "min-width: 3.1rem" in css58 and "border-color: #ffca28" in css58)
-check("V5.8 : couche des 13 langues et seuils de zoom",
+check("V5.8 : couche des langues et seuils de zoom",
       "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
       and "zoom_label" in js58 and "label-langue" in css58
       and 'data-langues-url="{% static \'data/langues-zones-detaille-manifest.json\' %}"'
       in template58)
-check("V5.8 : GeoJSON valide avec les 13 codes du catalogue",
+check("V5.12 : GeoJSON valide avec groupes officiels et régionaux",
       geo58.get("type") == "FeatureCollection"
-      and len(geo58.get("features", [])) == 13
-      and {f.get("properties", {}).get("code") for f in geo58["features"]}
-      == {"fr", "en", "es", "oc", "ca", "it", "gl", "pt", "eu", "de", "nl", "gcf", "rcf"}
+      and len(geo58.get("features", [])) == 128
+      and sum(f.get("properties", {}).get("type_zone") == "langue_officielle_cldr"
+              for f in geo58["features"]) == 122
+      and sum(f.get("properties", {}).get("type_zone") == "langue_regionale"
+              for f in geo58["features"]) == 6
       and all(f.get("geometry", {}).get("type") in {"Polygon", "MultiPolygon"}
               for f in geo58["features"]))
+check("V5.12 : Brésil uniquement portugais et langues non cataloguées marquées",
+      any(f.get("properties", {}).get("code") == "off_pt"
+          and "BR" in f["properties"].get("territoires", "").split(",")
+          for f in geo58["features"])
+      and not any(f.get("properties", {}).get("code") == "off_en"
+                  and "BR" in f["properties"].get("territoires", "").split(",")
+                  for f in geo58["features"])
+      and all("(nd)" in f["properties"].get("label", "")
+              for f in geo58["features"]
+              if f.get("properties", {}).get("type_zone") == "langue_officielle_cldr"
+              and any(code not in geo58["metadata"]["langues_prises_en_charge"]
+                      for code in f["properties"].get("codes", []))))
 check("V5.8 : sources et avertissement d'approximation documentés",
       any("Natural Earth" in s for s in geo58.get("metadata", {}).get("sources", []))
-      and "approximatifs" in geo58.get("metadata", {}).get("avertissement", ""))
+      and "approx" in geo58.get("metadata", {}).get("avertissement", ""))
 
 
 # ------------- 51. guides utilisateur public et pro (V5.10)
@@ -1936,19 +1950,21 @@ check("V5.11 : calligraphie sans cadre et lisibilité mobile",
       and "border: 0" in css58
       and "transform: none" in css58
       and "box-shadow: 0 1px 4px" not in css58)
-check("V5.11 : manifeste détaillé, fusion et version de cache",
+check("V5.12 : manifeste détaillé, fusion et version de cache",
       "data/langues-zones-detaille-manifest.json" in template58
       and "function fusionnerManifestLangues" in js58
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
-      and len(manifest58.get("parts", [])) == 3
-      and len(manifest58.get("order", [])) == 13
-      and "search-map.js' %}?v=13" in template58)
-check("V5.11 : GeoJSON détaillé et sources documentées",
-      len(geo58.get("features", [])) == 13
+      and len(manifest58.get("parts", [])) == 4
+      and len(manifest58.get("order", [])) == 128
+      and "search-map.js' %}?v=14" in template58)
+check("V5.12 : ancres pays, légende et sources documentées",
+      len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
               for s in geo58.get("metadata", {}).get("sources", []))
       and any("osm-boundaries" in s
               for s in geo58.get("metadata", {}).get("sources", []))
+      and "function specsLabels" in js58 and "props.pays" in js58
+      and "nomLabelLangue" in js58
       and js58.count("var coucheLangues =") == 1
       and js58.count("function majRenduLangues") == 1)
 
