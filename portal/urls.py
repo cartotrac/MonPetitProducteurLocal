@@ -6,6 +6,7 @@ app_name = "portal"
 
 urlpatterns = [
     path("", views.home, name="home"),
+    path("aide/", views.aide_public, name="aide_public"),
     path("mentions-legales/", views.mentions_legales,
          name="mentions_legales"),
     path("confidentialite/", views.politique_confidentialite,
@@ -46,6 +47,7 @@ urlpatterns = [
          name="renvoyer_verification"),
 
     # Espace pro
+    path("espace-pro/aide/", views.aide_pro, name="aide_pro"),
     path("espace-pro/organiser-article/", views.catalogue_organiser,
          name="catalogue_organiser"),
     path("espace-pro/", views.dashboard, name="dashboard"),

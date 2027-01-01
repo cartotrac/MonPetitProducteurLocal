@@ -638,3 +638,49 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   vers `dev`, attendre le check « parcours » vert et redemander une validation
   explicite avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation
   distincte.
+
+## Journal d’itération : V5.10, guides utilisateur public et pro
+
+### Périmètre du lot
+
+- Rendre les fiches d’aide existantes accessibles sous forme de pages
+  complètes, sans dupliquer leur contenu ni créer de nouveaux `msgid`.
+- Ajouter le guide public `/aide/`, accessible aux visiteurs et clients, et
+  le guide professionnel `/espace-pro/aide/`, réservé aux comptes rattachés
+  à une exploitation.
+- Conserver les popups comme aide contextuelle et ajouter dans chacune un
+  lien vers la page correspondante.
+- Réutiliser les fragments `_fiche_aide_public.html` et `_fiche_aide_pro.html`,
+  déjà balisés avec `{% trans %}` et `{% blocktranslate %}`, ainsi que le
+  libellé existant `Aide du portail`.
+- Activer l’exploitation par défaut dans la session lorsqu’un compte pro
+  ouvre directement son guide depuis le mode Localien, afin d’afficher le
+  bon vocabulaire, les bons droits et le bon nom d’espace.
+
+### Fichiers modifiés ou ajoutés
+
+- `portal/urls.py` : routes `aide_public` et `aide_pro` sous `i18n_patterns`.
+- `portal/views.py` : vues `aide_public` et `aide_pro`, avec les protections
+  `login_required` et `exploitant_requis` pour la page professionnelle.
+- `templates/portal/aide_public.html` et `templates/portal/aide_pro.html` :
+  nouvelles pages qui étendent `base.html` et incluent les fragments d’aide.
+- `templates/base.html` : lien `Aide du portail` dans la popup, vers la page
+  publique ou professionnelle selon le mode actif.
+- `scripts/tests_locaux/test_parcours.py` : section 51 couvrant l’accès
+  public, la traduction anglaise, la redirection anonyme et le contexte pro.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `py_compile` des vues et du script de tests.
+- Aucun catalogue `.po`, `.mo` ou fichier généré modifié : les chaînes
+  existantes sont réutilisées.
+- La suite Django complète et le rendu des pages restent à valider par le
+  check « parcours » en CI et une revue visuelle.
+
+### Reste à faire
+
+- Pousser la branche `revue/v510-guides-utilisateur-pro` depuis `dev`, créer
+  la PR vers `dev`, attendre le check « parcours » vert et redemander une
+  validation explicite avant tout merge. Aucun déploiement AlwaysData/WSGI
+  sans validation distincte.
