@@ -595,3 +595,46 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   `dev`, attendre le check « parcours » vert et redemander une validation
   explicite avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation
   distincte.
+
+## Journal d’itération : V5.9, corrections de la carte de recherche
+
+### Périmètre du lot
+
+- Remplacer le fond CARTO Voyager, dont les tuiles affichent désormais une
+  mention `APIKEY REQUIRED`, par les tuiles raster OpenStreetMap standard.
+  L’URL officielle est utilisée sans clé API, avec attribution OpenStreetMap
+  et lien `fixthemap` conformément à la [tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+- Conserver les noms de pays, régions et grandes villes selon le zoom sur ce
+  fond mondial.
+- Réduire les boutons de mode de vue à un seul symbole chacun : `🚜`, `🍽️`,
+  `🍾`, `🎪`, `🌍`. La distinction et l’agrandissement du mode actif sont
+  conservés.
+- Faire utiliser toute la largeur disponible à la légende All-in-1 au lieu de
+  la limite historique de `360px` et de deux colonnes. La grille adaptative
+  conserve les titres de sous-rubriques sur toute la largeur.
+
+### Fichiers modifiés
+
+- `static/js/search-map.js` : fond OSM officiel, libellé `Monde (OSM)` et
+  icônes uniques des modes.
+- `static/css/carte-langues.css` : grille All-in-1 adaptative sur toute la
+  largeur.
+- `templates/portal/search_results.html` : version du script portée à `v=12`.
+- `locale/en/LC_MESSAGES/djangojs.po` : libellé anglais `Monde (OSM)`.
+- `scripts/tests_locaux/test_parcours.py` : section 50 mise à jour et tests
+  de non-régression V5.9.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `node --check` sur `static/js/search-map.js`.
+- `py_compile` du script de tests.
+- La suite Django complète et le rendu Leaflet restent à valider par le check
+  « parcours » en CI et une revue visuelle sur préproduction.
+
+### Reste à faire
+
+- Pousser la branche `revue/v59-corrections-carte` depuis `dev`, créer la PR
+  vers `dev`, attendre le check « parcours » vert et redemander une validation
+  explicite avant tout merge. Aucun déploiement AlwaysData/WSGI sans validation
+  distincte.
