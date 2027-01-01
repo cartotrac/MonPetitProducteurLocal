@@ -1,4 +1,4 @@
-# MonPetitProducteurLocal — catalogue JavaScript de (domaine djangojs).
+successfully downloaded text file (SHA: 94af5593bf6cd7ccb678de6ebf6b0bb59b9aade8)# MonPetitProducteurLocal — catalogue JavaScript de (domaine djangojs).
 # Interface de la carte de recherche (search-map.js, phase 1).
 msgid ""
 msgstr ""
@@ -288,3 +288,7 @@ msgstr[1] "%(n)s Produzenten"
 # V5.13 — nom de la couche linguistique
 msgid "Zone de langue"
 msgstr "Sprachzone"
+
+# V5.14 — nom de la couche bioclimatique
+msgid "Zones bioclimatiques"
+msgstr "Bioclimatische Zonen"

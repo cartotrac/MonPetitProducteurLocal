@@ -1,4 +1,4 @@
-# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs), occitan.
+successfully downloaded text file (SHA: c682af6c023da38ebe8598fde054036f41fcf824)# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs), occitan.
 # Interface de la carte de recherche (search-map.js).
 msgid ""
 msgstr ""
@@ -288,3 +288,7 @@ msgstr[1] "%(n)s productors"
 # V5.13 — nom de la couche linguistique
 msgid "Zone de langue"
 msgstr "Zòna de lenga"
+
+# V5.14 — nom de la couche bioclimatique
+msgid "Zones bioclimatiques"
+msgstr "Zònas bioclimaticas"

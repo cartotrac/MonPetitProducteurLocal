@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v15)",
-      "search-map.js?v=15" in html, "bump de version attendu")
+check("autour : script carte à jour (v16)",
+      "search-map.js?v=16" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=15" in html_vins)
+      and "search-map.js?v=16" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=15"))
+      < html_recherche.find("search-map.js?v=16"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=15"))
+      < html_re_en.find("search-map.js?v=16"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1956,7 +1956,7 @@ check("V5.12 : manifeste détaillé, fusion et version de cache",
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
       and len(manifest58.get("parts", [])) == 4
       and len(manifest58.get("order", [])) == 128
-      and "search-map.js' %}?v=15" in template58)
+      and "search-map.js' %}?v=16" in template58)
 check("V5.12 : ancres pays, légende et sources documentées",
       len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
@@ -1982,10 +1982,46 @@ check("V5.13 : couche Zone de langue traduite et outils hors canvas",
       and 'id="recherche-localisation-carte"' in template58
       and 'id="navigation-carte"' in template58
       and 'class="map-outils"' in template58
-      and 'L.control({ position: "bottomleft" })' in js58
-      and "search-map.js' %}?v=15" in template58)
+      and 'L.control.zoom({ position: "bottomright" })' in js58
+      and "search-map.js' %}?v=16" in template58)
 check("V5.13 : nom de couche present dans tous les catalogues JS",
       all('msgid "Zone de langue"' in open(os.path.join(
+          RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
+          encoding="utf-8").read()
+          for langue in ("ca", "de", "en", "es", "eu", "gcf", "gl",
+                         "it", "nl", "oc", "pt", "rcf")))
+
+
+# ------------- 54. couche bioclimatique et ergonomie V5.14
+with open(os.path.join(RACINE, "static", "data",
+                       "zones-bioclimatiques.geojson"),
+          encoding="utf-8") as f54:
+    bioclim54 = json58.load(f54)
+check("V5.14 : zones bioclimatiques Köppen-Geiger structurées",
+      bioclim54.get("type") == "FeatureCollection"
+      and len(bioclim54.get("features", [])) == 31
+      and all(f.get("geometry", {}).get("type") == "MultiPolygon"
+              for f in bioclim54["features"])
+      and bioclim54.get("metadata", {}).get("periode") == "1976-2000"
+      and bioclim54.get("metadata", {}).get("licence") == "CC BY 4.0")
+check("V5.14 : modes en haut centré, roulette et zoom en bas à droite",
+      all(x in js58 for x in (
+          "var modeBarre", "id = \"navigation-modes\"",
+          "centrerModeActif", "addEventListener(\"wheel\"",
+          "L.control.zoom({ position: \"bottomright\" })"))
+      and 'L.control({ position: "bottomleft" })' not in js58)
+check("V5.14 : couche bioclimatique traduite dans le template",
+      all(x in template58 for x in (
+          "data-bioclim-url", "toggle-zones-bioclim",
+          "libelle-couche-bioclim", "bioclim-legende",
+          "Zones bioclimatiques", "search-map.js' %}?v=16")))
+check("V5.14 : styles responsives de la barre et légende bioclimatique",
+      all(x in css58 for x in (
+          "#carte-recherche .mode-carte", "overflow-x: auto",
+          "scroll-snap-type", ".bioclim-legende",
+          ".leaflet-control-zoom")))
+check("V5.14 : nom bioclimatique present dans tous les catalogues JS",
+      all('msgid "Zones bioclimatiques"' in open(os.path.join(
           RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
           encoding="utf-8").read()
           for langue in ("ca", "de", "en", "es", "eu", "gcf", "gl",
@@ -2004,3 +2040,4 @@ if os.path.exists(BASE):
 sys.exit(1 if KO else 0)
 
 # (lot pages légales — i18n 6 langues)
+
