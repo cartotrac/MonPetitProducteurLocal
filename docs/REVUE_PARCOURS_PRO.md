@@ -684,3 +684,50 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   la PR vers `dev`, attendre le check « parcours » vert et redemander une
   validation explicite avant tout merge. Aucun déploiement AlwaysData/WSGI
   sans validation distincte.
+
+## Journal d’itération : V5.11, rendu progressif des zones de langues
+
+### Périmètre du lot
+
+- Afficher les grandes zones mondiales dès le zoom 2, les zones régionales
+  dès le zoom 3 et les îles `gcf`/`rcf` dès le zoom 5.
+- Filtrer individuellement les petits polygones pour éviter de dessiner les
+  communes et micro-territoires aux zooms peu lisibles.
+- Ajouter un label principal par langue et des labels secondaires pour les
+  grandes parties discontinues, avec orientation plafonnée à ±25°.
+- Détecter les collisions à l'écran avec `getBoundingClientRect()`, planifier
+  la mise en page avec `requestAnimationFrame()` et désactiver la rotation sur
+  mobile pour préserver la lisibilité.
+- Utiliser le GeoJSON détaillé local, réparti en trois fichiers avec un
+  manifeste fusionné par le navigateur, sans service externe au moment de
+  l'affichage.
+
+### Fichiers modifiés ou ajoutés
+
+- `static/js/search-map.js` : rendu par zoom, métriques des polygones, labels
+  principaux/secondaires, orientation et gestion des collisions.
+- `static/css/carte-langues.css` : calligraphie sans cadre, style principal
+  uniforme pour les labels secondaires/régionaux, contraste dark mode et
+  adaptation mobile.
+- `static/data/langues-zones-detaille-manifest.json` et
+  `static/data/langues-zones-detaille-1.geojson` à `-3.geojson` : candidat
+  détaillé des 13 langues, avec sources et limites d'approximation documentés.
+- `templates/portal/search_results.html` : nouvelle URL de données et version
+  de script `v=13`.
+- `scripts/tests_locaux/test_parcours.py` : section 52 de non-régression V5.11.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications
+
+- `node --check` du JavaScript et simulation locale des zooms 2 à 7.
+- Validation structurelle du GeoJSON, fusion des trois parties et contrôle
+  visuel d'un aperçu matplotlib.
+- `py_compile` du script de tests ; la suite Django complète, le check
+  « parcours » et le rendu navigateur restent à valider en CI/revue.
+
+### Reste à faire
+
+- Livrer la branche `revue/v511-rendu-langues` depuis `dev`, ouvrir la PR vers
+  `dev`, puis attendre le check « parcours » vert avant toute nouvelle
+  validation de merge. Ne pas modifier la PR V5.10 #215. Aucun déploiement
+  sans validation distincte.

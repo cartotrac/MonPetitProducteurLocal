@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v10)",
-      "search-map.js?v=12" in html, "bump de version attendu")
+check("autour : script carte à jour (v13)",
+      "search-map.js?v=13" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=12" in html_vins)
+      and "search-map.js?v=13" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=12"))
+      < html_recherche.find("search-map.js?v=13"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=12"))
+      < html_re_en.find("search-map.js?v=13"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1833,9 +1833,16 @@ template58 = open(os.path.join(RACINE, "templates", "portal",
                                "search_results.html"), encoding="utf-8").read()
 css58 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
              encoding="utf-8").read()
-with open(os.path.join(RACINE, "static", "data", "langues-zones.geojson"),
+with open(os.path.join(RACINE, "static", "data",
+                       "langues-zones-detaille-manifest.json"),
           encoding="utf-8") as f58:
-    geo58 = json58.load(f58)
+    manifest58 = json58.load(f58)
+geo58 = {"type": "FeatureCollection", "metadata": manifest58["metadata"],
+         "features": []}
+for part58 in manifest58["parts"]:
+    with open(os.path.join(RACINE, "static", "data", part58),
+              encoding="utf-8") as f58:
+        geo58["features"].extend(json58.load(f58)["features"])
 
 check("V5.9 : fond mondial OSM sans clé API avec attribution",
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in js58
@@ -1864,7 +1871,7 @@ check("V5.8 : mode actif plus grand et contrasté",
 check("V5.8 : couche des 13 langues et seuils de zoom",
       "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
       and "zoom_label" in js58 and "label-langue" in css58
-      and 'data-langues-url="{% static \'data/langues-zones.geojson\' %}"'
+      and 'data-langues-url="{% static \'data/langues-zones-detaille-manifest.json\' %}"'
       in template58)
 check("V5.8 : GeoJSON valide avec les 13 codes du catalogue",
       geo58.get("type") == "FeatureCollection"
@@ -1910,6 +1917,40 @@ check("V5.10 : guide pro traduit en anglais",
       and ("Your space" in html51proen or "Welcome to your space" in html51proen)
       and "Ferme des Tests" in html51proen,
       r51proen.status_code)
+
+
+# ------------- 52. rendu progressif et étiquettes calligraphiées (V5.11)
+check("V5.11 : polygones filtrés selon le zoom",
+      all(x in js58 for x in (
+          "function zoomPolygone", "function polygonesAvecMetrics",
+          "entite.polygons.forEach", "polygone.minZoom",
+          "langueCoucheVisible")))
+check("V5.11 : labels orientés et collisions à l'écran",
+      all(x in js58 for x in (
+          "function angleLabel", "--langue-angle", "getBoundingClientRect",
+          "rectanglesSeTouchent", "requestAnimationFrame")))
+check("V5.11 : calligraphie sans cadre et lisibilité mobile",
+      ".label-langue-secondaire" in css58
+      and "transform: rotate(var(--langue-angle" in css58
+      and "background: transparent" in css58
+      and "border: 0" in css58
+      and "transform: none" in css58
+      and "box-shadow: 0 1px 4px" not in css58)
+check("V5.11 : manifeste détaillé, fusion et version de cache",
+      "data/langues-zones-detaille-manifest.json" in template58
+      and "function fusionnerManifestLangues" in js58
+      and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
+      and len(manifest58.get("parts", [])) == 3
+      and len(manifest58.get("order", [])) == 13
+      and "search-map.js' %}?v=13" in template58)
+check("V5.11 : GeoJSON détaillé et sources documentées",
+      len(geo58.get("features", [])) == 13
+      and any("Natural Earth 1:10m" in s
+              for s in geo58.get("metadata", {}).get("sources", []))
+      and any("osm-boundaries" in s
+              for s in geo58.get("metadata", {}).get("sources", []))
+      and js58.count("var coucheLangues =") == 1
+      and js58.count("function majRenduLangues") == 1)
 
 
 # ---------------------------------------------------------------- bilan

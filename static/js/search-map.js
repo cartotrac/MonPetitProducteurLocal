@@ -220,30 +220,412 @@ carte.on("overlayadd", function (e) {
 });
 
 /* ---------------------------------------------------------- zones de langues */
-/* Le GeoJSON local est léger (13 entités) et ne dépend pas d'un service
-   externe au moment de l'affichage. Les contours mondiaux viennent de
-   Natural Earth/CLDR ; les zones régionales sont volontairement simples. */
+/* Rendu progressif par zoom et étiquettes calligraphiées. Les variables de
+   couche et les événements du contrôle Leaflet sont partagés avec le code
+   administratif situé avant ce bloc. */
+var languesEntites = [];
+var languesLabels = [];
+var langueLayoutEnAttente = false;
+var langueLayoutCandidats = [];
+
+function langueEstInsulaire(props) {
+  return props.code === "gcf" || props.code === "rcf";
+}
+
+function langueEstRegionale(props) {
+  return props.approximatif === true && !langueEstInsulaire(props);
+}
+
+function configLangue(props) {
+  if (langueEstInsulaire(props)) {
+    return { geoMin: 5, labelMin: 6, extraZoom: 7, maxLabels: 2,
+      minArea: 0.01, distance: 0.25, regionale: false };
+  }
+  if (langueEstRegionale(props)) {
+    return { geoMin: 3, labelMin: 4, extraZoom: 5, maxLabels: 3,
+      minArea: 0.08, distance: 0.65, regionale: true };
+  }
+  return { geoMin: 2, labelMin: props.zoom_label || 3, extraZoom: 4,
+    maxLabels: 4, minArea: 2, distance: 2, regionale: false };
+}
+
 function styleLangue(feature) {
   var props = feature.properties || {};
+  var zoom = carte && carte.getZoom ? carte.getZoom() : SEUIL_LANGUES;
   return {
     color: props.couleur || "#1565c0",
-    weight: props.approximatif ? 2 : 1.2,
+    weight: props.approximatif && zoom < 5 ? 1.6 : 1.1,
     opacity: 0.9,
     fillColor: props.couleur || "#1565c0",
-    fillOpacity: props.approximatif ? 0.16 : 0.07,
+    // À zoom élevé, les grandes zones restent discrètes pour laisser la
+    // place aux zones régionales et à leurs étiquettes.
+    fillOpacity: props.approximatif
+      ? (zoom >= 6 ? 0.10 : 0.16) : (zoom >= 4 ? 0.035 : 0.07),
     dashArray: props.approximatif ? "5 4" : null
   };
 }
 
-function majLabelsLangues() {
-  var zoom = carte.getZoom();
-  var actif = carte.hasLayer(coucheLangues);
-  coucheLangues.eachLayer(function (layer) {
-    if (!layer._langueZoom) { return; }
-    layer.setOpacity(actif && zoom >= layer._langueZoom ? 1 : 0);
+function polygonsLangue(geometry) {
+  if (!geometry) { return []; }
+  if (geometry.type === "Polygon") { return [geometry.coordinates]; }
+  if (geometry.type === "MultiPolygon") { return geometry.coordinates; }
+  return [];
+}
+
+function normaliserLongitude(lon) {
+  return ((lon + 180) % 360 + 360) % 360 - 180;
+}
+
+// Aire approximative, centroïde et axe principal d'un polygone. Les longitudes
+// sont dépliées aux antimeridian pour ne pas produire de centroïde aberrant.
+function metricsPolygone(polygon) {
+  var ring = polygon && polygon[0] ? polygon[0] : [];
+  if (ring.length < 3) { return null; }
+  var points = [];
+  var previous = null;
+  var offset = 0;
+  var sumLat = 0;
+  var i;
+  for (i = 0; i < ring.length; i++) {
+    var lon = Number(ring[i][0]);
+    var lat = Number(ring[i][1]);
+    if (!isFinite(lon) || !isFinite(lat)) { continue; }
+    if (previous !== null && Math.abs(lon - previous) > 180) {
+      offset += lon - previous > 0 ? -360 : 360;
+    }
+    points.push([lon + offset, lat]);
+    previous = lon;
+    sumLat += lat;
+  }
+  if (points.length < 3) { return null; }
+  var meanLat = sumLat / points.length;
+  var cosLat = Math.cos(meanLat * Math.PI / 180);
+  if (Math.abs(cosLat) < 0.01) { cosLat = 0.01; }
+  var area2 = 0;
+  var centroidX = 0;
+  var centroidY = 0;
+  var meanX = 0;
+  var meanY = 0;
+  for (i = 0; i < points.length; i++) {
+    meanX += points[i][0] * cosLat;
+    meanY += points[i][1];
+  }
+  meanX /= points.length;
+  meanY /= points.length;
+  for (i = 0; i < points.length; i++) {
+    var next = (i + 1) % points.length;
+    var x1 = points[i][0] * cosLat;
+    var y1 = points[i][1];
+    var x2 = points[next][0] * cosLat;
+    var y2 = points[next][1];
+    var cross = x1 * y2 - x2 * y1;
+    area2 += cross;
+    centroidX += (x1 + x2) * cross;
+    centroidY += (y1 + y2) * cross;
+  }
+  var centroid;
+  if (Math.abs(area2) > 0.00000001) {
+    centroid = [centroidX / (3 * area2) / cosLat, centroidY / (3 * area2)];
+  } else {
+    centroid = [meanX / cosLat, meanY];
+  }
+  var covXX = 0;
+  var covYY = 0;
+  var covXY = 0;
+  for (i = 0; i < points.length; i++) {
+    var dx = points[i][0] * cosLat - meanX;
+    var dy = points[i][1] - meanY;
+    covXX += dx * dx;
+    covYY += dy * dy;
+    covXY += dx * dy;
+  }
+  var angle = 0.5 * Math.atan2(2 * covXY, covXX - covYY) * 180 / Math.PI;
+  angle = ((angle + 90) % 180 + 180) % 180 - 90;
+  if (angle > 45) { angle -= 90; }
+  if (angle < -45) { angle += 90; }
+  // Un texte très incliné ou vertical est moins lisible : on le ramène à
+  // l'horizontale plutôt que de forcer une rotation cartographique.
+  if (Math.abs(angle) > 25) { angle = 0; }
+  return {
+    area: Math.abs(area2) / 2,
+    lon: normaliserLongitude(centroid[0]),
+    lat: centroid[1],
+    angle: Math.round(angle * 10) / 10
+  };
+}
+
+function polygonesAvecMetrics(feature) {
+  if (feature._mpplPolygons) { return feature._mpplPolygons; }
+  var polygons = [];
+  polygonsLangue(feature.geometry).forEach(function (polygon) {
+    var metric = metricsPolygone(polygon);
+    if (metric) { polygons.push({ polygon: polygon, metric: metric }); }
   });
+  feature._mpplPolygons = polygons;
+  return polygons;
+}
+
+function metricsFeature(feature) {
+  return polygonesAvecMetrics(feature).map(function (item) {
+    return item.metric;
+  }).sort(function (a, b) { return b.area - a.area; });
+}
+
+// À bas zoom, seuls les polygones suffisamment grands sont conservés. Cela
+// évite de dessiner plusieurs milliers de communes au niveau mondial.
+function zoomPolygone(props, config, metric) {
+  if (langueEstInsulaire(props)) {
+    return metric.area >= 0.01 ? 5 : 6;
+  }
+  if (config.regionale) {
+    if (metric.area >= 0.5) { return 3; }
+    if (metric.area >= 0.08) { return 4; }
+    if (metric.area >= 0.01) { return 5; }
+    return 6;
+  }
+  if (metric.area >= 2) { return 2; }
+  if (metric.area >= 0.5) { return 3; }
+  if (metric.area >= 0.05) { return 4; }
+  if (metric.area >= 0.005) { return 5; }
+  return 6;
+}
+
+function popupLangue(feature) {
+  var p = feature.properties || {};
+  return "<strong>" + esc(p.natif || p.nom) + "</strong><br>" +
+    esc(p.nom) + "<br><span class=\"muted\">" +
+    esc(p.approximatif
+      ? "Contour simplifié et approximatif"
+      : "Territoires CLDR, contours Natural Earth") + "</span>";
+}
+
+// Un layer-group par langue, avec un layer par polygone : Leaflet peut ainsi
+// masquer individuellement les petites géométries selon le zoom.
+function creerGeoLangue(feature, config) {
+  var geo = L.layerGroup();
+  var polygons = [];
+  polygonesAvecMetrics(feature).forEach(function (item) {
+    var latlngs = item.polygon.map(function (ring) {
+      return ring.map(function (coord) {
+        return [Number(coord[1]), Number(coord[0])];
+      });
+    });
+    var layer = L.polygon(latlngs, styleLangue(feature));
+    layer.bindPopup(popupLangue(feature));
+    polygons.push({
+      layer: layer,
+      metric: item.metric,
+      minZoom: zoomPolygone(feature.properties || {}, config, item.metric)
+    });
+  });
+  return { geo: geo, polygons: polygons };
+}
+
+function distanceLangue(aLat, aLon, bLat, bLon) {
+  var meanLat = (aLat + bLat) / 2 * Math.PI / 180;
+  var dx = (aLon - bLon) * Math.cos(meanLat);
+  var dy = aLat - bLat;
+  return Math.sqrt(dx * dx + dy * dy);
+}
+
+function angleLabel(feature, lat, lon) {
+  var plusProche = null;
+  var distanceMin = Infinity;
+  polygonesAvecMetrics(feature).forEach(function (item) {
+    var distance = distanceLangue(lat, lon, item.metric.lat, item.metric.lon);
+    if (distance < distanceMin) {
+      distanceMin = distance;
+      plusProche = item.metric;
+    }
+  });
+  return plusProche ? plusProche.angle : 0;
+}
+
+function specsLabels(feature, config, order) {
+  var props = feature.properties || {};
+  var metrics = metricsFeature(feature);
+  var specs = [];
+  var mainZoom = config.regionale || langueEstInsulaire(props)
+    ? config.labelMin : (props.zoom_label || config.labelMin);
+  if (props.label_lat != null && props.label_lon != null) {
+    specs.push({
+      code: props.code,
+      nom: props.natif || props.nom || props.code,
+      lat: Number(props.label_lat),
+      lon: Number(props.label_lon),
+      minZoom: mainZoom,
+      angle: angleLabel(feature, Number(props.label_lat), Number(props.label_lon)),
+      principal: true,
+      priorite: config.regionale || langueEstInsulaire(props) ? 0 : 1,
+      order: order
+    });
+  }
+  // Les grandes parties discontinues reçoivent un second label seulement à
+  // zoom élevé. Les petites communes et les micro-polygones sont ignorés.
+  for (var i = 0; i < metrics.length && specs.length < config.maxLabels; i++) {
+    var metric = metrics[i];
+    if (metric.area < config.minArea) { continue; }
+    var proche = specs.some(function (spec) {
+      return distanceLangue(spec.lat, spec.lon, metric.lat, metric.lon) < config.distance;
+    });
+    if (proche) { continue; }
+    specs.push({
+      code: props.code,
+      nom: props.natif || props.nom || props.code,
+      lat: metric.lat,
+      lon: metric.lon,
+      minZoom: config.extraZoom,
+      angle: metric.angle,
+      principal: false,
+      priorite: 2,
+      order: order
+    });
+  }
+  return specs;
+}
+
+function creerMarqueursLabels(specs) {
+  specs.forEach(function (spec) {
+    var html = '<span class="label-langue ' +
+      (spec.principal ? "label-langue-principal" : "label-langue-secondaire") +
+      '" data-langue="' + esc(spec.code) + '" style="--langue-angle:' +
+      spec.angle + 'deg">' + esc(spec.nom) + '</span>';
+    var marker = L.marker([spec.lat, spec.lon], {
+      icon: L.divIcon({ className: "langue-label-ancre", html: html, iconSize: [1, 1] }),
+      interactive: false,
+      keyboard: false,
+      title: spec.nom
+    });
+    spec.marker = marker;
+    coucheLangues.addLayer(marker);
+    marker.setOpacity(0);
+    languesLabels.push(spec);
+  });
+}
+
+function enregistrerLangues(data) {
+  languesEntites = [];
+  languesLabels = [];
+  data.features.forEach(function (feature, index) {
+    var props = feature.properties || {};
+    var config = configLangue(props);
+    var cree = creerGeoLangue(feature, config);
+    languesEntites.push({
+      feature: feature,
+      config: config,
+      geo: cree.geo,
+      polygons: cree.polygons,
+      order: index
+    });
+    creerMarqueursLabels(specsLabels(feature, config, index));
+  });
+}
+
+function langueCoucheVisible(layer, visible) {
+  if (visible) {
+    if (!coucheLangues.hasLayer(layer)) { coucheLangues.addLayer(layer); }
+  } else if (coucheLangues.hasLayer(layer)) {
+    coucheLangues.removeLayer(layer);
+  }
+}
+
+function rectanglesSeTouchent(a, b) {
+  return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+}
+
+function layoutEtiquettesLangues(candidats) {
+  var occupees = [];
+  var mapElement = carte.getContainer && carte.getContainer();
+  var mapRect = mapElement && mapElement.getBoundingClientRect
+    ? mapElement.getBoundingClientRect() : null;
+  var tries = candidats.slice().sort(function (a, b) {
+    return a.priorite - b.priorite || a.order - b.order;
+  });
+  tries.forEach(function (spec) {
+    var marker = spec.marker;
+    var element = marker.getElement && marker.getElement();
+    var label = element && element.querySelector(".label-langue");
+    if (!label) {
+      marker.setOpacity(0);
+      return;
+    }
+    var rect = label.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      marker.setOpacity(0);
+      return;
+    }
+    if (mapRect && mapRect.width > 0 && (
+        rect.left < mapRect.left + 2 || rect.right > mapRect.right - 2
+        || rect.top < mapRect.top + 2 || rect.bottom > mapRect.bottom - 2)) {
+      marker.setOpacity(0);
+      return;
+    }
+    var pad = 4;
+    var rectangle = {
+      left: rect.left - pad, right: rect.right + pad,
+      top: rect.top - pad, bottom: rect.bottom + pad
+    };
+    var collision = occupees.some(function (autre) {
+      return rectanglesSeTouchent(rectangle, autre);
+    });
+    if (collision) {
+      marker.setOpacity(0);
+      return;
+    }
+    occupees.push(rectangle);
+    marker.setOpacity(1);
+  });
+}
+
+function planifierLayoutLangues(candidats) {
+  langueLayoutCandidats = candidats;
+  if (langueLayoutEnAttente) { return; }
+  langueLayoutEnAttente = true;
+  var executer = function () {
+    langueLayoutEnAttente = false;
+    layoutEtiquettesLangues(langueLayoutCandidats || []);
+  };
+  if (window.requestAnimationFrame) {
+    window.requestAnimationFrame(executer);
+  } else {
+    setTimeout(executer, 0);
+  }
+}
+
+function majRenduLangues() {
+  var actif = carte.hasLayer(coucheLangues);
+  var zoom = carte.getZoom();
+  var bounds = carte.getBounds();
   var toggle = document.getElementById("toggle-zones-langues");
   if (toggle) { toggle.checked = actif; }
+  languesEntites.forEach(function (entite) {
+    var visible = actif && zoom >= entite.config.geoMin;
+    langueCoucheVisible(entite.geo, visible);
+    entite.polygons.forEach(function (polygone) {
+      var polygoneVisible = visible && zoom >= polygone.minZoom;
+      if (polygoneVisible) {
+        if (!entite.geo.hasLayer(polygone.layer)) {
+          entite.geo.addLayer(polygone.layer);
+        }
+        polygone.layer.setStyle(styleLangue(entite.feature));
+      } else if (entite.geo.hasLayer(polygone.layer)) {
+        entite.geo.removeLayer(polygone.layer);
+      }
+    });
+  });
+  var candidats = [];
+  languesLabels.forEach(function (spec) {
+    var eligible = actif && zoom >= spec.minZoom
+      && bounds.contains([spec.lat, spec.lon]);
+    if (eligible) {
+      if (!coucheLangues.hasLayer(spec.marker)) { coucheLangues.addLayer(spec.marker); }
+      spec.marker.setOpacity(1);
+      candidats.push(spec);
+    } else {
+      spec.marker.setOpacity(0);
+    }
+  });
+  planifierLayoutLangues(candidats);
 }
 
 function construireLegendeLangues(data) {
@@ -264,6 +646,37 @@ function construireLegendeLangues(data) {
   });
 }
 
+function fetchJsonLangues(url) {
+  return fetch(url).then(function (r) {
+    if (!r.ok) { throw new Error("GeoJSON langues indisponible"); }
+    return r.json();
+  });
+}
+
+function fusionnerManifestLangues(manifest, url) {
+  // Le manifeste permet de répartir le GeoJSON détaillé en plusieurs fichiers
+  // locaux sans changer le rendu ni dépendre d'un service distant.
+  if (!manifest.parts) { return manifest; }
+  var base = url.substring(0, url.lastIndexOf("/") + 1);
+  return Promise.all(manifest.parts.map(function (part) {
+    return fetchJsonLangues(base + part);
+  })).then(function (parts) {
+    var features = [];
+    parts.forEach(function (part) {
+      features = features.concat(part.features || []);
+    });
+    var order = manifest.order || [];
+    features.sort(function (a, b) {
+      var codeA = a.properties && a.properties.code;
+      var codeB = b.properties && b.properties.code;
+      var indexA = order.indexOf(codeA);
+      var indexB = order.indexOf(codeB);
+      return (indexA < 0 ? 999 : indexA) - (indexB < 0 ? 999 : indexB);
+    });
+    return { type: "FeatureCollection", metadata: manifest.metadata, features: features };
+  });
+}
+
 function chargerLangues() {
   if (languesChargees || languesEnChargement || !carte.hasLayer(coucheLangues)
       || carte.getZoom() < SEUIL_LANGUES) { return; }
@@ -271,50 +684,16 @@ function chargerLangues() {
   var url = blocCarteLangues && blocCarteLangues.getAttribute("data-langues-url");
   if (!url) { return; }
   languesEnChargement = true;
-  fetch(url).then(function (r) {
-    if (!r.ok) { throw new Error("GeoJSON langues indisponible"); }
-    return r.json();
+  fetchJsonLangues(url).then(function (data) {
+    return fusionnerManifestLangues(data, url);
   }).then(function (data) {
     if (!carte.hasLayer(coucheLangues)) { return; }
-    var geo = L.geoJSON(data, {
-      style: styleLangue,
-      onEachFeature: function (feature, couche) {
-        var p = feature.properties || {};
-        couche.bindPopup(
-          "<strong>" + esc(p.natif || p.nom) + "</strong><br>" +
-          esc(p.nom) + "<br><span class=\"muted\">" +
-          esc(p.approximatif
-            ? "Contour simplifié et approximatif"
-            : "Territoires CLDR, contours Natural Earth") + "</span>"
-        );
-      }
-    });
-    coucheLangues.addLayer(geo);
-    /* Une étiquette calligraphiée par langue, avec un seuil adapté à sa
-       taille : zones mondiales plus tôt, petites zones insulaires plus tard. */
-    data.features.forEach(function (feature) {
-      var p = feature.properties || {};
-      if (p.label_lat == null || p.label_lon == null) { return; }
-      var icone = L.divIcon({
-        className: "langue-label-ancre",
-        html: '<span class="label-langue label-langue-' + esc(p.code) + '">' +
-              esc(p.natif || p.nom) + "</span>",
-        iconSize: [1, 1]
-      });
-      var marqueur = L.marker([p.label_lat, p.label_lon], {
-        icon: icone,
-        interactive: false,
-        keyboard: false,
-        title: p.nom
-      });
-      marqueur._langueZoom = p.zoom_label || 4;
-      coucheLangues.addLayer(marqueur);
-    });
+    enregistrerLangues(data);
     languesChargees = true;
     construireLegendeLangues(data);
-    majLabelsLangues();
+    majRenduLangues();
   }).catch(function () {
-    /* La case reste décochée si le fichier local est indisponible. */
+    // La case reste décochée si le fichier local est indisponible.
     languesEnChargement = false;
     var toggle = document.getElementById("toggle-zones-langues");
     if (toggle) { toggle.checked = false; }
@@ -327,18 +706,18 @@ carte.on("overlayadd", function (e) {
   if (e.layer === coucheLangues || e.name === traduire(NOM_LAYER_LANGUES)
       || e.name === NOM_LAYER_LANGUES) {
     chargerLangues();
-    majLabelsLangues();
+    majRenduLangues();
   }
 });
 carte.on("overlayremove", function (e) {
   if (e.layer === coucheLangues || e.name === traduire(NOM_LAYER_LANGUES)
       || e.name === NOM_LAYER_LANGUES) {
-    majLabelsLangues();
+    majRenduLangues();
   }
 });
 
-/* Case de visibilité dédiée sous la carte, synchronisée avec le contrôle
-   Leaflet des couches. */
+// Case de visibilité dédiée sous la carte, synchronisée avec le contrôle
+// Leaflet des couches.
 (function () {
   var toggle = document.getElementById("toggle-zones-langues");
   if (!toggle) { return; }
@@ -349,7 +728,7 @@ carte.on("overlayremove", function (e) {
     } else if (carte.hasLayer(coucheLangues)) {
       carte.removeLayer(coucheLangues);
     }
-    majLabelsLangues();
+    majRenduLangues();
   });
 })();
 
@@ -357,10 +736,16 @@ carte.on("zoomend", function () {
   majCouleurs();
   majLabels();
   chargerLangues();
-  majLabelsLangues();
+  majRenduLangues();
 });
+carte.on("moveend", majRenduLangues);
 carte.on("overlayremove", majLabels);
-carte.whenReady(function () { majCouleurs(); majLabelsLangues(); });
+carte.whenReady(function () {
+  majCouleurs();
+  majLabels();
+  majRenduLangues();
+});
+
 
 var ACTIVITES = {
   "MARAICHER": traduire("🥬 Maraîcher·ère"),
