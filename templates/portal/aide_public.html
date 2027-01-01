@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Aide du portail" %} — MonPetitProducteurLocal{% endblock %}
+{% block content %}
+<h1>{% trans "Aide du portail" %}</h1>
+{% include "portal/_fiche_aide_public.html" %}
+{% endblock %}

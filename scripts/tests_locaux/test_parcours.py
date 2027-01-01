@@ -1878,6 +1878,40 @@ check("V5.8 : sources et avertissement d'approximation documentés",
       and "approximatifs" in geo58.get("metadata", {}).get("avertissement", ""))
 
 
+# ------------- 51. guides utilisateur public et pro (V5.10)
+c51 = Client()
+r51 = c51.get("/aide/")
+html51 = r51.content.decode()
+check("V5.10 : guide public accessible sans connexion",
+      r51.status_code == 200 and "Le portail en bref" in html51,
+      r51.status_code)
+r51en = Client().get("/en/aide/")
+html51en = r51en.content.decode()
+check("V5.10 : guide public traduit en anglais",
+      r51en.status_code == 200
+      and ("The portal at a glance" in html51en or "Portal help" in html51en),
+      r51en.status_code)
+r51anon = Client().get("/espace-pro/aide/")
+check("V5.10 : guide pro réservé aux comptes connectés",
+      r51anon.status_code == 302 and "next=" in r51anon.url,
+      r51anon.status_code)
+c51pro = Client()
+c51pro.login(username="ferme", password="pw12345!")
+r51pro = c51pro.get("/espace-pro/aide/")
+html51pro = r51pro.content.decode()
+check("V5.10 : guide pro avec l'espace et le vocabulaire actifs",
+      r51pro.status_code == 200
+      and "Ferme des Tests" in html51pro and "Récoltes" in html51pro,
+      r51pro.status_code)
+r51proen = c51pro.get("/en/espace-pro/aide/")
+html51proen = r51proen.content.decode()
+check("V5.10 : guide pro traduit en anglais",
+      r51proen.status_code == 200
+      and ("Your space" in html51proen or "Welcome to your space" in html51proen)
+      and "Ferme des Tests" in html51proen,
+      r51proen.status_code)
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

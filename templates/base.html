@@ -392,6 +392,7 @@
 <button class="btn-aide-flottant" type="button" id="btn-aide" title="{% trans "Aide : le portail en bref" %}" aria-label="{% trans "Aide : le portail en bref" %}">ℹ️</button>
 <dialog id="dialog-aide" class="dialog-aide" aria-label="{% trans "Aide du portail" %}">
   {% if mode_pro %}{% include "portal/_fiche_aide_pro.html" %}{% else %}{% include "portal/_fiche_aide_public.html" %}{% endif %}
+  <p><a class="btn btn-outline btn-sm" href="{% if mode_pro %}{% url 'portal:aide_pro' %}{% else %}{% url 'portal:aide_public' %}{% endif %}">{% trans "Aide du portail" %}</a></p>
   <form method="dialog" class="dialog-demo-actions">
     <button class="btn" type="submit">{% trans "Fermer ✕" %}</button>
   </form>

@@ -1546,6 +1546,28 @@ def proprietaire_requis(fonction):
     return wrapper
 
 
+def aide_public(request):
+    """Guide public et client, accessible depuis la popup d'aide."""
+    return render(request, "portal/aide_public.html")
+
+
+@login_required
+@exploitant_requis
+def aide_pro(request):
+    """Guide de l'espace pro, adapté à l'exploitation active.
+
+    Un compte pro peut arriver ici depuis le mode Localien : on active
+    alors son exploitation par défaut pour que le contexte et le fragment
+    pro affichent le bon vocabulaire et les bons droits.
+    """
+    exploitant = exploitant_actif(request)
+    if exploitant is None:
+        raise Http404
+    if espace_actif(request) is None:
+        request.session["mppl_espace_actif"] = exploitant.pk
+    return render(request, "portal/aide_pro.html")
+
+
 # ---------------------------------------------------------------- espace pro
 
 JOURS_NOMS = {1: gettext_lazy("lundi"), 2: gettext_lazy("mardi"), 3: gettext_lazy("mercredi"), 4: gettext_lazy("jeudi"),
