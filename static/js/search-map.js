@@ -3,7 +3,8 @@
 
    Fonds de carte (sans cle, conformes aux conditions d'utilisation — les
    tuiles OpenStreetMap directes renvoient 403 aux serveurs benevoles) :
-   - Plan    : CARTO Voyager (basemap CARTO/OSM)
+   - Monde   : CARTO Voyager (basemap mondiale CARTO/OSM, pays, régions, villes)
+   - Plan    : Plan IGN V2 (Géoplateforme IGN)
    - Ortho   : Esri World Imagery (photographies aeriennes)
 
    Superpositions administratives (chargees a la demande, au premier
@@ -52,7 +53,16 @@ var fondOrtho = L.tileLayer(
     attribution: "Esri, Maxar, Earthstar Geographics"
   });
 
-fondPlan.addTo(carte);
+/* Fond mondial : CARTO Voyager s'appuie sur OpenStreetMap et fait
+   apparaître successivement les pays, les régions puis les grandes villes
+   selon le zoom. Il sert de base par défaut pour la couche des langues. */
+var fondMonde = L.tileLayer(
+  "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 20,
+    attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> &copy; <a href=\"https://carto.com/attributions\">CARTO</a>"
+  });
+
+fondMonde.addTo(carte);
 
 /* ------------------------------------------- superpositions administratives */
 /* Géométries SIMPLIFIÉES (volet carte, lot 11) : mêmes propriétés
@@ -84,13 +94,26 @@ var SEUILS_LABELS = { "dep": 8 };
 var couchesAdmin = {};
 Object.keys(COUCHES_ADMIN).forEach(function (nom) {
   couchesAdmin[nom] = L.layerGroup();
+  COUCHES_ADMIN[nom].nom = nom;
 });
 
-// Un seul contrôle de couches : fonds (plan/ortho) + superpositions
+/* Couche des 13 langues du catalogue. Elle est désactivée par défaut :
+   les contours ne se chargent qu'à la demande et les étiquettes ont leur
+   propre seuil de zoom (zones mondiales puis zones régionales/insulaires). */
+var coucheLangues = L.layerGroup();
+var NOM_LAYER_LANGUES = "Zones de langues (13)";
+var SEUIL_LANGUES = 2;
+var languesChargees = false;
+var languesEnChargement = false;
+
+// Un seul contrôle de couches : fonds (monde/plan/ortho) + superpositions
 var couchesAdminAff = {};
 for (var cleCouche in couchesAdmin) { couchesAdminAff[traduire(cleCouche)] = couchesAdmin[cleCouche]; }
+couchesAdminAff[traduire(NOM_LAYER_LANGUES)] = coucheLangues;
 L.control.layers(
-  { "Plan": fondPlan, [traduire("Ortho (vue aérienne)")]: fondOrtho },
+  { [traduire("Monde (OSM/CARTO)")]: fondMonde,
+    "Plan": fondPlan,
+    [traduire("Ortho (vue aérienne)")]: fondOrtho },
   couchesAdminAff,
   { position: "topleft" }
 ).addTo(carte);
@@ -138,12 +161,27 @@ function majLabels() {
 }
 
 // Les couches administratives se chargent au premier affichage seulement,
-// et uniquement si le zoom est suffisant
-carte.on("overlayadd", function (e) {
+// et uniquement si le zoom est suffisant.
+function confCoucheEvenement(e) {
+  if (e.layer === coucheLangues || e.name === traduire(NOM_LAYER_LANGUES)
+      || e.name === NOM_LAYER_LANGUES) {
+    return null;
+  }
   var conf = COUCHES_ADMIN[e.name];
-  if (!conf || conf.chargee) return;
-  if (!coucheDisponible(e.name)) {
-    // zoom insuffisant : décocher immédiatement, la couche reste grisé
+  if (!conf) {
+    Object.keys(COUCHES_ADMIN).forEach(function (nom) {
+      if (e.name === traduire(nom)) { conf = COUCHES_ADMIN[nom]; }
+    });
+  }
+  return conf;
+}
+
+carte.on("overlayadd", function (e) {
+  var conf = confCoucheEvenement(e);
+  if (!conf || conf.chargee) { return; }
+  var nom = conf.nom || e.name;
+  if (!coucheDisponible(nom)) {
+    // zoom insuffisant : décocher immédiatement, la couche reste grisée
     conf.grisee = true;
     majCouleurs();
     return;
@@ -154,17 +192,17 @@ carte.on("overlayadd", function (e) {
       style: conf.style,
       onEachFeature: function (feature, couche) {
         var props = feature.properties || {};
-        var nom = props.nom || props.NOM || props.code || props.CODE || "";
-        if (nom) {
-          couche.bindPopup("<strong>" + esc(nom) + "</strong>");
+        var nomFeature = props.nom || props.NOM || props.code || props.CODE || "";
+        if (nomFeature) {
+          couche.bindPopup("<strong>" + esc(nomFeature) + "</strong>");
         }
         // Étiquette permanente : masquée par défaut (classe CSS) et
         // révélée par majLabels au-delà du seuil de zoom de sa couche.
         if (conf.etiquette) {
-          var etiquette = nom;
+          var etiquette = nomFeature;
           if (conf.etiquette === "dep") {
             var code = props.code || props.CODE || props.code_dep || "";
-            etiquette = (code ? code + " — " : "") + nom;
+            etiquette = (code ? code + " — " : "") + nomFeature;
           }
           couche.bindTooltip(esc(etiquette), {
             permanent: true,
@@ -174,16 +212,155 @@ carte.on("overlayadd", function (e) {
         }
       }
     });
-    couchesAdmin[e.name].addLayer(geo);
+    couchesAdmin[nom].addLayer(geo);
     majLabels();
   }).catch(function () {
     conf.chargee = false;  // permet de retenter en recochant la couche
   });
 });
 
-carte.on("zoomend", function () { majCouleurs(); majLabels(); });
+/* ---------------------------------------------------------- zones de langues */
+/* Le GeoJSON local est léger (13 entités) et ne dépend pas d'un service
+   externe au moment de l'affichage. Les contours mondiaux viennent de
+   Natural Earth/CLDR ; les zones régionales sont volontairement simples. */
+function styleLangue(feature) {
+  var props = feature.properties || {};
+  return {
+    color: props.couleur || "#1565c0",
+    weight: props.approximatif ? 2 : 1.2,
+    opacity: 0.9,
+    fillColor: props.couleur || "#1565c0",
+    fillOpacity: props.approximatif ? 0.16 : 0.07,
+    dashArray: props.approximatif ? "5 4" : null
+  };
+}
+
+function majLabelsLangues() {
+  var zoom = carte.getZoom();
+  var actif = carte.hasLayer(coucheLangues);
+  coucheLangues.eachLayer(function (layer) {
+    if (!layer._langueZoom) { return; }
+    layer.setOpacity(actif && zoom >= layer._langueZoom ? 1 : 0);
+  });
+  var toggle = document.getElementById("toggle-zones-langues");
+  if (toggle) { toggle.checked = actif; }
+}
+
+function construireLegendeLangues(data) {
+  var conteneur = document.getElementById("langues-legende");
+  if (!conteneur) { return; }
+  conteneur.innerHTML = "";
+  data.features.forEach(function (feature) {
+    var p = feature.properties || {};
+    var puce = document.createElement("span");
+    puce.className = "langue-puce";
+    puce.style.setProperty("--langue-couleur", p.couleur || "#1565c0");
+    puce.title = p.nom + (p.approximatif ? " — contour approximatif" : "");
+    var pastille = document.createElement("i");
+    pastille.setAttribute("aria-hidden", "true");
+    puce.appendChild(pastille);
+    puce.appendChild(document.createTextNode(p.natif || p.nom || p.code));
+    conteneur.appendChild(puce);
+  });
+}
+
+function chargerLangues() {
+  if (languesChargees || languesEnChargement || !carte.hasLayer(coucheLangues)
+      || carte.getZoom() < SEUIL_LANGUES) { return; }
+  var blocCarteLangues = document.getElementById("carte-recherche");
+  var url = blocCarteLangues && blocCarteLangues.getAttribute("data-langues-url");
+  if (!url) { return; }
+  languesEnChargement = true;
+  fetch(url).then(function (r) {
+    if (!r.ok) { throw new Error("GeoJSON langues indisponible"); }
+    return r.json();
+  }).then(function (data) {
+    if (!carte.hasLayer(coucheLangues)) { return; }
+    var geo = L.geoJSON(data, {
+      style: styleLangue,
+      onEachFeature: function (feature, couche) {
+        var p = feature.properties || {};
+        couche.bindPopup(
+          "<strong>" + esc(p.natif || p.nom) + "</strong><br>" +
+          esc(p.nom) + "<br><span class=\"muted\">" +
+          esc(p.approximatif
+            ? "Contour simplifié et approximatif"
+            : "Territoires CLDR, contours Natural Earth") + "</span>"
+        );
+      }
+    });
+    coucheLangues.addLayer(geo);
+    /* Une étiquette calligraphiée par langue, avec un seuil adapté à sa
+       taille : zones mondiales plus tôt, petites zones insulaires plus tard. */
+    data.features.forEach(function (feature) {
+      var p = feature.properties || {};
+      if (p.label_lat == null || p.label_lon == null) { return; }
+      var icone = L.divIcon({
+        className: "langue-label-ancre",
+        html: '<span class="label-langue label-langue-' + esc(p.code) + '">' +
+              esc(p.natif || p.nom) + "</span>",
+        iconSize: [1, 1]
+      });
+      var marqueur = L.marker([p.label_lat, p.label_lon], {
+        icon: icone,
+        interactive: false,
+        keyboard: false,
+        title: p.nom
+      });
+      marqueur._langueZoom = p.zoom_label || 4;
+      coucheLangues.addLayer(marqueur);
+    });
+    languesChargees = true;
+    construireLegendeLangues(data);
+    majLabelsLangues();
+  }).catch(function () {
+    /* La case reste décochée si le fichier local est indisponible. */
+    languesEnChargement = false;
+    var toggle = document.getElementById("toggle-zones-langues");
+    if (toggle) { toggle.checked = false; }
+  }).finally(function () {
+    languesEnChargement = false;
+  });
+}
+
+carte.on("overlayadd", function (e) {
+  if (e.layer === coucheLangues || e.name === traduire(NOM_LAYER_LANGUES)
+      || e.name === NOM_LAYER_LANGUES) {
+    chargerLangues();
+    majLabelsLangues();
+  }
+});
+carte.on("overlayremove", function (e) {
+  if (e.layer === coucheLangues || e.name === traduire(NOM_LAYER_LANGUES)
+      || e.name === NOM_LAYER_LANGUES) {
+    majLabelsLangues();
+  }
+});
+
+/* Case de visibilité dédiée sous la carte, synchronisée avec le contrôle
+   Leaflet des couches. */
+(function () {
+  var toggle = document.getElementById("toggle-zones-langues");
+  if (!toggle) { return; }
+  toggle.addEventListener("change", function () {
+    if (toggle.checked) {
+      if (!carte.hasLayer(coucheLangues)) { coucheLangues.addTo(carte); }
+      chargerLangues();
+    } else if (carte.hasLayer(coucheLangues)) {
+      carte.removeLayer(coucheLangues);
+    }
+    majLabelsLangues();
+  });
+})();
+
+carte.on("zoomend", function () {
+  majCouleurs();
+  majLabels();
+  chargerLangues();
+  majLabelsLangues();
+});
 carte.on("overlayremove", majLabels);
-carte.whenReady(majCouleurs);
+carte.whenReady(function () { majCouleurs(); majLabelsLangues(); });
 
 var ACTIVITES = {
   "MARAICHER": traduire("🥬 Maraîcher·ère"),
@@ -344,7 +521,14 @@ legend.onAdd = function () {
     });
   return div;
 };
-legend.addTo(carte);
+/* La légende n'est plus un contrôle Leaflet posé PAR-DESSUS la carte :
+   elle est rendue dans le bloc HTML situé juste sous #carte-recherche. */
+var legendeHorsCarte = document.getElementById("legende-recherche");
+if (legendeHorsCarte) {
+  legendeHorsCarte.appendChild(legend.onAdd());
+} else {
+  legend.addTo(carte);
+}
 
 var markers = [];
 var exploitants = JSON.parse(bloc.textContent);

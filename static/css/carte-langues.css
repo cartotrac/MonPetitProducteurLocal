@@ -1,0 +1,159 @@
+/* ===== V5.8 — carte de recherche : légende, modes et zones de langues ===== */
+
+/* La légende est un vrai bloc de page, pas une boîte Leaflet flottante. */
+.legende-sous-carte {
+  margin-top: 0.75rem;
+}
+.legende-sous-carte .map-legend {
+  position: static !important;
+  display: block !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0.65rem 0.8rem !important;
+  border: 1px solid var(--bord, #d0dfc5);
+  border-radius: var(--radius, 10px);
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.legende-sous-carte .legend-symbole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+}
+.legende-sous-carte .legend-symbole span {
+  white-space: normal;
+}
+html.dark .legende-sous-carte .map-legend {
+  background: rgba(20, 26, 16, 0.96) !important;
+  border-color: #55624a;
+}
+
+/* Le mode courant est volontairement plus grand et plus contrasté que les
+   autres icônes : il ne se confond plus avec la colonne de contrôles. */
+.mode-carte a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
+  margin: 0.2rem 0;
+  font-size: 1.45rem;
+  line-height: 1;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.mode-carte a.mode-actif {
+  min-width: 3.1rem;
+  min-height: 3.1rem;
+  font-size: 1.75rem;
+  color: #ffffff;
+  background: #1b5e20;
+  border-color: #ffca28;
+  box-shadow: 0 0 0 3px rgba(255, 202, 40, 0.35), 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: scale(1.06);
+}
+html.dark .mode-carte a.mode-actif {
+  color: #1d2617;
+  background: #c5e1a5;
+  border-color: #ffca28;
+}
+
+/* Contrôles de la couche linguistique sous la carte. */
+.langues-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.8rem;
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--bord, #d0dfc5);
+  border-radius: var(--radius, 10px);
+  background: var(--accent-light, #f1f8e9);
+}
+.langues-controles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.langues-controles .muted {
+  flex: 1 1 16rem;
+  font-size: 0.78rem;
+}
+.langues-legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.65rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.langue-puce {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.langue-puce i {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--langue-couleur, #1565c0);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+html.dark .langues-controles {
+  background: #26301f;
+  border-color: #55624a;
+}
+
+/* Étiquettes calligraphiées des zones de langues. Les marqueurs sont des
+   ancres invisibles : seul le span calligraphié est visible. */
+.langue-label-ancre {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.label-langue {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  color: #263238;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(38, 50, 56, 0.22);
+  border-radius: 999px;
+  font-family: "Segoe Script", "Brush Script MT", "Apple Chancery", cursive;
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 0 #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+html.dark .label-langue {
+  color: #f1f8e9;
+  background: rgba(20, 26, 16, 0.88);
+  border-color: rgba(197, 225, 165, 0.5);
+  text-shadow: 0 1px 2px #000000;
+}
+
+@media (max-width: 600px) {
+  .mode-carte a {
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    font-size: 1.25rem;
+  }
+  .mode-carte a.mode-actif {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 1.5rem;
+  }
+  .label-langue {
+    font-size: 0.85rem;
+  }
+}

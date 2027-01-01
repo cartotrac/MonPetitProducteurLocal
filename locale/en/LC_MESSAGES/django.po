@@ -6912,3 +6912,10 @@ msgstr "Switch to light mode"
 # V5.6 — crédits des drapeaux pour toutes les langues
 msgid "Drapeaux :"
 msgstr "Flags:"
+
+# V5.8 — libellés de la carte de recherche
+msgid "Légende"
+msgstr "Legend"
+
+msgid "Langues"
+msgstr "Languages"
