@@ -139,7 +139,7 @@ L.control.layers(
     "Plan": fondPlan,
     [traduire("Ortho (vue aérienne)")]: fondOrtho },
   couchesAdminAff,
-  { position: "topleft" }
+  { position: "bottomleft" }
 ).addTo(carte);
 
 // Disponibilité d'une couche selon le zoom courant
