@@ -295,3 +295,109 @@ html.dark .map-outil-navigation .btn-geoloc-cible {
     align-self: flex-end;
   }
 }
+
+/* ===== V5.14 — ergonomique PC/mobile ===== */
+/* Les modes de vue sont une barre horizontale superposée en haut centré
+   de la carte. La barre défile horizontalement (tactile, flèches ou
+   roulette) et garde la vue active centrée. */
+#carte-recherche .mode-carte {
+  position: absolute;
+  top: 0.65rem;
+  left: 50%;
+  z-index: 1000;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: min(26rem, calc(100% - 7rem));
+  margin: 0;
+  padding: 0.3rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  transform: translateX(-50%);
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  border: 1px solid var(--bord, #c9d6bd);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  -webkit-overflow-scrolling: touch;
+}
+#carte-recherche .mode-carte .mode-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
+  margin: 0;
+  padding: 0.25rem;
+  scroll-snap-align: center;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+#carte-recherche .mode-carte .mode-btn.mode-actif {
+  min-width: 3.1rem;
+  min-height: 3.1rem;
+  font-size: 1.75rem;
+  color: #ffffff;
+  background: #1b5e20;
+  border-color: #ffca28;
+  box-shadow: 0 0 0 3px rgba(255, 202, 40, 0.35), 0 3px 8px rgba(0, 0, 0, 0.25);
+  transform: scale(1.06);
+}
+html.dark #carte-recherche .mode-carte {
+  background: rgba(20, 26, 16, 0.96);
+  border-color: #55624a;
+}
+html.dark #carte-recherche .mode-carte .mode-btn.mode-actif {
+  color: #1d2617;
+  background: #c5e1a5;
+  border-color: #ffca28;
+}
+
+/* La légende bioclimatique réutilise les puces de la légende des langues,
+   mais reste repliée tant qu'aucune classe n'est visible dans l'emprise. */
+.bioclim-legende {
+  max-height: 10rem;
+  overflow-y: auto;
+}
+.bioclim-legende[hidden] {
+  display: none;
+}
+.bioclim-puce {
+  font-weight: 700;
+}
+
+/* Le contrôle Leaflet + / − est explicitement ancré en bas à droite. */
+#carte-recherche .leaflet-control-zoom {
+  border: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 600px) {
+  #carte-recherche .mode-carte {
+    top: 0.4rem;
+    max-width: calc(100% - 1rem);
+    padding: 0.25rem;
+  }
+  #carte-recherche .mode-carte .mode-btn {
+    min-width: 2.35rem;
+    min-height: 2.35rem;
+    font-size: 1.25rem;
+  }
+  #carte-recherche .mode-carte .mode-btn.mode-actif {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 1.5rem;
+  }
+}

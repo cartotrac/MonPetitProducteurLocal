@@ -33,7 +33,14 @@ function esc(t) {
 }
 
 var bloc = document.getElementById("donnees-carte");
-var carte = L.map("carte-recherche", { zoomInTitle: traduire("Zoom in"), zoomOutTitle: traduire("Zoom out") }).setView([46.6, 2.4], 6);
+var carte = L.map("carte-recherche", {
+  zoomControl: false,
+  zoomInTitle: traduire("Zoom in"),
+  zoomOutTitle: traduire("Zoom out")
+}).setView([46.6, 2.4], 6);
+/* Le zoom (+) / (-) est regroupé en bas à droite, sans chevaucher
+   la barre des modes de visualisation placée en haut centré. */
+L.control.zoom({ position: "bottomright" }).addTo(carte);
 
 /* ------------------------------------------------------------------ fonds */
 /* Fond « Plan » : Plan IGN V2 (Géoplateforme IGN, données ouvertes, WMTS
@@ -110,16 +117,29 @@ var SEUIL_LANGUES = 2;
 var languesChargees = false;
 var languesEnChargement = false;
 
+/* Couche des zones bioclimatiques Köppen-Geiger. Elle est chargée à la
+demande, comme la couche des langues, pour ne pas alourdir la carte initiale. */
+var coucheBioclim = L.layerGroup();
+var NOM_LAYER_BIOCLIM = "Zones bioclimatiques";
+var libelleCoucheBioclim = document.getElementById("libelle-couche-bioclim");
+if (libelleCoucheBioclim) {
+  libelleCoucheBioclim.textContent = traduire(NOM_LAYER_BIOCLIM);
+}
+var bioclimChargee = false;
+var bioclimEnChargement = false;
+var bioclimEntites = [];
+
 // Un seul contrôle de couches : fonds (monde/plan/ortho) + superpositions
 var couchesAdminAff = {};
 for (var cleCouche in couchesAdmin) { couchesAdminAff[traduire(cleCouche)] = couchesAdmin[cleCouche]; }
 couchesAdminAff[traduire(NOM_LAYER_LANGUES)] = coucheLangues;
+couchesAdminAff[traduire(NOM_LAYER_BIOCLIM)] = coucheBioclim;
 L.control.layers(
   { [traduire("Monde (OSM)")]: fondMonde,
     "Plan": fondPlan,
     [traduire("Ortho (vue aérienne)")]: fondOrtho },
   couchesAdminAff,
-  { position: "topleft" }
+  { position: "bottomleft" }
 ).addTo(carte);
 
 // Disponibilité d'une couche selon le zoom courant
@@ -874,6 +894,146 @@ carte.whenReady(function () {
 });
 
 
+/* ------------------------------------------------- zones bioclimatiques */
+/* Köppen-Geiger 1976-2000, un polygone MultiPolygon par classe. Le
+   chargement est différé jusqu'à l'activation de la couche. */
+function styleBioclim(feature) {
+  var props = feature.properties || {};
+  var couleur = props.couleur || "#1565c0";
+  return {
+    color: couleur,
+    weight: 0.7,
+    opacity: 0.75,
+    fillColor: couleur,
+    fillOpacity: 0.38
+  };
+}
+
+function popupBioclim(feature) {
+  var props = feature.properties || {};
+  return "<strong>" + esc(props.code || "") + "</strong><br>" +
+    "<span class=\"muted\">Köppen-Geiger · 1976-2000</span>";
+}
+
+function enregistrerBioclim(data) {
+  bioclimEntites = [];
+  (data.features || []).forEach(function (feature) {
+    var geo = L.geoJSON(feature, {
+      style: styleBioclim,
+      onEachFeature: function (feature, layer) {
+        layer.bindPopup(popupBioclim(feature));
+      }
+    });
+    bioclimEntites.push({
+      feature: feature,
+      geo: geo,
+      emprise: geo.getBounds()
+    });
+  });
+}
+
+function bioclimVisibleDansEmprise(entite, bounds) {
+  return entite.emprise && entite.emprise.isValid()
+    && bounds.intersects(entite.emprise);
+}
+
+function majLegendeBioclim() {
+  var conteneur = document.getElementById("bioclim-legende");
+  if (!conteneur) { return; }
+  conteneur.innerHTML = "";
+  var actif = carte.hasLayer(coucheBioclim);
+  var bounds = carte.getBounds();
+  var visibles = 0;
+  if (actif) {
+    bioclimEntites.forEach(function (entite) {
+      if (!bioclimVisibleDansEmprise(entite, bounds)) { return; }
+      var props = entite.feature.properties || {};
+      var puce = document.createElement("span");
+      puce.className = "langue-puce bioclim-puce";
+      puce.style.setProperty("--langue-couleur", props.couleur || "#1565c0");
+      puce.title = (props.code || "") + " · Köppen-Geiger 1976-2000";
+      var pastille = document.createElement("i");
+      pastille.setAttribute("aria-hidden", "true");
+      puce.appendChild(pastille);
+      puce.appendChild(document.createTextNode(props.code || ""));
+      conteneur.appendChild(puce);
+      visibles++;
+    });
+  }
+  conteneur.hidden = visibles === 0;
+}
+
+function majRenduBioclim() {
+  var actif = carte.hasLayer(coucheBioclim);
+  var toggle = document.getElementById("toggle-zones-bioclim");
+  if (toggle) { toggle.checked = actif; }
+  bioclimEntites.forEach(function (entite) {
+    if (actif && !coucheBioclim.hasLayer(entite.geo)) {
+      coucheBioclim.addLayer(entite.geo);
+    } else if (!actif && coucheBioclim.hasLayer(entite.geo)) {
+      coucheBioclim.removeLayer(entite.geo);
+    }
+  });
+  majLegendeBioclim();
+}
+
+function chargerBioclim() {
+  if (bioclimChargee || bioclimEnChargement || !carte.hasLayer(coucheBioclim)) {
+    return;
+  }
+  var blocCarteBioclim = document.getElementById("carte-recherche");
+  var url = blocCarteBioclim && blocCarteBioclim.getAttribute("data-bioclim-url");
+  if (!url) { return; }
+  bioclimEnChargement = true;
+  fetch(url).then(function (r) {
+    if (!r.ok) { throw new Error("GeoJSON bioclimatiques indisponible"); }
+    return r.json();
+  }).then(function (data) {
+    enregistrerBioclim(data);
+    bioclimChargee = true;
+    if (carte.hasLayer(coucheBioclim)) { majRenduBioclim(); }
+  }).catch(function () {
+    bioclimEnChargement = false;
+    if (carte.hasLayer(coucheBioclim)) { carte.removeLayer(coucheBioclim); }
+    var toggle = document.getElementById("toggle-zones-bioclim");
+    if (toggle) { toggle.checked = false; }
+  }).finally(function () {
+    bioclimEnChargement = false;
+  });
+}
+
+carte.on("overlayadd", function (e) {
+  if (e.layer === coucheBioclim || e.name === traduire(NOM_LAYER_BIOCLIM)
+      || e.name === NOM_LAYER_BIOCLIM) {
+    chargerBioclim();
+    majRenduBioclim();
+  }
+});
+carte.on("overlayremove", function (e) {
+  if (e.layer === coucheBioclim || e.name === traduire(NOM_LAYER_BIOCLIM)
+      || e.name === NOM_LAYER_BIOCLIM) {
+    majRenduBioclim();
+  }
+});
+
+(function () {
+  var toggle = document.getElementById("toggle-zones-bioclim");
+  if (!toggle) { return; }
+  toggle.addEventListener("change", function () {
+    if (toggle.checked) {
+      if (!carte.hasLayer(coucheBioclim)) { coucheBioclim.addTo(carte); }
+      chargerBioclim();
+    } else if (carte.hasLayer(coucheBioclim)) {
+      carte.removeLayer(coucheBioclim);
+    }
+    majRenduBioclim();
+  });
+})();
+
+carte.on("moveend zoomend", majLegendeBioclim);
+carte.whenReady(majRenduBioclim);
+
+
 var ACTIVITES = {
   "MARAICHER": traduire("🥬 Maraîcher·ère"),
   "ARBORICULTEUR": traduire("🍎 Arboriculteur·rice"),
@@ -1250,13 +1410,16 @@ carte.whenReady(majEmprise);
 /* ----------------------------------------------- géolocalisation (cible) */
 /* Boutons 🎯 🏠 🌍 dans le bloc HTML au-dessus de la carte ;
    le repli Leaflet reste disponible si ce bloc est absent. */
-/* Bascule DIRECTE de mode depuis la carte : une barre compacte en bas
-   à gauche, pour libérer le haut de la carte sur PC et mobile. Le mode
-   courant reste surligné et le formulaire est re-soumis avec le mode
-   choisi — titre, filtres, légende et marqueurs s'adaptent. */
-var modeCtrl = L.control({ position: "bottomleft" });
-modeCtrl.onAdd = function () {
-  var div = L.DomUtil.create("div", "leaflet-bar mode-carte");
+/* Bascule DIRECTE de mode depuis la carte : une barre compacte en haut
+   centré, avec défilement horizontal. Le mode courant reste surligné et
+   centré ; la roulette verticale fait défiler la barre sans zoomer la
+   carte. Le formulaire est re-soumis avec le mode choisi. */
+var modeBarre = document.createElement("div");
+modeBarre.id = "navigation-modes";
+modeBarre.className = "mode-carte";
+modeBarre.setAttribute("role", "toolbar");
+modeBarre.setAttribute("aria-label", traduire("Modes de visualisation"));
+(function () {
   var MODES = [
     { cle: "producteurs", icone: "🚜",
       titre: traduire("Producteurs & exploitations locales") },
@@ -1268,11 +1431,13 @@ modeCtrl.onAdd = function () {
     { cle: "tout", icone: "🌍", titre: traduire("All-in-1 — tout afficher") }
   ];
   MODES.forEach(function (m) {
-    var btn = document.createElement("a");
-    btn.href = "#";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mode-btn";
     btn.textContent = m.icone;
     btn.title = traduire("Basculer : ") + m.titre;
     btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", modeCarte === m.cle ? "true" : "false");
     if (modeCarte === m.cle) { btn.classList.add("mode-actif"); }
     btn.addEventListener("click", function (evenement) {
       evenement.preventDefault();
@@ -1286,24 +1451,37 @@ modeCtrl.onAdd = function () {
         form.appendChild(cache);
       }
       cache.value = m.cle === "producteurs" ? "" : m.cle;
-      /* Changement de mode : les filtres attributaires du mode
-         précédent (activités, MODES DE PRODUCTION, types de marché)
-         ne sont pas transposables — on les RÉINITIALISE TOUS pour
-         repartir d'une carte propre ; sinon les modes tout-cochés
-         de la vue producteurs persisteraient dans l'URL et la
-         logique hybride du mode All-in-1 viderait les marchés
-         (« filtres pro actifs + aucun type de marché »).
-         L'emprise (recherche libre, zone) est conservée. */
+      /* Les filtres attributaires du mode précédent ne sont pas
+         transposables : on les réinitialise pour repartir d'une carte
+         propre. L'emprise (recherche libre, zone) est conservée. */
       form.querySelectorAll(
         'input[name="activite"], input[name="mode"], input[name="type_marche"]').forEach(
         function (caseFiltre) { caseFiltre.checked = false; });
       window.mpplSoumettre ? window.mpplSoumettre(form, false) : form.submit();
     });
-    div.appendChild(btn);
+    modeBarre.appendChild(btn);
   });
-  L.DomEvent.disableClickPropagation(div);
-  return div;
-};
+  carte.getContainer().appendChild(modeBarre);
+  L.DomEvent.disableClickPropagation(modeBarre);
+  L.DomEvent.disableScrollPropagation(modeBarre);
+  function centrerModeActif(behavior) {
+    var actif = modeBarre.querySelector(".mode-actif");
+    if (!actif) { return; }
+    var cible = actif.offsetLeft - (modeBarre.clientWidth - actif.clientWidth) / 2;
+    modeBarre.scrollTo({
+      left: Math.max(0, cible),
+      behavior: behavior || "auto"
+    });
+  }
+  modeBarre.addEventListener("wheel", function (evenement) {
+    if (Math.abs(evenement.deltaY) > Math.abs(evenement.deltaX)) {
+      evenement.preventDefault();
+      modeBarre.scrollLeft += evenement.deltaY;
+    }
+  }, { passive: false });
+  window.requestAnimationFrame(function () { centrerModeActif("auto"); });
+  window.addEventListener("resize", function () { centrerModeActif("auto"); });
+})();
 
 var geolocCtrl = L.control({ position: "topright" });
 geolocCtrl.onAdd = function () {
@@ -1387,8 +1565,8 @@ if (document.getElementById("navigation-carte")) {
 } else {
   geolocCtrl.addTo(carte);
 }
-/* Barre des modes en bas à gauche, sans chevaucher la géolocalisation. */
-modeCtrl.addTo(carte);
+/* La barre des modes est ajoutée directement au conteneur Leaflet,
+   en haut centré ; les contrôles 🎯 🏠 🌍 restent à droite. */
 
 /* --------------------------- « Autour de moi » (accueil ?autour=1) */
 /* Cadrage commun : rayon de 30 km autour d'un centre (position
