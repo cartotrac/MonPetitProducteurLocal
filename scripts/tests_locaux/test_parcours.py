@@ -1806,7 +1806,7 @@ for langue57, libelles57 in catalogues57.items():
                              "djangojs.po"), encoding="utf-8").read()
     check(f"i18n V5.7 : catalogues {langue57} complets",
           len(re.findall(r"(?m)^msgid ", po57)) == 2291
-          and len(re.findall(r"(?m)^msgid ", js57)) == 92
+          and len(re.findall(r"(?m)^msgid ", js57)) == 93
           and 'msgid "Drapeaux :"' in po57
           and f'"Language: {langue57}\\n"' in po57
           and "ankor ankor" not in po57)
