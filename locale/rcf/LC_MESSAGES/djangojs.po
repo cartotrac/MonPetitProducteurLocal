@@ -286,3 +286,7 @@ msgid "%(n)s producteur"
 msgid_plural "%(n)s producteurs"
 msgstr[0] "%(n)s prodiktèr"
 msgstr[1] "%(n)s prodiktèr"
+
+# V5.13 — nom de la couche linguistique
+msgid "Zone de langue"
+msgstr "Zòn lanng"
