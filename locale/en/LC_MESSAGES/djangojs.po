@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 450bb2fcb248a75cffed2c6bc84bd070d292d335)# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs).
+# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs).
 # Interface de la carte de recherche (search-map.js, phase 1).
 msgid ""
 msgstr ""

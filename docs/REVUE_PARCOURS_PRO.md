@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 3129d2787e63182d1662ca875aebc5ce9451213d)# Revue du parcours pro — itérations incrémentales par profils métier
+# Revue du parcours pro — itérations incrémentales par profils métier
 
 Ce document est le **protocole** des itérations d'amélioration de l'espace pro.
 Chaque itération suit le même cycle, sans exception :
