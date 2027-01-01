@@ -204,6 +204,8 @@ LANGUAGES = [
     ("eu", "Euskara"),
     ("de", "Deutsch"),
     ("nl", "Nederlands"),
+    ("gcf", "Kreyòl antillais"),
+    ("rcf", "Kréol réyinyoné"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 

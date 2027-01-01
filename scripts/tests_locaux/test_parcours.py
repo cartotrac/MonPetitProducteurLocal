@@ -1769,6 +1769,61 @@ for langue48, bienvenue48 in catalogues48.items():
           reponse48.status_code)
 
 
+# ------------- 49. créoles antillais et réunionnais (V5.7)
+settings57 = open(os.path.join(RACINE, "config", "settings.py"),
+                  encoding="utf-8").read()
+contexte57 = open(os.path.join(RACINE, "portal", "context.py"),
+                  encoding="utf-8").read()
+base57 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+images57 = {
+    "gcf": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Flag_of_Guadeloupe_(Local).svg",
+    "rcf": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Proposed_flag_of_R%C3%A9union_(VAR).svg",
+}
+check("i18n V5.7 : 13 langues dont GCF et RCF",
+      '("gcf", "Kreyòl antillais")' in settings57
+      and '("rcf", "Kréol réyinyoné")' in settings57
+      and settings57.count('    ("') >= 13)
+check("i18n V5.7 : drapeaux GCF/RCF et crédits",
+      all(urlle in contexte57 for urlle in images57.values())
+      and '"gcf": "🇬🇵"' in contexte57 and '"rcf": "🇷🇪"' in contexte57
+      and all(nom in base57 for nom in ["Germenfer", "Ch1902", "CC BY-SA 4.0"]))
+
+catalogues57 = {
+    "gcf": {
+        "Bienvenue": "Byenveni", "Accueil": "Akèy", "Trouver": "Jwenn",
+        "horaires d'ouverture": "lè ouvèti",
+    },
+    "rcf": {
+        "Bienvenue": "Byenvini", "Accueil": "Akèy", "Trouver": "Trouv",
+        "horaires d'ouverture": "lorèr d'ouvertir",
+    },
+}
+for langue57, libelles57 in catalogues57.items():
+    po57 = open(os.path.join(RACINE, "locale", langue57, "LC_MESSAGES",
+                             "django.po"), encoding="utf-8").read()
+    js57 = open(os.path.join(RACINE, "locale", langue57, "LC_MESSAGES",
+                             "djangojs.po"), encoding="utf-8").read()
+    check(f"i18n V5.7 : catalogues {langue57} complets",
+          len(re.findall(r"(?m)^msgid ", po57)) == 2291
+          and len(re.findall(r"(?m)^msgid ", js57)) == 91
+          and 'msgid "Drapeaux :"' in po57
+          and f'"Language: {langue57}\\n"' in po57
+          and "ankor ankor" not in po57)
+    for msgid57, msgstr57 in libelles57.items():
+        check(f"i18n V5.7 : libellé {langue57} — {msgid57}",
+              f'msgid "{msgid57}"\nmsgstr "{msgstr57}"' in po57)
+    reponse57 = c.get(f"/{langue57}/")
+    html57 = reponse57.content.decode()
+    check(f"i18n V5.7 : badge et sélecteur {langue57}",
+          reponse57.status_code == 200
+          and f'class="langue-courante langue-{langue57}"' in html57
+          and f'class="drapeau-actif-image" src="{images57[langue57]}"'
+          in html57
+          and html57.count('class="btn-langue-icone"') >= 13,
+          reponse57.status_code)
+
+
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
 for x in OK:

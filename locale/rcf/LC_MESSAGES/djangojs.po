@@ -1,0 +1,288 @@
+# MonPetitProducteurLocal — catalogue JavaScript (domaine djangojs).
+# Interface de la carte de recherche (search-map.js, phase 1).
+msgid ""
+msgstr ""
+"Project-Id-Version: MonPetitProducteurLocal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-29 21:00+0100\n"
+"PO-Revision-Date: 2026-12-29 21:00+0100\n"
+"Last-Translator: CartOtraC\n"
+"Language: rcf\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# V5.7 — traduction créole réunionnais (rcf) (90 entrées), lots contrôlés
+
+msgid "🥬 Maraîcher·ère"
+msgstr "🥬 Maréshè"
+
+msgid "🍎 Arboriculteur·rice"
+msgstr "🍎 Arbrikiltè"
+
+msgid "🚜 Éleveur·euse"
+msgstr "🚜 Elévè"
+
+msgid "🧀 Fromager·ère"
+msgstr "🧀 Fromazè"
+
+msgid "🍯 Apiculteur·rice"
+msgstr "🍯 Apikiltè"
+
+msgid "🍺 Micro-brasseur·euse"
+msgstr "🍺 Mikro-brasè"
+
+msgid "🥫 Conserverie"
+msgstr "🥫 Konsèrvri"
+
+msgid "🚚 Foodtruck"
+msgstr "🚚 Foodtruck"
+
+msgid "🥗 Traiteur·e"
+msgstr "🥗 Tretè"
+
+msgid "🍽️ Restaurant"
+msgstr "🍽️ Restoran"
+
+msgid "🍇 Viticulteur·rice"
+msgstr "🍇 Vitikiltè"
+
+msgid "🌾 Autre production locale"
+msgstr "🌾 Lot prodiksion lokal"
+
+msgid "Producteurs & exploitations locales"
+msgstr "Prodiktè ek eksplwatasion lokal"
+
+msgid "Restauration & foodtrucks"
+msgstr "Restorasyon ek foodtruck"
+
+msgid "Vignerons & brasseurs"
+msgstr "Vinikiltè ek brasè"
+
+msgid "Marchés & boutiques"
+msgstr "Marché ek boutik"
+
+msgid "All-in-1 — tout afficher"
+msgstr "Tout-an-mem — tout afish"
+
+msgid "🚜🥬 Producteurs"
+msgstr "🚜🥬 Prodiktè"
+
+msgid "🍽️ Restauration"
+msgstr "🍽️ Restorasyon"
+
+msgid "🍾 Vignerons & Brasseurs"
+msgstr "🍾 Vinikiltè ek Brasè"
+
+msgid "🎪 Marchés & Boutiques"
+msgstr "🎪 Marché ek Boutik"
+
+msgid "🎪 Marchés"
+msgstr "🎪 Marché"
+
+msgid "🏪 Boutiques"
+msgstr "🏪 Boutik"
+
+msgid "Basculer : "
+msgstr "Baslé : "
+
+msgid "Zoom in"
+msgstr "Zom in"
+
+msgid "Zoom out"
+msgstr "Zom out"
+
+msgid "Ortho (vue aérienne)"
+msgstr "Orto (vi aérien)"
+
+msgid "Régions"
+msgstr "Région"
+
+msgid "Départements"
+msgstr "Départman"
+
+msgid "Disponible à partir du zoom "
+msgstr "Disponib a parti di zom "
+
+msgid "🎪 Marché"
+msgstr "🎪 Marché"
+
+msgid "🏪 Boutique"
+msgstr "🏪 Boutik"
+
+msgid "🧪 DÉMO"
+msgstr "🧪 DÉMO"
+
+msgid "Retirer des favoris"
+msgstr "Retir dann favoris"
+
+msgid "Ajouter aux favoris"
+msgstr "Mèt dann favoris"
+
+msgid "Retirer %(nom)s des favoris"
+msgstr "Retir %(nom)s dann favoris"
+
+msgid "Ajouter %(nom)s aux favoris"
+msgstr "Mèt %(nom)s dann favoris"
+
+msgid "Me géolocaliser"
+msgstr "Trouv mi"
+
+msgid "La géolocalisation n'est pas supportée par votre navigateur."
+msgstr "La géolocalisation pa supporté par vot navigatèr."
+
+msgid "Vous êtes ici"
+msgstr "Ou la"
+
+msgid "Chez moi"
+msgstr "Chez mi"
+
+msgid "Centrer sur mon adresse"
+msgstr "Santr sur mon adrès"
+
+msgid "🏠 Mon exploitation"
+msgstr "🏠 Mon exploitation"
+
+msgid "Revoir tous les résultats"
+msgstr "Revoir tout les résultats"
+
+msgid "Recadrer sur tous les résultats"
+msgstr "Recadr sur tout les résultats"
+
+msgid "🏠 Mon adresse"
+msgstr "🏠 Mon adrès"
+
+msgid "📍 Vous (géolocalisé)"
+msgstr "📍 Ou (géolocalisé)"
+
+msgid "🔎 Commune, adresse, département…"
+msgstr "🔎 Komin, adrès, dépatman…"
+
+msgid "Rechercher un lieu : la carte zoome dessus"
+msgstr "Sèrsh in endro : la kart zoom dessu"
+
+msgid "Sandwichs & plats"
+msgstr "Sandwichs & plats"
+
+msgid "Pizza au feu de bois"
+msgstr "Pizza au feu de bois"
+
+msgid "Burger gourmet"
+msgstr "Burger gourmet"
+
+msgid "Traiteur"
+msgstr "Traiteur"
+
+msgid "Rôtisseur"
+msgstr "Rôtisseur"
+
+msgid "Tacos & mexicain"
+msgstr "Tacos & mexicain"
+
+msgid "Kebab & grec"
+msgstr "Kebab & grec"
+
+msgid "Crêpes & galettes"
+msgstr "Crêpes & galettes"
+
+msgid "Fish & chips — friture"
+msgstr "Fish & chips — friture"
+
+msgid "Wok, buns & bao"
+msgstr "Wok, buns & bao"
+
+msgid "Glaces & desserts"
+msgstr "Glaces & desserts"
+
+msgid "Buffets & réceptions"
+msgstr "Bifé & résépsion"
+
+msgid "Pièces cocktail & verrines"
+msgstr "Morso koktel & verin"
+
+msgid "Repas de fête & banquets"
+msgstr "Manzé fèt & bankè"
+
+msgid "Traiteur maritime"
+msgstr "Tretè maritim"
+
+msgid "Charcutier-traiteur"
+msgstr "Sosison-tretè"
+
+msgid "Cuisine du marché"
+msgstr "Kizin marché"
+
+msgid "Bistronomie"
+msgstr "Bistronomi"
+
+msgid "Gastronomique"
+msgstr "Gastronomik"
+
+msgid "Grillades & viandes"
+msgstr "Griyad & viand"
+
+msgid "Poissons & fruits de mer"
+msgstr "Pwason & frit mar"
+
+msgid "Pizzeria"
+msgstr "Pizzeria"
+
+msgid "Cuisine de terroir"
+msgstr "Kizin terwar"
+
+msgid "Végétal & végétarien"
+msgstr "Végétal & végétarien"
+
+msgid "Viande bovine"
+msgstr "Viand bœf"
+
+msgid "Volailles & œufs"
+msgstr "Volay & zœf"
+
+msgid "Porc & charcuterie"
+msgstr "Pork & sosison"
+
+msgid "Agneau & mouton"
+msgstr "Agnö & mouton"
+
+msgid "Lapins"
+msgstr "Lapin"
+
+msgid "Pisciculture & aquaculture"
+msgstr "Piskikiltir & akwikiltir"
+
+msgid "Héliciculture — escargots"
+msgstr "Élikikiltir — eskargot"
+
+msgid "Vins rouges"
+msgstr "Vin rouz"
+
+msgid "Vins blancs"
+msgstr "Vin blan"
+
+msgid "Vins rosés"
+msgstr "Vin rozé"
+
+msgid "Effervescents"
+msgstr "Efervesan"
+
+msgid "Raisins de table"
+msgstr "Rézin tab"
+
+msgid "Voir la fiche →"
+msgstr "Vwar la fich →"
+
+msgid "Nos Produits →"
+msgstr "No prodwi →"
+
+msgid "Position non disponible."
+msgstr "Pozisyon pa disponib."
+
+msgid "📍 Vous"
+msgstr "📍 Zot"
+
+msgid "%(n)s producteur"
+msgid_plural "%(n)s producteurs"
+msgstr[0] "%(n)s prodiktèr"
+msgstr[1] "%(n)s prodiktèr"
