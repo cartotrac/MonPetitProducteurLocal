@@ -4,6 +4,7 @@
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}">
 {% endblock %}
 {% block retour_dashboard %}{% endblock %}
 {% block content %}
@@ -119,7 +120,13 @@
       </div>
       {{ adresse_moi|json_script:"adresse-moi" }}
       {% endif %}
-      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}"></div>
+      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones.geojson' %}"></div>
+      <div id="legende-recherche" class="legende-sous-carte" aria-label="{% trans "Légende" %}"></div>
+      <div class="langues-controles">
+        <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 {% trans "Langues" %} (13)</label>
+        <span class="muted">Contours dès zoom 2 ; étiquettes selon le zoom. Zones approximatives. Sources : <a href="https://github.com/datasets/unicode-cldr" target="_blank" rel="noopener">CLDR</a> · <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (domaine public).</span>
+        <div id="langues-legende" class="langues-legende"></div>
+      </div>
       {{ carte_data|json_script:"donnees-carte" }}
       {{ home_carte|json_script:"home-carte" }}
       {{ graph_locaux|json_script:"stats-serie-locaux" }}
@@ -595,7 +602,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=10"></script>
+  <script src="{% static 'js/search-map.js' %}?v=11"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

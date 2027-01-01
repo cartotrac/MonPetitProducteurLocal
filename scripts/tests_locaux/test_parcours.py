@@ -513,7 +513,7 @@ check("autour : bandeau présent",
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
 check("autour : script carte à jour (v10)",
-      "search-map.js?v=10" in html, "bump de version attendu")
+      "search-map.js?v=11" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=10" in html_vins)
+      and "search-map.js?v=11" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=10"))
+      < html_recherche.find("search-map.js?v=11"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=10"))
+      < html_re_en.find("search-map.js?v=11"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1822,6 +1822,49 @@ for langue57, libelles57 in catalogues57.items():
           in html57
           and html57.count('class="btn-langue-icone"') >= 13,
           reponse57.status_code)
+
+
+# ------------- 50. carte de recherche et zones de langues (V5.8)
+import json as json58  # noqa: E402
+
+js58 = open(os.path.join(RACINE, "static", "js", "search-map.js"),
+            encoding="utf-8").read()
+template58 = open(os.path.join(RACINE, "templates", "portal",
+                               "search_results.html"), encoding="utf-8").read()
+css58 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
+             encoding="utf-8").read()
+with open(os.path.join(RACINE, "static", "data", "langues-zones.geojson"),
+          encoding="utf-8") as f58:
+    geo58 = json58.load(f58)
+
+check("V5.8 : fond mondial CARTO/OSM avec attribution",
+      "basemaps.cartocdn.com/rastertiles/voyager" in js58
+      and "fondMonde.addTo(carte)" in js58
+      and "openstreetmap.org/copyright" in js58 and "carto.com/attributions" in js58)
+check("V5.8 : légende déplacée sous la carte",
+      'id="legende-recherche"' in template58
+      and 'getElementById("legende-recherche")' in js58
+      and "legend.onAdd()" in js58
+      and ".legende-sous-carte .map-legend" in css58
+      and "position: static !important" in css58)
+check("V5.8 : mode actif plus grand et contrasté",
+      ".mode-carte a.mode-actif" in css58
+      and "min-width: 3.1rem" in css58 and "border-color: #ffca28" in css58)
+check("V5.8 : couche des 13 langues et seuils de zoom",
+      "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
+      and "zoom_label" in js58 and "label-langue" in css58
+      and 'data-langues-url="{% static \'data/langues-zones.geojson\' %}"'
+      in template58)
+check("V5.8 : GeoJSON valide avec les 13 codes du catalogue",
+      geo58.get("type") == "FeatureCollection"
+      and len(geo58.get("features", [])) == 13
+      and {f.get("properties", {}).get("code") for f in geo58["features"]}
+      == {"fr", "en", "es", "oc", "ca", "it", "gl", "pt", "eu", "de", "nl", "gcf", "rcf"}
+      and all(f.get("geometry", {}).get("type") in {"Polygon", "MultiPolygon"}
+              for f in geo58["features"]))
+check("V5.8 : sources et avertissement d'approximation documentés",
+      any("Natural Earth" in s for s in geo58.get("metadata", {}).get("sources", []))
+      and "approximatifs" in geo58.get("metadata", {}).get("avertissement", ""))
 
 
 # ---------------------------------------------------------------- bilan
