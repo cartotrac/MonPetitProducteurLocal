@@ -1833,7 +1833,7 @@ template58 = open(os.path.join(RACINE, "templates", "portal",
                                "search_results.html"), encoding="utf-8").read()
 css58 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
              encoding="utf-8").read()
-with open(os.path.join(RACINE, "static", "data", "langues-zones.geojson"),
+with open(os.path.join(RACINE, "static", "data", "langues-zones-detaille.geojson"),
           encoding="utf-8") as f58:
     geo58 = json58.load(f58)
 
@@ -1864,7 +1864,7 @@ check("V5.8 : mode actif plus grand et contrasté",
 check("V5.8 : couche des 13 langues et seuils de zoom",
       "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
       and "zoom_label" in js58 and "label-langue" in css58
-      and 'data-langues-url="{% static \'data/langues-zones.geojson\' %}"'
+      and 'data-langues-url="{% static \'data/langues-zones-detaille.geojson\' %}"'
       in template58)
 check("V5.8 : GeoJSON valide avec les 13 codes du catalogue",
       geo58.get("type") == "FeatureCollection"
@@ -1910,6 +1910,36 @@ check("V5.10 : guide pro traduit en anglais",
       and ("Your space" in html51proen or "Welcome to your space" in html51proen)
       and "Ferme des Tests" in html51proen,
       r51proen.status_code)
+
+
+# ------------- 52. rendu progressif et étiquettes calligraphiées (V5.11)
+check("V5.11 : polygones filtrés selon le zoom",
+      all(x in js58 for x in (
+          "function zoomPolygone", "function polygonesAvecMetrics",
+          "entite.polygons.forEach", "polygone.minZoom",
+          "langueCoucheVisible")))
+check("V5.11 : labels orientés et collisions à l'écran",
+      all(x in js58 for x in (
+          "function angleLabel", "--langue-angle", "getBoundingClientRect",
+          "rectanglesSeTouchent", "requestAnimationFrame")))
+check("V5.11 : calligraphie sans cadre et lisibilité mobile",
+      ".label-langue-secondaire" in css58
+      and "transform: rotate(var(--langue-angle" in css58
+      and "background: transparent" in css58
+      and "border: 0" in css58
+      and "transform: none" in css58
+      and "box-shadow: 0 1px 4px" not in css58)
+check("V5.11 : template détaillé et version de cache",
+      "data/langues-zones-detaille.geojson" in template58
+      and "search-map.js' %}?v=13" in template58)
+check("V5.11 : GeoJSON détaillé et sources documentées",
+      len(geo58.get("features", [])) == 13
+      and any("Natural Earth 1:10m" in s
+              for s in geo58.get("metadata", {}).get("sources", []))
+      and any("osm-boundaries" in s
+              for s in geo58.get("metadata", {}).get("sources", []))
+      and js58.count("var coucheLangues =") == 1
+      and js58.count("function majRenduLangues") == 1)
 
 
 # ---------------------------------------------------------------- bilan

@@ -114,17 +114,19 @@ html.dark .langues-controles {
 /* Étiquettes calligraphiées des zones de langues. Les marqueurs sont des
    ancres invisibles : seul le span calligraphié est visible. */
 .langue-label-ancre {
+  overflow: visible !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
 }
 .label-langue {
   display: inline-block;
-  padding: 0.12rem 0.42rem;
+  padding: 0.05rem 0.18rem;
   color: #263238;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(38, 50, 56, 0.22);
-  border-radius: 999px;
+  /* Pas de cadre : un léger halo de texte assure le contraste sans
+     enfermer l'écriture calligraphiée dans une pastille. */
+  background: transparent;
+  border: 0;
   font-family: "Segoe Script", "Brush Script MT", "Apple Chancery", cursive;
   font-size: 1rem;
   font-style: italic;
@@ -132,14 +134,23 @@ html.dark .langues-controles {
   line-height: 1.25;
   white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 1px 0 #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  text-shadow: 0 1px 0 #ffffff, 0 0 3px rgba(255, 255, 255, 0.95);
+  /* L'angle est calculé depuis l'axe du polygone, puis plafonné à ±25°
+     dans le JavaScript pour conserver une lecture confortable. */
+  transform: rotate(var(--langue-angle, 0deg));
+  transform-origin: center center;
+  text-rendering: optimizeLegibility;
+}
+/* Les parties discontinues et les langues régionales conservent le style
+   calligraphié principal, sans pastille ni cadre. */
+.label-langue-secondaire {
+  font-size: 1rem;
+  font-weight: 700;
 }
 html.dark .label-langue {
   color: #f1f8e9;
-  background: rgba(20, 26, 16, 0.88);
-  border-color: rgba(197, 225, 165, 0.5);
-  text-shadow: 0 1px 2px #000000;
+  background: transparent;
+  text-shadow: 0 1px 2px #000000, 0 0 3px rgba(0, 0, 0, 0.95);
 }
 
 @media (max-width: 600px) {
@@ -153,8 +164,11 @@ html.dark .label-langue {
     min-height: 2.75rem;
     font-size: 1.5rem;
   }
-  .label-langue {
-    font-size: 0.85rem;
+  .label-langue,
+  .label-langue-secondaire {
+    font-size: 0.82rem;
+    /* Sur petit écran, une rotation même faible nuit à la lisibilité. */
+    transform: none;
   }
 }
 
