@@ -101,7 +101,11 @@ Object.keys(COUCHES_ADMIN).forEach(function (nom) {
    les contours ne se chargent qu'à la demande et les étiquettes ont leur
    propre seuil de zoom (zones mondiales puis zones régionales/insulaires). */
 var coucheLangues = L.layerGroup();
-var NOM_LAYER_LANGUES = "Zones de langues";
+var NOM_LAYER_LANGUES = "Zone de langue";
+var libelleCoucheLangues = document.getElementById("libelle-couche-langues");
+if (libelleCoucheLangues) {
+  libelleCoucheLangues.textContent = traduire(NOM_LAYER_LANGUES);
+}
 var SEUIL_LANGUES = 2;
 var languesChargees = false;
 var languesEnChargement = false;
@@ -225,6 +229,7 @@ carte.on("overlayadd", function (e) {
    administratif situé avant ce bloc. */
 var languesEntites = [];
 var languesLabels = [];
+var languesCatalogue = [];
 var langueLayoutEnAttente = false;
 var langueLayoutCandidats = [];
 
@@ -431,6 +436,7 @@ function creerGeoLangue(feature, config) {
     polygons.push({
       layer: layer,
       metric: item.metric,
+      emprise: layer.getBounds(),
       minZoom: zoomPolygone(feature.properties || {}, config, item.metric)
     });
   });
@@ -579,15 +585,22 @@ function creerMarqueursLabels(specs) {
 function enregistrerLangues(data) {
   languesEntites = [];
   languesLabels = [];
+  languesCatalogue = data.metadata && Array.isArray(data.metadata.langues_prises_en_charge)
+    ? data.metadata.langues_prises_en_charge : [];
   data.features.forEach(function (feature, index) {
     var props = feature.properties || {};
     var config = configLangue(props);
     var cree = creerGeoLangue(feature, config);
+    var emprise = L.latLngBounds();
+    cree.polygons.forEach(function (polygone) {
+      emprise.extend(polygone.emprise);
+    });
     languesEntites.push({
       feature: feature,
       config: config,
       geo: cree.geo,
       polygons: cree.polygons,
+      emprise: emprise,
       order: index
     });
     creerMarqueursLabels(specsLabels(feature, config, index));
@@ -699,44 +712,65 @@ function majRenduLangues() {
     }
   });
   planifierLayoutLangues(candidats);
+  majLegendeLangues();
 }
 
-function construireLegendeLangues(data) {
+function langueEstPriseEnCharge(props, catalogue) {
+  var codes = Array.isArray(props.codes) && props.codes.length
+    ? props.codes : [props.code];
+  if (!catalogue.length) { return true; }
+  // La légende ne présente que des items entièrement pris en charge.
+  // Les co-officialités contenant une langue (nd) restent sur la carte,
+  // mais leur item complet n'apparaît pas dans cette légende.
+  return codes.every(function (code) {
+    return catalogue.indexOf(code) >= 0;
+  });
+}
+
+function langueVisibleDansEmprise(entite, bounds, zoom) {
+  if (!entite.emprise || !entite.emprise.isValid()
+      || !bounds.intersects(entite.emprise)) { return false; }
+  return entite.polygons.some(function (polygone) {
+    return zoom >= polygone.minZoom && polygone.emprise
+      && bounds.intersects(polygone.emprise);
+  });
+}
+
+function majLegendeLangues() {
   var conteneur = document.getElementById("langues-legende");
   if (!conteneur) { return; }
   conteneur.innerHTML = "";
-  var catalogue = data.metadata && Array.isArray(data.metadata.langues_prises_en_charge)
-    ? data.metadata.langues_prises_en_charge : [];
-  var groupesMasques = 0;
-  data.features.forEach(function (feature) {
-    var p = feature.properties || {};
-    var codes = Array.isArray(p.codes) && p.codes.length ? p.codes : [p.code];
-    var regionale = p.type_zone === "langue_regionale" || p.regionale === true;
-    var dansCatalogue = !catalogue.length || codes.some(function (code) {
-      return catalogue.indexOf(code) >= 0;
+  var actif = carte.hasLayer(coucheLangues);
+  var bounds = carte.getBounds();
+  var zoom = carte.getZoom();
+  var visibles = 0;
+  if (actif) {
+    languesEntites.forEach(function (entite) {
+      var p = entite.feature.properties || {};
+      var libelle = nomLabelLangue(p);
+      // Aucun item (nd), même dans une co-officialité mixte.
+      if (libelle.indexOf("(nd)") >= 0
+          || !langueEstPriseEnCharge(p, languesCatalogue)
+          || !langueVisibleDansEmprise(entite, bounds, zoom)) { return; }
+      var puce = document.createElement("span");
+      puce.className = "langue-puce";
+      puce.style.setProperty("--langue-couleur", p.couleur || "#1565c0");
+      puce.title = p.nom + (p.approximatif ? " — contour approximatif" : "");
+      var pastille = document.createElement("i");
+      pastille.setAttribute("aria-hidden", "true");
+      puce.appendChild(pastille);
+      puce.appendChild(document.createTextNode(libelle));
+      conteneur.appendChild(puce);
+      visibles++;
     });
-    // Les groupes ne contenant que des langues non prises en charge restent
-    // visibles sur la carte, mais ne polluent pas la légende du catalogue.
-    if (!regionale && !dansCatalogue) {
-      groupesMasques++;
-      return;
-    }
-    var puce = document.createElement("span");
-    puce.className = "langue-puce";
-    puce.style.setProperty("--langue-couleur", p.couleur || "#1565c0");
-    puce.title = p.nom + (p.approximatif ? " — contour approximatif" : "");
-    var pastille = document.createElement("i");
-    pastille.setAttribute("aria-hidden", "true");
-    puce.appendChild(pastille);
-    puce.appendChild(document.createTextNode(nomLabelLangue(p)));
-    conteneur.appendChild(puce);
-  });
-  if (groupesMasques) {
-    var note = document.createElement("span");
-    note.className = "muted";
-    note.textContent = "Les autres langues sont marquées (nd) dans les étiquettes.";
-    conteneur.appendChild(note);
   }
+  conteneur.hidden = visibles === 0;
+}
+
+function construireLegendeLangues(data) {
+  languesCatalogue = data.metadata && Array.isArray(data.metadata.langues_prises_en_charge)
+    ? data.metadata.langues_prises_en_charge : [];
+  majLegendeLangues();
 }
 
 function fetchJsonLangues(url) {
@@ -1214,13 +1248,13 @@ majEmprise();
 carte.whenReady(majEmprise);
 
 /* ----------------------------------------------- géolocalisation (cible) */
-/* Bouton « 🎯 Me géolocaliser » directement SUR la carte (haut droite),
-   symbole seul avec info-bulle au survol. */
-/* Bascule DIRECTE de mode depuis la carte : une colonne d'icônes
-   à droite, SOUS le bouton 🎯 — un bouton par mode, le mode courant
-   surligné. Le formulaire de recherche est re-soumis avec le mode
+/* Boutons 🎯 🏠 🌍 dans le bloc HTML au-dessus de la carte ;
+   le repli Leaflet reste disponible si ce bloc est absent. */
+/* Bascule DIRECTE de mode depuis la carte : une barre compacte en bas
+   à gauche, pour libérer le haut de la carte sur PC et mobile. Le mode
+   courant reste surligné et le formulaire est re-soumis avec le mode
    choisi — titre, filtres, légende et marqueurs s'adaptent. */
-var modeCtrl = L.control({ position: "topright" });
+var modeCtrl = L.control({ position: "bottomleft" });
 modeCtrl.onAdd = function () {
   var div = L.DomUtil.create("div", "leaflet-bar mode-carte");
   var MODES = [
@@ -1273,8 +1307,13 @@ modeCtrl.onAdd = function () {
 
 var geolocCtrl = L.control({ position: "topright" });
 geolocCtrl.onAdd = function () {
-  var div = L.DomUtil.create("div",
+  var destination = document.getElementById("navigation-carte");
+  var div = destination || L.DomUtil.create("div",
     "leaflet-bar leaflet-control ctrl-geoloc");
+  if (destination) {
+    destination.innerHTML = "";
+    destination.classList.add("ctrl-geoloc");
+  }
   var btn = L.DomUtil.create("button", "btn-geoloc-cible", div);
   btn.type = "button";
   btn.title = traduire("Me géolocaliser");
@@ -1343,8 +1382,12 @@ geolocCtrl.onAdd = function () {
   });
   return div;
 };
-geolocCtrl.addTo(carte);
-/* Colonne des modes SOUS le bouton de géolocalisation. */
+if (document.getElementById("navigation-carte")) {
+  geolocCtrl.onAdd();
+} else {
+  geolocCtrl.addTo(carte);
+}
+/* Barre des modes en bas à gauche, sans chevaucher la géolocalisation. */
 modeCtrl.addTo(carte);
 
 /* --------------------------- « Autour de moi » (accueil ?autour=1) */
@@ -1494,13 +1537,18 @@ function mpplCadreAutour(lat, lon, libelle) {
 /* ---- Boîte 🔎 de saisie d'adresse intelligente (page recherche) :
    mêmes suggestions Nominatim que la page Paramètres (pick-map.js) —
    la carte zoome sur le lieu choisi, sans marqueur ni champs à
-   remplir. Placée AU-DESSUS des boutons de zoom. ---- */
+   remplir. Bloc HTML à gauche au-dessus de la carte. ---- */
 (function () {
   var conteneur = null;
   var ctrl = L.control({ position: "topleft" });
   ctrl.onAdd = function () {
-    var div = L.DomUtil.create("div",
+    var destination = document.getElementById("recherche-localisation-carte");
+    var div = destination || L.DomUtil.create("div",
       "leaflet-bar leaflet-control ctrl-recherche");
+    if (destination) {
+      destination.innerHTML = "";
+      destination.classList.add("ctrl-recherche");
+    }
     var boite = L.DomUtil.create("div", "recherche-boite", div);
     var input = L.DomUtil.create("input", "recherche-input", boite);
     var liste = L.DomUtil.create("ul", "recherche-liste", boite);
@@ -1573,11 +1621,14 @@ function mpplCadreAutour(lat, lon, libelle) {
     conteneur = div;
     return div;
   };
-  ctrl.addTo(carte);
-  /* En tête de colonne : la boîte passe au-dessus des boutons de
-     zoom et du contrôle de couches. */
-  var coin = document.querySelector("#carte-recherche .leaflet-top.leaflet-left");
-  if (coin && conteneur && conteneur.parentNode === coin) {
-    coin.insertBefore(conteneur, coin.firstChild);
+  if (document.getElementById("recherche-localisation-carte")) {
+    ctrl.onAdd();
+  } else {
+    ctrl.addTo(carte);
+    /* Repli Leaflet si le bloc HTML est absent. */
+    var coin = document.querySelector("#carte-recherche .leaflet-top.leaflet-left");
+    if (coin && conteneur && conteneur.parentNode === coin) {
+      coin.insertBefore(conteneur, coin.firstChild);
+    }
   }
 })();
