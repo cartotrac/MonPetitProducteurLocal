@@ -573,6 +573,8 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   couleurs, positions d’étiquettes et avertissement d’approximation.
 - `scripts/tests_locaux/test_parcours.py` : section 50 et mise à jour de la
   version du script dans les tests existants.
+- `locale/en/LC_MESSAGES/django.po` et `djangojs.po` : libellés anglais des
+  nouveaux contrôles de carte (les autres catalogues restent inchangés).
 - `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
 
 ### Vérifications
@@ -582,6 +584,8 @@ mode boutique. Pour les foodtrucks, proposition à valider :
   MultiPolygon, codes exactement `fr, en, es, oc, ca, it, gl, pt, eu, de, nl,
   gcf, rcf`.
 - `py_compile` du script de tests.
+- Catalogues anglais relus : `Légende`, `Langues`, `Monde (OSM/CARTO)` et
+  `Zones de langues (13)` sont présents ; aucun `.mo` n’est versionné.
 - La suite Django complète et le rendu Leaflet restent à valider par le check
   « parcours » en CI et une revue visuelle sur préproduction.
 

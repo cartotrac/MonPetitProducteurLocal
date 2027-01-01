@@ -284,3 +284,10 @@ msgid "%(n)s producteur"
 msgid_plural "%(n)s producteurs"
 msgstr[0] "%(n)s producer"
 msgstr[1] "%(n)s producers"
+
+# V5.8 — contrôles de la carte de recherche
+msgid "Monde (OSM/CARTO)"
+msgstr "World (OSM/CARTO)"
+
+msgid "Zones de langues (13)"
+msgstr "Language zones (13)"
