@@ -4,7 +4,7 @@
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=16">
+  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=17">
 {% endblock %}
 {% block retour_dashboard %}{% endblock %}
 {% block content %}
@@ -80,8 +80,10 @@
     </div>
   </details>
   {% endif %}
-  <input type="text" name="q" placeholder="{% if visu == 'marches' %}{% trans 'Marché, boutique…' %}{% elif visu == 'restauration' %}{% trans 'Plat, carte, nom…' %}{% elif visu == 'vins' %}{% trans 'Vin, bière, cuvée, domaine…' %}{% elif visu == 'tout' %}{% trans 'Produit, exploitation, plat, marché…' %}{% else %}{% trans 'Produit, exploitation…' %}{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
-  <input type="text" name="dept" placeholder="{% trans "Où ? Département, région ou code postal…" %}" title="{% trans "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise" %}"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
+  <div class="filtres-texte">
+    <input type="text" name="q" placeholder="{% if visu == 'marches' %}{% trans 'Marché, boutique…' %}{% elif visu == 'restauration' %}{% trans 'Plat, carte, nom…' %}{% elif visu == 'vins' %}{% trans 'Vin, bière, cuvée, domaine…' %}{% elif visu == 'tout' %}{% trans 'Produit, exploitation, plat, marché…' %}{% else %}{% trans 'Produit, exploitation…' %}{% endif %}"{% if q and resultats_vides %} class="filtre-vide"{% endif %} value="{{ q }}">
+    <input type="text" name="dept" placeholder="{% trans "Où ? Département, région ou code postal…" %}" title="{% trans "Zoome la carte sur un département (nom ou numéro), une région ou un code postal — les vignettes suivent l'emprise" %}"{% if dept and resultats_vides %} class="filtre-vide"{% endif %} value="{{ dept }}" size="14">
+  </div>
   {% if not visu %}
   <details class="filtre-multi filtre-mode-prod">
     <summary>🌱 {% trans "Modes de production" %}{% if mode_choisi %} ({{ mode_choisi|length }}){% endif %} ▾</summary>
@@ -611,7 +613,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=16"></script>
+  <script src="{% static 'js/search-map.js' %}?v=17"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

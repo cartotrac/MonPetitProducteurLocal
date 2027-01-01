@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}MonPetitProducteurLocal{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/append.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/append.min.css' %}?v=17">
   <script>
   /* Mode sombre appliqué AVANT le premier rendu (dans le <head>) :
      sans cela, les boutons du bandeau s'affichent une fraction de
@@ -358,8 +358,9 @@
         </form>
         {% endfor %}
       </div>
-      <small class="drapeau-attribution">
-        {% trans "Drapeaux :" %}
+      <details class="drapeau-attribution-block">
+        <summary>{% trans "Drapeaux :" %}</summary>
+        <small class="drapeau-attribution">
         <a href="https://commons.wikimedia.org/wiki/File:Animated-Flag-France.gif" target="_blank" rel="noopener">Dave Johnston</a> (FR, ES, IT, PT, DE, NL) ·
         <a href="https://commons.wikimedia.org/wiki/File:Union_Jack.gif" target="_blank" rel="noopener">George Dingwall</a> (EN,
         <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>) ·
@@ -371,7 +372,8 @@
         <a href="https://commons.wikimedia.org/wiki/File:Flag_of_Guadeloupe_(Local).svg" target="_blank" rel="noopener">Germenfer</a> (GCF,
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>) ·
         <a href="https://commons.wikimedia.org/wiki/File:Proposed_flag_of_R%C3%A9union_(VAR).svg" target="_blank" rel="noopener">Ch1902</a> (RCF, domaine public)
-      </small>
+        </small>
+      </details>
     </div>
   </div>
 </footer>
@@ -429,12 +431,19 @@
   var session = document.querySelector(".session-flottante");
   var trouverParent = null, trouverSuivant = null;
   var bandeau = document.querySelector(".site-header");
+  var piedPage = document.querySelector(".site-footer");
   var bandeauDisparu = bandeau ? function () {
     return bandeau.getBoundingClientRect().bottom < 0;
   } : null;
   if (bandeauDisparu) {
     var maj = function () {
       var flottant = bandeauDisparu();
+      /* Sur mobile, les boutons flottants s'effacent dès que le pied
+         de page entre à l'écran, pour ne jamais le chevaucher. */
+      if (piedPage) {
+        document.body.classList.toggle("footer-visible",
+          piedPage.getBoundingClientRect().top < window.innerHeight);
+      }
       if (dark) {
         dark.classList.toggle("btn-darkmode-flottant", flottant);
       }
@@ -489,6 +498,7 @@
       }
     };
     window.addEventListener("scroll", maj, { passive: true });
+    window.addEventListener("resize", maj, { passive: true });
     maj();
   }
 })();
