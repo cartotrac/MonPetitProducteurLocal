@@ -793,3 +793,22 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Créer une branche depuis `dev`, pousser ce lot et ouvrir une PR vers `dev`.
 - Attendre le check « parcours » vert et redemander une validation explicite
   avant merge ; aucun déploiement AlwaysData/WSGI sans validation distincte.
+
+## Journal d’itération : V5.13, ergonomie de la carte et légende
+
+### Demande
+
+- Filtrer la légende des langues selon l’emprise visible, ne présenter que les
+  langues prises en charge et exclure les items `(nd)`.
+- Nommer la couche « Zone de langue » et fournir son msgid JavaScript dans
+  les catalogues des langues prises en charge.
+- Placer la recherche par localisation à gauche et 🎯 🏠 🌍 à droite dans un
+  bloc au-dessus de la carte, sous son titre.
+- Regrouper les modes de visualisation en barre compacte en bas à gauche pour
+  libérer le haut de la carte sur PC et mobile.
+
+### Vérifications
+
+- `node --check` de `search-map.js` et `py_compile` des tests locaux.
+- Assertions V5.13 ajoutées à `scripts/tests_locaux/test_parcours.py`.
+- Le check CI « parcours » et le rendu navigateur restent à valider sur la PR.
