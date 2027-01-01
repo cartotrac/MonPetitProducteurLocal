@@ -2048,18 +2048,46 @@ check("V5.15 : mode actif centré au clic et fond limité à la vue active",
       and "window.setTimeout" in js58
       and "#carte-recherche .mode-carte .mode-btn.mode-actif" in css58
       and "background: transparent" in css58)
-check("V5.15 : pied de page mobile replié et boutons flottants masqués",
+check("V5.15 : crédits de drapeaux repliables conservés",
       'class="drapeau-attribution-block"' in base55
-      and "footer-visible" in base55
-      and "body.footer-visible .scroll-nav" in css_append55
-      and "body.footer-visible .btn-aide-flottant" in css_append55
-      and ".form-langue" in css_append55
-      and "overflow-x:auto" in css_append55)
+      and ".drapeau-attribution-block" in css_append55)
 check("V5.15 : liens du bas de page lisibles en clair et en sombre",
       ".site-footer .footer-bottom-bar a" in css_append55
       and "html.dark .site-footer .footer-bottom-bar a" in css_append55
       and "color:#2f4d28!important" in css_append55
       and "color:#c5e1a5!important" in css_append55)
+
+
+# ------------- 56. drapeaux sur deux lignes et bandeau fixe (V5.16)
+base56 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+css_append56 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                    encoding="utf-8").read()
+check("V5.16 : langue officielles et régionales dans deux groupes",
+      'class="langue-groupes"' in base56
+      and "langue-groupe-officielles" in base56
+      and "langue-groupe-regionales" in base56
+      and ">OFF<" in base56 and ">REG<" in base56)
+check("V5.16 : deux rangées avec retour à la ligne sans scroll horizontal",
+      ".form-langue.langues-selecteur{display:flex;flex-wrap:wrap" in css_append56
+      and ".langue-groupes{display:flex;flex:1 1 24rem;flex-direction:column" in css_append56
+      and ".langue-groupe-liste{display:flex;flex-wrap:wrap" in css_append56
+      and "overflow:visible" in css_append56
+      and "overflow-x:auto" not in css_append56[css_append56.find(".form-langue.langues-selecteur"):css_append56.find(".form-langue.langues-selecteur") + 500])
+check("V5.16 : bandeau de drapeaux fixe et pleine largeur",
+      ".footer-bottom-bar{position:fixed;left:0;right:0;bottom:0;width:100%;box-sizing:border-box" in css_append56)
+check("V5.16 : marge latérale du footer principal seulement",
+      ".footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;margin-bottom:1.2rem;padding-right:3.6rem" in css_append56
+      and "padding:0.4rem 0.8rem" in css_append56)
+check("V5.16 : hauteur du bandeau mesurée et boutons décalés",
+      "function adapterBandeau()" in base56
+      and "--hauteur-bandeau-langues" in base56
+      and "body{padding-bottom:var(--hauteur-bandeau-langues,8rem)" in css_append56
+      and ".scroll-nav{bottom:var(--hauteur-bandeau-langues)!important;transform:translateY(-0.75rem)" in css_append56
+      and ".btn-aide-flottant{bottom:var(--hauteur-bandeau-langues);transform:translateY(-0.75rem)" in css_append56
+      and "calc(var(--hauteur-bandeau-langues)+" not in css_append56)
+check("V5.16 : version de cache CSS incrémentée",
+      "append.min.css' %}?v=18" in base56)
 
 
 # ---------------------------------------------------------------- bilan
