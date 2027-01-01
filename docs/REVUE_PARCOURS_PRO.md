@@ -1,4 +1,4 @@
-# Revue du parcours pro — itérations incrémentales par profils métier
+successfully downloaded text file (SHA: 3129d2787e63182d1662ca875aebc5ce9451213d)# Revue du parcours pro — itérations incrémentales par profils métier
 
 Ce document est le **protocole** des itérations d'amélioration de l'espace pro.
 Chaque itération suit le même cycle, sans exception :
@@ -812,3 +812,53 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - `node --check` de `search-map.js` et `py_compile` des tests locaux.
 - Assertions V5.13 ajoutées à `scripts/tests_locaux/test_parcours.py`.
 - Le check CI « parcours » et le rendu navigateur restent à valider sur la PR.
+
+## Journal d’itération : V5.14, zones bioclimatiques et ergonomie
+
+### Demande
+
+- Ajouter la couche « Zones bioclimatiques » Köppen-Geiger 1976-2000,
+  chargée à la demande et avec une légende limitée aux classes visibles
+  dans l'emprise.
+- Placer les boutons de modes de visualisation en haut centré de la carte,
+  avec défilement horizontal, centrage de la vue active et roulette.
+- Déplacer les contrôles + / − de zoom en bas à droite et conserver les
+  outils de localisation au-dessus de la carte.
+- Traduire le nom de la nouvelle couche dans les catalogues JavaScript.
+
+### Fichiers modifiés ou ajoutés
+
+- `static/data/zones-bioclimatiques.geojson` : 31 classes Köppen-Geiger,
+  2 259 polygones MultiPolygon, métadonnées de source et licence.
+- `static/js/search-map.js` : couche bioclimatique, légende selon l'emprise,
+  barre de modes en haut centré et zoom en bas à droite.
+- `static/css/carte-langues.css` : styles responsives de la barre, de la
+  légende bioclimatique et du contrôle de zoom.
+- `templates/portal/search_results.html` : URL des données, contrôle et
+  légende bioclimatiques, version de cache `v=16`.
+- `locale/*/LC_MESSAGES/djangojs.po` : msgid « Zones bioclimatiques » dans
+  les douze catalogues pris en charge.
+- `scripts/tests_locaux/test_parcours.py` : assertions de non-régression
+  V5.14.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Source
+
+- Köppen-Geiger 1976-2000, conversion de travail depuis
+  `circleofconfusion/climate-map` (`topojson/1976-2000.geojson`).
+- Source de référence : Banque mondiale, licence CC BY 4.0, avec attribution
+  dans le template et les métadonnées du GeoJSON.
+
+### Vérifications
+
+- `node --check` du JavaScript et `py_compile` des tests locaux.
+- Validation structurelle du GeoJSON : 31 features MultiPolygon.
+- Présence unique du msgid dans les douze catalogues JavaScript.
+- Empreintes Git des dix-sept fichiers poussés comparées au staging local.
+- Le check CI « parcours » et le rendu navigateur restent à valider sur la PR.
+
+### Reste à faire
+
+- Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
+  une validation explicite avant merge. Aucun déploiement sans validation
+  distincte.
