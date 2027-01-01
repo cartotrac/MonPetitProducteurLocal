@@ -1833,9 +1833,16 @@ template58 = open(os.path.join(RACINE, "templates", "portal",
                                "search_results.html"), encoding="utf-8").read()
 css58 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
              encoding="utf-8").read()
-with open(os.path.join(RACINE, "static", "data", "langues-zones-detaille.geojson"),
+with open(os.path.join(RACINE, "static", "data",
+                       "langues-zones-detaille-manifest.json"),
           encoding="utf-8") as f58:
-    geo58 = json58.load(f58)
+    manifest58 = json58.load(f58)
+geo58 = {"type": "FeatureCollection", "metadata": manifest58["metadata"],
+         "features": []}
+for part58 in manifest58["parts"]:
+    with open(os.path.join(RACINE, "static", "data", part58),
+              encoding="utf-8") as f58:
+        geo58["features"].extend(json58.load(f58)["features"])
 
 check("V5.9 : fond mondial OSM sans clé API avec attribution",
       "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in js58
@@ -1864,7 +1871,7 @@ check("V5.8 : mode actif plus grand et contrasté",
 check("V5.8 : couche des 13 langues et seuils de zoom",
       "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
       and "zoom_label" in js58 and "label-langue" in css58
-      and 'data-langues-url="{% static \'data/langues-zones-detaille.geojson\' %}"'
+      and 'data-langues-url="{% static \'data/langues-zones-detaille-manifest.json\' %}"'
       in template58)
 check("V5.8 : GeoJSON valide avec les 13 codes du catalogue",
       geo58.get("type") == "FeatureCollection"
@@ -1929,8 +1936,12 @@ check("V5.11 : calligraphie sans cadre et lisibilité mobile",
       and "border: 0" in css58
       and "transform: none" in css58
       and "box-shadow: 0 1px 4px" not in css58)
-check("V5.11 : template détaillé et version de cache",
-      "data/langues-zones-detaille.geojson" in template58
+check("V5.11 : manifeste détaillé, fusion et version de cache",
+      "data/langues-zones-detaille-manifest.json" in template58
+      and "function fusionnerManifestLangues" in js58
+      and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
+      and len(manifest58.get("parts", [])) == 3
+      and len(manifest58.get("order", [])) == 13
       and "search-map.js' %}?v=13" in template58)
 check("V5.11 : GeoJSON détaillé et sources documentées",
       len(geo58.get("features", [])) == 13

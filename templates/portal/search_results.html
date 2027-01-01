@@ -120,7 +120,7 @@
       </div>
       {{ adresse_moi|json_script:"adresse-moi" }}
       {% endif %}
-      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille.geojson' %}"></div>
+      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}"></div>
       <div id="legende-recherche" class="legende-sous-carte" aria-label="{% trans "Légende" %}"></div>
       <div class="langues-controles">
         <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 {% trans "Langues" %} (13)</label>

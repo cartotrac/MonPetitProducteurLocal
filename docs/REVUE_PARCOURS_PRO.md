@@ -698,8 +698,9 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Détecter les collisions à l'écran avec `getBoundingClientRect()`, planifier
   la mise en page avec `requestAnimationFrame()` et désactiver la rotation sur
   mobile pour préserver la lisibilité.
-- Utiliser le GeoJSON détaillé local, sans dépendre d'un service externe au
-  moment de l'affichage.
+- Utiliser le GeoJSON détaillé local, réparti en trois fichiers avec un
+  manifeste fusionné par le navigateur, sans service externe au moment de
+  l'affichage.
 
 ### Fichiers modifiés ou ajoutés
 
@@ -708,8 +709,9 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - `static/css/carte-langues.css` : calligraphie sans cadre, style principal
   uniforme pour les labels secondaires/régionaux, contraste dark mode et
   adaptation mobile.
-- `static/data/langues-zones-detaille.geojson` : candidat détaillé des 13
-  langues, avec sources et limites d'approximation documentés.
+- `static/data/langues-zones-detaille-manifest.json` et
+  `static/data/langues-zones-detaille-1.geojson` à `-3.geojson` : candidat
+  détaillé des 13 langues, avec sources et limites d'approximation documentés.
 - `templates/portal/search_results.html` : nouvelle URL de données et version
   de script `v=13`.
 - `scripts/tests_locaux/test_parcours.py` : section 52 de non-régression V5.11.
@@ -718,7 +720,8 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 ### Vérifications
 
 - `node --check` du JavaScript et simulation locale des zooms 2 à 7.
-- Validation structurelle du GeoJSON et contrôle visuel d'un aperçu matplotlib.
+- Validation structurelle du GeoJSON, fusion des trois parties et contrôle
+  visuel d'un aperçu matplotlib.
 - `py_compile` du script de tests ; la suite Django complète, le check
   « parcours » et le rendu navigateur restent à valider en CI/revue.
 

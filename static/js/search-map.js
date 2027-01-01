@@ -646,6 +646,37 @@ function construireLegendeLangues(data) {
   });
 }
 
+function fetchJsonLangues(url) {
+  return fetch(url).then(function (r) {
+    if (!r.ok) { throw new Error("GeoJSON langues indisponible"); }
+    return r.json();
+  });
+}
+
+function fusionnerManifestLangues(manifest, url) {
+  // Le manifeste permet de répartir le GeoJSON détaillé en plusieurs fichiers
+  // locaux sans changer le rendu ni dépendre d'un service distant.
+  if (!manifest.parts) { return manifest; }
+  var base = url.substring(0, url.lastIndexOf("/") + 1);
+  return Promise.all(manifest.parts.map(function (part) {
+    return fetchJsonLangues(base + part);
+  })).then(function (parts) {
+    var features = [];
+    parts.forEach(function (part) {
+      features = features.concat(part.features || []);
+    });
+    var order = manifest.order || [];
+    features.sort(function (a, b) {
+      var codeA = a.properties && a.properties.code;
+      var codeB = b.properties && b.properties.code;
+      var indexA = order.indexOf(codeA);
+      var indexB = order.indexOf(codeB);
+      return (indexA < 0 ? 999 : indexA) - (indexB < 0 ? 999 : indexB);
+    });
+    return { type: "FeatureCollection", metadata: manifest.metadata, features: features };
+  });
+}
+
 function chargerLangues() {
   if (languesChargees || languesEnChargement || !carte.hasLayer(coucheLangues)
       || carte.getZoom() < SEUIL_LANGUES) { return; }
@@ -653,9 +684,8 @@ function chargerLangues() {
   var url = blocCarteLangues && blocCarteLangues.getAttribute("data-langues-url");
   if (!url) { return; }
   languesEnChargement = true;
-  fetch(url).then(function (r) {
-    if (!r.ok) { throw new Error("GeoJSON langues indisponible"); }
-    return r.json();
+  fetchJsonLangues(url).then(function (data) {
+    return fusionnerManifestLangues(data, url);
   }).then(function (data) {
     if (!carte.hasLayer(coucheLangues)) { return; }
     enregistrerLangues(data);
