@@ -4,7 +4,7 @@
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=18">
+  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=19">
 {% endblock %}
 {% block retour_dashboard %}{% endblock %}
 {% block content %}
@@ -126,7 +126,7 @@
         <div id="recherche-localisation-carte" class="map-outil-recherche"></div>
         <div id="navigation-carte" class="map-outil-navigation"></div>
       </div>
-      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}" data-bioclim-url="{% static 'data/zones-bioclimatiques.geojson' %}"></div>
+      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}" data-bioclim-url="{% static 'data/zones-bioclimatiques.geojson' %}?v=2"></div>
       <div id="legende-recherche" class="legende-sous-carte" aria-label="{% trans "Légende" %}"></div>
       <div class="langues-controles">
         <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 <span id="libelle-couche-langues">Zone de langue</span></label>
@@ -135,7 +135,7 @@
       </div>
       <div class="langues-controles bioclim-controles">
         <label for="toggle-zones-bioclim"><input type="checkbox" id="toggle-zones-bioclim"> 🌡️ <span id="libelle-couche-bioclim">Zones bioclimatiques</span></label>
-        <span class="muted">Köppen-Geiger 1976-2000, classes regroupées par code. La légende suit les classes visibles dans l’emprise. Source : <a href="https://datacatalog.worldbank.org/search/dataset/0042325/world-maps-of-the-k-ppen-geiger-climate-classification" target="_blank" rel="noopener">World Bank</a>, licence CC BY 4.0.</span>
+        <span class="muted">Köppen-Geiger 1976-2000, codes et libellés simplifiés de température et de précipitations. La légende suit les classes visibles dans l’emprise. Source : <a href="https://datacatalog.worldbank.org/search/dataset/0042325/world-maps-of-the-k-ppen-geiger-climate-classification" target="_blank" rel="noopener">World Bank</a>, licence CC BY 4.0.</span>
         <div id="bioclim-legende" class="langues-legende bioclim-legende" hidden></div>
       </div>
       {{ carte_data|json_script:"donnees-carte" }}
@@ -613,7 +613,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=17"></script>
+  <script src="{% static 'js/search-map.js' %}?v=18"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

@@ -376,6 +376,13 @@ html.dark #carte-recherche .mode-carte .mode-btn.mode-actif {
 }
 .bioclim-puce {
   font-weight: 700;
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.bioclim-puce i {
+  align-self: flex-start;
+  margin-top: 0.2rem;
 }
 
 /* Le contrôle Leaflet + / − est explicitement ancré en bas à droite. */
