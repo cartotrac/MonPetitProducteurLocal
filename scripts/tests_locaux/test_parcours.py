@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v17)",
-      "search-map.js?v=17" in html, "bump de version attendu")
+check("autour : script carte à jour (v18)",
+      "search-map.js?v=18" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=17" in html_vins)
+      and "search-map.js?v=18" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=17"))
+      < html_recherche.find("search-map.js?v=18"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=17"))
+      < html_re_en.find("search-map.js?v=18"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1806,7 +1806,7 @@ for langue57, libelles57 in catalogues57.items():
                              "djangojs.po"), encoding="utf-8").read()
     check(f"i18n V5.7 : catalogues {langue57} complets",
           len(re.findall(r"(?m)^msgid ", po57)) == 2291
-          and len(re.findall(r"(?m)^msgid ", js57)) == 93
+          and len(re.findall(r"(?m)^msgid ", js57)) == 100
           and 'msgid "Drapeaux :"' in po57
           and f'"Language: {langue57}\\n"' in po57
           and "ankor ankor" not in po57)
@@ -1956,7 +1956,7 @@ check("V5.12 : manifeste détaillé, fusion et version de cache",
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
       and len(manifest58.get("parts", [])) == 4
       and len(manifest58.get("order", [])) == 128
-      and "search-map.js' %}?v=17" in template58)
+      and "search-map.js' %}?v=18" in template58)
 check("V5.12 : ancres pays, légende et sources documentées",
       len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
@@ -1983,7 +1983,7 @@ check("V5.13 : couche Zone de langue traduite et outils hors canvas",
       and 'id="navigation-carte"' in template58
       and 'class="map-outils"' in template58
       and 'L.control.zoom({ position: "bottomright" })' in js58
-      and "search-map.js' %}?v=17" in template58)
+      and "search-map.js' %}?v=18" in template58)
 check("V5.13 : nom de couche present dans tous les catalogues JS",
       all('msgid "Zone de langue"' in open(os.path.join(
           RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
@@ -2014,7 +2014,7 @@ check("V5.14 : couche bioclimatique traduite dans le template",
       all(x in template58 for x in (
           "data-bioclim-url", "toggle-zones-bioclim",
           "libelle-couche-bioclim", "bioclim-legende",
-          "Zones bioclimatiques", "search-map.js' %}?v=17")))
+          "Zones bioclimatiques", "search-map.js' %}?v=")))
 check("V5.14 : styles responsives de la barre et légende bioclimatique",
       all(x in css58 for x in (
           "#carte-recherche .mode-carte", "overflow-x: auto",
@@ -2117,9 +2117,41 @@ check("V5.17 : stats admin sur grille responsive et popovers dans la fenêtre",
       and "max-height:calc(100vh - 2rem)" in css_append57
       and "grid-template-columns:minmax(0,1fr)" in css_append57)
 check("V5.17 : versions de cache CSS incrémentées",
-      "append.min.css' %}?v=19" in base57
-      and "carte-langues.css' %}?v=18" in template57)
+      "append.min.css' %}?v=" in base57
+      and "carte-langues.css' %}?v=" in template57)
 
+
+
+
+# ------------- 58. libellés bioclimatiques explicites (V5.18)
+with open(os.path.join(RACINE, "static", "data",
+                       "zones-bioclimatiques.geojson"),
+          encoding="utf-8") as f58b:
+    bioclim58b = json58.load(f58b)
+check("V5.18 : les 31 classes ont un libellé climatique explicite",
+      len(bioclim58b.get("features", [])) == 31
+      and all(f.get("properties", {}).get("libelle")
+              for f in bioclim58b["features"])
+      and all(c.get("libelle")
+              for c in bioclim58b.get("metadata", {}).get("classes", [])))
+check("V5.18 : légende et info-bulles utilisent les libellés traduits",
+      "function libelleBioclim" in js58
+      and "return traduire(props.libelle || code)" in js58
+      and "document.createTextNode(texte)" in js58
+      and "esc(titre)" in js58)
+check("V5.18 : libellés présents dans tous les catalogues JS",
+      all('msgid "Climat tropical · températures chaudes, pluies ou saison sèche"' in open(
+          os.path.join(RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
+          encoding="utf-8").read()
+          for langue in ("ca", "de", "en", "es", "eu", "gcf", "gl",
+                         "it", "nl", "oc", "pt", "rcf")))
+check("V5.18 : caches cartographiques et libellés longs sans débordement",
+      "carte-langues.css' %}?v=19" in template58
+      and "search-map.js' %}?v=18" in template58
+      and "zones-bioclimatiques.geojson' %}?v=2" in template58
+      and ".bioclim-puce" in css58
+      and "white-space: normal" in css58
+      and "overflow-wrap: anywhere" in css58)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")

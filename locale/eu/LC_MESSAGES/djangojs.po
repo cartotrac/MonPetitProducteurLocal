@@ -292,3 +292,24 @@ msgstr "Hizkuntza eremua"
 # V5.14 — nom de la couche bioclimatique
 msgid "Zones bioclimatiques"
 msgstr "Eremu bioklimatikoak"
+# V5.18 — libellés bioclimatiques simplifiés
+msgid "Climat tropical · températures chaudes, pluies ou saison sèche"
+msgstr "Klima tropikala · tenperatura beroak, euriteak edo lehorte-garaia"
+
+msgid "Climat aride ou semi-aride · précipitations faibles"
+msgstr "Klima arborra edo semi-arborra · prezipitazio gutxi"
+
+msgid "Climat tempéré · températures modérées, précipitations toute l’année"
+msgstr "Klima epela · tenperatura moderatuak, prezipitazioak urte osoan"
+
+msgid "Climat tempéré ou méditerranéen · saison sèche"
+msgstr "Klima epela edo mediterraneoa · lehorte-garaia"
+
+msgid "Climat continental · hivers froids, précipitations variables"
+msgstr "Klima kontinental · negu hotzak, prezipitazio aldagarriak"
+
+msgid "Toundra · températures très froides"
+msgstr "Tundra · tenperatura oso hotzak"
+
+msgid "Calotte glaciaire · températures très froides"
+msgstr "Izotz-kapela · tenperatura oso hotzak"

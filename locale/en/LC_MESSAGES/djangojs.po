@@ -295,3 +295,24 @@ msgstr "Language zone"
 # V5.14 — nom de la couche bioclimatique
 msgid "Zones bioclimatiques"
 msgstr "Bioclimatic zones"
+# V5.18 — libellés bioclimatiques simplifiés
+msgid "Climat tropical · températures chaudes, pluies ou saison sèche"
+msgstr "Tropical climate · hot temperatures, rainfall or dry season"
+
+msgid "Climat aride ou semi-aride · précipitations faibles"
+msgstr "Arid or semi-arid climate · low precipitation"
+
+msgid "Climat tempéré · températures modérées, précipitations toute l’année"
+msgstr "Temperate climate · moderate temperatures, rainfall all year"
+
+msgid "Climat tempéré ou méditerranéen · saison sèche"
+msgstr "Temperate or Mediterranean climate · dry season"
+
+msgid "Climat continental · hivers froids, précipitations variables"
+msgstr "Continental climate · cold winters, variable precipitation"
+
+msgid "Toundra · températures très froides"
+msgstr "Tundra · very cold temperatures"
+
+msgid "Calotte glaciaire · températures très froides"
+msgstr "Ice cap · very cold temperatures"
