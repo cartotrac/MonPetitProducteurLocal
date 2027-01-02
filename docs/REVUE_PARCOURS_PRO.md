@@ -995,3 +995,50 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
   une validation explicite avant merge. Aucun déploiement sans validation
   distincte.
+
+
+## Journal d’itération : V5.21, dissolve occitan et labels régionaux visibles
+
+### Demande validée
+
+- Remplacer la géométrie occitan par une union dissolve des polygones
+  départementaux et communaux concernés, afin de supprimer les frontières
+  internes entre territoires contigus.
+- Garder les étiquettes des langues régionales visibles sur la partie du
+  polygone qui reste dans l’emprise, y compris après un déplacement de la
+  carte, sans les laisser déborder hors de leur géométrie.
+- Conserver un libellé par partie discontinue significative, avec confinement
+  dans le polygone correspondant et collision existante entre libellés.
+
+### Fichiers modifiés
+
+- `static/data/langues-zones-detaille-4.geojson` : géométrie occitan
+  unionisée (31 polygones, frontières internes contiguës supprimées), autres
+  features et propriétés conservées.
+- `static/js/search-map.js` : emprise par polygone régional, specs pour les
+  parties discontinues, placement dans l’intersection polygone/écran, écoute
+  `move`, déduplication limitée aux entités différentes et projection du
+  polygone mutualisée pendant le layout pour éviter le ralentissement.
+- `templates/portal/search_results.html` : cache du manifeste des langues et
+  de `search-map.js` passé à `v=21` ; le suffixe est propagé aux fragments.
+- `scripts/tests_locaux/test_parcours.py` : section 61 V5.21 et assertions de
+  cache JavaScript mises à jour, sans modifier les assertions CSS.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications locales
+
+- `node --check static/js/search-map.js` : OK.
+- Tests Node ciblés : polygone visible, polygone partiellement visible après
+  déplacement, polygone hors écran et specs des parties discontinues : OK.
+- GeoJSON relu : rings fermés, aucune arête interne dupliquée, autres
+  features inchangées ; les micro-interstices de jonction sont comblés tandis
+  que les trous sources ou significatifs sont conservés.
+- `py_compile` des tests locaux : OK. La suite Django complète, le rendu
+  navigateur et le check CI « parcours » restent à valider sur la PR.
+
+### Reste à faire
+
+- Pousser les cinq fichiers sur `revue/v521-occitan-dissolve-labels-visibles`.
+- Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
+  une validation explicite avant merge. Aucun déploiement sans validation
+  distincte.
