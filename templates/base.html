@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}MonPetitProducteurLocal{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/style.min.css' %}">
-  <link rel="stylesheet" href="{% static 'css/append.min.css' %}?v=17">
+  <link rel="stylesheet" href="{% static 'css/append.min.css' %}?v=18">
   <script>
   /* Mode sombre appliqué AVANT le premier rendu (dans le <head>) :
      sans cela, les boutons du bandeau s'affichent une fraction de
@@ -340,23 +340,50 @@
     <div class="footer-bottom-bar">
       <p class="muted">🌱 MonPetitProducteurLocal — {% trans "Logiciel libre, décentralisé, sans commission et respectueux de la vie privée." %}</p>
       {# i18n : sélecteur de langue — boucle sur settings.LANGUAGES (fr à la racine, les autres préfixées /xx/). Chaque bouton POSTe set_language avec SON « next » calculé depuis chemin_sans_prefixe (context processor) : basculer NAVIGUE vers l'URL de la langue choisie, le seul cookie ne suffit pas (prefix_default_language=False). #}
-      <div class="form-langue" id="selecteur-langue" title="{% trans "Choisir la langue de l'interface" %}">
+      <div class="form-langue langues-selecteur" id="selecteur-langue" title="{% trans "Choisir la langue de l'interface" %}">
         {% if drapeau_actif_image %}
         <img class="drapeau-actif-image" src="{{ drapeau_actif_image }}" alt="" width="20" height="14">
         {% else %}
         <span class="drapeau-actif" aria-hidden="true">{{ drapeau_actif }}</span>
         {% endif %}
-        {% for l in selecteur_langues %}
-        <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
-          {% csrf_token %}
-          <input type="hidden" name="language" value="{{ l.code }}">
-          <input type="hidden" name="next" value="{{ l.next }}">
-          <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}">
-            {% if l.image %}<img class="btn-langue-icone" src="{{ l.image }}" alt="" width="18" height="12">{% else %}<span aria-hidden="true">{{ l.drapeau }}</span>{% endif %}
-            {{ l.code|upper }}
-          </button>
-        </form>
-        {% endfor %}
+        <div class="langue-groupes">
+          <div class="langue-groupe langue-groupe-officielles" data-groupe="officielles" role="group" aria-label="{% trans "Choisir la langue de l'interface" %} : OFF">
+            <span class="langue-groupe-titre" aria-hidden="true">OFF</span>
+            <div class="langue-groupe-liste">
+              {% for l in selecteur_langues %}
+                {% if l.code == "fr" or l.code == "en" or l.code == "es" or l.code == "it" or l.code == "pt" or l.code == "de" or l.code == "nl" %}
+                <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
+                  {% csrf_token %}
+                  <input type="hidden" name="language" value="{{ l.code }}">
+                  <input type="hidden" name="next" value="{{ l.next }}">
+                  <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}" aria-label="{{ l.nom }} ({{ l.code|upper }})">
+                    {% if l.image %}<img class="btn-langue-icone" src="{{ l.image }}" alt="" width="18" height="12">{% else %}<span aria-hidden="true">{{ l.drapeau }}</span>{% endif %}
+                    <span class="btn-langue-code">{{ l.code|upper }}</span>
+                  </button>
+                </form>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          <div class="langue-groupe langue-groupe-regionales" data-groupe="regionales" role="group" aria-label="{% trans "Choisir la langue de l'interface" %} : REG">
+            <span class="langue-groupe-titre" aria-hidden="true">REG</span>
+            <div class="langue-groupe-liste">
+              {% for l in selecteur_langues %}
+                {% if l.code == "oc" or l.code == "ca" or l.code == "gl" or l.code == "eu" or l.code == "gcf" or l.code == "rcf" %}
+                <form method="post" action="{% url 'set_language' %}" class="form-langue-item">
+                  {% csrf_token %}
+                  <input type="hidden" name="language" value="{{ l.code }}">
+                  <input type="hidden" name="next" value="{{ l.next }}">
+                  <button type="submit" class="btn-langue{% if l.actif %} actif{% endif %}" title="{{ l.nom }}" aria-label="{{ l.nom }} ({{ l.code|upper }})">
+                    {% if l.image %}<img class="btn-langue-icone" src="{{ l.image }}" alt="" width="18" height="12">{% else %}<span aria-hidden="true">{{ l.drapeau }}</span>{% endif %}
+                    <span class="btn-langue-code">{{ l.code|upper }}</span>
+                  </button>
+                </form>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
       </div>
       <details class="drapeau-attribution-block">
         <summary>{% trans "Drapeaux :" %}</summary>
@@ -431,19 +458,12 @@
   var session = document.querySelector(".session-flottante");
   var trouverParent = null, trouverSuivant = null;
   var bandeau = document.querySelector(".site-header");
-  var piedPage = document.querySelector(".site-footer");
   var bandeauDisparu = bandeau ? function () {
     return bandeau.getBoundingClientRect().bottom < 0;
   } : null;
   if (bandeauDisparu) {
     var maj = function () {
       var flottant = bandeauDisparu();
-      /* Sur mobile, les boutons flottants s'effacent dès que le pied
-         de page entre à l'écran, pour ne jamais le chevaucher. */
-      if (piedPage) {
-        document.body.classList.toggle("footer-visible",
-          piedPage.getBoundingClientRect().top < window.innerHeight);
-      }
       if (dark) {
         dark.classList.toggle("btn-darkmode-flottant", flottant);
       }
@@ -500,6 +520,31 @@
     window.addEventListener("scroll", maj, { passive: true });
     window.addEventListener("resize", maj, { passive: true });
     maj();
+  }
+})();
+</script>
+<script>
+/* V5.16 — le bandeau des langues reste fixé en bas. Sa hauteur réelle
+   pilote l'espace réservé au contenu et la position des boutons latéraux,
+   y compris lorsque les crédits des drapeaux sont dépliés. */
+(function () {
+  var barre = document.querySelector(".footer-bottom-bar");
+  if (!barre) { return; }
+  function adapterBandeau() {
+    var hauteur = Math.ceil(barre.getBoundingClientRect().height);
+    if (!hauteur) { return; }
+    document.documentElement.style.setProperty(
+      "--hauteur-bandeau-langues", hauteur + "px");
+    document.body.style.paddingBottom = hauteur + "px";
+  }
+  adapterBandeau();
+  window.addEventListener("resize", adapterBandeau);
+  window.addEventListener("load", adapterBandeau);
+  var credits = barre.querySelector(".drapeau-attribution-block");
+  if (credits) {
+    credits.addEventListener("toggle", function () {
+      window.requestAnimationFrame(adapterBandeau);
+    });
   }
 })();
 </script>
