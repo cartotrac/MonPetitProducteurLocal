@@ -59,7 +59,7 @@ MonPetitProducteurLocal est un **bien commun numérique** : un outil libre, déc
 
 ## 🏛️ Gouvernance
 
-- **Code ouvert (Double licence)** : voie libre sous AGPL-3.0 (toute instance publique modifiée doit partager ses modifications) et voie commerciale éthique SaaS administrée par Cartotrac.
+- **Code ouvert (Double licence)** : voie libre sous AGPL-3.0 (toute instance publique modifiée doit partager ses modifications) et voie commerciale éthique SaaS administrée par CartOtraC.
 - **Décisions et conception documentées publiquement** ([docs/DECISIONS.md](docs/DECISIONS.md)) ; les retours terrain des producteurs orientent la feuille de route.
 - **Admin d'instance local** : l'instance est animée par son admin (identité et site affichés en pied de page, réglables via `INSTANCE_ADMIN` dans les settings), responsable de l'animation du territoire — mais les données de production et de clientèle **appartiennent aux producteurs**, qui gardent leurs propres SMTP / passerelle SMS.
 - **Pas de données revendues, pas de publicité, pas de profilage.**
