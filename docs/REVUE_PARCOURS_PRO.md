@@ -903,3 +903,51 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
   une validation explicite avant merge. Aucun déploiement sans validation
   distincte.
+
+
+## Journal d’itération : V5.19, étiquettes linguistiques et navigation i18n
+
+### Demande validée
+
+- Ancrer les libellés des zones linguistiques dans le polygone principal
+  lorsque son centroïde est intérieur, avec repli sur une ancre existante.
+- Supprimer les doublons d’une même langue sur des entités contiguës.
+- Garder les langues officielles horizontales ; composer les langues
+  régionales en arc SVG orienté selon l’axe du polygone, avec un corps plus
+  petit.
+- À un changement de langue, conserver les filtres de l’URL, la position
+  exacte de la page, le centre/zoom, le fond et les couches actives de carte.
+
+### Fichiers modifiés
+
+- `static/js/search-map.js` : point-dans-polygone, ancrage principal,
+  déduplication contiguë, libellés régionaux SVG `textPath` et restauration
+  de l’état Leaflet via les événements `overlayadd` existants.
+- `static/css/carte-langues.css` : styles distincts officiels/régionaux,
+  arc SVG, halo clair/sombre et adaptation mobile.
+- `templates/base.html` : sauvegarde de la position et de la carte lors de
+  la soumission des formulaires de langue, restauration globale du scroll.
+- `templates/portal/search_results.html` : caches `carte-langues.css` v=20
+  et `search-map.js` v=19.
+- `portal/context.py` : conservation de `request.GET.urlencode()` dans les
+  URL `next` du sélecteur de langue.
+- `scripts/tests_locaux/test_parcours.py` : section 59 V5.19 et versions de
+  cache mises à jour dans les assertions V5.18.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications locales
+
+- `node --check static/js/search-map.js` : OK.
+- `py_compile` des tests locaux et de `portal/context.py` : OK.
+- Contrôles ciblés V5.19 : OK (ancrage, styles officiel/régional, SVG,
+  déduplication et conservation de la query string).
+- Test d’exécution Node des fonctions pures de la carte : OK.
+- La suite Django complète n’a pas pu démarrer dans le sandbox (Django absent) ;
+  le check CI « parcours » reste à valider sur la PR.
+
+### Reste à faire
+
+- Pousser les sept fichiers sur `revue/v519-etiquettes-langues-navigation`.
+- Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
+  une validation explicite avant merge. Aucun déploiement sans validation
+  distincte.

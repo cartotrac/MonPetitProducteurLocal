@@ -378,11 +378,11 @@ function metricsPolygone(polygon) {
   }
   var angle = 0.5 * Math.atan2(2 * covXY, covXX - covYY) * 180 / Math.PI;
   angle = ((angle + 90) % 180 + 180) % 180 - 90;
-  if (angle > 45) { angle -= 90; }
-  if (angle < -45) { angle += 90; }
-  // Un texte très incliné ou vertical est moins lisible : on le ramène à
-  // l'horizontale plutôt que de forcer une rotation cartographique.
-  if (Math.abs(angle) > 25) { angle = 0; }
+  // Borne l'axe à ±45° : les libellés régionaux peuvent suivre une
+  // diagonale lisible, sans jamais devenir verticaux. Les langues
+  // officielles restent horizontales via leur style CSS distinct.
+  if (angle > 45) { angle = 45; }
+  if (angle < -45) { angle = -45; }
   return {
     area: Math.abs(area2) / 2,
     lon: normaliserLongitude(centroid[0]),
@@ -406,6 +406,78 @@ function metricsFeature(feature) {
   return polygonesAvecMetrics(feature).map(function (item) {
     return item.metric;
   }).sort(function (a, b) { return b.area - a.area; });
+}
+
+// Test point-dans-polygone en coordonnées longitude/latitude. Les
+// longitudes sont rapprochées de la requête pour les polygones qui
+// franchissent l'antiméridien.
+function pointDansPolygone(lat, lon, polygon) {
+  var ring = polygon && polygon[0] ? polygon[0] : [];
+  if (ring.length < 3 || !isFinite(Number(lat)) || !isFinite(Number(lon))) {
+    return false;
+  }
+  var inside = false;
+  for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    var xi = Number(ring[i][0]);
+    var yi = Number(ring[i][1]);
+    var xj = Number(ring[j][0]);
+    var yj = Number(ring[j][1]);
+    if (!isFinite(xi) || !isFinite(yi) || !isFinite(xj) || !isFinite(yj)) {
+      continue;
+    }
+    if (xi - lon > 180) { xi -= 360; }
+    if (xi - lon < -180) { xi += 360; }
+    if (xj - lon > 180) { xj -= 360; }
+    if (xj - lon < -180) { xj += 360; }
+    var croise = ((yi > lat) !== (yj > lat)) &&
+      (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);
+    if (croise) { inside = !inside; }
+  }
+  return inside;
+}
+
+function polygoneContientPoint(feature, lat, lon) {
+  return polygonesAvecMetrics(feature).some(function (item) {
+    return pointDansPolygone(lat, lon, item.polygon);
+  });
+}
+
+// Ancre principale : privilégie le centroïde du plus grand polygone quand
+// il est réellement intérieur (les polygones concaves peuvent avoir un
+// centroïde extérieur). À défaut, on conserve une ancre fournie si elle
+// est dans le feature, puis le centroïde principal en repli.
+function ancrageDansPolygonePrincipal(feature, lat, lon) {
+  var items = polygonesAvecMetrics(feature).slice().sort(function (a, b) {
+    return b.metric.area - a.metric.area;
+  });
+  var principal = items.length ? items[0] : null;
+  if (principal && pointDansPolygone(
+      principal.metric.lat, principal.metric.lon, principal.polygon)) {
+    return principal.metric;
+  }
+  if (lat != null && lon != null && polygoneContientPoint(feature, Number(lat), Number(lon))) {
+    return {
+      lat: Number(lat), lon: Number(lon),
+      angle: angleLabel(feature, Number(lat), Number(lon)),
+      area: principal ? principal.metric.area : 0
+    };
+  }
+  return principal ? principal.metric : null;
+}
+
+// Pour un groupe officiel multi-pays, ne pas remplacer toutes les ancres
+// par le centroïde du groupe : on vérifie seulement que l'ancre pays est
+// dans un polygone, avec repli sur le polygone le plus proche.
+function ancreTerritoire(feature, lat, lon) {
+  var numeroLat = Number(lat);
+  var numeroLon = Number(lon);
+  if (polygoneContientPoint(feature, numeroLat, numeroLon)) {
+    return { lat: numeroLat, lon: numeroLon,
+      angle: angleLabel(feature, numeroLat, numeroLon) };
+  }
+  var proche = metriqueProche(feature, numeroLat, numeroLon);
+  return proche ? { lat: proche.lat, lon: proche.lon, angle: proche.angle }
+    : { lat: numeroLat, lon: numeroLon, angle: 0 };
 }
 
 // À bas zoom, seuls les polygones suffisamment grands sont conservés. Cela
@@ -516,23 +588,26 @@ function specsLabels(feature, config, order) {
   var metrics = metricsFeature(feature);
   var specs = [];
   var nom = nomLabelLangue(props);
+  var regionale = config.regionale || langueEstInsulaire(props);
 
   if (config.officielle && Array.isArray(props.pays)) {
     // Une ancre par territoire évite qu'un groupe de plusieurs pays
     // produise une étiquette unique au mauvais endroit (ex. Brésil).
+    // Les langues officielles restent horizontales, même si l'axe du
+    // polygone est diagonal.
     props.pays.forEach(function (pays) {
       if (pays.label_lat == null || pays.label_lon == null) { return; }
-      var lat = Number(pays.label_lat);
-      var lon = Number(pays.label_lon);
-      var metric = metriqueProche(feature, lat, lon);
+      var ancre = ancreTerritoire(feature, pays.label_lat, pays.label_lon);
+      var metric = metriqueProche(feature, ancre.lat, ancre.lon);
       specs.push({
         code: props.code,
         pays: pays.code,
         nom: nom,
-        lat: lat,
-        lon: lon,
+        lat: ancre.lat,
+        lon: ancre.lon,
         minZoom: zoomLabelPays(metric, config),
-        angle: metric ? metric.angle : 0,
+        angle: 0,
+        regionale: false,
         principal: true,
         priorite: 1,
         order: order
@@ -544,18 +619,19 @@ function specsLabels(feature, config, order) {
     return specs;
   }
 
-  var mainZoom = config.regionale || langueEstInsulaire(props)
-    ? config.labelMin : (props.zoom_label || config.labelMin);
-  if (props.label_lat != null && props.label_lon != null) {
+  var mainZoom = regionale ? config.labelMin : (props.zoom_label || config.labelMin);
+  var ancre = ancrageDansPolygonePrincipal(feature, props.label_lat, props.label_lon);
+  if (ancre) {
     specs.push({
       code: props.code,
       nom: nom,
-      lat: Number(props.label_lat),
-      lon: Number(props.label_lon),
+      lat: ancre.lat,
+      lon: ancre.lon,
       minZoom: mainZoom,
-      angle: angleLabel(feature, Number(props.label_lat), Number(props.label_lon)),
+      angle: regionale ? ancre.angle : 0,
+      regionale: regionale,
       principal: true,
-      priorite: config.regionale || langueEstInsulaire(props) ? 0 : 1,
+      priorite: regionale ? 0 : 1,
       order: order
     });
   }
@@ -574,7 +650,8 @@ function specsLabels(feature, config, order) {
       lat: metric.lat,
       lon: metric.lon,
       minZoom: config.extraZoom,
-      angle: metric.angle,
+      angle: regionale ? metric.angle : 0,
+      regionale: regionale,
       principal: false,
       priorite: 2,
       order: order
@@ -583,12 +660,34 @@ function specsLabels(feature, config, order) {
   return specs;
 }
 
+var langueSvgSequence = 0;
+
+// Les langues régionales sont composées en SVG avec textPath : la courbe
+// suit réellement l'axe du polygone, contrairement à une rotation CSS
+// qui fait seulement pencher une ligne droite.
+function svgLabelCourbe(spec) {
+  var nom = String(spec.nom || "");
+  var largeur = Math.max(96, nom.length * 9 + 24);
+  var hauteur = 42;
+  var id = "langue-courbe-" + (++langueSvgSequence);
+  var chemin = "M 5 32 Q " + (largeur / 2) + " 5 " + (largeur - 5) + " 32";
+  return '<svg class="label-langue-svg" width="' + largeur + '" height="' + hauteur +
+    '" viewBox="0 0 ' + largeur + ' ' + hauteur + '" aria-hidden="true">' +
+    '<defs><path id="' + id + '" d="' + chemin + '"/></defs>' +
+    '<text><textPath href="#' + id + '" startOffset="50%" text-anchor="middle">' +
+    esc(nom) + '</textPath></text></svg>';
+}
+
 function creerMarqueursLabels(specs) {
   specs.forEach(function (spec) {
-    var html = '<span class="label-langue ' +
-      (spec.principal ? "label-langue-principal" : "label-langue-secondaire") +
-      '" data-langue="' + esc(spec.code) + '" style="--langue-angle:' +
-      spec.angle + 'deg">' + esc(spec.nom) + '</span>';
+    var regionale = !!spec.regionale;
+    var classes = "label-langue " +
+      (regionale ? "label-langue-regionale" : "label-langue-officielle") + " " +
+      (spec.principal ? "label-langue-principal" : "label-langue-secondaire");
+    var contenu = regionale ? svgLabelCourbe(spec) : esc(spec.nom);
+    var style = regionale ? ' style="--langue-angle:' + spec.angle + 'deg"' : "";
+    var html = '<span class="' + classes + '" data-langue="' + esc(spec.code) + '"' +
+      style + '>' + contenu + '</span>';
     var marker = L.marker([spec.lat, spec.lon], {
       icon: L.divIcon({ className: "langue-label-ancre", html: html, iconSize: [1, 1] }),
       interactive: false,
@@ -615,15 +714,60 @@ function enregistrerLangues(data) {
     cree.polygons.forEach(function (polygone) {
       emprise.extend(polygone.emprise);
     });
-    languesEntites.push({
+    var entite = {
       feature: feature,
       config: config,
       geo: cree.geo,
       polygons: cree.polygons,
       emprise: emprise,
       order: index
+    };
+    languesEntites.push(entite);
+    var specs = specsLabels(feature, config, index);
+    specs.forEach(function (spec) { spec.entite = entite; });
+    creerMarqueursLabels(specs);
+  });
+  dedupliquerLabelsLangues();
+}
+
+// Une même langue sur deux entités contiguës ne doit pas produire deux
+// étiquettes proches. On compare le code ou le nom normalisé, puis les
+// emprises et la distance : les zones lointaines conservent leurs labels.
+function cleLangueSpec(spec) {
+  return String(spec.nom || spec.code || "").trim().toLowerCase();
+}
+
+function memeLangueSpec(a, b) {
+  return (a.code && b.code && a.code === b.code) ||
+    (cleLangueSpec(a) && cleLangueSpec(a) === cleLangueSpec(b));
+}
+
+function entitesLanguesContigues(a, b) {
+  if (!a.entite || !b.entite || !a.entite.emprise || !b.entite.emprise) {
+    return false;
+  }
+  if (!a.entite.emprise.intersects(b.entite.emprise)) { return false; }
+  var distance = distanceLangue(a.lat, a.lon, b.lat, b.lon);
+  var limite = (a.regionale || b.regionale) ? 1.5 : 3;
+  return distance <= limite;
+}
+
+function dedupliquerLabelsLangues() {
+  var tries = languesLabels.slice().sort(function (a, b) {
+    return a.priorite - b.priorite || a.order - b.order;
+  });
+  var gardes = [];
+  tries.forEach(function (spec) {
+    spec.doublon = false;
+    var doublon = gardes.some(function (garde) {
+      return memeLangueSpec(spec, garde) && entitesLanguesContigues(spec, garde);
     });
-    creerMarqueursLabels(specsLabels(feature, config, index));
+    if (doublon) {
+      spec.doublon = true;
+      spec.marker.setOpacity(0);
+    } else {
+      gardes.push(spec);
+    }
   });
 }
 
@@ -721,7 +865,7 @@ function majRenduLangues() {
   });
   var candidats = [];
   languesLabels.forEach(function (spec) {
-    var eligible = actif && zoom >= spec.minZoom
+    var eligible = actif && !spec.doublon && zoom >= spec.minZoom
       && bounds.contains([spec.lat, spec.lon]);
     if (eligible) {
       if (!coucheLangues.hasLayer(spec.marker)) { coucheLangues.addLayer(spec.marker); }
@@ -1835,3 +1979,83 @@ function mpplCadreAutour(lat, lon, libelle) {
     }
   }
 })();
+
+/* ------------------------------------------- état de carte pour i18n (V5.19) */
+/* Le changement de langue recharge la page. On sauvegarde donc ensemble
+   le centre/zoom, le fond et les superpositions actives, puis on réutilise
+   les events Leaflet existants pour recharger les couches sans dupliquer
+   leurs chargeurs. */
+function etatCartePourLangue() {
+  var centre = carte.getCenter();
+  var fond = "monde";
+  if (carte.hasLayer(fondPlan)) { fond = "plan"; }
+  else if (carte.hasLayer(fondOrtho)) { fond = "ortho"; }
+  var overlays = [];
+  Object.keys(couchesAdmin).forEach(function (nom) {
+    if (carte.hasLayer(couchesAdmin[nom])) { overlays.push(nom); }
+  });
+  if (carte.hasLayer(coucheLangues)) { overlays.push(NOM_LAYER_LANGUES); }
+  if (carte.hasLayer(coucheBioclim)) { overlays.push(NOM_LAYER_BIOCLIM); }
+  return {
+    lat: centre.lat,
+    lng: centre.lng,
+    zoom: carte.getZoom(),
+    fond: fond,
+    overlays: overlays
+  };
+}
+
+window.mpplSauvegarderCarte = function () {
+  try {
+    var etat = etatCartePourLangue();
+    sessionStorage.setItem("mppl_carte_langue", JSON.stringify(etat));
+    /* Clé historique utilisée aussi par les filtres et la bascule Démo/Réel. */
+    sessionStorage.setItem("mppl_vue_carte",
+      etat.lat.toFixed(5) + "," + etat.lng.toFixed(5) + "," + etat.zoom);
+  } catch (e) { /* stockage indisponible : la navigation reste possible */ }
+};
+
+function reactiverCoucheApresLangue(nom, layer) {
+  if (!layer || carte.hasLayer(layer)) { return; }
+  layer.addTo(carte);
+  /* Les chargeurs administratifs, langues et bioclimatiques écoutent déjà
+     overlayadd : cet événement les réactive avec leur logique habituelle. */
+  carte.fire("overlayadd", { layer: layer, name: nom });
+}
+
+function restaurerEtatCarteLangue() {
+  var brut;
+  try {
+    brut = sessionStorage.getItem("mppl_carte_langue");
+    if (!brut) { return; }
+    sessionStorage.removeItem("mppl_carte_langue");
+  } catch (e) { return; }
+  var etat;
+  try { etat = JSON.parse(brut); } catch (e) { return; }
+  if (!etat || !isFinite(Number(etat.lat)) || !isFinite(Number(etat.lng))) {
+    return;
+  }
+  var zoom = parseInt(etat.zoom, 10) || 6;
+  carte.setView([Number(etat.lat), Number(etat.lng)], zoom);
+  [fondMonde, fondPlan, fondOrtho].forEach(function (fond) {
+    if (carte.hasLayer(fond)) { carte.removeLayer(fond); }
+  });
+  var fondChoisi = etat.fond === "plan" ? fondPlan
+    : (etat.fond === "ortho" ? fondOrtho : fondMonde);
+  fondChoisi.addTo(carte);
+  (Array.isArray(etat.overlays) ? etat.overlays : []).forEach(function (nom) {
+    if (COUCHES_ADMIN[nom]) {
+      reactiverCoucheApresLangue(nom, couchesAdmin[nom]);
+    } else if (nom === NOM_LAYER_LANGUES) {
+      reactiverCoucheApresLangue(nom, coucheLangues);
+    } else if (nom === NOM_LAYER_BIOCLIM) {
+      reactiverCoucheApresLangue(nom, coucheBioclim);
+    }
+  });
+  majCouleurs();
+  majLabels();
+  majRenduLangues();
+  majRenduBioclim();
+}
+
+restaurerEtatCarteLangue();
