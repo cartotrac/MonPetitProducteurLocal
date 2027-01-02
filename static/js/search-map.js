@@ -377,17 +377,18 @@ function metricsPolygone(polygon) {
     covXY += dx * dy;
   }
   var angle = 0.5 * Math.atan2(2 * covXY, covXX - covYY) * 180 / Math.PI;
+  // Conserver l'axe réel du polygone, sans le plafonner à ±45° : le
+  // plafonnement déformait l'orientation des zones diagonales ou
+  // verticales. La normalisation à ±90° évite un texte à l'envers.
   angle = ((angle + 90) % 180 + 180) % 180 - 90;
-  // Borne l'axe à ±45° : les libellés régionaux peuvent suivre une
-  // diagonale lisible, sans jamais devenir verticaux. Les langues
-  // officielles restent horizontales via leur style CSS distinct.
-  if (angle > 45) { angle = 45; }
-  if (angle < -45) { angle = -45; }
   return {
     area: Math.abs(area2) / 2,
     lon: normaliserLongitude(centroid[0]),
     lat: centroid[1],
-    angle: Math.round(angle * 10) / 10
+    angle: Math.round(angle * 10) / 10,
+    // Conserver le polygone source : le layout écran devra vérifier que
+    // tout le libellé régional reste dans cette géométrie.
+    polygone: polygon
   };
 }
 
@@ -412,28 +413,42 @@ function metricsFeature(feature) {
 // longitudes sont rapprochées de la requête pour les polygones qui
 // franchissent l'antiméridien.
 function pointDansPolygone(lat, lon, polygon) {
-  var ring = polygon && polygon[0] ? polygon[0] : [];
-  if (ring.length < 3 || !isFinite(Number(lat)) || !isFinite(Number(lon))) {
+  if (!polygon || !polygon.length || !polygon[0]
+      || polygon[0].length < 3
+      || !isFinite(Number(lat)) || !isFinite(Number(lon))) {
     return false;
   }
-  var inside = false;
-  for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    var xi = Number(ring[i][0]);
-    var yi = Number(ring[i][1]);
-    var xj = Number(ring[j][0]);
-    var yj = Number(ring[j][1]);
-    if (!isFinite(xi) || !isFinite(yi) || !isFinite(xj) || !isFinite(yj)) {
-      continue;
+  var numeroLat = Number(lat);
+  var numeroLon = Number(lon);
+  function ringContient(ring) {
+    if (!ring || ring.length < 3) { return false; }
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var xi = Number(ring[i][0]);
+      var yi = Number(ring[i][1]);
+      var xj = Number(ring[j][0]);
+      var yj = Number(ring[j][1]);
+      if (!isFinite(xi) || !isFinite(yi) || !isFinite(xj) || !isFinite(yj)) {
+        continue;
+      }
+      // Rapprocher chaque sommet de la requête pour les polygones qui
+      // franchissent l'antiméridien.
+      if (xi - numeroLon > 180) { xi -= 360; }
+      if (xi - numeroLon < -180) { xi += 360; }
+      if (xj - numeroLon > 180) { xj -= 360; }
+      if (xj - numeroLon < -180) { xj += 360; }
+      var croise = ((yi > numeroLat) !== (yj > numeroLat)) &&
+        (numeroLon < (xj - xi) * (numeroLat - yi) / (yj - yi) + xi);
+      if (croise) { inside = !inside; }
     }
-    if (xi - lon > 180) { xi -= 360; }
-    if (xi - lon < -180) { xi += 360; }
-    if (xj - lon > 180) { xj -= 360; }
-    if (xj - lon < -180) { xj += 360; }
-    var croise = ((yi > lat) !== (yj > lat)) &&
-      (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi);
-    if (croise) { inside = !inside; }
+    return inside;
   }
-  return inside;
+  if (!ringContient(polygon[0])) { return false; }
+  // Un centroïde dans un trou ne doit pas recevoir d'étiquette.
+  for (var i = 1; i < polygon.length; i++) {
+    if (ringContient(polygon[i])) { return false; }
+  }
+  return true;
 }
 
 function polygoneContientPoint(feature, lat, lon) {
@@ -442,10 +457,69 @@ function polygoneContientPoint(feature, lat, lon) {
   });
 }
 
+function itemContenantPoint(feature, lat, lon) {
+  var items = polygonesAvecMetrics(feature);
+  for (var i = 0; i < items.length; i++) {
+    if (pointDansPolygone(lat, lon, items[i].polygon)) { return items[i]; }
+  }
+  return null;
+}
+
+// Retrouve un point intérieur même pour un polygone concave dont le
+// centroïde est extérieur. Les candidats sont priorisés près du centroïde.
+function pointInterieurPolygone(polygon, metric) {
+  var ring = polygon && polygon[0] ? polygon[0] : [];
+  if (!ring.length) { return null; }
+  if (metric && pointDansPolygone(metric.lat, metric.lon, polygon)) {
+    return { lat: metric.lat, lon: metric.lon };
+  }
+  var minLat = Infinity, maxLat = -Infinity;
+  var minLon = Infinity, maxLon = -Infinity;
+  var i;
+  for (i = 0; i < ring.length; i++) {
+    var lon = Number(ring[i][0]);
+    var lat = Number(ring[i][1]);
+    if (!isFinite(lon) || !isFinite(lat)) { continue; }
+    minLon = Math.min(minLon, lon); maxLon = Math.max(maxLon, lon);
+    minLat = Math.min(minLat, lat); maxLat = Math.max(maxLat, lat);
+  }
+  if (!isFinite(minLat) || !isFinite(minLon)) { return null; }
+  var candidats = [];
+  if (metric) {
+    for (i = 0; i < ring.length; i++) {
+      [0.25, 0.5, 0.75].forEach(function (ratio) {
+        candidats.push({
+          lat: metric.lat + (Number(ring[i][1]) - metric.lat) * ratio,
+          lon: metric.lon + (Number(ring[i][0]) - metric.lon) * ratio
+        });
+      });
+    }
+  }
+  for (var ix = 1; ix <= 5; ix++) {
+    for (var iy = 1; iy <= 5; iy++) {
+      candidats.push({
+        lat: minLat + (maxLat - minLat) * iy / 6,
+        lon: minLon + (maxLon - minLon) * ix / 6
+      });
+    }
+  }
+  if (metric) {
+    candidats.sort(function (a, b) {
+      return distanceLangue(a.lat, a.lon, metric.lat, metric.lon)
+        - distanceLangue(b.lat, b.lon, metric.lat, metric.lon);
+    });
+  }
+  for (i = 0; i < candidats.length; i++) {
+    if (pointDansPolygone(candidats[i].lat, candidats[i].lon, polygon)) {
+      return candidats[i];
+    }
+  }
+  return null;
+}
+
 // Ancre principale : privilégie le centroïde du plus grand polygone quand
-// il est réellement intérieur (les polygones concaves peuvent avoir un
-// centroïde extérieur). À défaut, on conserve une ancre fournie si elle
-// est dans le feature, puis le centroïde principal en repli.
+// il est intérieur, puis un point intérieur de ce polygone. L'ancre existante
+// n'est utilisée qu'en dernier recours, pour ne pas sortir du polygone principal.
 function ancrageDansPolygonePrincipal(feature, lat, lon) {
   var items = polygonesAvecMetrics(feature).slice().sort(function (a, b) {
     return b.metric.area - a.metric.area;
@@ -455,29 +529,76 @@ function ancrageDansPolygonePrincipal(feature, lat, lon) {
       principal.metric.lat, principal.metric.lon, principal.polygon)) {
     return principal.metric;
   }
-  if (lat != null && lon != null && polygoneContientPoint(feature, Number(lat), Number(lon))) {
-    return {
-      lat: Number(lat), lon: Number(lon),
-      angle: angleLabel(feature, Number(lat), Number(lon)),
-      area: principal ? principal.metric.area : 0
-    };
+  if (principal) {
+    var interieur = pointInterieurPolygone(principal.polygon, principal.metric);
+    if (interieur) {
+      return {
+        lat: interieur.lat, lon: interieur.lon,
+        angle: principal.metric.angle, area: principal.metric.area,
+        polygone: principal.polygon
+      };
+    }
   }
-  return principal ? principal.metric : null;
+  if (lat != null && lon != null) {
+    var numeroLat = Number(lat);
+    var numeroLon = Number(lon);
+    var props = feature.properties || {};
+    var regionale = langueEstRegionale(props) || langueEstInsulaire(props);
+    // Pour une langue régionale, l'ancre existante doit aussi être dans le
+    // polygone principal : un polygone secondaire ne suffit pas.
+    if (principal && pointDansPolygone(
+        numeroLat, numeroLon, principal.polygon)) {
+      return {
+        lat: numeroLat, lon: numeroLon,
+        angle: principal.metric.angle, area: principal.metric.area,
+        polygone: principal.polygon
+      };
+    }
+    if (!regionale) {
+      // Les langues officielles conservent leur repli historique sur une
+      // ancre existante, y compris sur une partie discontinue.
+      var contenant = itemContenantPoint(feature, numeroLat, numeroLon);
+      if (contenant) {
+        return {
+          lat: numeroLat, lon: numeroLon,
+          angle: contenant.metric.angle, area: contenant.metric.area,
+          polygone: contenant.polygon
+        };
+      }
+    }
+  }
+  // Ne jamais retomber sur un centroïde extérieur au polygone principal :
+  // ce repli pourrait faire déborder les libellés régionaux.
+  return null;
 }
 
-// Pour un groupe officiel multi-pays, ne pas remplacer toutes les ancres
-// par le centroïde du groupe : on vérifie seulement que l'ancre pays est
-// dans un polygone, avec repli sur le polygone le plus proche.
+// Pour un groupe officiel multi-pays, conserver une ancre par territoire,
+// sans remplacer toutes les ancres par le centroïde du groupe.
 function ancreTerritoire(feature, lat, lon) {
   var numeroLat = Number(lat);
   var numeroLon = Number(lon);
-  if (polygoneContientPoint(feature, numeroLat, numeroLon)) {
+  var contenant = itemContenantPoint(feature, numeroLat, numeroLon);
+  if (contenant) {
     return { lat: numeroLat, lon: numeroLon,
-      angle: angleLabel(feature, numeroLat, numeroLon) };
+      angle: contenant.metric.angle, polygone: contenant.polygon };
   }
   var proche = metriqueProche(feature, numeroLat, numeroLon);
-  return proche ? { lat: proche.lat, lon: proche.lon, angle: proche.angle }
-    : { lat: numeroLat, lon: numeroLon, angle: 0 };
+  if (proche) {
+    var items = polygonesAvecMetrics(feature);
+    var itemProche = null;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].metric === proche) { itemProche = items[i]; break; }
+    }
+    var interieur = itemProche
+      ? pointInterieurPolygone(itemProche.polygon, itemProche.metric) : null;
+    return {
+      lat: interieur ? interieur.lat : proche.lat,
+      lon: interieur ? interieur.lon : proche.lon,
+      angle: proche.angle,
+      polygone: itemProche ? itemProche.polygon : proche.polygone
+    };
+  }
+  return { lat: numeroLat, lon: numeroLon, angle: 0, polygone: null };
 }
 
 // À bas zoom, seuls les polygones suffisamment grands sont conservés. Cela
@@ -608,6 +729,7 @@ function specsLabels(feature, config, order) {
         minZoom: zoomLabelPays(metric, config),
         angle: 0,
         regionale: false,
+        polygone: ancre.polygone || null,
         principal: true,
         priorite: 1,
         order: order
@@ -628,15 +750,21 @@ function specsLabels(feature, config, order) {
       lat: ancre.lat,
       lon: ancre.lon,
       minZoom: mainZoom,
-      angle: regionale ? ancre.angle : 0,
+      // L'angle géographique (nord vers le haut) doit être inversé en
+      // coordonnées écran (y vers le bas) pour orienter correctement l'arc.
+      angle: regionale ? -ancre.angle : 0,
       regionale: regionale,
+      polygone: ancre.polygone || null,
       principal: true,
       priorite: regionale ? 0 : 1,
       order: order
     });
   }
-  // Les grandes parties discontinues régionales reçoivent un second label
-  // seulement à zoom élevé. Les micro-polygones sont ignorés.
+  // Pour les langues régionales, un seul libellé sur le polygone principal :
+  // les labels secondaires risquaient de sortir de cette géométrie.
+  if (regionale) { return specs; }
+  // Les grandes parties discontinues non régionales peuvent recevoir un
+  // second label seulement à zoom élevé. Les micro-polygones sont ignorés.
   for (var i = 0; i < metrics.length && specs.length < config.maxLabels; i++) {
     var metric = metrics[i];
     if (metric.area < config.minArea) { continue; }
@@ -650,8 +778,9 @@ function specsLabels(feature, config, order) {
       lat: metric.lat,
       lon: metric.lon,
       minZoom: config.extraZoom,
-      angle: regionale ? metric.angle : 0,
+      angle: regionale ? -metric.angle : 0,
       regionale: regionale,
+      polygone: metric.polygone || null,
       principal: false,
       priorite: 2,
       order: order
@@ -667,7 +796,9 @@ var langueSvgSequence = 0;
 // qui fait seulement pencher une ligne droite.
 function svgLabelCourbe(spec) {
   var nom = String(spec.nom || "");
-  var largeur = Math.max(96, nom.length * 9 + 24);
+  // Dimensionner la zone sur le texte réel plutôt que sur une largeur
+  // minimale de 96 px, qui faisait déborder les petits libellés.
+  var largeur = Math.max(72, nom.length * 8 + 24);
   var hauteur = 42;
   var id = "langue-courbe-" + (++langueSvgSequence);
   var chemin = "M 5 32 Q " + (largeur / 2) + " 5 " + (largeur - 5) + " 32";
@@ -783,6 +914,175 @@ function rectanglesSeTouchent(a, b) {
   return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 }
 
+function pointDansRingEcran(x, y, ring) {
+  var inside = false;
+  for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    var xi = ring[i][0], yi = ring[i][1];
+    var xj = ring[j][0], yj = ring[j][1];
+    var croise = ((yi > y) !== (yj > y)) &&
+      (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+    if (croise) { inside = !inside; }
+  }
+  return inside;
+}
+
+function pointDansPolygoneEcran(x, y, polygon) {
+  if (!polygon || !polygon.length || !pointDansRingEcran(x, y, polygon[0])) {
+    return false;
+  }
+  // Les trous du polygone ne doivent pas recevoir de libellé.
+  for (var i = 1; i < polygon.length; i++) {
+    if (pointDansRingEcran(x, y, polygon[i])) { return false; }
+  }
+  return true;
+}
+
+function polygoneEcranPourLabel(spec) {
+  if (!spec.polygone || !carte.latLngToContainerPoint) { return null; }
+  try {
+    return spec.polygone.map(function (ring) {
+      return ring.map(function (coord) {
+        var point = carte.latLngToContainerPoint(
+          [Number(coord[1]), Number(coord[0])]);
+        return [point.x, point.y];
+      });
+    });
+  } catch (e) { return null; }
+}
+
+// Intersection d'un segment avec le rectangle axe-aligné du label.
+// Utilisée pour détecter aussi les bords concaves qu'un simple échantillonnage
+// de quelques points pourrait laisser passer.
+function segmentIntersectRectangle(x1, y1, x2, y2, rect) {
+  var dx = x2 - x1;
+  var dy = y2 - y1;
+  var p = [-dx, dx, -dy, dy];
+  var q = [x1 - rect.left, rect.right - x1,
+    y1 - rect.top, rect.bottom - y1];
+  var t0 = 0;
+  var t1 = 1;
+  for (var i = 0; i < 4; i++) {
+    if (p[i] === 0) {
+      if (q[i] < 0) { return false; }
+    } else {
+      var r = q[i] / p[i];
+      if (p[i] < 0) {
+        if (r > t1) { return false; }
+        if (r > t0) { t0 = r; }
+      } else {
+        if (r < t0) { return false; }
+        if (r < t1) { t1 = r; }
+      }
+    }
+  }
+  return true;
+}
+
+// Le rectangle axe-aligné du label doit être entièrement contenu dans le
+// polygone projeté. Les coins sont testés contre les trous et aucune arête
+// du polygone ne doit traverser le rectangle : cela garantit aussi le cas
+// concave, contrairement à une grille de points approximative.
+function rectangleDansPolygone(rect, spec, mapRect) {
+  var polygon = polygoneEcranPourLabel(spec);
+  if (!polygon || !mapRect) { return true; }
+  var rectangle = {
+    // Agrandir la boîte de sécurité : la réduire pourrait au contraire
+    // laisser passer un libellé qui déborde d'un bord du polygone.
+    left: rect.left - mapRect.left - 2,
+    right: rect.right - mapRect.left + 2,
+    top: rect.top - mapRect.top - 2,
+    bottom: rect.bottom - mapRect.top + 2
+  };
+  if (rectangle.right <= rectangle.left
+      || rectangle.bottom <= rectangle.top) { return false; }
+  var coins = [
+    [rectangle.left, rectangle.top], [rectangle.right, rectangle.top],
+    [rectangle.right, rectangle.bottom], [rectangle.left, rectangle.bottom]
+  ];
+  for (var i = 0; i < coins.length; i++) {
+    if (!pointDansPolygoneEcran(coins[i][0], coins[i][1], polygon)) {
+      return false;
+    }
+  }
+  for (var ir = 0; ir < polygon.length; ir++) {
+    var ring = polygon[ir];
+    for (var ij = 0, ik = ring.length - 1; ij < ring.length; ik = ij++) {
+      if (segmentIntersectRectangle(ring[ik][0], ring[ik][1],
+          ring[ij][0], ring[ij][1], rectangle)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+// Essaie l'axe du polygone puis un repli horizontal, à plusieurs échelles.
+function essayerRenduRegional(spec, label, angleInitial, mapRect) {
+  var angles = angleInitial === 0 ? [0] : [angleInitial, 0];
+  var echelles = [1, 0.85, 0.7];
+  for (var ia = 0; ia < angles.length; ia++) {
+    for (var ie = 0; ie < echelles.length; ie++) {
+      label.style.setProperty("--langue-angle", angles[ia] + "deg");
+      label.style.transform = "translate(-50%, -50%) rotate(" +
+        angles[ia] + "deg) scale(" + echelles[ie] + ")";
+      if (rectangleDansPolygone(label.getBoundingClientRect(), spec, mapRect)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+// Essaie d'abord l'axe du polygone, puis un repli horizontal lisible. Si la
+// position initiale est trop proche d'un bord, quelques points intérieurs
+// du polygone principal sont essayés avant de masquer le label.
+function ajusterLabelRegionalDansPolygone(spec, label, mapRect) {
+  if (!spec.regionale || !spec.polygone || !mapRect) { return true; }
+  var angleInitial = Number(spec.angle) || 0;
+  label.style.left = "0px";
+  label.style.top = "0px";
+  if (essayerRenduRegional(spec, label, angleInitial, mapRect)) { return true; }
+  var polygon = polygoneEcranPourLabel(spec);
+  var ancre = carte.latLngToContainerPoint
+    ? carte.latLngToContainerPoint([spec.lat, spec.lon]) : null;
+  if (polygon && ancre && polygon[0] && polygon[0].length) {
+    var ring = polygon[0];
+    var minX = Infinity, maxX = -Infinity;
+    var minY = Infinity, maxY = -Infinity;
+    ring.forEach(function (point) {
+      minX = Math.min(minX, point[0]); maxX = Math.max(maxX, point[0]);
+      minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
+    });
+    var candidats = [];
+    for (var ix = 1; ix <= 7; ix++) {
+      for (var iy = 1; iy <= 7; iy++) {
+        var x = minX + (maxX - minX) * ix / 8;
+        var y = minY + (maxY - minY) * iy / 8;
+        if (pointDansPolygoneEcran(x, y, polygon)) {
+          candidats.push({ x: x, y: y });
+        }
+      }
+    }
+    candidats.sort(function (a, b) {
+      var da = (a.x - ancre.x) * (a.x - ancre.x)
+        + (a.y - ancre.y) * (a.y - ancre.y);
+      var db = (b.x - ancre.x) * (b.x - ancre.x)
+        + (b.y - ancre.y) * (b.y - ancre.y);
+      return da - db;
+    });
+    for (var ic = 0; ic < candidats.length; ic++) {
+      label.style.left = (candidats[ic].x - ancre.x) + "px";
+      label.style.top = (candidats[ic].y - ancre.y) + "px";
+      if (essayerRenduRegional(spec, label, angleInitial, mapRect)) { return true; }
+    }
+  }
+  label.style.left = "0px";
+  label.style.top = "0px";
+  label.style.removeProperty("transform");
+  label.style.setProperty("--langue-angle", angleInitial + "deg");
+  return false;
+}
+
 function layoutEtiquettesLangues(candidats) {
   var occupees = [];
   var mapElement = carte.getContainer && carte.getContainer();
@@ -796,6 +1096,10 @@ function layoutEtiquettesLangues(candidats) {
     var element = marker.getElement && marker.getElement();
     var label = element && element.querySelector(".label-langue");
     if (!label) {
+      marker.setOpacity(0);
+      return;
+    }
+    if (!ajusterLabelRegionalDansPolygone(spec, label, mapRect)) {
       marker.setOpacity(0);
       return;
     }
@@ -869,7 +1173,9 @@ function majRenduLangues() {
       && bounds.contains([spec.lat, spec.lon]);
     if (eligible) {
       if (!coucheLangues.hasLayer(spec.marker)) { coucheLangues.addLayer(spec.marker); }
-      spec.marker.setOpacity(1);
+      // Rester invisible pendant le calcul de confinement ; le layout
+      // réaffichera le marqueur seulement si tout le libellé tient dedans.
+      spec.marker.setOpacity(0);
       candidats.push(spec);
     } else {
       spec.marker.setOpacity(0);

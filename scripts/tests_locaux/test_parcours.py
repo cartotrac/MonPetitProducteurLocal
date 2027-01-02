@@ -513,7 +513,7 @@ check("autour : bandeau présent",
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
 check("autour : script carte à jour (v19)",
-      "search-map.js?v=19" in html, "bump de version attendu")
+      "search-map.js?v=20" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=19" in html_vins)
+      and "search-map.js?v=20" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=19"))
+      < html_recherche.find("search-map.js?v=20"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=19"))
+      < html_re_en.find("search-map.js?v=20"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1956,7 +1956,7 @@ check("V5.12 : manifeste détaillé, fusion et version de cache",
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
       and len(manifest58.get("parts", [])) == 4
       and len(manifest58.get("order", [])) == 128
-      and "search-map.js' %}?v=19" in template58)
+      and "search-map.js' %}?v=20" in template58)
 check("V5.12 : ancres pays, légende et sources documentées",
       len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
@@ -1983,7 +1983,7 @@ check("V5.13 : couche Zone de langue traduite et outils hors canvas",
       and 'id="navigation-carte"' in template58
       and 'class="map-outils"' in template58
       and 'L.control.zoom({ position: "bottomright" })' in js58
-      and "search-map.js' %}?v=19" in template58)
+      and "search-map.js' %}?v=20" in template58)
 check("V5.13 : nom de couche present dans tous les catalogues JS",
       all('msgid "Zone de langue"' in open(os.path.join(
           RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
@@ -2146,8 +2146,8 @@ check("V5.18 : libellés présents dans tous les catalogues JS",
           for langue in ("ca", "de", "en", "es", "eu", "gcf", "gl",
                          "it", "nl", "oc", "pt", "rcf")))
 check("V5.18 : caches cartographiques et libellés longs sans débordement",
-      "carte-langues.css' %}?v=20" in template58
-      and "search-map.js' %}?v=19" in template58
+      "carte-langues.css' %}?v=21" in template58
+      and "search-map.js' %}?v=20" in template58
       and "zones-bioclimatiques.geojson' %}?v=2" in template58
       and ".bioclim-puce" in css58
       and "white-space: normal" in css58
@@ -2191,8 +2191,37 @@ check("V5.19 : changement de langue conserve filters, carte et position",
       and "restaurerEtatCarteLangue" in js59
       and "overlayadd" in js59)
 check("V5.19 : versions de cache cartographiques incrémentées",
-      "carte-langues.css' %}?v=20" in template59
-      and "search-map.js' %}?v=19" in template59)
+      "carte-langues.css' %}?v=21" in template59
+      and "search-map.js' %}?v=20" in template59)
+
+# ------------- 60. corrections des étiquettes régionales et du footer (V5.20)
+js60 = open(os.path.join(RACINE, "static", "js", "search-map.js"),
+            encoding="utf-8").read()
+base60 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+template60 = open(os.path.join(RACINE, "templates", "portal",
+                               "search_results.html"), encoding="utf-8").read()
+css60 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
+             encoding="utf-8").read()
+check("V5.20 : axe régional réel, ancre intérieure et confinement exact",
+      "if (angle > 45)" not in js60
+      and "if (angle < -45)" not in js60
+      and "function segmentIntersectRectangle" in js60
+      and "function rectangleDansPolygone" in js60
+      and "function ajusterLabelRegionalDansPolygone" in js60
+      and "translate(-50%, -50%)" in js60
+      and "for (var i = 1; i < polygon.length; i++)" in js60
+      and "overflow: hidden" in css60)
+check("V5.20 : changement de langue depuis le footer restaure le bas",
+      "piedVisible" in base60
+      and 'xy[2] === "bas"' in base60
+      and "window.scrollTo(x, enPied ? hauteurPage() : y)" in base60
+      and "scrollRestoration" in base60
+      and "removeItem(\"mppl_scroll_recherche\")" in base60
+      and "setTimeout(restaurer, 250)" in base60)
+check("V5.20 : versions de cache cartographiques incrémentées",
+      "carte-langues.css' %}?v=21" in template60
+      and "search-map.js' %}?v=20" in template60)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")

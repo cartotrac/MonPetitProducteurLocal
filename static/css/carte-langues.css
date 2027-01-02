@@ -515,12 +515,19 @@ html.dark #carte-recherche .mode-carte .mode-btn {
 }
 .label-langue-regionale {
   font-size: 0.78rem;
-  transform: rotate(var(--langue-angle, 0deg));
+  /* Le marqueur Leaflet fait 1 px : centrer le libellé sur son ancre
+     évite qu'il parte vers la droite et le bas du polygone. */
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) rotate(var(--langue-angle, 0deg));
   transform-origin: center center;
 }
 .label-langue-svg {
   display: block;
-  overflow: visible;
+  /* Le textPath ne doit jamais peindre hors de la boîte contrôlée par
+     le confinement géométrique du polygone. */
+  overflow: hidden;
 }
 .label-langue-svg text {
   fill: #263238;
@@ -547,7 +554,7 @@ html.dark .label-langue-svg text {
     transform: none;
   }
   .label-langue-regionale {
-    transform: rotate(var(--langue-angle, 0deg));
+    transform: translate(-50%, -50%) rotate(var(--langue-angle, 0deg));
   }
   .label-langue-svg text {
     font-size: 10px;
