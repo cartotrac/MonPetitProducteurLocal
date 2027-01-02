@@ -512,8 +512,8 @@ check("autour : bandeau présent",
       'id="bandeau-autour"' in html)
 check("autour : bouton géoloc proposé", 'id="autour-geoloc"' in html)
 check("autour : refus possible", 'id="autour-non"' in html)
-check("autour : script carte à jour (v19)",
-      "search-map.js?v=20" in html, "bump de version attendu")
+check("autour : script carte à jour (v21)",
+      "search-map.js?v=21" in html, "bump de version attendu")
 # Anti-régression : un commentaire de template {# #} ne peut PAS
 # s'étendre sur plusieurs lignes (Django le rendrait tel quel dans
 # la page). Le texte de commentaire ne doit jamais fuiter.
@@ -801,7 +801,7 @@ check("vins : titre de carte demandé",
       "Vignerons/Brasseurs trouvés" in html_vins)
 check("vins : mode carte dédié",
       'data-mode="vins"' in html_vins
-      and "search-map.js?v=20" in html_vins)
+      and "search-map.js?v=21" in html_vins)
 check("vins : filtre limité aux deux métiers",
       "Micro-brasseur·euse" in html_vins
       and "Fromager·ère" not in html_vins)
@@ -899,7 +899,7 @@ html_recherche = c.get("/recherche/").content.decode()
 check("i18n : catalogue chargé avant la carte",
       'src="/jsi18n/"' in html_recherche
       and html_recherche.find("/jsi18n/")
-      < html_recherche.find("search-map.js?v=20"))
+      < html_recherche.find("search-map.js?v=21"))
 
 # ------------- 26. i18n phase 1 : landing complète + pied de page pro
 html_en = c.get("/en/").content.decode()
@@ -969,7 +969,7 @@ html_re_en = c.get("/en/recherche/").content.decode()
 check("i18n : page recherche EN charge /en/jsi18n/ avant la carte",
       'src="/en/jsi18n/"' in html_re_en
       and html_re_en.find("/en/jsi18n/")
-      < html_re_en.find("search-map.js?v=20"))
+      < html_re_en.find("search-map.js?v=21"))
 check("i18n : page recherche FR charge toujours /jsi18n/",
       'src="/jsi18n/"' in c.get("/recherche/").content.decode())
 
@@ -1871,7 +1871,7 @@ check("V5.8 : mode actif plus grand et contrasté",
 check("V5.8 : couche des langues et seuils de zoom",
       "coucheLangues" in js58 and "SEUIL_LANGUES = 2" in js58
       and "zoom_label" in js58 and "label-langue" in css58
-      and 'data-langues-url="{% static \'data/langues-zones-detaille-manifest.json\' %}"'
+      and 'data-langues-url="{% static \'data/langues-zones-detaille-manifest.json\' %}?v=21"'
       in template58)
 check("V5.12 : GeoJSON valide avec groupes officiels et régionaux",
       geo58.get("type") == "FeatureCollection"
@@ -1956,7 +1956,7 @@ check("V5.12 : manifeste détaillé, fusion et version de cache",
       and manifest58.get("type") == "MonPetitProducteurLocal.LanguesManifest"
       and len(manifest58.get("parts", [])) == 4
       and len(manifest58.get("order", [])) == 128
-      and "search-map.js' %}?v=20" in template58)
+      and "search-map.js' %}?v=21" in template58)
 check("V5.12 : ancres pays, légende et sources documentées",
       len(geo58.get("features", [])) == 128
       and any("Natural Earth 1:10m" in s
@@ -1983,7 +1983,7 @@ check("V5.13 : couche Zone de langue traduite et outils hors canvas",
       and 'id="navigation-carte"' in template58
       and 'class="map-outils"' in template58
       and 'L.control.zoom({ position: "bottomright" })' in js58
-      and "search-map.js' %}?v=20" in template58)
+      and "search-map.js' %}?v=21" in template58)
 check("V5.13 : nom de couche present dans tous les catalogues JS",
       all('msgid "Zone de langue"' in open(os.path.join(
           RACINE, "locale", langue, "LC_MESSAGES", "djangojs.po"),
@@ -2147,7 +2147,7 @@ check("V5.18 : libellés présents dans tous les catalogues JS",
                          "it", "nl", "oc", "pt", "rcf")))
 check("V5.18 : caches cartographiques et libellés longs sans débordement",
       "carte-langues.css' %}?v=21" in template58
-      and "search-map.js' %}?v=20" in template58
+      and "search-map.js' %}?v=21" in template58
       and "zones-bioclimatiques.geojson' %}?v=2" in template58
       and ".bioclim-puce" in css58
       and "white-space: normal" in css58
@@ -2192,7 +2192,7 @@ check("V5.19 : changement de langue conserve filters, carte et position",
       and "overlayadd" in js59)
 check("V5.19 : versions de cache cartographiques incrémentées",
       "carte-langues.css' %}?v=21" in template59
-      and "search-map.js' %}?v=20" in template59)
+      and "search-map.js' %}?v=21" in template59)
 
 # ------------- 60. corrections des étiquettes régionales et du footer (V5.20)
 js60 = open(os.path.join(RACINE, "static", "js", "search-map.js"),
@@ -2221,7 +2221,51 @@ check("V5.20 : changement de langue depuis le footer restaure le bas",
       and "setTimeout(restaurer, 250)" in base60)
 check("V5.20 : versions de cache cartographiques incrémentées",
       "carte-langues.css' %}?v=21" in template60
-      and "search-map.js' %}?v=20" in template60)
+      and "search-map.js' %}?v=21" in template60)
+
+# ------------- 61. dissolve occitan et labels régionaux visibles (V5.21)
+js61 = open(os.path.join(RACINE, "static", "js", "search-map.js"),
+            encoding="utf-8").read()
+template61 = open(os.path.join(RACINE, "templates", "portal",
+                               "search_results.html"), encoding="utf-8").read()
+with open(os.path.join(RACINE, "static", "data",
+                       "langues-zones-detaille-4.geojson"),
+          encoding="utf-8") as f61:
+    langues61 = json58.load(f61)
+occitan61 = next((f for f in langues61.get("features", [])
+                  if f.get("properties", {}).get("code") == "oc"), None)
+polygones_oc61 = (occitan61 or {}).get("geometry", {}).get("coordinates", [])
+segments_oc61 = []
+for polygone61 in polygones_oc61:
+    for ring61 in polygone61:
+        for a61, b61 in zip(ring61, ring61[1:]):
+            a61 = tuple(round(float(v), 8) for v in a61)
+            b61 = tuple(round(float(v), 8) for v in b61)
+            if a61 != b61:
+                segments_oc61.append(tuple(sorted((a61, b61))))
+check("V5.21 : occitan est dissous sans frontières départementales internes",
+      occitan61 is not None
+      and occitan61.get("geometry", {}).get("type") == "MultiPolygon"
+      and len(polygones_oc61) == 31
+      and max((len(p[0]) for p in polygones_oc61), default=0) > 1000
+      and all(ring[0] == ring[-1]
+              for polygone61 in polygones_oc61 for ring in polygone61)
+      and len(segments_oc61) == len(set(segments_oc61)))
+check("V5.21 : les autres features linguistiques sont conservées",
+      [f.get("properties", {}).get("code")
+       for f in langues61.get("features", [])]
+      == ["ca", "gl", "eu", "oc", "gcf", "rcf"])
+check("V5.21 : labels régionaux sur chaque partie visible du polygone",
+      all(x in js61 for x in (
+          "function emprisePolygone", "function rectangleDansCarte",
+          "function majCandidatsLangues", "itemsRegionales",
+          "bounds.intersects(spec.emprise)", "polygoneEcranPourLabel",
+          "polygonProj", "a.entite === b.entite",
+          "carte.on(\"move\"")))
+check("V5.21 : caches du manifeste et des fragments invalidés ensemble",
+      "langues-zones-detaille-manifest.json' %}?v=21" in template61
+      and "search-map.js' %}?v=21" in template61
+      and "var suffixe = queryIndex >= 0 ? url.substring(queryIndex) : \"\";" in js61)
 
 # ---------------------------------------------------------------- bilan
 print("== RÉUSSITES ==")
