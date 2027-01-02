@@ -505,3 +505,51 @@ html.dark #carte-recherche .mode-carte .mode-btn {
   transform: scale(1.14);
   z-index: 1;
 }
+
+/* ===== V5.19 — langues officielles et régionales ===== */
+/* Les langues officielles CLDR restent horizontales et lisibles. Les
+   langues régionales sont composées en SVG (textPath) dans search-map.js :
+   leur arc suit l'axe du polygone et leur corps est plus petit. */
+.label-langue-officielle {
+  transform: none;
+}
+.label-langue-regionale {
+  font-size: 0.78rem;
+  transform: rotate(var(--langue-angle, 0deg));
+  transform-origin: center center;
+}
+.label-langue-svg {
+  display: block;
+  overflow: visible;
+}
+.label-langue-svg text {
+  fill: #263238;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: "Segoe Script", "Brush Script MT", "Apple Chancery", cursive;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 700;
+}
+.label-langue-regionale.label-langue-secondaire .label-langue-svg text {
+  font-size: 10px;
+}
+html.dark .label-langue-svg text {
+  fill: #f1f8e9;
+  stroke: rgba(0, 0, 0, 0.95);
+}
+@media (max-width: 600px) {
+  /* La règle mobile historique met tous les labels à plat : rétablir
+     explicitement l'arc régional, tout en gardant les officiels droits. */
+  .label-langue-officielle {
+    transform: none;
+  }
+  .label-langue-regionale {
+    transform: rotate(var(--langue-angle, 0deg));
+  }
+  .label-langue-svg text {
+    font-size: 10px;
+  }
+}

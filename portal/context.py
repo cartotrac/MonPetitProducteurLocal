@@ -126,15 +126,19 @@ def chemin_sans_prefixe_langue(request):
     le sélecteur de langue du pied de page pour calculer le « next »
     de chaque bouton."""
     path = request.path
+    # Conserver les filtres et le mode de visualisation dans l'URL de
+    # redirection : changer de langue ne doit pas vider la recherche.
+    query = request.GET.urlencode()
+    suffixe = "?" + query if query else ""
     for code, _nom in getattr(settings, "LANGUAGES", []):
         if code == settings.LANGUAGE_CODE:
             continue
         prefixe = "/" + code
         if path == prefixe:
-            return "/"
+            return "/" + suffixe
         if path.startswith(prefixe + "/"):
-            return path[len(prefixe):]
-    return path
+            return path[len(prefixe):] + suffixe
+    return path + suffixe
 
 
 def instance_contexte(request):
