@@ -4,7 +4,7 @@
 {% block extrahead %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=19">
+  <link rel="stylesheet" href="{% static 'css/carte-langues.css' %}?v=20">
 {% endblock %}
 {% block retour_dashboard %}{% endblock %}
 {% block content %}
@@ -613,7 +613,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=18"></script>
+  <script src="{% static 'js/search-map.js' %}?v=19"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la

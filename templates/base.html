@@ -404,6 +404,38 @@
     </div>
   </div>
 </footer>
+<script>
+/* V5.19 — changement de langue sans perte de navigation. Les formulaires
+   du sélecteur postent vers Django : on enregistre la position exacte et,
+   sur la page carte, l'état Leaflet complet avant le rechargement. */
+(function () {
+  document.querySelectorAll("form.form-langue-item").forEach(function (form) {
+    form.addEventListener("submit", function () {
+      try {
+        sessionStorage.setItem("mppl_scroll_exact",
+          window.scrollX + "," + window.scrollY);
+        if (typeof window.mpplSauvegarderCarte === "function") {
+          window.mpplSauvegarderCarte();
+        } else if (typeof window.mpplGarderVue === "function") {
+          window.mpplGarderVue();
+        }
+      } catch (e) { /* la soumission normale reste disponible */ }
+    });
+  });
+  /* Sur les pages sans le script de recherche, cette restauration globale
+     prend le relais ; search_results.html utilise sa version existante. */
+  try {
+    var exact = sessionStorage.getItem("mppl_scroll_exact");
+    if (!exact) { return; }
+    sessionStorage.removeItem("mppl_scroll_exact");
+    var xy = exact.split(",");
+    var x = parseInt(xy[0], 10) || 0;
+    var y = parseInt(xy[1], 10) || 0;
+    window.scrollTo(x, y);
+    window.addEventListener("load", function () { window.scrollTo(x, y); });
+  } catch (e) { /* stockage indisponible */ }
+})();
+</script>
 {% block extrajs %}{% endblock %}
 <div class="scroll-nav" aria-label="{% trans "Navigation rapide dans la page" %}">
   <button class="scroll-btn" type="button" id="btn-scroll-haut" title="{% trans "Revenir au bandeau" %}" aria-label="{% trans "Revenir au bandeau" %}">↑</button>
