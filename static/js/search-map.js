@@ -540,13 +540,31 @@ function ancrageDansPolygonePrincipal(feature, lat, lon) {
     }
   }
   if (lat != null && lon != null) {
-    var contenant = itemContenantPoint(feature, Number(lat), Number(lon));
-    if (contenant) {
+    var numeroLat = Number(lat);
+    var numeroLon = Number(lon);
+    var props = feature.properties || {};
+    var regionale = langueEstRegionale(props) || langueEstInsulaire(props);
+    // Pour une langue régionale, l'ancre existante doit aussi être dans le
+    // polygone principal : un polygone secondaire ne suffit pas.
+    if (principal && pointDansPolygone(
+        numeroLat, numeroLon, principal.polygon)) {
       return {
-        lat: Number(lat), lon: Number(lon),
-        angle: contenant.metric.angle, area: contenant.metric.area,
-        polygone: contenant.polygon
+        lat: numeroLat, lon: numeroLon,
+        angle: principal.metric.angle, area: principal.metric.area,
+        polygone: principal.polygon
       };
+    }
+    if (!regionale) {
+      // Les langues officielles conservent leur repli historique sur une
+      // ancre existante, y compris sur une partie discontinue.
+      var contenant = itemContenantPoint(feature, numeroLat, numeroLon);
+      if (contenant) {
+        return {
+          lat: numeroLat, lon: numeroLon,
+          angle: contenant.metric.angle, area: contenant.metric.area,
+          polygone: contenant.polygon
+        };
+      }
     }
   }
   // Ne jamais retomber sur un centroïde extérieur au polygone principal :
