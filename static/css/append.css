@@ -7779,7 +7779,8 @@ html.dark .langue-groupe-titre {
    minificateur et rendraient la déclaration invalide. */
 .scroll-nav {
   bottom: var(--hauteur-bandeau-langues) !important;
-  transform: translateY(-0.75rem);
+  /* Laisser au-dessus du bouton ℹ️ : sa hauteur plus l'écart */
+  transform: translateY(-3.5rem);
 }
 .btn-aide-flottant {
   bottom: var(--hauteur-bandeau-langues);
@@ -7886,5 +7887,57 @@ html.dark .langue-groupe-titre {
   .drapeau-attribution-block summary {
     white-space: nowrap;
     font-size: 0.68rem;
+  }
+}
+
+/* ===== REVUE V5.17 — ergonomique des boutons et de la box admin ===== */
+/* Les stats de la box restent dans la largeur disponible : deux colonnes
+   sur grand écran, une colonne sur téléphone, et les libellés longs peuvent
+   passer à la ligne au lieu de déborder. */
+.bloc-session .bloc-session-entete > * {
+  min-width: 0;
+}
+.bloc-session .badge-ambassadeur,
+.bloc-session .bloc-session-etat {
+  white-space: normal;
+}
+.bloc-session .bloc-session-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+}
+.bloc-session .stats-item {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+.bloc-session .bloc-session-stat {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* Un popover centré dans la fenêtre ne peut plus partir à gauche ou à
+   droite selon la position du badge qui l'a ouvert. */
+.bloc-session .stats-pop {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(26rem, calc(100vw - 2rem));
+  min-width: 0;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 1400;
+}
+@media (max-width: 600px) {
+  .bloc-session .bloc-session-stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

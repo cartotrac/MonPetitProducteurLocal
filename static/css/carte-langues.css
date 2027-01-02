@@ -479,3 +479,22 @@ html.dark #carte-recherche .mode-carte .mode-btn.mode-actif {
   border-color: #ffca28;
   text-shadow: none;
 }
+
+/* ===== REVUE V5.17 — lisibilité des vues de la carte ===== */
+/* Les vues inactives conservent un fond légèrement translucide pour
+   rester lisibles sur la carte, sans lui donner une pastille opaque. */
+#carte-recherche .mode-carte .mode-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(38, 50, 56, 0.14);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+html.dark #carte-recherche .mode-carte .mode-btn {
+  background: rgba(20, 26, 16, 0.72);
+  border-color: rgba(230, 228, 218, 0.18);
+}
+/* L'agrandissement de la vue active est plus franc que le simple
+   changement de couleur, y compris sur mobile. */
+#carte-recherche .mode-carte .mode-btn.mode-actif {
+  transform: scale(1.14);
+  z-index: 1;
+}
