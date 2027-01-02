@@ -273,8 +273,8 @@ function configLangue(props) {
       minArea: 0.01, distance: 0.25, regionale: false, officielle: false };
   }
   if (langueEstRegionale(props)) {
-    return { geoMin: 3, labelMin: 4, extraZoom: 5, maxLabels: 3,
-      minArea: 0.08, distance: 0.65, regionale: true, officielle: false };
+    return { geoMin: 3, labelMin: 4, extraZoom: 5, maxLabels: 6,
+      minArea: 0.001, distance: 0.65, regionale: true, officielle: false };
   }
   if (langueEstOfficielle(props)) {
     // Les groupes off_* contiennent un tableau pays : leurs étiquettes sont
@@ -760,9 +760,36 @@ function specsLabels(feature, config, order) {
       order: order
     });
   }
-  // Pour les langues régionales, un seul libellé sur le polygone principal :
-  // les labels secondaires risquaient de sortir de cette géométrie.
-  if (regionale) { return specs; }
+  if (regionale) {
+    // Chaque partie discontinue significant peut porter son propre libellé.
+    // Le confinement écran vérifié plus bas garantit que ce libellé reste
+    // dans SON polygone, y compris après un déplacement de la carte.
+    var itemsRegionales = polygonesAvecMetrics(feature).slice().sort(function (a, b) {
+      return b.metric.area - a.metric.area;
+    });
+    itemsRegionales.forEach(function (item) {
+      if (specs.length >= config.maxLabels
+          || (ancre && item.polygon === ancre.polygone)
+          || item.metric.area < config.minArea) { return; }
+      var interieur = pointInterieurPolygone(item.polygon, item.metric);
+      if (!interieur) { return; }
+      var principalRegional = specs.length === 0;
+      specs.push({
+        code: props.code,
+        nom: nom,
+        lat: interieur.lat,
+        lon: interieur.lon,
+        minZoom: zoomPolygone(props, config, item.metric),
+        angle: -item.metric.angle,
+        regionale: true,
+        polygone: item.polygon,
+        principal: principalRegional,
+        priorite: principalRegional ? 0 : 2,
+        order: order
+      });
+    });
+    return specs;
+  }
   // Les grandes parties discontinues non régionales peuvent recevoir un
   // second label seulement à zoom élevé. Les micro-polygones sont ignorés.
   for (var i = 0; i < metrics.length && specs.length < config.maxLabels; i++) {
@@ -819,6 +846,7 @@ function creerMarqueursLabels(specs) {
     var style = regionale ? ' style="--langue-angle:' + spec.angle + 'deg"' : "";
     var html = '<span class="' + classes + '" data-langue="' + esc(spec.code) + '"' +
       style + '>' + contenu + '</span>';
+    if (regionale) { spec.emprise = emprisePolygone(spec.polygone); }
     var marker = L.marker([spec.lat, spec.lon], {
       icon: L.divIcon({ className: "langue-label-ancre", html: html, iconSize: [1, 1] }),
       interactive: false,
@@ -874,7 +902,8 @@ function memeLangueSpec(a, b) {
 }
 
 function entitesLanguesContigues(a, b) {
-  if (!a.entite || !b.entite || !a.entite.emprise || !b.entite.emprise) {
+  if (!a.entite || !b.entite || a.entite === b.entite
+      || !a.entite.emprise || !b.entite.emprise) {
     return false;
   }
   if (!a.entite.emprise.intersects(b.entite.emprise)) { return false; }
@@ -950,6 +979,23 @@ function polygoneEcranPourLabel(spec) {
   } catch (e) { return null; }
 }
 
+function emprisePolygone(polygone) {
+  if (!polygone) { return null; }
+  var emprise = L.latLngBounds();
+  polygone.forEach(function (ring) {
+    ring.forEach(function (coord) {
+      emprise.extend([Number(coord[1]), Number(coord[0])]);
+    });
+  });
+  return emprise;
+}
+
+function rectangleDansCarte(rect, mapRect) {
+  return !mapRect || !mapRect.width || !mapRect.height || (
+    rect.left >= mapRect.left + 2 && rect.right <= mapRect.right - 2
+    && rect.top >= mapRect.top + 2 && rect.bottom <= mapRect.bottom - 2);
+}
+
 // Intersection d'un segment avec le rectangle axe-aligné du label.
 // Utilisée pour détecter aussi les bords concaves qu'un simple échantillonnage
 // de quelques points pourrait laisser passer.
@@ -982,8 +1028,8 @@ function segmentIntersectRectangle(x1, y1, x2, y2, rect) {
 // polygone projeté. Les coins sont testés contre les trous et aucune arête
 // du polygone ne doit traverser le rectangle : cela garantit aussi le cas
 // concave, contrairement à une grille de points approximative.
-function rectangleDansPolygone(rect, spec, mapRect) {
-  var polygon = polygoneEcranPourLabel(spec);
+function rectangleDansPolygone(rect, spec, mapRect, polygonProj) {
+  var polygon = polygonProj || polygoneEcranPourLabel(spec);
   if (!polygon || !mapRect) { return true; }
   var rectangle = {
     // Agrandir la boîte de sécurité : la réduire pourrait au contraire
@@ -1007,8 +1053,16 @@ function rectangleDansPolygone(rect, spec, mapRect) {
   for (var ir = 0; ir < polygon.length; ir++) {
     var ring = polygon[ir];
     for (var ij = 0, ik = ring.length - 1; ij < ring.length; ik = ij++) {
-      if (segmentIntersectRectangle(ring[ik][0], ring[ik][1],
-          ring[ij][0], ring[ij][1], rectangle)) {
+      var x1 = ring[ik][0], y1 = ring[ik][1];
+      var x2 = ring[ij][0], y2 = ring[ij][1];
+      // Une arête dont la boîte englobante ne touche pas le rectangle ne
+      // peut pas l'intersecter. Ce tri rapide est important pour les grands
+      // polygones dissous, pendant les déplacements de la carte.
+      if (Math.max(x1, x2) < rectangle.left
+          || Math.min(x1, x2) > rectangle.right
+          || Math.max(y1, y2) < rectangle.top
+          || Math.min(y1, y2) > rectangle.bottom) { continue; }
+      if (segmentIntersectRectangle(x1, y1, x2, y2, rectangle)) {
         return false;
       }
     }
@@ -1017,7 +1071,7 @@ function rectangleDansPolygone(rect, spec, mapRect) {
 }
 
 // Essaie l'axe du polygone puis un repli horizontal, à plusieurs échelles.
-function essayerRenduRegional(spec, label, angleInitial, mapRect) {
+function essayerRenduRegional(spec, label, angleInitial, mapRect, polygonProj) {
   var angles = angleInitial === 0 ? [0] : [angleInitial, 0];
   var echelles = [1, 0.85, 0.7];
   for (var ia = 0; ia < angles.length; ia++) {
@@ -1025,7 +1079,8 @@ function essayerRenduRegional(spec, label, angleInitial, mapRect) {
       label.style.setProperty("--langue-angle", angles[ia] + "deg");
       label.style.transform = "translate(-50%, -50%) rotate(" +
         angles[ia] + "deg) scale(" + echelles[ie] + ")";
-      if (rectangleDansPolygone(label.getBoundingClientRect(), spec, mapRect)) {
+      if (rectangleDansPolygone(label.getBoundingClientRect(), spec, mapRect,
+          polygonProj)) {
         return true;
       }
     }
@@ -1033,48 +1088,93 @@ function essayerRenduRegional(spec, label, angleInitial, mapRect) {
   return false;
 }
 
-// Essaie d'abord l'axe du polygone, puis un repli horizontal lisible. Si la
-// position initiale est trop proche d'un bord, quelques points intérieurs
-// du polygone principal sont essayés avant de masquer le label.
+// Place le libellé régional dans l'intersection du polygone et de la carte.
+// L'ancre géographique reste fixe : seul le span est décalé, ce qui permet de
+// garder le libellé visible même lorsque l'ancre sort de l'emprise.
 function ajusterLabelRegionalDansPolygone(spec, label, mapRect) {
   if (!spec.regionale || !spec.polygone || !mapRect) { return true; }
   var angleInitial = Number(spec.angle) || 0;
-  label.style.left = "0px";
-  label.style.top = "0px";
-  if (essayerRenduRegional(spec, label, angleInitial, mapRect)) { return true; }
   var polygon = polygoneEcranPourLabel(spec);
   var ancre = carte.latLngToContainerPoint
-    ? carte.latLngToContainerPoint([spec.lat, spec.lon]) : null;
-  if (polygon && ancre && polygon[0] && polygon[0].length) {
-    var ring = polygon[0];
-    var minX = Infinity, maxX = -Infinity;
-    var minY = Infinity, maxY = -Infinity;
-    ring.forEach(function (point) {
-      minX = Math.min(minX, point[0]); maxX = Math.max(maxX, point[0]);
-      minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
-    });
-    var candidats = [];
-    for (var ix = 1; ix <= 7; ix++) {
-      for (var iy = 1; iy <= 7; iy++) {
-        var x = minX + (maxX - minX) * ix / 8;
-        var y = minY + (maxY - minY) * iy / 8;
-        if (pointDansPolygoneEcran(x, y, polygon)) {
-          candidats.push({ x: x, y: y });
-        }
-      }
+    ? carte.latLngToContainerPoint([spec.lat, spec.lon])
+    : { x: mapRect.width / 2, y: mapRect.height / 2 };
+  var visible = {
+    left: 2, top: 2,
+    right: mapRect.width - 2, bottom: mapRect.height - 2
+  };
+  label.style.left = "0px";
+  label.style.top = "0px";
+  label.style.setProperty("--langue-angle", angleInitial + "deg");
+  if (!polygon || !polygon.length || visible.right <= visible.left
+      || visible.bottom <= visible.top) {
+    label.style.removeProperty("transform");
+    return false;
+  }
+
+  function essayerPosition(candidat) {
+    label.style.left = (candidat.x - ancre.x) + "px";
+    label.style.top = (candidat.y - ancre.y) + "px";
+    if (!essayerRenduRegional(spec, label, angleInitial, mapRect, polygon)) {
+      return false;
     }
-    candidats.sort(function (a, b) {
-      var da = (a.x - ancre.x) * (a.x - ancre.x)
-        + (a.y - ancre.y) * (a.y - ancre.y);
-      var db = (b.x - ancre.x) * (b.x - ancre.x)
-        + (b.y - ancre.y) * (b.y - ancre.y);
-      return da - db;
-    });
-    for (var ic = 0; ic < candidats.length; ic++) {
-      label.style.left = (candidats[ic].x - ancre.x) + "px";
-      label.style.top = (candidats[ic].y - ancre.y) + "px";
-      if (essayerRenduRegional(spec, label, angleInitial, mapRect)) { return true; }
+    return rectangleDansCarte(label.getBoundingClientRect(), mapRect);
+  }
+
+  // Conserver la position d'origine dès qu'elle est lisible et visible.
+  if (ancre.x >= visible.left && ancre.x <= visible.right
+      && ancre.y >= visible.top && ancre.y <= visible.bottom
+      && essayerPosition(ancre)) { return true; }
+
+  var ring = polygon[0] || [];
+  var minX = Infinity, maxX = -Infinity;
+  var minY = Infinity, maxY = -Infinity;
+  ring.forEach(function (point) {
+    minX = Math.min(minX, point[0]); maxX = Math.max(maxX, point[0]);
+    minY = Math.min(minY, point[1]); maxY = Math.max(maxY, point[1]);
+  });
+  minX = Math.max(visible.left, minX);
+  maxX = Math.min(visible.right, maxX);
+  minY = Math.max(visible.top, minY);
+  maxY = Math.min(visible.bottom, maxY);
+  if (maxX <= minX || maxY <= minY) {
+    label.style.removeProperty("transform");
+    return false;
+  }
+
+  var cible = {
+    x: Math.max(visible.left, Math.min(visible.right, ancre.x)),
+    y: Math.max(visible.top, Math.min(visible.bottom, ancre.y))
+  };
+  var candidats = [];
+  function ajouter(x, y) {
+    if (x < visible.left || x > visible.right || y < visible.top || y > visible.bottom) {
+      return;
     }
+    if (!pointDansPolygoneEcran(x, y, polygon)) { return; }
+    if (candidats.some(function (c) {
+      return Math.abs(c.x - x) < 0.01 && Math.abs(c.y - y) < 0.01;
+    })) { return; }
+    candidats.push({ x: x, y: y });
+  }
+  ajouter(cible.x, cible.y);
+  ajouter((minX + maxX) / 2, (minY + maxY) / 2);
+  // La grille est limitée à la partie visible : un polygone immense dont
+  // l'ancre est hors écran ne fait pas échouer le placement.
+  for (var ix = 1; ix <= 9; ix++) {
+    for (var iy = 1; iy <= 9; iy++) {
+      ajouter(minX + (maxX - minX) * ix / 10,
+        minY + (maxY - minY) * iy / 10);
+    }
+  }
+  candidats.sort(function (a, b) {
+    var da = (a.x - cible.x) * (a.x - cible.x)
+      + (a.y - cible.y) * (a.y - cible.y);
+    var db = (b.x - cible.x) * (b.x - cible.x)
+      + (b.y - cible.y) * (b.y - cible.y);
+    return da - db;
+  });
+  for (var ic = 0; ic < candidats.length; ic++) {
+    if (essayerPosition(candidats[ic])) { return true; }
   }
   label.style.left = "0px";
   label.style.top = "0px";
@@ -1146,10 +1246,32 @@ function planifierLayoutLangues(candidats) {
   }
 }
 
-function majRenduLangues() {
+function majCandidatsLangues() {
   var actif = carte.hasLayer(coucheLangues);
   var zoom = carte.getZoom();
   var bounds = carte.getBounds();
+  var candidats = [];
+  languesLabels.forEach(function (spec) {
+    var dansEmprise = spec.regionale
+      ? spec.emprise && spec.emprise.isValid() && bounds.intersects(spec.emprise)
+      : bounds.contains([spec.lat, spec.lon]);
+    var eligible = actif && !spec.doublon && zoom >= spec.minZoom && dansEmprise;
+    if (eligible) {
+      if (!coucheLangues.hasLayer(spec.marker)) { coucheLangues.addLayer(spec.marker); }
+      // Rester invisible pendant le calcul de confinement ; le layout
+      // réaffichera le marqueur seulement si tout le libellé tient dedans.
+      spec.marker.setOpacity(0);
+      candidats.push(spec);
+    } else {
+      spec.marker.setOpacity(0);
+    }
+  });
+  planifierLayoutLangues(candidats);
+}
+
+function majRenduLangues() {
+  var actif = carte.hasLayer(coucheLangues);
+  var zoom = carte.getZoom();
   var toggle = document.getElementById("toggle-zones-langues");
   if (toggle) { toggle.checked = actif; }
   languesEntites.forEach(function (entite) {
@@ -1167,21 +1289,7 @@ function majRenduLangues() {
       }
     });
   });
-  var candidats = [];
-  languesLabels.forEach(function (spec) {
-    var eligible = actif && !spec.doublon && zoom >= spec.minZoom
-      && bounds.contains([spec.lat, spec.lon]);
-    if (eligible) {
-      if (!coucheLangues.hasLayer(spec.marker)) { coucheLangues.addLayer(spec.marker); }
-      // Rester invisible pendant le calcul de confinement ; le layout
-      // réaffichera le marqueur seulement si tout le libellé tient dedans.
-      spec.marker.setOpacity(0);
-      candidats.push(spec);
-    } else {
-      spec.marker.setOpacity(0);
-    }
-  });
-  planifierLayoutLangues(candidats);
+  majCandidatsLangues();
   majLegendeLangues();
 }
 
@@ -1255,8 +1363,10 @@ function fusionnerManifestLangues(manifest, url) {
   // locaux sans changer le rendu ni dépendre d'un service distant.
   if (!manifest.parts) { return manifest; }
   var base = url.substring(0, url.lastIndexOf("/") + 1);
+  var queryIndex = url.indexOf("?");
+  var suffixe = queryIndex >= 0 ? url.substring(queryIndex) : "";
   return Promise.all(manifest.parts.map(function (part) {
-    return fetchJsonLangues(base + part);
+    return fetchJsonLangues(base + part + suffixe);
   })).then(function (parts) {
     var features = [];
     parts.forEach(function (part) {
@@ -1334,6 +1444,11 @@ carte.on("zoomend", function () {
   majLabels();
   chargerLangues();
   majRenduLangues();
+});
+carte.on("move", function () {
+  if (languesChargees && carte.hasLayer(coucheLangues)) {
+    majCandidatsLangues();
+  }
 });
 carte.on("moveend", majRenduLangues);
 carte.on("overlayremove", majLabels);

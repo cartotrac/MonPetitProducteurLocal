@@ -126,7 +126,7 @@
         <div id="recherche-localisation-carte" class="map-outil-recherche"></div>
         <div id="navigation-carte" class="map-outil-navigation"></div>
       </div>
-      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}" data-bioclim-url="{% static 'data/zones-bioclimatiques.geojson' %}?v=2"></div>
+      <div id="carte-recherche" class="map-canvas" data-mode="{% if visu == "restauration" %}restauration{% elif visu == "marches" %}marches{% elif visu == "vins" %}vins{% elif visu == "tout" %}tout{% else %}producteurs{% endif %}" data-zone="{{ dept }}" data-csrf="{{ csrf_token }}" data-langues-url="{% static 'data/langues-zones-detaille-manifest.json' %}?v=21" data-bioclim-url="{% static 'data/zones-bioclimatiques.geojson' %}?v=2"></div>
       <div id="legende-recherche" class="legende-sous-carte" aria-label="{% trans "Légende" %}"></div>
       <div class="langues-controles">
         <label for="toggle-zones-langues"><input type="checkbox" id="toggle-zones-langues"> 🌐 <span id="libelle-couche-langues">Zone de langue</span></label>
@@ -613,7 +613,7 @@ window.mpplSoumettre = function (form, garderVue) {
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {# i18n : catalogue gettext JavaScript — DOIT précéder search-map.js (gettext y est défini). #}
   <script src="{% url 'javascript-catalog' %}"></script>
-  <script src="{% static 'js/search-map.js' %}?v=20"></script>
+  <script src="{% static 'js/search-map.js' %}?v=21"></script>
 
 <script>
 /* Filtres ACTIFS : bouton « ✕ Retirer les filtres » posé sur la
