@@ -2083,11 +2083,42 @@ check("V5.16 : hauteur du bandeau mesurée et boutons décalés",
       "function adapterBandeau()" in base56
       and "--hauteur-bandeau-langues" in base56
       and "body{padding-bottom:var(--hauteur-bandeau-langues,8rem)" in css_append56
-      and ".scroll-nav{bottom:var(--hauteur-bandeau-langues)!important;transform:translateY(-0.75rem)" in css_append56
-      and ".btn-aide-flottant{bottom:var(--hauteur-bandeau-langues);transform:translateY(-0.75rem)" in css_append56
+      and ".scroll-nav{bottom:var(--hauteur-bandeau-langues)!important" in css_append56
+      and ".btn-aide-flottant{bottom:var(--hauteur-bandeau-langues)" in css_append56
       and "calc(var(--hauteur-bandeau-langues)+" not in css_append56)
-check("V5.16 : version de cache CSS incrémentée",
-      "append.min.css' %}?v=18" in base56)
+check("V5.16 : version de cache CSS présente",
+      "append.min.css' %}?v=" in base56)
+
+
+# ------------- 57. boutons de scroll, modes carte et box admin (V5.17)
+base57 = open(os.path.join(RACINE, "templates", "base.html"),
+              encoding="utf-8").read()
+template57 = open(os.path.join(RACINE, "templates", "portal",
+                               "search_results.html"), encoding="utf-8").read()
+css_append57 = open(os.path.join(RACINE, "static", "css", "append.min.css"),
+                    encoding="utf-8").read()
+css_carte57 = open(os.path.join(RACINE, "static", "css", "carte-langues.css"),
+                   encoding="utf-8").read()
+check("V5.17 : les flèches de scroll passent au-dessus du bouton aide",
+      ".scroll-nav{bottom:var(--hauteur-bandeau-langues)!important;transform:translateY(-3.5rem)" in css_append57
+      and ".btn-aide-flottant{bottom:var(--hauteur-bandeau-langues);transform:translateY(-0.75rem)" in css_append57)
+check("V5.17 : vues inactives translucides et vue active agrandie",
+      "#carte-recherche .mode-carte .mode-btn" in css_carte57
+      and "background: rgba(255, 255, 255, 0.72)" in css_carte57
+      and "background: rgba(20, 26, 16, 0.72)" in css_carte57
+      and "#carte-recherche .mode-carte .mode-btn.mode-actif" in css_carte57
+      and "transform: scale(1.14)" in css_carte57
+      and "z-index: 1" in css_carte57)
+check("V5.17 : stats admin sur grille responsive et popovers dans la fenêtre",
+      ".bloc-session .bloc-session-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))" in css_append57
+      and ".bloc-session .stats-item{display:block;min-width:0;max-width:100%" in css_append57
+      and ".bloc-session .bloc-session-stat{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere" in css_append57
+      and ".bloc-session .stats-pop{position:fixed;left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%)" in css_append57
+      and "max-height:calc(100vh - 2rem)" in css_append57
+      and "grid-template-columns:minmax(0,1fr)" in css_append57)
+check("V5.17 : versions de cache CSS incrémentées",
+      "append.min.css' %}?v=19" in base57
+      and "carte-langues.css' %}?v=18" in template57)
 
 
 # ---------------------------------------------------------------- bilan
