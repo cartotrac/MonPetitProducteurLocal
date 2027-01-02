@@ -909,9 +909,17 @@ function styleBioclim(feature) {
   };
 }
 
+function libelleBioclim(props) {
+  var code = props.code || "";
+  return traduire(props.libelle || code);
+}
+
 function popupBioclim(feature) {
   var props = feature.properties || {};
-  return "<strong>" + esc(props.code || "") + "</strong><br>" +
+  var code = props.code || "";
+  var libelle = libelleBioclim(props);
+  var titre = code + (libelle && libelle !== code ? " · " + libelle : "");
+  return "<strong>" + esc(titre) + "</strong><br>" +
     "<span class=\"muted\">Köppen-Geiger · 1976-2000</span>";
 }
 
@@ -948,14 +956,17 @@ function majLegendeBioclim() {
     bioclimEntites.forEach(function (entite) {
       if (!bioclimVisibleDansEmprise(entite, bounds)) { return; }
       var props = entite.feature.properties || {};
+      var code = props.code || "";
+      var libelle = libelleBioclim(props);
+      var texte = code + (libelle && libelle !== code ? " · " + libelle : "");
       var puce = document.createElement("span");
       puce.className = "langue-puce bioclim-puce";
       puce.style.setProperty("--langue-couleur", props.couleur || "#1565c0");
-      puce.title = (props.code || "") + " · Köppen-Geiger 1976-2000";
+      puce.title = texte + " · Köppen-Geiger 1976-2000";
       var pastille = document.createElement("i");
       pastille.setAttribute("aria-hidden", "true");
       puce.appendChild(pastille);
-      puce.appendChild(document.createTextNode(props.code || ""));
+      puce.appendChild(document.createTextNode(texte));
       conteneur.appendChild(puce);
       visibles++;
     });

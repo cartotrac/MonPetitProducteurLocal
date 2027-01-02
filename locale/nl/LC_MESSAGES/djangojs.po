@@ -292,3 +292,24 @@ msgstr "Taalzone"
 # V5.14 — nom de la couche bioclimatique
 msgid "Zones bioclimatiques"
 msgstr "Bioclimatische zones"
+# V5.18 — libellés bioclimatiques simplifiés
+msgid "Climat tropical · températures chaudes, pluies ou saison sèche"
+msgstr "Tropisch klimaat · warme temperaturen, regen of droogteperiode"
+
+msgid "Climat aride ou semi-aride · précipitations faibles"
+msgstr "Drog of halfdroog klimaat · weinig neerslag"
+
+msgid "Climat tempéré · températures modérées, précipitations toute l’année"
+msgstr "Gematigd klimaat · matige temperaturen, neerslag het hele jaar"
+
+msgid "Climat tempéré ou méditerranéen · saison sèche"
+msgstr "Gematigd of mediterraan klimaat · het droge seizoen"
+
+msgid "Climat continental · hivers froids, précipitations variables"
+msgstr "Continentaal klimaat · koude winters, variabele neerslag"
+
+msgid "Toundra · températures très froides"
+msgstr "Toendra · zeer koude temperaturen"
+
+msgid "Calotte glaciaire · températures très froides"
+msgstr "IJskap · zeer koude temperaturen"

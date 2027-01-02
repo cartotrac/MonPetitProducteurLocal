@@ -292,3 +292,24 @@ msgstr "Zona de lingua"
 # V5.14 — nom de la couche bioclimatique
 msgid "Zones bioclimatiques"
 msgstr "Zonas bioclimáticas"
+# V5.18 — libellés bioclimatiques simplifiés
+msgid "Climat tropical · températures chaudes, pluies ou saison sèche"
+msgstr "Clima tropical · temperaturas cálidas, choivas ou estación seca"
+
+msgid "Climat aride ou semi-aride · précipitations faibles"
+msgstr "Clima árido ou semiárido · precipitacións escasas"
+
+msgid "Climat tempéré · températures modérées, précipitations toute l’année"
+msgstr "Clima templado · temperaturas moderadas, precipitacións durante todo o ano"
+
+msgid "Climat tempéré ou méditerranéen · saison sèche"
+msgstr "Clima templado ou mediterráneo · estación seca"
+
+msgid "Climat continental · hivers froids, précipitations variables"
+msgstr "Clima continental · invernos fríos, precipitacións variables"
+
+msgid "Toundra · températures très froides"
+msgstr "Tundra · temperaturas moi frías"
+
+msgid "Calotte glaciaire · températures très froides"
+msgstr "Casquete glacial · temperaturas moi frías"

@@ -862,3 +862,44 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
   une validation explicite avant merge. Aucun déploiement sans validation
   distincte.
+
+
+## Journal d’itération : V5.18, libellés bioclimatiques explicites
+
+### Demande validée
+
+- Lot 1 uniquement : rendre la légende et les info-bulles des zones
+  bioclimatiques intelligibles avec des libellés de température et de
+  précipitations.
+- Ne pas afficher d’humidité relative, absente de la source Köppen-Geiger.
+- La couche de suggestions culturales reste un lot 2 non validé.
+
+### Fichiers modifiés
+
+- `static/data/zones-bioclimatiques.geojson` : sept libellés simplifiés
+  attribués aux 31 codes, dans les métadonnées et les propriétés des features.
+- `static/js/search-map.js` : fonction `libelleBioclim`, traduction via
+  `traduire`, libellé dans la légende et les info-bulles, repli sur le code.
+- `static/css/carte-langues.css` : libellés longs autorisé à passer à la ligne.
+- `templates/portal/search_results.html` : caches `carte-langues.css` v=19,
+  `search-map.js` v=18 et GeoJSON bioclimatique v=2.
+- `locale/*/LC_MESSAGES/djangojs.po` : sept msgids et traductions ajoutés
+  dans les douze catalogues JavaScript.
+- `scripts/tests_locaux/test_parcours.py` : section 58 V5.18 et versions de
+  cache mises à jour dans les assertions existantes.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications locales
+
+- `py_compile` du script de tests et du script de modification : OK.
+- `node --check static/js/search-map.js` : OK.
+- GeoJSON relu : 31 features et 31 classes avec libellé, sept libellés uniques.
+- Catalogues relus : sept msgids avec traduction dans les douze langues.
+- Contrôles ciblés V5.18 : OK.
+
+### Reste à faire
+
+- Pousser les dix-huit fichiers sur `revue/v518-legende-bioclim`.
+- Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
+  une validation explicite avant merge. Aucun déploiement sans validation
+  distincte.

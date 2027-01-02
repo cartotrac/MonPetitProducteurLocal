@@ -294,3 +294,24 @@ msgstr "Zòn lanng"
 # V5.14 — nom de la couche bioclimatique
 msgid "Zones bioclimatiques"
 msgstr "Zòn bioklimatik"
+# V5.18 — libellés bioclimatiques simplifiés
+msgid "Climat tropical · températures chaudes, pluies ou saison sèche"
+msgstr "Klima tropikal · lagè chod, plizi oswa sez sech"
+
+msgid "Climat aride ou semi-aride · précipitations faibles"
+msgstr "Klima arid oswa semi-arid · plizi kout"
+
+msgid "Climat tempéré · températures modérées, précipitations toute l’année"
+msgstr "Klima modere · lagè modere, plizi tout lannen"
+
+msgid "Climat tempéré ou méditerranéen · saison sèche"
+msgstr "Klima modere oswa mediternyen · sez sech"
+
+msgid "Climat continental · hivers froids, précipitations variables"
+msgstr "Klima kontinantal · zivè fwa, plizi varye"
+
+msgid "Toundra · températures très froides"
+msgstr "Tidra · lagè trè fwa"
+
+msgid "Calotte glaciaire · températures très froides"
+msgstr "Kalòt glasye · lagè trè fwa"
