@@ -13,6 +13,12 @@
      seconde en style clair puis basculent — flash lumineux visible
      à chaque chargement (page recherche, changement de mode). */
   try {
+    // Une restauration i18n doit être faite par notre code, après le calcul
+    // de la hauteur du footer, et non par la restauration native du navigateur.
+    if (sessionStorage.getItem("mppl_scroll_exact")
+        && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     if (localStorage.getItem("mppl_dark") === "1") {
       document.documentElement.classList.add("dark");
     }
@@ -405,15 +411,37 @@
   </div>
 </footer>
 <script>
-/* V5.19 — changement de langue sans perte de navigation. Les formulaires
+/* V5.20 — changement de langue sans perte de navigation. Les formulaires
    du sélecteur postent vers Django : on enregistre la position exacte et,
    sur la page carte, l'état Leaflet complet avant le rechargement. */
 (function () {
+  function hauteurPage() {
+    return Math.max(document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight, document.documentElement.offsetHeight);
+  }
   document.querySelectorAll("form.form-langue-item").forEach(function (form) {
     form.addEventListener("submit", function () {
       try {
+        if ("scrollRestoration" in window.history) {
+          window.history.scrollRestoration = "manual";
+        }
+        var hauteur = hauteurPage();
+        var footer = document.querySelector(".site-footer");
+        var rectFooter = footer && footer.getBoundingClientRect
+          ? footer.getBoundingClientRect() : null;
+        // Le bandeau de langues est fixe et visible partout : ne pas le
+        // confondre avec le footer principal. Si ce dernier est visible,
+        // ou si la page est au bout, on restaurera réellement le bas.
+        var piedVisible = rectFooter && rectFooter.top < window.innerHeight
+          && rectFooter.bottom > 0;
+        var enPied = piedVisible
+          || window.scrollY + window.innerHeight >= hauteur - 16;
         sessionStorage.setItem("mppl_scroll_exact",
-          window.scrollX + "," + window.scrollY);
+          window.scrollX + "," + window.scrollY + "," + (enPied ? "bas" : ""));
+        // Ne pas laisser une ancienne restauration de recherche ramener
+        // la page au titre après le changement de langue.
+        sessionStorage.removeItem("mppl_scroll_recherche");
         if (typeof window.mpplSauvegarderCarte === "function") {
           window.mpplSauvegarderCarte();
         } else if (typeof window.mpplGarderVue === "function") {
@@ -431,8 +459,27 @@
     var xy = exact.split(",");
     var x = parseInt(xy[0], 10) || 0;
     var y = parseInt(xy[1], 10) || 0;
-    window.scrollTo(x, y);
-    window.addEventListener("load", function () { window.scrollTo(x, y); });
+    var enPied = xy[2] === "bas";
+    var restaurer = function () {
+      // Recalculer la hauteur à chaque fois : le bandeau de langues est
+      // mesuré au load et peut modifier le padding du body.
+      window.scrollTo(x, enPied ? hauteurPage() : y);
+    };
+    restaurer();
+    setTimeout(restaurer, 0);
+    window.addEventListener("load", function () {
+      restaurer();
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(function () {
+          restaurer();
+          setTimeout(restaurer, 0);
+        });
+      } else {
+        setTimeout(restaurer, 0);
+      }
+    });
+    // Dernier passage après l'adaptation du bandeau fixe et des polices.
+    setTimeout(restaurer, 250);
   } catch (e) { /* stockage indisponible */ }
 })();
 </script>

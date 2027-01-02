@@ -951,3 +951,47 @@ mode boutique. Pour les foodtrucks, proposition à valider :
 - Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
   une validation explicite avant merge. Aucun déploiement sans validation
   distincte.
+
+
+## Journal d’itération : V5.20, corrections des étiquettes régionales et du footer
+
+### Demande validée
+
+- Corriger l’orientation des étiquettes des langues régionales sans plafonner
+  l’axe réel du polygone.
+- Empêcher leur débordement du polygone principal, y compris pour les formes
+  concaves et les trous, avec un repli horizontal ou une réduction si nécessaire.
+- Lors d’un changement de langue depuis le pied de page, restaurer réellement
+  le bas de la page après le recalcul du bandeau fixe, sans restauration native
+  concurrente du navigateur.
+
+### Fichiers modifiés
+
+- `static/js/search-map.js` : axe non plafonné, exclusion des trous, ancrage
+  intérieur strict, centrage et confinement exact du rectangle, essai de
+  positions intérieures et masquage si aucun rendu ne tient.
+- `static/css/carte-langues.css` : centrage du libellé régional sur son ancre,
+  clipping du SVG et cache passé à v=21.
+- `templates/base.html` : détection du footer visible, marqueur `bas`, nettoyage
+  de l’ancien indice de recherche et restauration multiple après load.
+- `templates/portal/search_results.html` : caches `carte-langues.css` v=21 et
+  `search-map.js` v=20.
+- `scripts/tests_locaux/test_parcours.py` : section 60 V5.20 et assertions de
+  cache mises à jour.
+- `docs/REVUE_PARCOURS_PRO.md` : présente entrée de journal.
+
+### Vérifications locales
+
+- `node --check static/js/search-map.js` : OK.
+- `py_compile` des tests locaux et de `portal/context.py` : OK.
+- Tests Node ciblés : ancres des six zones régionales, orientation, trous,
+  rectangles intérieur/extérieur/traversant : OK.
+- La suite Django complète et le rendu navigateur restent à valider par le
+  check CI « parcours » et la revue de la PR.
+
+### Reste à faire
+
+- Pousser les six fichiers sur `revue/v520-correction-etiquettes-footer`.
+- Ouvrir la PR vers `dev`, attendre le check « parcours » vert et redemander
+  une validation explicite avant merge. Aucun déploiement sans validation
+  distincte.
